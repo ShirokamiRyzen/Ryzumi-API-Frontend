@@ -36,7 +36,11 @@ jobs:
             composer install \
               --no-dev \
               --optimize-autoloader \
-              --no-interaction
+              --no-interaction \
+              --no-scripts
+
+            echo "Running package discovery..."
+            php artisan package:discover --ansi
 
             echo "Running database migrations..."
             php artisan migrate --force
