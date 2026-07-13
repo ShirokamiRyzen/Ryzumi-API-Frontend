@@ -27,7 +27,7 @@ new class extends Component
                 try {
                     $response = \Illuminate\Support\Facades\Http::timeout(10)
                         ->withoutVerifying()
-                        ->withToken($node->api_key)
+                        ->withHeaders(['x-api-key' => $node->api_key])
                         ->get($node->api_url . '/api/misc/api-route-list');
                     if ($response->successful()) {
                         $swagger = $response->json();

@@ -64,7 +64,7 @@
                         try {
                             $response = \Illuminate\Support\Facades\Http::timeout(10)
                                 ->withoutVerifying()
-                                ->withToken($activeNode->api_key)
+                                ->withHeaders(['x-api-key' => $activeNode->api_key])
                                 ->get($activeNode->api_url . '/api/misc/api-route-list');
                             if ($response->successful()) {
                                 $swagger = $response->json();

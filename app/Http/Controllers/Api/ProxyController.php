@@ -35,7 +35,7 @@ class ProxyController extends Controller
 
         // 3. Prepare HTTP headers
         $headers = [
-            'Authorization' => 'Bearer ' . $node->api_key,
+            'x-api-key' => $node->api_key,
             'Accept' => $request->header('Accept', 'application/json'),
         ];
         if ($request->hasHeader('Content-Type')) {
