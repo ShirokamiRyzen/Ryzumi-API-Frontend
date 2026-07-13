@@ -1,0 +1,128 @@
+<!-- Sidebar -->
+<aside id="sidebar"
+    class="w-64 bg-white dark:bg-[#181a24] border-r border-slate-200 dark:border-[#202230] flex flex-col fixed inset-y-0 left-0 z-50 transform -translate-x-full lg:static lg:translate-x-0 transition-transform duration-300 shrink-0">
+    <div class="h-20 flex items-center px-6 border-b border-slate-200 dark:border-[#202230]">
+        <!-- Logo -->
+        <a href="/" wire:navigate class="flex items-center gap-2 group">
+            <div class="w-10 h-10 rounded-xl flex items-center">
+                <img src="/favicon.ico" alt="Header">
+            </div>
+            <span class="text-2xl font-bold text-pink-600 dark:text-pink-400 tracking-tight font-cute">
+                Ryzumi<span class="text-slate-800 dark:text-slate-100">API</span>
+            </span>
+        </a>
+    </div>
+
+    <!-- Navigation Links -->
+    <nav class="flex-1 overflow-y-auto py-6 px-4 space-y-1.5">
+        @php
+            $role = auth()->user()->role;
+        @endphp
+
+        <div class="px-4 pb-2">
+            <p class="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">Main Menu</p>
+        </div>
+
+        <a href="/dashboard" wire:navigate
+            class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all {{ request()->is('dashboard') ? 'bg-pink-50 dark:bg-pink-500/10 text-pink-600 dark:text-pink-400 font-semibold' : 'text-slate-500 hover:text-slate-700 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-[#202230] dark:hover:text-slate-200' }}">
+            <i class="fas fa-chart-pie"></i>
+            <span>Dashboard</span>
+        </a>
+
+        <a href="/" wire:navigate
+            class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-slate-500 hover:text-slate-700 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-[#202230] dark:hover:text-slate-200">
+            <i class="fas fa-home"></i>
+            <span>Landing Page</span>
+        </a>
+
+        @if ($role == 1)
+            <!-- Admin Specific Navigation -->
+            <div class="pt-4 pb-2">
+                <p class="px-4 text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">Admin Control</p>
+            </div>
+
+            <a href="/dashboard/users" wire:navigate
+                class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all {{ request()->is('dashboard/users*') ? 'bg-pink-50 dark:bg-pink-500/10 text-pink-600 dark:text-pink-400 font-semibold' : 'text-slate-500 hover:text-slate-700 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-[#202230] dark:hover:text-slate-200' }}">
+                <i class="fas fa-users"></i>
+                <span>Users Manager</span>
+            </a>
+
+            <a href="/dashboard/backend-config" wire:navigate
+                class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all {{ request()->is('dashboard/backend-config*') ? 'bg-pink-50 dark:bg-pink-500/10 text-pink-600 dark:text-pink-400 font-semibold' : 'text-slate-500 hover:text-slate-700 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-[#202230] dark:hover:text-slate-200' }}">
+                <i class="fas fa-sliders-h"></i>
+                <span>Backend Config</span>
+            </a>
+        @else
+            <!-- User Specific Features List -->
+            <div class="pt-4 pb-2">
+                <p class="px-4 text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">Available Services</p>
+            </div>
+
+            @php
+                $activeNode = \App\Models\BackendConfig::where('is_active', true)->first();
+                $tags = [];
+                if ($activeNode) {
+                    $tags = \Illuminate\Support\Facades\Cache::remember('swagger_tags_' . $activeNode->id, 60, function () use ($activeNode) {
+                        try {
+                            $response = \Illuminate\Support\Facades\Http::timeout(3)
+                                ->withToken($activeNode->api_key)
+                                ->get($activeNode->api_url . '/api/misc/api-route-list');
+                            if ($response->successful()) {
+                                $swagger = $response->json();
+                                if (isset($swagger['paths'])) {
+                                    $localTags = [];
+                                    foreach ($swagger['paths'] as $path => $methods) {
+                                        foreach ($methods as $method => $details) {
+                                            if (isset($details['tags']) && is_array($details['tags'])) {
+                                                foreach ($details['tags'] as $tg) {
+                                                    $localTags[$tg] = true;
+                                                }
+                                            }
+                                        }
+                                    }
+                                    return array_keys($localTags);
+                                }
+                            }
+                        } catch (\Exception $e) {
+                            // Offline or unreachable
+                        }
+                        return [];
+                    });
+                }
+                $iconMap = [
+                    'Uploader' => 'fas fa-upload',
+                    'Downloader' => 'fas fa-download',
+                    'Anime' => 'fas fa-film',
+                    'Manga' => 'fas fa-book-open-reader',
+                    'AI' => 'fas fa-atom',
+                    'Tools' => 'fas fa-tools',
+                    'Misc' => 'fas fa-circle-nodes',
+                ];
+            @endphp
+
+            @forelse ($tags as $tag)
+                @php
+                    $icon = $iconMap[$tag] ?? 'fas fa-circle-dot';
+                @endphp
+                <a href="/dashboard/services/{{ urlencode($tag) }}" wire:navigate
+                    class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all {{ request()->is('dashboard/services/' . urlencode($tag)) ? 'bg-pink-50 dark:bg-pink-500/10 text-pink-600 dark:text-pink-400 font-semibold' : 'text-slate-500 hover:text-slate-700 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-[#202230] dark:hover:text-slate-200' }}">
+                    <i class="{{ $icon }}"></i>
+                    <span>{{ $tag }}</span>
+                </a>
+            @empty
+                <div class="px-4 py-2 text-[10px] text-slate-400 dark:text-slate-600 italic select-none">
+                    No services available
+                </div>
+            @endforelse
+        @endif
+    </nav>
+
+    <div class="p-4 border-t border-slate-200 dark:border-[#202230]">
+        <form method="POST" action="{{ route('logout') }}">
+            @csrf
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-red-50 dark:bg-red-950/20 text-red-600 dark:text-red-400 font-semibold hover:bg-red-100 transition-all flex items-center justify-center gap-2 cursor-pointer font-cute">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </button>
+        </form>
+    </div>
+</aside>

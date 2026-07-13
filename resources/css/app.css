@@ -1,0 +1,168 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+/* Consolidating Custom Layout & Component Styles */
+
+body {
+    font-family: 'Outfit', sans-serif;
+}
+
+.font-cute {
+    font-family: 'Fredoka', 'Outfit', sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6, .brand-text, .stats-number, .btn-cute {
+    font-family: 'Fredoka', 'Outfit', sans-serif;
+}
+
+.kawaii-breathing {
+    animation: kawaii-breathing 4s ease-in-out infinite alternate;
+}
+
+@keyframes kawaii-breathing {
+    0% {
+        transform: scale(1) translateY(0);
+        filter: drop-shadow(0 10px 15px rgba(244, 63, 94, 0.15));
+    }
+    100% {
+        transform: scale(1.03) translateY(-10px);
+        filter: drop-shadow(0 25px 25px rgba(139, 92, 246, 0.25));
+    }
+}
+
+/* Glassmorphic Cards with Kawaii Border */
+.glass-card, .glass-card-static {
+    background: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 2px solid rgba(244, 63, 94, 0.12);
+    box-shadow: 0 8px 32px 0 rgba(139, 92, 246, 0.04);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+html.dark .glass-card, html.dark .glass-card-static {
+    background: rgba(26, 22, 37, 0.45);
+    border: 2px solid rgba(139, 92, 246, 0.15);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+}
+
+.glass-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    border-color: rgba(244, 63, 94, 0.35);
+    box-shadow: 0 20px 40px 0 rgba(244, 63, 94, 0.12);
+    background: rgba(255, 255, 255, 0.95);
+}
+
+html.dark .glass-card:hover {
+    border-color: rgba(139, 92, 246, 0.45);
+    box-shadow: 0 20px 40px 0 rgba(139, 92, 246, 0.25);
+    background: rgba(26, 22, 37, 0.85);
+}
+
+.floating {
+    animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0px) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-15px) rotate(1.5deg);
+    }
+
+    100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+}
+
+/* Clean Solid Cards */
+.solid-card {
+    background: white;
+    border: 1px solid rgba(139, 92, 246, 0.1);
+    box-shadow: 0 4px 12px rgba(139, 92, 246, 0.04);
+    border-radius: 1.5rem;
+}
+
+html.dark .solid-card {
+    background: #1e293b;
+    border: 1px solid rgba(139, 92, 246, 0.15);
+}
+
+/* Floating decoration animations */
+@keyframes float-slow {
+    0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+    50% { transform: translateY(-15px) rotate(8deg) scale(1.1); }
+}
+@keyframes float-slower {
+    0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+    50% { transform: translateY(-25px) rotate(-12deg) scale(0.9); }
+}
+.animate-float-slow {
+    animation: float-slow 5s ease-in-out infinite;
+}
+.animate-float-slower {
+    animation: float-slower 7s ease-in-out infinite;
+}
+
+/* Speech bubble bounce */
+@keyframes bubble-bounce {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-6px) scale(1.02); }
+}
+.animate-bubble-bounce {
+    animation: bubble-bounce 3s infinite ease-in-out;
+}
+
+/* Tech Stack Marquee */
+@keyframes scroll {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+.marquee-wrapper {
+    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+.marquee-content {
+    display: flex;
+    width: max-content;
+    animation: scroll 80s linear infinite;
+    will-change: transform;
+}
+
+.marquee-content:hover {
+    animation-play-state: paused;
+}
+
+/* Greeting Popup Animations */
+@keyframes bounce-slow {
+    0%,
+    100% {
+        transform: translateY(-5%);
+    }
+
+    50% {
+        transform: translateY(5%);
+    }
+}
+
+.animate-bounce-slow {
+    animation: bounce-slow 3s infinite ease-in-out;
+}

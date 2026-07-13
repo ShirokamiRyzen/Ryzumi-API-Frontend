@@ -1,0 +1,138 @@
+<?php
+
+use Livewire\Component;
+use App\Models\User;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Auth;
+
+new class extends Component
+{
+    public $username = '';
+    public $email = '';
+    public $password = '';
+    public $password_confirmation = '';
+
+    protected function rules()
+    {
+        return [
+            'username' => 'required|string|min:3|max:30|unique:users,username',
+            'email' => 'required|email|max:255|unique:users,email',
+            'password' => 'required|string|min:6|confirmed',
+        ];
+    }
+
+    public function submit()
+    {
+        $this->validate();
+
+        $user = User::create([
+            'username' => $this->username,
+            'email' => $this->email,
+            'password' => Hash::make($this->password),
+            'role' => 2, // default is 2 (user)
+        ]);
+
+        Auth::login($user);
+
+        return $this->redirect(route('dashboard'), navigate: true);
+    }
+};
+?>
+
+<div class="relative min-h-screen flex items-center justify-center pt-32 pb-12">
+    <div class="w-full max-w-md mx-auto px-4">
+        <!-- Back to Home -->
+        <div class="mb-6 text-center lg:text-left">
+            <a href="/" wire:navigate class="text-xs font-bold uppercase tracking-wider text-pink-500 dark:text-pink-400 hover:underline">
+                <i class="fas fa-arrow-left mr-1"></i> Back to Landing Page
+            </a>
+        </div>
+
+        <!-- Glass Card Form -->
+        <div class="glass-card-static p-8 md:p-10 rounded-[2.5rem] shadow-2xl relative overflow-hidden">
+            <div class="text-center mb-8">
+                <h2 class="text-3xl font-extrabold text-violet-700 dark:text-violet-400 font-cute">Join Us!</h2>
+                <p class="text-xs text-slate-400 dark:text-slate-500 mt-2">Create your Ryzumi developer account</p>
+            </div>
+
+            <!-- Form -->
+            <form wire:submit="submit" class="space-y-5">
+                <!-- Username -->
+                <div>
+                    <label for="username" class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">Username</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400">
+                            <i class="fas fa-user"></i>
+                        </span>
+                        <input type="text" id="username" wire:model="username"
+                            class="w-full pl-11 pr-4 py-2.5 rounded-2xl bg-white/50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 focus:border-violet-500 focus:ring-1 focus:ring-violet-500 text-sm outline-none transition-all dark:text-white"
+                            placeholder="Enter username" required>
+                    </div>
+                    @error('username')
+                        <span class="text-xs text-rose-500 mt-1 block">{{ $message }}</span>
+                    @enderror
+                </div>
+
+                <!-- Email -->
+                <div>
+                    <label for="email" class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">Email Address</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400">
+                            <i class="fas fa-envelope"></i>
+                        </span>
+                        <input type="email" id="email" wire:model="email"
+                            class="w-full pl-11 pr-4 py-2.5 rounded-2xl bg-white/50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 focus:border-violet-500 focus:ring-1 focus:ring-violet-500 text-sm outline-none transition-all dark:text-white"
+                            placeholder="Enter email address" required>
+                    </div>
+                    @error('email')
+                        <span class="text-xs text-rose-500 mt-1 block">{{ $message }}</span>
+                    @enderror
+                </div>
+
+                <!-- Password -->
+                <div>
+                    <label for="password" class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">Password</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400">
+                            <i class="fas fa-lock"></i>
+                        </span>
+                        <input type="password" id="password" wire:model="password"
+                            class="w-full pl-11 pr-4 py-2.5 rounded-2xl bg-white/50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 focus:border-violet-500 focus:ring-1 focus:ring-violet-500 text-sm outline-none transition-all dark:text-white"
+                            placeholder="••••••••" required>
+                    </div>
+                    @error('password')
+                        <span class="text-xs text-rose-500 mt-1 block">{{ $message }}</span>
+                    @enderror
+                </div>
+
+                <!-- Confirm Password -->
+                <div>
+                    <label for="password_confirmation" class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">Confirm Password</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400">
+                            <i class="fas fa-check-double"></i>
+                        </span>
+                        <input type="password" id="password_confirmation" wire:model="password_confirmation"
+                            class="w-full pl-11 pr-4 py-2.5 rounded-2xl bg-white/50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 focus:border-violet-500 focus:ring-1 focus:ring-violet-500 text-sm outline-none transition-all dark:text-white"
+                            placeholder="••••••••" required>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="pt-2">
+                    <button type="submit"
+                        class="w-full py-3.5 rounded-full bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white font-bold shadow-lg shadow-pink-500/20 transition-all duration-300 transform hover:-translate-y-0.5 btn-cute cursor-pointer">
+                        Register Account <i class="fas fa-user-plus ml-2"></i>
+                    </button>
+                </div>
+            </form>
+
+            <div class="mt-8 text-center border-t border-slate-100 dark:border-slate-800 pt-6">
+                <p class="text-xs text-slate-500 dark:text-slate-400">
+                    Already have an account? 
+                    <a href="/login" wire:navigate class="text-pink-500 dark:text-pink-400 font-bold hover:underline">Log in here</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>

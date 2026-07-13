@@ -1,0 +1,116 @@
+<?php
+
+use Livewire\Component;
+use Illuminate\Support\Facades\Auth;
+
+new class extends Component
+{
+    public $login = '';
+    public $password = '';
+    public $remember = false;
+
+    protected function rules()
+    {
+        return [
+            'login' => 'required|string',
+            'password' => 'required|string',
+        ];
+    }
+
+    public function submit()
+    {
+        $this->validate();
+
+        $fieldType = filter_var($this->login, FILTER_VALIDATE_EMAIL) ? 'email' : 'username';
+
+        if (Auth::attempt([$fieldType => $this->login, 'password' => $this->password], $this->remember)) {
+            session()->regenerate();
+            return $this->redirect(route('dashboard'), navigate: true);
+        }
+
+        $this->addError('login', 'Username/Email atau Password salah.');
+    }
+};
+?>
+
+<div class="relative min-h-screen flex items-center justify-center pt-32 pb-12">
+    <div class="w-full max-w-md mx-auto px-4">
+        <!-- Back to Home -->
+        <div class="mb-6 text-center lg:text-left">
+            <a href="/" wire:navigate class="text-xs font-bold uppercase tracking-wider text-pink-500 dark:text-pink-400 hover:underline">
+                <i class="fas fa-arrow-left mr-1"></i> Back to Landing Page
+            </a>
+        </div>
+
+        <!-- Glass Card Form -->
+        <div class="glass-card-static p-8 md:p-10 rounded-[2.5rem] shadow-2xl relative overflow-hidden">
+            <div class="text-center mb-8">
+                <h2 class="text-3xl font-extrabold text-violet-700 dark:text-violet-400 font-cute">Welcome Back!</h2>
+                <p class="text-xs text-slate-400 dark:text-slate-500 mt-2">Log in to access your developer dashboard</p>
+            </div>
+
+            <!-- Form -->
+            <form wire:submit="submit" class="space-y-6">
+                <!-- Username / Email Field -->
+                <div>
+                    <label for="login" class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">Username or Email</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400">
+                            <i class="fas fa-user"></i>
+                        </span>
+                        <input type="text" id="login" wire:model="login"
+                            class="w-full pl-11 pr-4 py-3 rounded-2xl bg-white/50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 focus:border-violet-500 focus:ring-1 focus:ring-violet-500 text-sm outline-none transition-all dark:text-white"
+                            placeholder="Enter username or email" required>
+                    </div>
+                    @error('login')
+                        <span class="text-xs text-rose-500 mt-1 block">{{ $message }}</span>
+                    @enderror
+                </div>
+
+                <!-- Password Field -->
+                <div>
+                    <div class="flex justify-between items-center mb-2">
+                        <label for="password" class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Password</label>
+                        <a href="/forgot-password" wire:navigate class="text-xs text-pink-500 dark:text-pink-400 hover:underline font-semibold">Forgot Password?</a>
+                    </div>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400">
+                            <i class="fas fa-lock"></i>
+                        </span>
+                        <input type="password" id="password" wire:model="password"
+                            class="w-full pl-11 pr-4 py-3 rounded-2xl bg-white/50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 focus:border-violet-500 focus:ring-1 focus:ring-violet-500 text-sm outline-none transition-all dark:text-white"
+                            placeholder="••••••••" required>
+                    </div>
+                    @error('password')
+                        <span class="text-xs text-rose-500 mt-1 block">{{ $message }}</span>
+                    @enderror
+                </div>
+
+                <!-- Remember Me -->
+                <div class="flex items-center">
+                    <input type="checkbox" id="remember" wire:model="remember"
+                        class="h-4 w-4 rounded border-gray-300 text-violet-600 focus:ring-violet-500">
+                    <label for="remember" class="ml-2 block text-xs text-slate-500 dark:text-slate-400 font-semibold select-none cursor-pointer">
+                        Remember me
+                    </label>
+                </div>
+
+                <!-- Submit Button -->
+                <div>
+                    <button type="submit"
+                        class="w-full py-3.5 rounded-full bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white font-bold shadow-lg shadow-pink-500/20 transition-all duration-300 transform hover:-translate-y-0.5 btn-cute cursor-pointer">
+                        Log In <i class="fas fa-sign-in-alt ml-2"></i>
+                    </button>
+                </div>
+            </form>
+
+            <!-- Bottom Link -->
+            <div class="mt-8 text-center border-t border-slate-100 dark:border-slate-800 pt-6">
+                <p class="text-xs text-slate-500 dark:text-slate-400">
+                    Don't have an account? 
+                    <a href="/register" wire:navigate class="text-pink-500 dark:text-pink-400 font-bold hover:underline">Register here</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
