@@ -52,7 +52,7 @@
                 <i class="fas fa-sliders-h"></i>
                 <span>Backend Config</span>
             </a>
-        @else
+        @endif
             <!-- User Specific Features List -->
             <div class="pt-4 pb-2">
                 <p class="px-4 text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">Available Services</p>
@@ -128,7 +128,7 @@
                     No services available
                 </div>
             @endforelse
-        @endif
+
     </nav>
 
     <div class="p-4 border-t border-slate-200 dark:border-[#202230]">
