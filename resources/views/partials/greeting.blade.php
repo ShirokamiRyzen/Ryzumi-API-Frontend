@@ -61,57 +61,62 @@
 </div>
 
 <script>
-    let greetingTargetUrl = '';
+    (function() {
+        let greetingTargetUrl = '';
 
-    function openGreetingPopup(e) {
-        if (e) {
-            e.preventDefault();
-            // Store the href of the clicked link
-            greetingTargetUrl = e.currentTarget.getAttribute('href');
-        }
+        window.openGreetingPopup = function(e) {
+            if (e) {
+                e.preventDefault();
+                // Store the href of the clicked link
+                greetingTargetUrl = e.currentTarget.getAttribute('href');
+            }
 
-        const popup = document.getElementById('greeting-popup');
-        const backdrop = document.getElementById('greeting-backdrop');
-        const content = document.getElementById('greeting-content');
+            const popup = document.getElementById('greeting-popup');
+            const backdrop = document.getElementById('greeting-backdrop');
+            const content = document.getElementById('greeting-content');
 
-        popup.classList.remove('hidden');
+            popup.classList.remove('hidden');
 
-        requestAnimationFrame(() => {
-            backdrop.classList.remove('opacity-0');
-            content.classList.remove('scale-95', 'opacity-0');
-            content.classList.add('scale-100', 'opacity-100');
-        });
-    }
+            requestAnimationFrame(() => {
+                backdrop.classList.remove('opacity-0');
+                content.classList.remove('scale-95', 'opacity-0');
+                content.classList.add('scale-100', 'opacity-100');
+            });
+        };
 
-    function closeGreetingPopup() {
-        const popup = document.getElementById('greeting-popup');
-        const backdrop = document.getElementById('greeting-backdrop');
-        const content = document.getElementById('greeting-content');
+        window.closeGreetingPopup = function() {
+            const popup = document.getElementById('greeting-popup');
+            const backdrop = document.getElementById('greeting-backdrop');
+            const content = document.getElementById('greeting-content');
 
-        backdrop.classList.add('opacity-0');
-        content.classList.remove('scale-100', 'opacity-100');
-        content.classList.add('scale-95', 'opacity-0');
+            backdrop.classList.add('opacity-0');
+            content.classList.remove('scale-100', 'opacity-100');
+            content.classList.add('scale-95', 'opacity-0');
 
-        setTimeout(() => {
-            popup.classList.add('hidden');
-        }, 300);
-    }
-
-    function handleGreetingAction(action) {
-        closeGreetingPopup();
-
-        if (action === 'ok' && greetingTargetUrl) {
-            // Wait slightly for the close animation to start/finish purely for UX, 
-            // but usually we want to go immediately. 
-            // Let's go after a short delay to let the user see the click register.
             setTimeout(() => {
-                window.location.href = greetingTargetUrl;
+                popup.classList.add('hidden');
             }, 300);
-        }
-    }
+        };
 
-    // Close on backdrop click
-    document.getElementById('greeting-backdrop').addEventListener('click', closeGreetingPopup);
+        window.handleGreetingAction = function(action) {
+            window.closeGreetingPopup();
+
+            if (action === 'ok' && greetingTargetUrl) {
+                // Wait slightly for the close animation to start/finish purely for UX, 
+                // but usually we want to go immediately. 
+                // Let's go after a short delay to let the user see the click register.
+                setTimeout(() => {
+                    window.location.href = greetingTargetUrl;
+                }, 300);
+            }
+        };
+
+        // Close on backdrop click
+        const backdrop = document.getElementById('greeting-backdrop');
+        if (backdrop) {
+            backdrop.addEventListener('click', window.closeGreetingPopup);
+        }
+    })();
 </script>
 
 
