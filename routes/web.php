@@ -86,49 +86,69 @@ Route::get('/debug-swagger', function () {
     }
 
     $targetUrl = $node->api_url . '/api/misc/api-route-list';
+    $fullKey = $node->api_key;
     $result = [
         'node_name' => $node->name,
         'api_url' => $node->api_url,
         'target_url' => $targetUrl,
-        'api_key_preview' => substr($node->api_key, 0, 10) . '***',
+        'api_key_full' => $fullKey,
+        'api_key_length' => strlen($fullKey),
+        'api_key_has_whitespace' => $fullKey !== trim($fullKey),
+        'api_key_hex_check' => bin2hex(substr($fullKey, 0, 3)) . '...' . bin2hex(substr($fullKey, -3)),
     ];
 
+    // Test 1: Bearer token (current method)
     try {
         $response = \Illuminate\Support\Facades\Http::timeout(15)
             ->withoutVerifying()
-            ->withToken($node->api_key)
+            ->withToken($fullKey)
             ->get($targetUrl);
-
-        $result['http_status'] = $response->status();
-        $result['success'] = $response->successful();
-        $result['response_size'] = strlen($response->body());
-        $result['has_paths'] = isset($response->json()['paths']);
-
-        if ($response->successful()) {
-            $json = $response->json();
-            $result['top_level_keys'] = array_keys($json);
-            if (isset($json['paths'])) {
-                $result['path_count'] = count($json['paths']);
-                $result['first_3_paths'] = array_slice(array_keys($json['paths']), 0, 3);
-            }
-        } else {
-            $result['response_body_preview'] = substr($response->body(), 0, 500);
-        }
+        $result['test_bearer'] = [
+            'status' => $response->status(),
+            'body' => substr($response->body(), 0, 300),
+        ];
     } catch (\Exception $e) {
-        $result['error_class'] = get_class($e);
-        $result['error_message'] = $e->getMessage();
+        $result['test_bearer'] = ['error' => $e->getMessage()];
     }
 
-    // Also test basic connectivity
+    // Test 2: Query parameter
     try {
-        $pingResponse = \Illuminate\Support\Facades\Http::timeout(5)
+        $response = \Illuminate\Support\Facades\Http::timeout(15)
             ->withoutVerifying()
-            ->get($node->api_url);
-        $result['base_url_reachable'] = true;
-        $result['base_url_status'] = $pingResponse->status();
+            ->get($targetUrl . '?apikey=' . $fullKey);
+        $result['test_query_param'] = [
+            'status' => $response->status(),
+            'body' => substr($response->body(), 0, 300),
+        ];
     } catch (\Exception $e) {
-        $result['base_url_reachable'] = false;
-        $result['base_url_error'] = $e->getMessage();
+        $result['test_query_param'] = ['error' => $e->getMessage()];
+    }
+
+    // Test 3: x-api-key header
+    try {
+        $response = \Illuminate\Support\Facades\Http::timeout(15)
+            ->withoutVerifying()
+            ->withHeaders(['x-api-key' => $fullKey])
+            ->get($targetUrl);
+        $result['test_x_api_key'] = [
+            'status' => $response->status(),
+            'body' => substr($response->body(), 0, 300),
+        ];
+    } catch (\Exception $e) {
+        $result['test_x_api_key'] = ['error' => $e->getMessage()];
+    }
+
+    // Test 4: No auth at all (check if endpoint is public)
+    try {
+        $response = \Illuminate\Support\Facades\Http::timeout(15)
+            ->withoutVerifying()
+            ->get($targetUrl);
+        $result['test_no_auth'] = [
+            'status' => $response->status(),
+            'body' => substr($response->body(), 0, 300),
+        ];
+    } catch (\Exception $e) {
+        $result['test_no_auth'] = ['error' => $e->getMessage()];
     }
 
     return response()->json($result, 200, [], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
