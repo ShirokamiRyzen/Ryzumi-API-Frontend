@@ -53,10 +53,6 @@
                 <span>Backend Config</span>
             </a>
         @endif
-            <!-- User Specific Features List -->
-            <div class="pt-4 pb-2">
-                <p class="px-4 text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">Available Services</p>
-            </div>
 
             @php
                 $activeNode = \App\Models\BackendConfig::where('is_active', true)->first();
@@ -113,6 +109,12 @@
                 ];
             @endphp
 
+            @if($activeNode)
+            <!-- Available Services -->
+            <div class="pt-4 pb-2">
+                <p class="px-4 text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">Available Services</p>
+            </div>
+
             <a href="/dashboard/services/All+Feature" wire:navigate
                 class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all {{ request()->is('dashboard/services/All+Feature') || request()->is('dashboard/services/All Feature') ? 'bg-pink-50 dark:bg-pink-500/10 text-pink-600 dark:text-pink-400 font-semibold' : 'text-slate-500 hover:text-slate-700 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-[#202230] dark:hover:text-slate-200' }}">
                 <i class="fas fa-border-all"></i>
@@ -133,6 +135,7 @@
                     No services available
                 </div>
             @endforelse
+            @endif
 
     </nav>
 
