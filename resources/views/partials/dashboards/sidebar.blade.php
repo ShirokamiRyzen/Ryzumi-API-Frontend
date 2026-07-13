@@ -92,11 +92,19 @@
                 $iconMap = [
                     'Uploader' => 'fas fa-upload',
                     'Downloader' => 'fas fa-download',
+                    'Ai' => 'fas fa-robot',
+                    'AI' => 'fas fa-robot',
+                    'Tool' => 'fas fa-wrench',
+                    'Tools' => 'fas fa-wrench',
+                    'Search' => 'fas fa-magnifying-glass',
+                    'Stalk' => 'fas fa-user-secret',
+                    'Image' => 'fas fa-image',
+                    'Weebs' => 'fas fa-fire',
                     'Anime' => 'fas fa-film',
+                    'Otakudesu' => 'fas fa-tv',
                     'Manga' => 'fas fa-book-open-reader',
-                    'AI' => 'fas fa-atom',
-                    'Tools' => 'fas fa-tools',
-                    'Misc' => 'fas fa-circle-nodes',
+                    'Komiku' => 'fas fa-book-open-reader',
+                    'Misc' => 'fas fa-ellipsis',
                 ];
             @endphp
 

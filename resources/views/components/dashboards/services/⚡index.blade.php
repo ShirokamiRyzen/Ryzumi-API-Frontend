@@ -160,7 +160,7 @@ new class extends Component
                     </div>
                 </div>
             </div>
-        @forelse
+        @empty
             <div class="glass-card-static p-8 rounded-[2rem] text-center italic text-slate-400 dark:text-slate-600 select-none">
                 No endpoints registered under this tag.
             </div>
