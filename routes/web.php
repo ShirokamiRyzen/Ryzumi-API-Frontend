@@ -64,6 +64,11 @@ Route::middleware('auth')->group(function () {
         return view('dashboards.change-password');
     })->name('password.force-change');
 
+    Route::get('/email/verify/{id}/{hash}', function (\Illuminate\Foundation\Auth\EmailVerificationRequest $request) {
+        $request->fulfill();
+        return redirect('/dashboard');
+    })->middleware(['signed'])->name('verification.verify');
+
     Route::post('/logout', function () {
         auth()->logout();
         request()->session()->invalidate();

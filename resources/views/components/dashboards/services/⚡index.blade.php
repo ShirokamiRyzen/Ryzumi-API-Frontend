@@ -39,17 +39,15 @@ new class extends Component
                 $filtered = [];
                 foreach ($swagger['paths'] as $path => $methods) {
                     foreach ($methods as $method => $details) {
-                        if (isset($details['tags']) && is_array($details['tags'])) {
-                            if (in_array($this->tag, $details['tags'])) {
-                                $filtered[] = [
-                                    'path' => $path,
-                                    'method' => strtoupper($method),
-                                    'summary' => $details['summary'] ?? 'No summary',
-                                    'description' => $details['description'] ?? 'No description',
-                                    'parameters' => $details['parameters'] ?? [],
-                                    'requestBody' => $details['requestBody'] ?? null,
-                                ];
-                            }
+                        if ($this->tag === 'All Feature' || (isset($details['tags']) && is_array($details['tags']) && in_array($this->tag, $details['tags']))) {
+                            $filtered[] = [
+                                'path' => $path,
+                                'method' => strtoupper($method),
+                                'summary' => $details['summary'] ?? 'No summary',
+                                'description' => $details['description'] ?? 'No description',
+                                'parameters' => $details['parameters'] ?? [],
+                                'requestBody' => $details['requestBody'] ?? null,
+                            ];
                         }
                     }
                 }
@@ -60,209 +58,620 @@ new class extends Component
 };
 ?>
 
-<div class="space-y-6 max-w-5xl mx-auto">
+<div>
+
+<div id="endpoints-wrapper" data-endpoints="{{ json_encode($endpoints) }}" class="space-y-6 max-w-7xl mx-auto">
     <!-- Header -->
-    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 shrink-0">
         <div>
             <h2 class="text-2xl font-extrabold text-slate-800 dark:text-white font-cute">{{ $tag }} Services</h2>
             <p class="text-xs text-slate-400 mt-1">
-                Running Node: <strong class="text-pink-500">{{ $node_name ?: 'None' }}</strong> ({{ $api_url ?: 'Unreachable' }})
+                Base URL: <strong class="text-pink-500">{{ url('/') }}</strong>
             </p>
         </div>
-        <div class="px-4 py-2 rounded-xl bg-pink-500/10 border border-pink-500/20 text-pink-600 dark:text-pink-400 text-xs font-bold font-mono">
-            Authorization: Bearer <span class="text-violet-500">{{ $api_key ? substr($api_key, 0, 6) . '***' . substr($api_key, -4) : 'Not Set' }}</span>
+    </div>
+
+    <!-- Search & Table Card -->
+    <div class="bg-white dark:bg-[#181a24] rounded-3xl shadow-sm border border-slate-200 dark:border-[#202230] overflow-hidden flex flex-col">
+        <!-- Search Bar -->
+        <div class="p-6 border-b border-slate-200 dark:border-[#202230]">
+            <div class="relative max-w-sm">
+                <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
+                    <i class="fas fa-search"></i>
+                </span>
+                <input type="text" id="searchInput" placeholder="Search features..." onkeyup="handleSearch(this)"
+                    class="w-full pl-10 pr-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-gray-300 focus:outline-none focus:border-pink-500 transition-colors">
+            </div>
+        </div>
+
+        <!-- Table Container -->
+        <div class="flex-1 overflow-auto table-container relative min-h-[490px]">
+            <table class="w-full text-left border-collapse">
+                <thead class="bg-slate-50 dark:bg-[#11131e] text-slate-600 dark:text-slate-400 border-b border-slate-200 dark:border-[#202230] sticky top-0 z-10">
+                    <tr>
+                        <th class="py-3.5 px-4 font-semibold text-xs uppercase tracking-wide cursor-pointer select-none group w-16 whitespace-nowrap" onclick="sortTable(0)">
+                            No <i class="fas fa-sort ml-1 opacity-50 group-hover:opacity-100"></i>
+                        </th>
+                        <th class="py-3.5 px-4 font-semibold text-xs uppercase tracking-wide cursor-pointer select-none group w-1/4 whitespace-nowrap" onclick="sortTable(1)">
+                            Feature <i class="fas fa-sort ml-1 opacity-50 group-hover:opacity-100"></i>
+                        </th>
+                        <th class="py-3.5 px-4 font-semibold text-xs uppercase tracking-wide text-center w-24">Method</th>
+                        <th class="py-3.5 px-4 font-semibold text-xs uppercase tracking-wide min-w-[300px]">Description</th>
+                        <th class="py-3.5 px-4 font-semibold text-xs uppercase tracking-wide w-1/5">Parameter</th>
+                        <th class="py-3.5 px-4 font-semibold text-xs uppercase tracking-wide text-center w-24">Status</th>
+                        <th class="py-3.5 px-4 font-semibold text-xs uppercase tracking-wide text-center w-24">Action</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody" class="divide-y divide-slate-100 dark:divide-slate-700">
+                    <tr id="loadingRow">
+                        <td colspan="7" class="p-8 text-center text-slate-500 dark:text-slate-400">
+                            <i class="fas fa-spinner fa-spin mr-2"></i> Loading data...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Pagination -->
+        <div class="p-4 border-t border-slate-200 dark:border-[#202230] flex justify-center items-center gap-2" id="pagination">
+            <!-- Generated dynamically -->
         </div>
     </div>
+</div>
 
-    <!-- Endpoint Loop -->
-    <div class="space-y-6">
-        @forelse ($endpoints as $index => $ep)
-            @php
-                $methodColor = [
-                    'GET' => 'bg-emerald-100 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-200 dark:border-emerald-500/30',
-                    'POST' => 'bg-blue-100 dark:bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-200 dark:border-blue-500/30',
-                    'DELETE' => 'bg-rose-100 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-200 dark:border-rose-500/30'
-                ][$ep['method']] ?? 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-700';
-                
-                $idSafe = 'ep_' . $index;
-            @endphp
+<!-- Swagger Modal -->
+<div id="tryModal" class="fixed inset-0 z-50 hidden">
+    <!-- Overlay -->
+    <div class="absolute inset-0 bg-black/60 backdrop-blur-sm transition-opacity" onclick="closeTryModal()"></div>
 
-            <div class="glass-card-static p-6 rounded-[2rem] shadow-sm space-y-4" id="card_{{ $idSafe }}">
-                <!-- Method & Path Bar -->
-                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-slate-100 dark:border-[#202230] pb-4">
-                    <div class="flex items-center gap-3">
-                        <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold border {{ $methodColor }}">
-                            {{ $ep['method'] }}
-                        </span>
-                        <code class="text-xs sm:text-sm font-extrabold text-slate-800 dark:text-white font-mono select-all">{{ $ep['path'] }}</code>
-                    </div>
-                    <span class="text-xs font-bold text-slate-400 dark:text-slate-500">{{ $ep['summary'] }}</span>
-                </div>
+    <!-- Modal Content -->
+    <div class="absolute w-full md:w-[800px] bg-white dark:bg-slate-900 md:rounded-2xl rounded-t-2xl shadow-2xl flex flex-col md:max-h-[85vh] max-h-[90vh] transition-transform duration-300 transform translate-y-full md:translate-y-0 md:scale-95 opacity-0 m-0 md:m-auto z-50" id="modalPanel">
+        <!-- Header -->
+        <div class="p-5 border-b border-slate-200 dark:border-[#202230] flex justify-between items-center bg-white dark:bg-slate-900 md:rounded-t-2xl rounded-t-2xl z-20">
+            <div class="flex items-center gap-3 overflow-hidden">
+                <span id="modalMethod" class="px-2 py-1 bg-gray-100 dark:bg-gray-800 rounded text-xs font-bold uppercase shrink-0">GET</span>
+                <h3 id="modalTitle" class="text-lg font-bold text-slate-800 dark:text-white truncate">Feature Name</h3>
+            </div>
+            <button onclick="closeTryModal()" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center justify-center transition-colors shrink-0 cursor-pointer">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
 
-                <!-- Description -->
-                <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">{{ $ep['description'] }}</p>
+        <!-- Body -->
+        <div class="flex-1 overflow-y-auto p-6 scroll-smooth">
+            <p id="modalDesc" class="text-slate-600 dark:text-slate-400 mb-6 text-sm whitespace-pre-line leading-relaxed"></p>
 
-                <!-- Try it Out section -->
-                <div class="bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] rounded-2xl p-4 md:p-6 space-y-4">
-                    <h4 class="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest flex items-center gap-2">
-                        <i class="fas fa-flask"></i> Interactive Sandbox (Test Endpoint)
-                    </h4>
+            <!-- Parameters -->
+            <div class="mb-6">
+                <h4 class="text-sm font-bold text-slate-800 dark:text-gray-200 mb-4 flex items-center gap-2 font-cute">
+                    <i class="fas fa-sliders-h text-pink-500"></i> Parameters
+                </h4>
+                <form id="modalParams" class="space-y-4" onsubmit="event.preventDefault(); executeEndpoint();">
+                    <!-- Param Inputs -->
+                    <div class="text-xs text-slate-400 italic">No parameters required.</div>
+                </form>
+            </div>
 
-                    <!-- Inputs Dynamic Generation -->
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="inputs_{{ $idSafe }}">
-                        @foreach ($ep['parameters'] as $param)
-                            @if (isset($param['in']) && $param['in'] === 'query')
-                                <div class="space-y-1">
-                                    <label class="text-[10px] font-bold text-slate-500 dark:text-slate-400 block font-mono">
-                                        {{ $param['name'] }} @if($param['required'] ?? false) <span class="text-rose-500">*</span> @endif
-                                    </label>
-                                    <input type="text" data-param-name="{{ $param['name'] }}" data-param-in="query"
-                                        class="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#181a24] border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold"
-                                        placeholder="{{ $param['description'] ?? 'Value' }}">
-                                </div>
-                            @endif
-                        @endforeach
-
-                        <!-- Request body content (e.g. multipart file upload) -->
-                        @if ($ep['requestBody'])
-                            @php
-                                $props = $ep['requestBody']['content']['multipart/form-data']['schema']['properties'] ?? [];
-                            @endphp
-                            @foreach ($props as $propName => $propDetails)
-                                <div class="space-y-1">
-                                    <label class="text-[10px] font-bold text-slate-500 dark:text-slate-400 block font-mono">
-                                        {{ $propName }} (File Upload)
-                                    </label>
-                                    <input type="file" data-param-name="{{ $propName }}" data-param-in="body-file"
-                                        class="w-full px-3 py-1.5 rounded-xl bg-white dark:bg-[#181a24] border border-slate-200 dark:border-[#202230] text-slate-500 text-xs file:mr-4 file:py-1 file:px-3 file:rounded-lg file:border-0 file:text-[10px] file:font-bold file:bg-pink-50 file:text-pink-600 hover:file:bg-pink-100 transition-all outline-none font-semibold">
-                                </div>
-                            @endforeach
-                        @endif
-                    </div>
-
-                    <!-- Actions -->
-                    <div class="flex items-center gap-4">
-                        <button onclick="executeSandbox('{{ $idSafe }}', '{{ $ep['method'] }}', '{{ $ep['path'] }}')"
-                            class="px-4 py-2 rounded-xl bg-pink-500 hover:bg-pink-600 text-white font-bold text-xs shadow-md shadow-pink-500/10 hover:shadow-pink-500/20 transition-all flex items-center gap-2 cursor-pointer">
-                            <i class="fas fa-play text-[10px]"></i> Execute Request
+            <!-- Response -->
+            <div id="responseContainer" class="hidden">
+                <div id="requestUrlContainer" class="hidden mb-4 p-3 bg-slate-50 dark:bg-slate-800/50 rounded-lg border border-slate-100 dark:border-slate-800">
+                    <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Request URL</label>
+                    <div class="flex items-center gap-2">
+                        <code id="requestUrl" class="text-xs font-mono text-slate-700 dark:text-slate-300 break-all select-all"></code>
+                        <button onclick="copyRequestUrl()" class="p-1.5 text-slate-400 hover:text-pink-500 transition-colors cursor-pointer" title="Copy Link">
+                            <i class="fas fa-link"></i>
                         </button>
                     </div>
+                </div>
 
-                    <!-- Sandbox Result display -->
-                    <div class="hidden space-y-2 mt-4" id="result_wrapper_{{ $idSafe }}">
-                        <div class="flex justify-between items-center text-[10px] text-slate-400">
-                            <span>RESPONSE STATUS: <strong class="text-pink-500" id="status_{{ $idSafe }}">200 OK</strong></span>
-                            <span id="time_{{ $idSafe }}">-- ms</span>
-                        </div>
-                        <div class="relative">
-                            <pre class="bg-[#11131e] text-emerald-400 font-mono text-[10px] p-4 rounded-xl overflow-x-auto max-h-72 select-all" id="response_{{ $idSafe }}">Loading...</pre>
-                        </div>
+                <h4 class="text-sm font-bold text-slate-800 dark:text-gray-200 mb-2 flex items-center gap-2 font-cute">
+                    <i class="fas fa-code text-blue-500"></i> Response
+                    <span id="responseStatus" class="ml-auto text-xs font-normal px-2 py-0.5 rounded bg-gray-100 dark:bg-gray-800 font-mono"></span>
+                </h4>
+                <div class="relative group">
+                    <div class="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity z-10">
+                        <button onclick="copyResponse()" class="p-1.5 bg-slate-700 text-white rounded text-xs hover:bg-slate-600 shadow transition-all cursor-pointer">Copy</button>
                     </div>
+                    <pre id="modalResponse" class="bg-slate-950 text-gray-300 p-4 rounded-xl text-xs font-mono overflow-auto max-h-60 custom-scrollbar border border-slate-800 select-all"></pre>
                 </div>
             </div>
-        @empty
-            <div class="glass-card-static p-8 rounded-[2rem] text-center italic text-slate-400 dark:text-slate-600 select-none">
-                No endpoints registered under this tag.
-            </div>
-        @endforelse
+        </div>
+
+        <!-- Footer -->
+        <div class="p-5 border-t border-slate-200 dark:border-[#202230] flex justify-end gap-3 bg-slate-50/50 dark:bg-slate-800/50 md:rounded-b-2xl">
+            <button onclick="closeTryModal()" class="px-5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors cursor-pointer">
+                Cancel
+            </button>
+            <button onclick="executeEndpoint()" id="executeBtn" class="px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 shadow-sm shadow-pink-500/20 transition-all flex items-center gap-2 cursor-pointer">
+                <i class="fas fa-play"></i> Execute
+            </button>
+        </div>
     </div>
+</div>
 
-    <!-- Script to execute the request on client side directly to bypass proxy load -->
-    <script data-navigate-once>
-        window.executeSandbox = function(idSafe, method, path) {
-            const cardEl = document.getElementById('card_' + idSafe);
-            const wrapperEl = document.getElementById('result_wrapper_' + idSafe);
-            const statusEl = document.getElementById('status_' + idSafe);
-            const timeEl = document.getElementById('time_' + idSafe);
-            const responseEl = document.getElementById('response_' + idSafe);
+<script data-navigate-once>
+    (function() {
+        let rawData = [];
+        let filteredData = [];
+        let sortCol = 0;
+        let sortAsc = true;
+        let currentPage = 1;
+        const rowsPerPage = 10;
+        let currentEndpoint = null;
 
-            if (!wrapperEl || !statusEl || !timeEl || !responseEl) return;
+        window.initEndpoints = function() {
+            const wrapper = document.getElementById('endpoints-wrapper');
+            if (!wrapper) return;
+            let endpointsData = [];
+            try {
+                endpointsData = JSON.parse(wrapper.getAttribute('data-endpoints') || '[]');
+            } catch (e) {
+                console.error("Failed to parse endpoints", e);
+            }
+            rawData = [];
+            let index = 1;
 
-            wrapperEl.classList.remove('hidden');
-            responseEl.innerText = 'Sending request...';
-            responseEl.className = 'bg-[#11131e] text-yellow-400 font-mono text-[10px] p-4 rounded-xl overflow-x-auto max-h-72 select-all';
+            endpointsData.forEach(ep => {
+                let paramsList = [...(ep.parameters || [])];
 
-            // Use node's API key from backend config
-            const devToken = @js($api_key ?? '');
+                // Parse Request Body
+                if (ep.requestBody) {
+                    const content = ep.requestBody.content || {};
+                    if (content['multipart/form-data']) {
+                        const schema = content['multipart/form-data'].schema || {};
+                        const properties = schema.properties || {};
+                        const required = schema.required || [];
 
-            // Gather parameters
-            const container = document.getElementById('inputs_' + idSafe);
-            const queryParams = new URLSearchParams();
-            const formData = new FormData();
-            let hasFiles = false;
-
-            if (container) {
-                const inputs = container.querySelectorAll('input');
-                inputs.forEach(input => {
-                    const name = input.getAttribute('data-param-name');
-                    const type = input.getAttribute('data-param-in');
-                    if (type === 'query' && input.value.trim() !== '') {
-                        queryParams.append(name, input.value.trim());
-                    } else if (type === 'body-file' && input.files[0]) {
-                        formData.append(name, input.files[0]);
-                        hasFiles = true;
+                        Object.keys(properties).forEach(key => {
+                            const prop = properties[key];
+                            paramsList.push({
+                                name: key,
+                                in: 'formData',
+                                required: required.includes(key),
+                                type: prop.type,
+                                format: prop.format,
+                                description: prop.description,
+                                example: prop.example,
+                                enum: prop.enum
+                            });
+                        });
                     }
+                }
+
+                let paramStr = '-';
+                if (paramsList.length > 0) {
+                    paramStr = paramsList.map(p => p.name).join(', ');
+                }
+
+                rawData.push({
+                    id: index++,
+                    feature: ep.summary || ep.path,
+                    method: ep.method,
+                    description: ep.description || '-',
+                    parameter: paramStr,
+                    rawParameters: paramsList,
+                    path: ep.path,
+                    status: 'Active',
+                    action: ep.path
                 });
+            });
+
+            filteredData = [...rawData];
+            renderTable();
+        };
+
+        // Render Table
+        window.renderTable = function() {
+            const tbody = document.getElementById('tableBody');
+            if (!tbody) return;
+            tbody.innerHTML = '';
+
+            if (filteredData.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" class="p-8 text-center text-slate-500 dark:text-slate-400">No data found</td></tr>`;
+                renderPagination(0);
+                return;
             }
 
-            const startTime = performance.now();
-            const nodeUrl = "{{ $api_url }}";
-            let fetchUrl = nodeUrl + path;
+            const totalPages = Math.ceil(filteredData.length / rowsPerPage);
+            if (currentPage > totalPages) currentPage = totalPages || 1;
+            const start = (currentPage - 1) * rowsPerPage;
+            const end = start + rowsPerPage;
+            const pageData = filteredData.slice(start, end);
 
-            if (queryParams.toString()) {
-                fetchUrl += '?' + queryParams.toString();
+            pageData.forEach(row => {
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors border-b border-slate-100 dark:border-[#202230] last:border-0';
+
+                const statusBadge = `<span class="px-3 py-1 bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 rounded-full text-xs font-bold ring-1 ring-green-600/20">${row.status}</span>`;
+
+                const actionBtn = `<button onclick="openTryModal(${row.id})" class="px-4 py-1.5 bg-pink-600 hover:bg-pink-700 text-white rounded-lg text-xs font-bold shadow-sm transition-all active:scale-95 cursor-pointer">Try</button>`;
+
+                // Method Colors
+                let methodClass = "bg-gray-100 text-gray-600";
+                if (row.method === 'GET') methodClass = "bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-blue-900/40";
+                if (row.method === 'POST') methodClass = "bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 border border-green-200 dark:border-green-900/40";
+
+                tr.innerHTML = `
+                    <td class="py-2.5 px-4 text-sm font-medium text-slate-600 dark:text-slate-300 align-middle whitespace-nowrap">${row.id}</td>
+                    <td class="py-2.5 px-4 text-sm font-bold text-slate-700 dark:text-white align-middle">${row.feature}</td>
+                    <td class="py-2.5 px-4 text-center align-middle"><span class="px-2 py-1 rounded text-xs font-bold uppercase ${methodClass}">${row.method}</span></td>
+                    <td class="py-2.5 px-4 text-sm text-slate-500 dark:text-slate-400 align-middle leading-relaxed max-w-[200px] md:max-w-[300px] lg:max-w-[400px] truncate" title="${row.description}">${row.description}</td>
+                    <td class="py-2.5 px-4 text-sm text-slate-500 font-mono text-xs dark:text-slate-400 align-middle">
+                        <div class="max-w-[150px] truncate" title="${row.parameter}">${row.parameter}</div>
+                    </td>
+                    <td class="py-2.5 px-4 text-center align-middle">${statusBadge}</td>
+                    <td class="py-2.5 px-4 text-center text-sm align-middle">${actionBtn}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            renderPagination(totalPages);
+        };
+
+        // Pagination
+        window.renderPagination = function(totalPages) {
+            const container = document.getElementById('pagination');
+            if (!container) return;
+            container.innerHTML = '';
+            if (totalPages <= 1) return;
+
+            const prevBtn = document.createElement('button');
+            prevBtn.innerHTML = '<i class="fas fa-angle-double-left"></i>';
+            prevBtn.className = `w-8 h-8 rounded-lg flex items-center justify-center transition-colors cursor-pointer ${currentPage === 1 ? 'text-slate-300 dark:text-slate-600 cursor-not-allowed' : 'bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-600 dark:text-slate-300'}`;
+            prevBtn.onclick = () => { if (currentPage > 1) { currentPage--; renderTable(); } };
+            container.appendChild(prevBtn);
+
+            const pageBtn = document.createElement('button');
+            pageBtn.innerText = `${currentPage} / ${totalPages}`;
+            pageBtn.className = 'px-4 py-1 bg-pink-600 text-white rounded-lg text-sm font-bold shadow-sm';
+            container.appendChild(pageBtn);
+
+            const nextBtn = document.createElement('button');
+            nextBtn.innerHTML = '<i class="fas fa-angle-double-right"></i>';
+            nextBtn.className = `w-8 h-8 rounded-lg flex items-center justify-center transition-colors cursor-pointer ${currentPage === totalPages ? 'text-slate-300 dark:text-slate-600 cursor-not-allowed' : 'bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-600 dark:text-slate-300'}`;
+            nextBtn.onclick = () => { if (currentPage < totalPages) { currentPage++; renderTable(); } };
+            container.appendChild(nextBtn);
+        };
+
+        // Sort Table
+        window.sortTable = function(colIndex) {
+            if (sortCol === colIndex) {
+                sortAsc = !sortAsc;
+            } else {
+                sortCol = colIndex;
+                sortAsc = true;
+            }
+            document.querySelectorAll('th i').forEach(i => i.className = 'fas fa-sort ml-1 opacity-50 group-hover:opacity-100');
+            const th = document.querySelectorAll('th')[colIndex];
+            if (th) {
+                const icon = th.querySelector('i');
+                if (icon) icon.className = sortAsc ? 'fas fa-sort-up ml-1' : 'fas fa-sort-down ml-1';
             }
 
-            const headers = {
-                'Authorization': 'Bearer ' + devToken
-            };
+            filteredData.sort((a, b) => {
+                let valA, valB;
+                if (colIndex === 0) { // No
+                    valA = a.id;
+                    valB = b.id;
+                } else { // Feature
+                    valA = a.feature.toLowerCase();
+                    valB = b.feature.toLowerCase();
+                }
 
-            const options = {
-                method: method,
-                headers: headers
-            };
+                if (valA < valB) return sortAsc ? -1 : 1;
+                if (valA > valB) return sortAsc ? 1 : -1;
+                return 0;
+            });
 
-            if (method === 'POST') {
-                if (hasFiles) {
+            renderTable();
+        };
+
+        // Search Input handler
+        window.handleSearch = function(e) {
+            const term = e.value.toLowerCase();
+            filteredData = rawData.filter(item =>
+                item.feature.toLowerCase().includes(term) ||
+                item.description.toLowerCase().includes(term)
+            );
+            currentPage = 1;
+            renderTable();
+        };
+
+        // Modal triggers
+        window.openTryModal = function(id) {
+            const endpoint = rawData.find(r => r.id === id);
+            if (!endpoint) return;
+
+            currentEndpoint = endpoint;
+
+            const methodEl = document.getElementById('modalMethod');
+            methodEl.innerText = endpoint.method;
+            methodEl.className = "px-2 py-1 rounded text-xs font-bold uppercase shrink-0 ";
+            if (endpoint.method === 'GET') methodEl.className += "bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-blue-900/40";
+            else if (endpoint.method === 'POST') methodEl.className += "bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 border border-green-200 dark:border-green-900/40";
+            else methodEl.className += "bg-gray-100 dark:bg-gray-800 text-gray-500";
+
+            document.getElementById('modalTitle').innerText = endpoint.path;
+            document.getElementById('modalDesc').innerText = endpoint.description;
+
+            const paramsContainer = document.getElementById('modalParams');
+            paramsContainer.innerHTML = '';
+            document.getElementById('responseContainer').classList.add('hidden');
+            document.getElementById('modalResponse').innerHTML = '';
+
+            if (endpoint.rawParameters && endpoint.rawParameters.length > 0) {
+                endpoint.rawParameters.forEach(param => {
+                    const div = document.createElement('div');
+                    div.className = 'space-y-1.5';
+                    const requiredStar = param.required ? '<span class="text-red-500">*</span>' : '';
+
+                    let inputHtml = '';
+                    const enumValues = param.enum || (param.schema && param.schema.enum);
+
+                    if (param.format === 'binary' || (param.in === 'formData' && param.type === 'string' && param.format === 'binary')) { // Detect file
+                        inputHtml = `<input type="file" id="param-${param.name}" class="w-full px-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-white focus:outline-none focus:border-pink-500 text-sm transition-colors param-input" data-name="${param.name}" data-in="${param.in}" data-type="file">`;
+                    } else if (enumValues && enumValues.length > 0) {
+                        const options = enumValues.map(val => `<option value="${val}">${val}</option>`).join('');
+                        inputHtml = `<select id="param-${param.name}" class="w-full px-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-white focus:outline-none focus:border-pink-500 text-sm transition-colors param-input cursor-pointer" data-name="${param.name}" data-in="${param.in}">
+                                        <option value="" disabled selected>Select option</option>
+                                        ${options}
+                                     </select>`;
+                    } else {
+                        const exampleVal = param.example || (param.schema && param.schema.example) || '';
+                        inputHtml = `<input type="text" id="param-${param.name}" value="${exampleVal}" placeholder="Type here..." class="w-full px-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-white focus:outline-none focus:border-pink-500 text-sm transition-colors param-input" data-name="${param.name}" data-in="${param.in}">`;
+                    }
+
+                    div.innerHTML = `
+                        <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5 uppercase tracking-wide">
+                            ${param.name} ${requiredStar} <span class="text-[10px] text-slate-400 font-normal normal-case">(${param.in})</span>
+                        </label>
+                        ${inputHtml}
+                    `;
+                    paramsContainer.appendChild(div);
+                });
+            } else {
+                paramsContainer.innerHTML = '<div class="text-sm text-slate-400 italic bg-slate-50 dark:bg-slate-800/50 p-3 rounded-lg border border-slate-100 dark:border-slate-800">No parameters required for this endpoint.</div>';
+            }
+
+            const tryModal = document.getElementById('tryModal');
+            const modalPanel = document.getElementById('modalPanel');
+            tryModal.classList.remove('hidden');
+            setTimeout(() => {
+                modalPanel.classList.remove('translate-y-full', 'scale-95', 'opacity-0');
+            }, 10);
+        };
+
+        window.closeTryModal = function() {
+            const tryModal = document.getElementById('tryModal');
+            const modalPanel = document.getElementById('modalPanel');
+            if (modalPanel) modalPanel.classList.add('translate-y-full', 'scale-95', 'opacity-0');
+            setTimeout(() => {
+                if (tryModal) tryModal.classList.add('hidden');
+                currentEndpoint = null;
+            }, 300);
+        };
+
+        // Execute Endpoint sandbox
+        window.executeEndpoint = async function() {
+            if (!currentEndpoint) return;
+
+            const inputs = document.querySelectorAll('.param-input');
+            let queryParams = new URLSearchParams();
+            const formData = new FormData();
+            let hasFormData = false;
+
+            inputs.forEach(input => {
+                const name = input.getAttribute('data-name');
+                const type = input.getAttribute('data-in'); // 'query', 'path', 'formData'
+
+                if (type === 'query' && input.value.trim() !== '') {
+                    queryParams.append(name, input.value.trim());
+                } else if (type === 'formData') {
+                    hasFormData = true;
+                    if (input.getAttribute('data-type') === 'file') {
+                        if (input.files.length > 0) {
+                            formData.append(name, input.files[0]);
+                        }
+                    } else {
+                        if (input.value.trim() !== '') {
+                            formData.append(name, input.value.trim());
+                        }
+                    }
+                }
+            });
+
+            let url = currentEndpoint.path;
+            const queryString = queryParams.toString();
+            if (queryString) {
+                url += `?${queryString}`;
+            }
+
+            const btn = document.getElementById('executeBtn');
+            if (!btn) return;
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Running...';
+            btn.disabled = true;
+            btn.classList.add('opacity-70', 'cursor-not-allowed');
+
+            try {
+                const startTime = performance.now();
+                const options = { method: currentEndpoint.method };
+                if (hasFormData && currentEndpoint.method !== 'GET') {
                     options.body = formData;
-                    // Note: do not set Content-Type header manually when sending FormData,
-                    // browser does it automatically with correct boundary limits!
+                }
+
+                // Display Request URL
+                const fullUrl = window.location.origin + url;
+                document.getElementById('requestUrl').innerText = fullUrl;
+                document.getElementById('requestUrlContainer').classList.remove('hidden');
+
+                const res = await fetch(url, options);
+                const endTime = performance.now();
+                const duration = Math.round(endTime - startTime);
+
+                let data;
+                const contentType = res.headers.get("content-type");
+
+                if (contentType && contentType.includes("application/json")) {
+                    data = await res.json();
+                } else if (contentType && (contentType.startsWith("image/") || contentType.startsWith("video/") || contentType.startsWith("audio/"))) {
+                    data = await res.blob();
+                } else {
+                    data = await res.text();
+                }
+
+                showResponse(res.status, duration, data, contentType);
+
+            } catch (err) {
+                showResponse('ERR', 0, { error: err.message });
+            } finally {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+                btn.classList.remove('opacity-70', 'cursor-not-allowed');
+            }
+        };
+
+        window.showResponse = function(status, duration, data, contentType) {
+            const container = document.getElementById('responseContainer');
+            const statusEl = document.getElementById('responseStatus');
+            const codeBlock = document.getElementById('modalResponse');
+
+            codeBlock.data = data;
+            codeBlock.contentType = contentType;
+
+            container.classList.remove('hidden');
+
+            let statusColor = 'text-green-500';
+            if (status >= 400 || status === 'ERR') statusColor = 'text-red-500';
+            statusEl.innerHTML = `<span class="${statusColor} font-bold">${status}</span> <span class="text-slate-400 ml-1">${duration}ms</span>`;
+
+            codeBlock.innerHTML = '';
+            codeBlock.className = "bg-slate-950 text-gray-300 p-4 rounded-xl text-xs font-mono overflow-auto max-h-60 custom-scrollbar border border-slate-800";
+
+            if (data instanceof Blob) {
+                codeBlock.classList.remove('max-h-60', 'overflow-auto');
+                const url = URL.createObjectURL(data);
+                if (contentType.startsWith('image/')) {
+                    codeBlock.innerHTML = `<img src="${url}" class="max-w-full h-auto rounded mx-auto shadow-lg" alt="Response Image">`;
+                } else if (contentType.startsWith('video/')) {
+                    codeBlock.innerHTML = `<video controls class="max-w-full h-auto rounded mx-auto shadow-lg" src="${url}"></video>`;
+                } else if (contentType.startsWith('audio/')) {
+                    codeBlock.innerHTML = `<audio controls class="w-full mt-2" src="${url}"></audio>`;
+                }
+            } else if (typeof data === 'object') {
+                codeBlock.innerHTML = syntaxHighlight(data);
+            } else {
+                codeBlock.innerText = data;
+            }
+        };
+
+        window.syntaxHighlight = function(json) {
+            if (typeof json != 'string') {
+                json = JSON.stringify(json, undefined, 2);
+            }
+            json = json.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            return json.replace(/("(\\u[a-zA-Z0-9]{4}|\\[^u]|[^\\"])*"(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d*)?(?:[eE][+\-]?\d+)?)/g, function (match) {
+                var cls = 'number';
+                if (/^"/.test(match)) {
+                    if (/:$/.test(match)) {
+                        cls = 'key';
+                    } else {
+                        cls = 'string';
+                    }
+                } else if (/true|false/.test(match)) {
+                    cls = 'boolean';
+                } else if (/null/.test(match)) {
+                    cls = 'null';
+                }
+                return '<span class="' + cls + '">' + match + '</span>';
+            });
+        };
+
+        window.copyResponse = async function() {
+            const btn = (window.event && window.event.currentTarget) || document.querySelector('button[onclick="copyResponse()"]');
+            const codeBlock = document.getElementById('modalResponse');
+            const data = codeBlock.data;
+            const contentType = codeBlock.contentType;
+
+            try {
+                if (data instanceof Blob && contentType && contentType.startsWith('image/')) {
+                    if (navigator.clipboard && window.ClipboardItem) {
+                        const item = new ClipboardItem({ [contentType]: data });
+                        await navigator.clipboard.write([item]);
+                        showCopyFeedback(btn, 'Copied!');
+                    } else {
+                        throw new Error('ClipboardItem not supported');
+                    }
+                } else {
+                    const textToCopy = codeBlock.innerText;
+                    await copyToClipboard(textToCopy);
+                    showCopyFeedback(btn, 'Copied!');
+                }
+            } catch (err) {
+                console.error(err);
+                if (data instanceof Blob && contentType && contentType.startsWith('image/')) {
+                    const url = URL.createObjectURL(data);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = `result-${Date.now()}.${contentType.split('/')[1]}`;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    showCopyFeedback(btn, 'Downloaded!');
+                } else {
+                    showCopyFeedback(btn, 'Failed!', true);
                 }
             }
-
-            fetch(fetchUrl, options)
-                .then(async (res) => {
-                    const endTime = performance.now();
-                    const duration = Math.round(endTime - startTime);
-                    timeEl.innerText = duration + ' ms';
-                    statusEl.innerText = res.status + ' ' + res.statusText;
-
-                    if (res.status >= 200 && res.status < 300) {
-                        statusEl.className = 'text-emerald-500 font-bold';
-                        responseEl.className = 'bg-[#11131e] text-emerald-400 font-mono text-[10px] p-4 rounded-xl overflow-x-auto max-h-72 select-all';
-                    } else {
-                        statusEl.className = 'text-rose-500 font-bold';
-                        responseEl.className = 'bg-[#11131e] text-rose-400 font-mono text-[10px] p-4 rounded-xl overflow-x-auto max-h-72 select-all';
-                    }
-
-                    const isJson = res.headers.get('content-type')?.includes('application/json');
-                    if (isJson) {
-                        const json = await res.json();
-                        responseEl.innerText = JSON.stringify(json, null, 2);
-                    } else {
-                        const text = await res.text();
-                        responseEl.innerText = text || '(empty response body)';
-                    }
-                })
-                .catch(err => {
-                    const endTime = performance.now();
-                    const duration = Math.round(endTime - startTime);
-                    timeEl.innerText = duration + ' ms';
-                    statusEl.innerText = 'Connection Failed';
-                    statusEl.className = 'text-rose-500 font-bold';
-                    responseEl.className = 'bg-[#11131e] text-rose-400 font-mono text-[10px] p-4 rounded-xl overflow-x-auto max-h-72 select-all';
-                    responseEl.innerText = 'Error connecting to backend API Node. Make sure the Node server is running and CORS is enabled.\n\nDetails: ' + err.toString();
-                });
         };
-    </script>
+
+        window.copyRequestUrl = async function() {
+            const btn = (window.event && window.event.currentTarget) || document.querySelector('button[onclick="copyRequestUrl()"]');
+            const url = document.getElementById('requestUrl').innerText;
+            try {
+                await copyToClipboard(url);
+                const originalHtml = btn.innerHTML;
+                btn.innerHTML = '<i class="fas fa-check text-green-500"></i>';
+                setTimeout(() => btn.innerHTML = originalHtml, 2000);
+            } catch (err) {
+                console.error(err);
+            }
+        };
+
+        window.copyToClipboard = async function(text) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                return await navigator.clipboard.writeText(text);
+            } else {
+                const textArea = document.createElement("textarea");
+                textArea.value = text;
+                textArea.style.position = "fixed";
+                textArea.style.left = "-9999px";
+                textArea.style.top = "0";
+                document.body.appendChild(textArea);
+                textArea.focus();
+                textArea.select();
+                const successful = document.execCommand('copy');
+                document.body.removeChild(textArea);
+                if (!successful) throw new Error('Fallback copy failed');
+            }
+        };
+
+        window.showCopyFeedback = function(btn, text, isError = false) {
+            const originalText = btn.innerText;
+            btn.innerText = text;
+            if (isError) btn.classList.replace('bg-slate-700', 'bg-red-600');
+            else btn.classList.replace('bg-slate-700', 'bg-green-600');
+
+            setTimeout(() => {
+                btn.innerText = originalText;
+                if (isError) btn.classList.replace('bg-red-600', 'bg-slate-700');
+                else btn.classList.replace('bg-green-600', 'bg-slate-700');
+            }, 2000);
+        };
+
+        // Auto initialize on DOM Load & Livewire navigation
+        initEndpoints();
+        document.addEventListener('livewire:navigated', initEndpoints);
+    })();
+</script>
+</div>
 </div>

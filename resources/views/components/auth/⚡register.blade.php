@@ -32,6 +32,8 @@ new class extends Component
             'role' => 2, // default is 2 (user)
         ]);
 
+        event(new \Illuminate\Auth\Events\Registered($user));
+
         Auth::login($user);
 
         return $this->redirect(route('dashboard'), navigate: true);

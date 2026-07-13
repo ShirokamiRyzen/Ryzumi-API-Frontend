@@ -24,6 +24,17 @@ new class extends Component
         $this->total_endpoints = $stats->total_endpoints;
         $this->total_users = User::count();
     }
+
+    public function resendVerification()
+    {
+        if (auth()->user()->hasVerifiedEmail()) {
+            return;
+        }
+
+        auth()->user()->sendEmailVerificationNotification();
+
+        session()->flash('verification-sent', true);
+    }
 };
 ?>
 
@@ -151,20 +162,33 @@ new class extends Component
     @else
         <!-- ================= USER DASHBOARD ================= -->
         <div class="space-y-8">
-            <!-- Welcome Header Card -->
-            <div class="glass-card-static p-6 md:p-10 rounded-[2.5rem] shadow-sm relative overflow-hidden flex flex-col md:flex-row items-center gap-8">
-                <!-- Mascot -->
-                <div class="w-28 h-28 md:w-32 md:h-32 flex-shrink-0 flex justify-center items-center">
-                    <img src="/assets/images/ryzumi/ryzumi_starlette_2.webp" alt="Chibi Welcome" class="w-full h-full object-contain kawaii-breathing">
+            @if (!auth()->user()->hasVerifiedEmail())
+                <!-- Alert: Email Verification Required -->
+                <div class="glass-card-static p-6 md:p-8 rounded-[2.5rem] shadow-sm relative overflow-hidden flex flex-col md:flex-row items-center gap-6 border-rose-500/30 dark:border-rose-500/20 bg-rose-50/30 dark:bg-rose-950/5">
+                    <!-- Chibi Warning Mascot/Icon -->
+                    <div class="w-20 h-20 flex-shrink-0 flex justify-center items-center">
+                        <img src="/assets/images/ryzumi/ryzumi_starlette_sitting.webp" alt="Chibi Warning" class="w-full h-full object-contain animate-bounce" style="animation-duration: 3s;">
+                    </div>
+                    <div class="text-center md:text-left flex-1">
+                        <span class="text-[10px] font-bold bg-rose-100 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 px-3 py-1 rounded-full uppercase tracking-wider">Verification Required</span>
+                        <h2 class="text-xl md:text-2xl font-extrabold text-rose-600 dark:text-rose-400 font-cute mt-2">Email Activation Required!</h2>
+                        <p class="text-xs md:text-sm text-slate-500 dark:text-slate-400 mt-1 leading-relaxed max-w-xl">
+                            Your email address (<strong>{{ auth()->user()->email }}</strong>) is not activated yet. Please check your inbox for the activation link. If you didn't receive it, click the button below to resend.
+                        </p>
+                        <div class="mt-4">
+                            <button wire:click="resendVerification" class="px-5 py-2.5 rounded-xl bg-pink-500 hover:bg-pink-600 text-white font-bold text-xs shadow-md shadow-pink-500/10 transition-all cursor-pointer">
+                                Resend Activation Link
+                            </button>
+                        </div>
+                        
+                        @if (session('verification-sent'))
+                            <p class="text-emerald-500 dark:text-emerald-400 font-semibold text-xs mt-2">
+                                <i class="fas fa-check-circle mr-1"></i> A new activation link has been sent to your email address!
+                            </p>
+                        @endif
+                    </div>
                 </div>
-                <div class="text-center md:text-left flex-1">
-                    <span class="text-[10px] font-bold bg-pink-100 dark:bg-pink-500/10 text-pink-600 dark:text-pink-400 px-3 py-1 rounded-full uppercase tracking-wider">Welcome back, Developer!</span>
-                    <h2 class="text-2xl md:text-3xl font-extrabold text-violet-700 dark:text-violet-400 font-cute mt-3">Hello, {{ auth()->user()->username }}!</h2>
-                    <p class="text-xs md:text-sm text-slate-400 mt-2 leading-relaxed max-w-xl">
-                        Your developer dashboard is ready. Access all RESTful service scrapers, downloaders, and integration APIs using your unique API authorization key below.
-                    </p>
-                </div>
-            </div>
+            @endif
 
             <!-- Project Overview Header -->
             <div class="space-y-6">
