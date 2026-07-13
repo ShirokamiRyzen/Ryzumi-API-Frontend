@@ -76,3 +76,60 @@ Route::middleware('auth')->group(function () {
         return redirect('/');
     })->name('logout');
 });
+
+// TEMPORARY DEBUG ROUTE - remove after fixing
+Route::get('/debug-swagger', function () {
+    $node = \App\Models\BackendConfig::where('is_active', true)->first();
+
+    if (!$node) {
+        return response()->json(['error' => 'No active backend node found'], 404);
+    }
+
+    $targetUrl = $node->api_url . '/api/misc/api-route-list';
+    $result = [
+        'node_name' => $node->name,
+        'api_url' => $node->api_url,
+        'target_url' => $targetUrl,
+        'api_key_preview' => substr($node->api_key, 0, 10) . '***',
+    ];
+
+    try {
+        $response = \Illuminate\Support\Facades\Http::timeout(15)
+            ->withoutVerifying()
+            ->withToken($node->api_key)
+            ->get($targetUrl);
+
+        $result['http_status'] = $response->status();
+        $result['success'] = $response->successful();
+        $result['response_size'] = strlen($response->body());
+        $result['has_paths'] = isset($response->json()['paths']);
+
+        if ($response->successful()) {
+            $json = $response->json();
+            $result['top_level_keys'] = array_keys($json);
+            if (isset($json['paths'])) {
+                $result['path_count'] = count($json['paths']);
+                $result['first_3_paths'] = array_slice(array_keys($json['paths']), 0, 3);
+            }
+        } else {
+            $result['response_body_preview'] = substr($response->body(), 0, 500);
+        }
+    } catch (\Exception $e) {
+        $result['error_class'] = get_class($e);
+        $result['error_message'] = $e->getMessage();
+    }
+
+    // Also test basic connectivity
+    try {
+        $pingResponse = \Illuminate\Support\Facades\Http::timeout(5)
+            ->withoutVerifying()
+            ->get($node->api_url);
+        $result['base_url_reachable'] = true;
+        $result['base_url_status'] = $pingResponse->status();
+    } catch (\Exception $e) {
+        $result['base_url_reachable'] = false;
+        $result['base_url_error'] = $e->getMessage();
+    }
+
+    return response()->json($result, 200, [], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
+});
