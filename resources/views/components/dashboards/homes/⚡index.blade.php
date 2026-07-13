@@ -10,6 +10,7 @@ new class extends Component
     public $daily_requests;
     public $total_endpoints;
     public $total_users;
+    public $cooldown = 0;
 
     public function mount()
     {
@@ -23,6 +24,15 @@ new class extends Component
         $this->daily_requests = $stats->daily_requests;
         $this->total_endpoints = $stats->total_endpoints;
         $this->total_users = User::count();
+
+        // Check if there is an active session cooldown
+        $lastSent = session('last_verification_resend_at');
+        if ($lastSent) {
+            $diff = now()->diffInSeconds($lastSent);
+            if ($diff < 60) {
+                $this->cooldown = 60 - $diff;
+            }
+        }
     }
 
     public function resendVerification()
@@ -31,7 +41,15 @@ new class extends Component
             return;
         }
 
+        $lastSent = session('last_verification_resend_at');
+        if ($lastSent && now()->diffInSeconds($lastSent) < 60) {
+            $this->cooldown = 60 - now()->diffInSeconds($lastSent);
+            return;
+        }
+
         auth()->user()->sendEmailVerificationNotification();
+        session(['last_verification_resend_at' => now()]);
+        $this->cooldown = 60;
 
         session()->flash('verification-sent', true);
     }
@@ -39,6 +57,51 @@ new class extends Component
 ?>
 
 <div>
+    @if (!auth()->user()->hasVerifiedEmail())
+        <!-- Alert: Email Verification Required -->
+        <div class="mb-8 glass-card-static p-6 md:p-8 rounded-[2.5rem] shadow-sm relative overflow-hidden flex flex-col md:flex-row items-center gap-6 border-rose-500/30 dark:border-rose-500/20 bg-rose-50/30 dark:bg-rose-950/5">
+            <!-- Warning Icon -->
+            <div class="w-12 h-12 rounded-2xl bg-rose-100 dark:bg-rose-500/10 flex-shrink-0 flex justify-center items-center text-rose-500 text-xl animate-pulse">
+                <i class="fas fa-triangle-exclamation"></i>
+            </div>
+            <div class="text-center md:text-left flex-1">
+                <span class="text-[10px] font-bold bg-rose-100 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 px-3 py-1 rounded-full uppercase tracking-wider">Verification Required</span>
+                <h2 class="text-xl md:text-2xl font-extrabold text-rose-600 dark:text-rose-400 font-cute mt-2">Email Activation Required!</h2>
+                <p class="text-xs md:text-sm text-slate-500 dark:text-slate-400 mt-1 leading-relaxed max-w-xl">
+                    Your email address (<strong>{{ auth()->user()->email }}</strong>) is not activated yet. Please check your inbox for the activation link. If you didn't receive it, click the button below to resend.
+                </p>
+                <div class="mt-4" x-data="{ 
+                    cooldown: @entangle('cooldown'),
+                    timer: null,
+                    startTimer() {
+                        if (this.cooldown > 0) {
+                            if (this.timer) clearInterval(this.timer);
+                            this.timer = setInterval(() => {
+                                this.cooldown--;
+                                if (this.cooldown <= 0) {
+                                    clearInterval(this.timer);
+                                }
+                            }, 1000);
+                        }
+                    }
+                }" x-init="startTimer(); $watch('cooldown', value => { if (value > 0) startTimer(); })">
+                    <button wire:click="resendVerification" :disabled="cooldown > 0"
+                        :class="cooldown > 0 ? 'bg-slate-300 dark:bg-slate-700 text-slate-500 dark:text-slate-400 cursor-not-allowed' : 'bg-pink-500 hover:bg-pink-600 text-white cursor-pointer'"
+                        class="px-5 py-2.5 rounded-xl font-bold text-xs shadow-md shadow-pink-500/10 transition-all select-none">
+                        <span x-show="cooldown <= 0">Resend Activation Link</span>
+                        <span x-show="cooldown > 0">Wait <span x-text="cooldown"></span>s...</span>
+                    </button>
+                </div>
+                
+                @if (session('verification-sent'))
+                    <p class="text-emerald-500 dark:text-emerald-400 font-semibold text-xs mt-2">
+                        <i class="fas fa-check-circle mr-1"></i> A new activation link has been sent to your email address!
+                    </p>
+                @endif
+            </div>
+        </div>
+    @endif
+
     @php
         $role = auth()->user()->role;
     @endphp
@@ -162,33 +225,7 @@ new class extends Component
     @else
         <!-- ================= USER DASHBOARD ================= -->
         <div class="space-y-8">
-            @if (!auth()->user()->hasVerifiedEmail())
-                <!-- Alert: Email Verification Required -->
-                <div class="glass-card-static p-6 md:p-8 rounded-[2.5rem] shadow-sm relative overflow-hidden flex flex-col md:flex-row items-center gap-6 border-rose-500/30 dark:border-rose-500/20 bg-rose-50/30 dark:bg-rose-950/5">
-                    <!-- Chibi Warning Mascot/Icon -->
-                    <div class="w-20 h-20 flex-shrink-0 flex justify-center items-center">
-                        <img src="/assets/images/ryzumi/ryzumi_starlette_sitting.webp" alt="Chibi Warning" class="w-full h-full object-contain animate-bounce" style="animation-duration: 3s;">
-                    </div>
-                    <div class="text-center md:text-left flex-1">
-                        <span class="text-[10px] font-bold bg-rose-100 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 px-3 py-1 rounded-full uppercase tracking-wider">Verification Required</span>
-                        <h2 class="text-xl md:text-2xl font-extrabold text-rose-600 dark:text-rose-400 font-cute mt-2">Email Activation Required!</h2>
-                        <p class="text-xs md:text-sm text-slate-500 dark:text-slate-400 mt-1 leading-relaxed max-w-xl">
-                            Your email address (<strong>{{ auth()->user()->email }}</strong>) is not activated yet. Please check your inbox for the activation link. If you didn't receive it, click the button below to resend.
-                        </p>
-                        <div class="mt-4">
-                            <button wire:click="resendVerification" class="px-5 py-2.5 rounded-xl bg-pink-500 hover:bg-pink-600 text-white font-bold text-xs shadow-md shadow-pink-500/10 transition-all cursor-pointer">
-                                Resend Activation Link
-                            </button>
-                        </div>
-                        
-                        @if (session('verification-sent'))
-                            <p class="text-emerald-500 dark:text-emerald-400 font-semibold text-xs mt-2">
-                                <i class="fas fa-check-circle mr-1"></i> A new activation link has been sent to your email address!
-                            </p>
-                        @endif
-                    </div>
-                </div>
-            @endif
+
 
             <!-- Project Overview Header -->
             <div class="space-y-6">

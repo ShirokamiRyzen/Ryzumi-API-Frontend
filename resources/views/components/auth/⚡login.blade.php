@@ -97,9 +97,14 @@ new class extends Component
 
                 <!-- Submit Button -->
                 <div>
-                    <button type="submit"
-                        class="w-full py-3.5 rounded-full bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white font-bold shadow-lg shadow-pink-500/20 transition-all duration-300 transform hover:-translate-y-0.5 btn-cute cursor-pointer">
-                        Log In <i class="fas fa-sign-in-alt ml-2"></i>
+                    <button type="submit" wire:loading.attr="disabled"
+                        class="w-full py-3.5 rounded-full bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white font-bold shadow-lg shadow-pink-500/20 transition-all duration-300 transform hover:-translate-y-0.5 btn-cute cursor-pointer disabled:opacity-75 disabled:cursor-not-allowed">
+                        <span wire:loading.remove wire:target="submit">
+                            Log In <i class="fas fa-sign-in-alt ml-2"></i>
+                        </span>
+                        <span wire:loading wire:target="submit" class="flex items-center justify-center gap-2">
+                            <i class="fas fa-circle-notch fa-spin"></i> Processing...
+                        </span>
                     </button>
                 </div>
             </form>
