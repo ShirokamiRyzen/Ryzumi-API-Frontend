@@ -23,7 +23,8 @@ new class extends Component
             // Fetch live swagger documentation
             $swagger = \Illuminate\Support\Facades\Cache::remember('swagger_data_' . $node->id, 60, function () use ($node) {
                 try {
-                    $response = \Illuminate\Support\Facades\Http::timeout(5)
+                    $response = \Illuminate\Support\Facades\Http::timeout(10)
+                        ->withoutVerifying()
                         ->withToken($node->api_key)
                         ->get($node->api_url . '/api/misc/api-route-list');
                     if ($response->successful()) {

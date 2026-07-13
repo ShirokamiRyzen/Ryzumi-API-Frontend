@@ -50,7 +50,8 @@ class ProxyController extends Controller
             if ($hasFiles) {
                 // For files/multipart data, we use attach()
                 // Guzzle automatically sets content type with correct boundary, so we remove manual content-type header
-                $pendingRequest = Http::withHeaders(collect($headers)->except('Content-Type')->toArray())
+                $pendingRequest = Http::withoutVerifying()
+                    ->withHeaders(collect($headers)->except('Content-Type')->toArray())
                     ->timeout(60); // higher timeout for file uploads
 
                 // Attach files
@@ -89,7 +90,8 @@ class ProxyController extends Controller
                 ]);
             } else {
                 // Non-multipart requests (GET, JSON, urlencoded POST, etc.)
-                $response = Http::withHeaders($headers)
+                $response = Http::withoutVerifying()
+                    ->withHeaders($headers)
                     ->timeout(30)
                     ->send($method, $targetUrl, [
                         'query' => $queryParams,

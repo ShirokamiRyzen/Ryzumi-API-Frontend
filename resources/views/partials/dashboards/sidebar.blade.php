@@ -64,7 +64,8 @@
                 if ($activeNode) {
                     $tags = \Illuminate\Support\Facades\Cache::remember('swagger_tags_' . $activeNode->id, 60, function () use ($activeNode) {
                         try {
-                            $response = \Illuminate\Support\Facades\Http::timeout(3)
+                            $response = \Illuminate\Support\Facades\Http::timeout(10)
+                                ->withoutVerifying()
                                 ->withToken($activeNode->api_key)
                                 ->get($activeNode->api_url . '/api/misc/api-route-list');
                             if ($response->successful()) {
