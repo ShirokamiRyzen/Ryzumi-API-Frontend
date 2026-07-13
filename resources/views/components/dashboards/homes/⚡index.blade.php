@@ -85,11 +85,16 @@ new class extends Component
                         }
                     }
                 }" x-init="startTimer(); $watch('cooldown', value => { if (value > 0) startTimer(); })">
-                    <button wire:click="resendVerification" :disabled="cooldown > 0"
+                    <button wire:click="resendVerification" wire:loading.attr="disabled" wire:target="resendVerification" :disabled="cooldown > 0"
                         :class="cooldown > 0 ? 'bg-slate-300 dark:bg-slate-700 text-slate-500 dark:text-slate-400 cursor-not-allowed' : 'bg-pink-500 hover:bg-pink-600 text-white cursor-pointer'"
-                        class="px-5 py-2.5 rounded-xl font-bold text-xs shadow-md shadow-pink-500/10 transition-all select-none">
-                        <span x-show="cooldown <= 0">Resend Activation Link</span>
-                        <span x-show="cooldown > 0">Wait <span x-text="cooldown"></span>s...</span>
+                        class="px-5 py-2.5 rounded-xl font-bold text-xs shadow-md shadow-pink-500/10 transition-all select-none disabled:opacity-75 disabled:cursor-not-allowed">
+                        <span wire:loading wire:target="resendVerification" class="flex items-center gap-1.5 justify-center">
+                            <i class="fas fa-circle-notch fa-spin"></i> Sending...
+                        </span>
+                        <span wire:loading.remove wire:target="resendVerification">
+                            <span x-show="cooldown <= 0">Resend Activation Link</span>
+                            <span x-show="cooldown > 0">Wait <span x-text="cooldown"></span>s...</span>
+                        </span>
                     </button>
                 </div>
                 
