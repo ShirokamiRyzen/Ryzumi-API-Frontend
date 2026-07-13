@@ -21,20 +21,24 @@ new class extends Component
             $this->node_name = $node->name;
 
             // Fetch live swagger documentation
-            $swagger = \Illuminate\Support\Facades\Cache::remember('swagger_data_' . $node->id, 60, function () use ($node) {
+            $swaggerCacheKey = 'swagger_data_' . $node->id;
+            $swagger = \Illuminate\Support\Facades\Cache::get($swaggerCacheKey, []);
+            if (empty($swagger)) {
                 try {
                     $response = \Illuminate\Support\Facades\Http::timeout(10)
                         ->withoutVerifying()
                         ->withToken($node->api_key)
                         ->get($node->api_url . '/api/misc/api-route-list');
                     if ($response->successful()) {
-                        return $response->json();
+                        $swagger = $response->json();
+                        \Illuminate\Support\Facades\Cache::put($swaggerCacheKey, $swagger, 60);
+                    } else {
+                        \Illuminate\Support\Facades\Log::warning('Services swagger fetch failed: HTTP ' . $response->status() . ' from ' . $node->api_url);
                     }
                 } catch (\Exception $e) {
-                    // Unreachable or offline
+                    \Illuminate\Support\Facades\Log::error('Services swagger fetch error: ' . $e->getMessage());
                 }
-                return [];
-            });
+            }
 
             if (isset($swagger['paths'])) {
                 $filtered = [];

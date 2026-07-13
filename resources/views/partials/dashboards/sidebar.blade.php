@@ -62,7 +62,9 @@
                 $activeNode = \App\Models\BackendConfig::where('is_active', true)->first();
                 $tags = [];
                 if ($activeNode) {
-                    $tags = \Illuminate\Support\Facades\Cache::remember('swagger_tags_' . $activeNode->id, 60, function () use ($activeNode) {
+                    $cacheKey = 'swagger_tags_' . $activeNode->id;
+                    $tags = \Illuminate\Support\Facades\Cache::get($cacheKey, []);
+                    if (empty($tags)) {
                         try {
                             $response = \Illuminate\Support\Facades\Http::timeout(10)
                                 ->withoutVerifying()
@@ -81,14 +83,16 @@
                                             }
                                         }
                                     }
-                                    return array_keys($localTags);
+                                    $tags = array_keys($localTags);
+                                    \Illuminate\Support\Facades\Cache::put($cacheKey, $tags, 60);
                                 }
+                            } else {
+                                \Illuminate\Support\Facades\Log::warning('Sidebar swagger fetch failed: HTTP ' . $response->status() . ' from ' . $activeNode->api_url);
                             }
                         } catch (\Exception $e) {
-                            // Offline or unreachable
+                            \Illuminate\Support\Facades\Log::error('Sidebar swagger fetch error: ' . $e->getMessage());
                         }
-                        return [];
-                    });
+                    }
                 }
                 $iconMap = [
                     'Uploader' => 'fas fa-upload',

@@ -46,6 +46,7 @@ jobs:
             php artisan migrate --force
 
             echo "Clearing and rebuilding Laravel cache..."
+            php artisan cache:clear
             php artisan optimize:clear
             php artisan config:cache
             php artisan route:cache
