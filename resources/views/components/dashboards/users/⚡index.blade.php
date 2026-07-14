@@ -131,8 +131,13 @@ new class extends Component
                                     <!-- Delete Action -->
                                     @if ($usr->role == 2)
                                         <button wire:click="deleteUser({{ $usr->id }})"
-                                            class="px-2.5 py-1.5 rounded-lg bg-red-50 dark:bg-red-950/20 text-red-600 dark:text-red-400 border border-red-100 dark:border-red-900/30 hover:bg-red-100 transition-colors text-[10px] font-bold cursor-pointer">
-                                            Delete
+                                            wire:loading.attr="disabled"
+                                            wire:target="deleteUser({{ $usr->id }})"
+                                            class="px-2.5 py-1.5 rounded-lg bg-red-50 dark:bg-red-950/20 text-red-600 dark:text-red-400 border border-red-100 dark:border-red-900/30 hover:bg-red-100 transition-colors text-[10px] font-bold cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center gap-1">
+                                            <span wire:loading.remove wire:target="deleteUser({{ $usr->id }})">Delete</span>
+                                            <span wire:loading wire:target="deleteUser({{ $usr->id }})" class="inline-flex items-center gap-1">
+                                                <i class="fas fa-spinner fa-spin"></i>
+                                            </span>
                                         </button>
                                     @endif
                                 </div>

@@ -167,11 +167,18 @@ new class extends Component
                     <!-- Action buttons -->
                     <div class="flex gap-2 pt-2">
                         <button type="submit"
-                            class="flex-1 py-2.5 rounded-xl bg-pink-500 hover:bg-pink-600 text-white font-bold text-xs shadow-md shadow-pink-500/10 transition-all cursor-pointer">
-                            Save Permissions
+                            wire:loading.attr="disabled"
+                            wire:target="savePermissions"
+                            class="flex-1 py-2.5 rounded-xl bg-pink-500 hover:bg-pink-600 text-white font-bold text-xs shadow-md shadow-pink-500/10 transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed inline-flex justify-center items-center gap-1.5">
+                            <span wire:loading.remove wire:target="savePermissions">Save Permissions</span>
+                            <span wire:loading wire:target="savePermissions" class="inline-flex items-center gap-1.5">
+                                <i class="fas fa-spinner fa-spin"></i> Saving...
+                            </span>
                         </button>
                         <button type="button" wire:click="cancelEdit"
-                            class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 font-bold text-xs transition-all cursor-pointer">
+                            wire:loading.attr="disabled"
+                            wire:target="cancelEdit, savePermissions"
+                            class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 font-bold text-xs transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
                             Cancel
                         </button>
                     </div>
@@ -232,8 +239,13 @@ new class extends Component
                                     </td>
                                     <td class="py-3.5 px-3 text-right">
                                         <button wire:click="selectCategory('{{ $tag }}')"
-                                            class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-pink-500 hover:text-white dark:hover:bg-pink-500 hover:border-pink-500 transition-all font-bold text-[10px] cursor-pointer">
-                                            Edit Access
+                                            wire:loading.attr="disabled"
+                                            wire:target="selectCategory('{{ $tag }}')"
+                                            class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-pink-500 hover:text-white dark:hover:bg-pink-500 hover:border-pink-500 transition-all font-bold text-[10px] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center gap-1">
+                                            <span wire:loading.remove wire:target="selectCategory('{{ $tag }}')">Edit Access</span>
+                                            <span wire:loading wire:target="selectCategory('{{ $tag }}')" class="inline-flex items-center gap-1">
+                                                <i class="fas fa-spinner fa-spin"></i> Loading
+                                            </span>
                                         </button>
                                     </td>
                                 </tr>

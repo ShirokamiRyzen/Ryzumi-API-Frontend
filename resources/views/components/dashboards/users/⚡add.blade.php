@@ -154,8 +154,13 @@ new class extends Component
             <!-- Submit Button -->
             <div class="pt-4">
                 <button type="submit"
-                    class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white font-bold text-xs shadow-md shadow-pink-500/10 hover:shadow-pink-500/30 transition-all duration-300 transform active:scale-95 cursor-pointer flex items-center justify-center gap-2">
-                    <i class="fas fa-user-plus text-sm"></i> Create Account & Send Email
+                    wire:loading.attr="disabled"
+                    wire:target="save"
+                    class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white font-bold text-xs shadow-md shadow-pink-500/10 hover:shadow-pink-500/30 transition-all duration-300 transform active:scale-95 cursor-pointer flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed">
+                    <span wire:loading.remove wire:target="save"><i class="fas fa-user-plus text-sm"></i> Create Account & Send Email</span>
+                    <span wire:loading wire:target="save" class="inline-flex items-center gap-1.5">
+                        <i class="fas fa-spinner fa-spin"></i> Processing...
+                    </span>
                 </button>
             </div>
         </form>

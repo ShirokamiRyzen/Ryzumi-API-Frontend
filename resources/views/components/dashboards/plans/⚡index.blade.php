@@ -255,12 +255,22 @@ new class extends Component
         <!-- Tab Switchers -->
         <div class="flex gap-2 bg-slate-100 dark:bg-[#11131e] p-1 rounded-2xl border border-slate-200 dark:border-[#202230] self-start">
             <button wire:click="setTab('templates')"
-                class="px-4 py-2 text-xs font-bold rounded-xl transition-all cursor-pointer {{ $activeTab === 'templates' ? 'bg-pink-500 text-white shadow-md shadow-pink-500/10' : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200' }}">
-                <i class="fas fa-gem mr-1.5"></i> Plan Templates
+                wire:loading.attr="disabled"
+                wire:target="setTab"
+                class="px-4 py-2 text-xs font-bold rounded-xl transition-all cursor-pointer {{ $activeTab === 'templates' ? 'bg-pink-500 text-white shadow-md shadow-pink-500/10' : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200' }} disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center">
+                <span wire:loading.remove wire:target="setTab('templates')"><i class="fas fa-gem mr-1.5"></i> Plan Templates</span>
+                <span wire:loading wire:target="setTab('templates')" class="inline-flex items-center gap-1.5">
+                    <i class="fas fa-spinner fa-spin"></i> Loading...
+                </span>
             </button>
             <button wire:click="setTab('users')"
-                class="px-4 py-2 text-xs font-bold rounded-xl transition-all cursor-pointer {{ $activeTab === 'users' ? 'bg-pink-500 text-white shadow-md shadow-pink-500/10' : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200' }}">
-                <i class="fas fa-users mr-1.5"></i> User Plans
+                wire:loading.attr="disabled"
+                wire:target="setTab"
+                class="px-4 py-2 text-xs font-bold rounded-xl transition-all cursor-pointer {{ $activeTab === 'users' ? 'bg-pink-500 text-white shadow-md shadow-pink-500/10' : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200' }} disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center">
+                <span wire:loading.remove wire:target="setTab('users')"><i class="fas fa-users mr-1.5"></i> User Plans</span>
+                <span wire:loading wire:target="setTab('users')" class="inline-flex items-center gap-1.5">
+                    <i class="fas fa-spinner fa-spin"></i> Loading...
+                </span>
             </button>
         </div>
     </div>
@@ -368,12 +378,19 @@ new class extends Component
                     <!-- Actions buttons -->
                     <div class="flex gap-2 pt-2">
                         <button type="submit"
-                            class="flex-1 py-2.5 rounded-xl bg-pink-500 hover:bg-pink-600 text-white font-bold text-xs shadow-md shadow-pink-500/10 transition-all cursor-pointer">
-                            {{ $editingPlanId ? 'Update Template' : 'Create Template' }}
+                            wire:loading.attr="disabled"
+                            wire:target="savePlan"
+                            class="flex-1 py-2.5 rounded-xl bg-pink-500 hover:bg-pink-600 text-white font-bold text-xs shadow-md shadow-pink-500/10 transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed inline-flex justify-center items-center gap-1.5">
+                            <span wire:loading.remove wire:target="savePlan">{{ $editingPlanId ? 'Update Template' : 'Create Template' }}</span>
+                            <span wire:loading wire:target="savePlan" class="inline-flex items-center gap-1.5">
+                                <i class="fas fa-spinner fa-spin"></i> Saving...
+                            </span>
                         </button>
                         @if ($editingPlanId)
                             <button type="button" wire:click="resetPlanFields"
-                                class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 font-bold text-xs transition-all cursor-pointer">
+                                wire:loading.attr="disabled"
+                                wire:target="resetPlanFields, savePlan"
+                                class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 font-bold text-xs transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
                                 Cancel
                             </button>
                         @endif
@@ -423,20 +440,29 @@ new class extends Component
                                             <span class="px-2 py-0.5 rounded-md text-[8px] font-bold bg-pink-100 dark:bg-pink-500/10 text-pink-600 dark:text-pink-400 border border-pink-200 dark:border-pink-500/30">DEFAULT</span>
                                         @else
                                             <button wire:click="setAsDefaultPlan({{ $plan->id }})"
-                                                class="text-[9px] font-bold text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer">
-                                                Set Default
+                                                wire:loading.attr="disabled"
+                                                wire:target="setAsDefaultPlan({{ $plan->id }})"
+                                                class="text-[9px] font-bold text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center gap-1">
+                                                <span wire:loading.remove wire:target="setAsDefaultPlan({{ $plan->id }})">Set Default</span>
+                                                <span wire:loading wire:target="setAsDefaultPlan({{ $plan->id }})"><i class="fas fa-spinner fa-spin"></i></span>
                                             </button>
                                         @endif
                                     </td>
                                     <td class="py-3.5 px-3 text-right">
                                         <div class="flex items-center justify-end gap-1.5">
                                             <button wire:click="editPlan({{ $plan->id }})" title="Edit Plan"
-                                                class="p-1.5 rounded-lg border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 transition-colors cursor-pointer">
-                                                <i class="fas fa-edit text-[10px]"></i>
+                                                wire:loading.attr="disabled"
+                                                wire:target="editPlan({{ $plan->id }})"
+                                                class="p-1.5 rounded-lg border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
+                                                <i wire:loading.remove wire:target="editPlan({{ $plan->id }})" class="fas fa-edit text-[10px]"></i>
+                                                <i wire:loading wire:target="editPlan({{ $plan->id }})" class="fas fa-spinner fa-spin text-[10px]"></i>
                                             </button>
                                             <button wire:click="deletePlan({{ $plan->id }})" title="Delete Plan"
-                                                class="p-1.5 rounded-lg bg-rose-50 dark:bg-rose-950/20 text-rose-600 hover:bg-rose-100 border border-rose-100 dark:border-rose-900/30 transition-colors cursor-pointer">
-                                                <i class="fas fa-trash text-[10px]"></i>
+                                                wire:loading.attr="disabled"
+                                                wire:target="deletePlan({{ $plan->id }})"
+                                                class="p-1.5 rounded-lg bg-rose-50 dark:bg-rose-950/20 text-rose-600 hover:bg-rose-100 border border-rose-100 dark:border-rose-900/30 transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
+                                                <i wire:loading.remove wire:target="deletePlan({{ $plan->id }})" class="fas fa-trash text-[10px]"></i>
+                                                <i wire:loading wire:target="deletePlan({{ $plan->id }})" class="fas fa-spinner fa-spin text-[10px]"></i>
                                             </button>
                                         </div>
                                     </td>
@@ -568,11 +594,18 @@ new class extends Component
                         <!-- Action buttons -->
                         <div class="flex gap-2 pt-2">
                             <button type="submit"
-                                class="flex-1 py-2.5 rounded-xl bg-pink-500 hover:bg-pink-600 text-white font-bold text-xs shadow-md shadow-pink-500/10 transition-all cursor-pointer">
-                                Save Assignments
+                                wire:loading.attr="disabled"
+                                wire:target="saveUserPlan"
+                                class="flex-1 py-2.5 rounded-xl bg-pink-500 hover:bg-pink-600 text-white font-bold text-xs shadow-md shadow-pink-500/10 transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed inline-flex justify-center items-center gap-1.5">
+                                <span wire:loading.remove wire:target="saveUserPlan">Save Assignments</span>
+                                <span wire:loading wire:target="saveUserPlan" class="inline-flex items-center gap-1.5">
+                                    <i class="fas fa-spinner fa-spin"></i> Saving...
+                                </span>
                             </button>
                             <button type="button" wire:click="resetUserFields"
-                                class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 font-bold text-xs transition-all cursor-pointer">
+                                wire:loading.attr="disabled"
+                                wire:target="resetUserFields, saveUserPlan"
+                                class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 font-bold text-xs transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
                                 Cancel
                             </button>
                         </div>
@@ -674,8 +707,13 @@ new class extends Component
                                     </td>
                                     <td class="py-3.5 px-3 text-right">
                                         <button wire:click="selectUserForPlan({{ $user->id }})"
-                                            class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-pink-500 hover:text-white dark:hover:bg-pink-500 hover:border-pink-500 transition-all font-bold text-[10px] cursor-pointer">
-                                            Modify Plan
+                                            wire:loading.attr="disabled"
+                                            wire:target="selectUserForPlan({{ $user->id }})"
+                                            class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-pink-500 hover:text-white dark:hover:bg-pink-500 hover:border-pink-500 transition-all font-bold text-[10px] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center gap-1">
+                                            <span wire:loading.remove wire:target="selectUserForPlan({{ $user->id }})">Modify Plan</span>
+                                            <span wire:loading wire:target="selectUserForPlan({{ $user->id }})" class="inline-flex items-center gap-1">
+                                                <i class="fas fa-spinner fa-spin"></i> Loading
+                                            </span>
                                         </button>
                                     </td>
                                 </tr>
