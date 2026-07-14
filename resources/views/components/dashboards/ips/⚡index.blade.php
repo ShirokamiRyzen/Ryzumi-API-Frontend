@@ -32,10 +32,10 @@ new class extends Component
         }
 
         $this->validate([
-            'newIpAddress' => 'required|ip|unique:user_ips,ip_address,NULL,id,user_id,' . $user->id,
+            'newIpAddress' => 'required|ip|unique:user_ips,ip_address',
             'newIpLabel' => 'nullable|string|max:100',
         ], [
-            'newIpAddress.unique' => 'This IP address has already been whitelisted in your account.',
+            'newIpAddress.unique' => 'This IP address has already been whitelisted by another account.',
             'newIpAddress.ip' => 'Please enter a valid IPv4 or IPv6 address.',
         ]);
 
