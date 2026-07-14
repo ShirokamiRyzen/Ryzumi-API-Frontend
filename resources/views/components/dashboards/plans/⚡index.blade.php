@@ -449,7 +449,6 @@ new class extends Component
                     </div>
                 </div>
             </div>
-            </div>
         </div>
     @else
         <!-- ================= TAB 2: USER PLAN ASSIGNMENTS ================= -->
@@ -687,7 +686,6 @@ new class extends Component
                         {{ $usersList->links() }}
                     </div>
                 </div>
-            </div>
             </div>
         </div>
     @endif
