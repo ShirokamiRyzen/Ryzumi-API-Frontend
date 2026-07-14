@@ -184,5 +184,75 @@
             </div>
         @endforelse
     </div>
+
+    <!-- Term of Service Note -->
+    <div class="mt-10 text-center text-xs font-bold text-slate-400 dark:text-slate-500">
+        <i class="fas fa-circle-info mr-1.5 text-pink-500"></i> Please read our <a href="/terms" class="text-pink-600 dark:text-pink-400 underline hover:text-pink-700 transition-colors">Terms of Service</a> before purchasing.
+    </div>
+
+    <!-- FAQ Section -->
+    <div class="mt-24 max-w-4xl mx-auto space-y-12">
+        <div class="text-center space-y-2">
+            <h2 class="text-3xl font-extrabold text-slate-800 dark:text-white font-cute tracking-tight">Frequently Asked Questions</h2>
+            <p class="text-slate-500 dark:text-slate-400 text-xs md:text-sm font-semibold">Have questions? We've got answers.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+            <!-- Q1 -->
+            <div class="glass-card-static p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 space-y-2.5">
+                <h4 class="text-sm font-bold text-slate-800 dark:text-white font-cute flex items-start gap-2">
+                    <span class="w-5 h-5 rounded-full bg-pink-500 text-white text-[10px] flex items-center justify-center shrink-0 mt-0.5 font-sans">Q</span>
+                    Already purchased Donator Plan but still getting 403?
+                </h4>
+                <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed pl-7">
+                    If you are using DigitalOcean, Azure or AWS, please avoid purchasing the donator plan as these providers are often restricted due to abuse. Please ensure your provider is compatible before purchasing.
+                </p>
+            </div>
+
+            <!-- Q2 -->
+            <div class="glass-card-static p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 space-y-2.5">
+                <h4 class="text-sm font-bold text-slate-800 dark:text-white font-cute flex items-start gap-2">
+                    <span class="w-5 h-5 rounded-full bg-pink-500 text-white text-[10px] flex items-center justify-center shrink-0 mt-0.5 font-sans">Q</span>
+                    Regarding refunds?
+                </h4>
+                <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed pl-7">
+                    Refunds are not possible. All purchases are final once the payment has been processed.
+                </p>
+            </div>
+
+            <!-- Q3 -->
+            <div class="glass-card-static p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 space-y-2.5">
+                <h4 class="text-sm font-bold text-slate-800 dark:text-white font-cute flex items-start gap-2">
+                    <span class="w-5 h-5 rounded-full bg-pink-500 text-white text-[10px] flex items-center justify-center shrink-0 mt-0.5 font-sans">Q</span>
+                    Is it unlimited requests?
+                </h4>
+                <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed pl-7">
+                    No, requests are governed by daily quotas and per-minute rate limits configured for each plan to ensure fair use and system stability. Standard limits can be upgraded by selecting one of our premium subscription plans.
+                </p>
+            </div>
+
+            <!-- Q4 -->
+            <div class="glass-card-static p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 space-y-2.5">
+                <h4 class="text-sm font-bold text-slate-800 dark:text-white font-cute flex items-start gap-2">
+                    <span class="w-5 h-5 rounded-full bg-pink-500 text-white text-[10px] flex items-center justify-center shrink-0 mt-0.5 font-sans">Q</span>
+                    Do you accept IP changes?
+                </h4>
+                <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed pl-7">
+                    Yes! You can manage, update labels, or delete whitelisted client IP addresses at any time directly through the IP Manager inside your user dashboard. However, you cannot whitelist or check an IP if it has been blacklisted due to system violations.
+                </p>
+            </div>
+
+            <!-- Q5 -->
+            <div class="glass-card-static p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 space-y-2.5 md:col-span-2">
+                <h4 class="text-sm font-bold text-slate-800 dark:text-white font-cute flex items-start gap-2">
+                    <span class="w-5 h-5 rounded-full bg-pink-500 text-white text-[10px] flex items-center justify-center shrink-0 mt-0.5 font-sans">Q</span>
+                    Some features are not working?
+                </h4>
+                <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed pl-7">
+                    All features are provided 'as-is' without any guarantee of performance or availability. We utilize non-official API channels. We only give you access to the API. We provide budget-friendly API access; please manage your expectations accordingly as premium stability is reserved for premium-priced official providers.
+                </p>
+            </div>
+        </div>
+    </div>
 </div>
 @endsection
