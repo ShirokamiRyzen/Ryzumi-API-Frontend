@@ -40,8 +40,41 @@ new class extends Component
 
         $this->total_requests = $stats->total_requests;
         $this->daily_requests = $stats->daily_requests;
-        $this->total_endpoints = $stats->total_endpoints;
         $this->total_users = User::count();
+
+        // Dynamically fetch endpoints count from the active node
+        $node = BackendConfig::where('is_active', true)->first();
+        $endpointsCount = $stats->total_endpoints;
+        if ($node) {
+            $swaggerCacheKey = 'swagger_data_' . $node->id;
+            $swagger = \Illuminate\Support\Facades\Cache::get($swaggerCacheKey, []);
+            if (empty($swagger)) {
+                try {
+                    $response = \Illuminate\Support\Facades\Http::timeout(5)
+                        ->withoutVerifying()
+                        ->withHeaders(['x-api-key' => $node->api_key])
+                        ->get($node->api_url . '/api/misc/api-route-list');
+                    if ($response->successful()) {
+                        $swagger = $response->json();
+                        \Illuminate\Support\Facades\Cache::put($swaggerCacheKey, $swagger, 60);
+                    }
+                } catch (\Exception $e) {
+                    \Illuminate\Support\Facades\Log::error('Dashboard endpoints fetch error: ' . $e->getMessage());
+                }
+            }
+
+            if (isset($swagger['paths'])) {
+                $count = 0;
+                foreach ($swagger['paths'] as $path => $methods) {
+                    $count += count($methods);
+                }
+                if ($count > 0 && $count != $stats->total_endpoints) {
+                    $endpointsCount = $count;
+                    $stats->update(['total_endpoints' => $endpointsCount]);
+                }
+            }
+        }
+        $this->total_endpoints = $endpointsCount;
 
         // Check if there is an active session cooldown
         $lastSent = session('last_verification_resend_at');
@@ -205,7 +238,7 @@ new class extends Component
                     <h2 class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider font-sans">API Infrastructure Overview</h2>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
                     <!-- Connected Nodes Block -->
                     <div class="bg-white dark:bg-[#181a24] rounded-2xl p-4 shadow-sm border border-slate-200 dark:border-transparent flex items-center gap-4">
                         <div class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-[#202230] text-pink-500 flex items-center justify-center shrink-0">
@@ -247,6 +280,17 @@ new class extends Component
                         <div>
                             <h4 class="text-lg font-bold text-slate-800 dark:text-white leading-tight font-cute">{{ $total_restrictions }}</h4>
                             <span class="text-[9px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest block mt-0.5">Restricted Tags</span>
+                        </div>
+                    </div>
+
+                    <!-- Total Endpoints Block -->
+                    <div class="bg-white dark:bg-[#181a24] rounded-2xl p-4 shadow-sm border border-slate-200 dark:border-transparent flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-[#202230] text-violet-500 flex items-center justify-center shrink-0">
+                            <i class="fas fa-code-branch text-lg"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-bold text-slate-800 dark:text-white leading-tight font-cute">{{ $total_endpoints }}</h4>
+                            <span class="text-[9px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest block mt-0.5">Total Endpoints</span>
                         </div>
                     </div>
                 </div>

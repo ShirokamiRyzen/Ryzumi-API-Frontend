@@ -56,6 +56,24 @@ new class extends Component
                 }
             }
 
+            // Sync total endpoints count in Statistics database dynamically
+            if (isset($swagger['paths'])) {
+                $count = 0;
+                foreach ($swagger['paths'] as $path => $methods) {
+                    $count += count($methods);
+                }
+                if ($count > 0) {
+                    try {
+                        $stats = \App\Models\Statistic::first();
+                        if ($stats && $stats->total_endpoints != $count) {
+                            $stats->update(['total_endpoints' => $count]);
+                        }
+                    } catch (\Exception $e) {
+                        \Illuminate\Support\Facades\Log::error('Failed to sync dynamic endpoints count: ' . $e->getMessage());
+                    }
+                }
+            }
+
             if (isset($swagger['paths'])) {
                 $filtered = [];
                 foreach ($swagger['paths'] as $path => $methods) {
