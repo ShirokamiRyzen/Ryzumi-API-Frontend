@@ -48,7 +48,7 @@ new class extends Component
 };
 ?>
 
-<div wire:poll.5s="refreshStats">
+<div>
     <!-- Hero Section -->
     <div class="relative min-h-screen flex items-center pt-44 pb-20 lg:pt-0 lg:pb-0">
         <div class="w-full max-w-7xl mx-auto px-4 md:px-6">
@@ -88,21 +88,21 @@ new class extends Component
                     <div
                         class="mt-8 flex flex-row items-center justify-between sm:justify-center lg:justify-start gap-2.5 sm:gap-6 pt-8 border-t border-slate-200/60 dark:border-slate-700 w-full sm:w-auto">
                         <div class="flex-1 min-w-0 text-center px-2 sm:px-4 py-3 rounded-2xl bg-white/50 dark:bg-slate-800/40 border border-pink-100 dark:border-pink-950/40 shadow-sm hover:scale-105 transition-transform duration-300">
-                            <h4 class="text-xl sm:text-2xl font-bold text-pink-500 dark:text-pink-400 font-cute truncate">
+                            <h4 id="stats-total" class="text-xl sm:text-2xl font-bold text-pink-500 dark:text-pink-400 font-cute truncate">
                                 {{ $this->formatStat($totalRequests) }}
                             </h4>
                             <p class="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 font-medium mt-1"><i class="fas fa-chart-line text-[9px] sm:text-[10px] text-pink-400 mr-0.5"></i> Total Requests</p>
                         </div>
                         <div class="hidden sm:block w-px h-12 bg-slate-200 dark:bg-slate-700"></div>
                         <div class="flex-1 min-w-0 text-center px-2 sm:px-4 py-3 rounded-2xl bg-white/50 dark:bg-slate-800/40 border border-rose-100 dark:border-rose-950/40 shadow-sm hover:scale-105 transition-transform duration-300">
-                            <h4 class="text-xl sm:text-2xl font-bold text-rose-500 dark:text-rose-400 font-cute truncate">
+                            <h4 id="stats-daily" class="text-xl sm:text-2xl font-bold text-rose-500 dark:text-rose-400 font-cute truncate">
                                 {{ $this->formatStat($dailyRequests) }}
                             </h4>
                             <p class="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 font-medium mt-1"><i class="fas fa-heart text-[9px] sm:text-[10px] text-rose-400 mr-0.5"></i> Daily Requests</p>
                         </div>
                         <div class="hidden sm:block w-px h-12 bg-slate-200 dark:bg-slate-700"></div>
                         <div class="flex-1 min-w-0 text-center px-2 sm:px-4 py-3 rounded-2xl bg-white/50 dark:bg-slate-800/40 border border-violet-100 dark:border-violet-950/40 shadow-sm hover:scale-105 transition-transform duration-300">
-                            <h4 class="text-xl sm:text-2xl font-bold text-violet-500 dark:text-violet-400 font-cute truncate">
+                            <h4 id="stats-endpoints" class="text-xl sm:text-2xl font-bold text-violet-500 dark:text-violet-400 font-cute truncate">
                                 {{ $this->formatStat($totalEndpoints) }}
                             </h4>
                             <p class="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 font-medium mt-1"><i class="fas fa-code text-[9px] sm:text-[10px] text-violet-400 mr-0.5"></i> Total Endpoints</p>
@@ -483,4 +483,5 @@ new class extends Component
             </div>
         </div>
     </div>
+
 </div>

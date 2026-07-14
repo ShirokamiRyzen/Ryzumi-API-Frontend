@@ -141,7 +141,7 @@ new class extends Component
 };
 ?>
 
-<div wire:poll.5s="refreshStats">
+<div>
     @if (!auth()->user()->hasVerifiedEmail())
         <!-- Alert: Email Verification Required -->
         <div class="mb-8 glass-card-static p-6 md:p-8 rounded-[2.5rem] shadow-sm relative overflow-hidden flex flex-col md:flex-row items-center gap-6 border-rose-500/30 dark:border-rose-500/20 bg-rose-50/30 dark:bg-rose-950/5">
@@ -221,7 +221,7 @@ new class extends Component
                             <i class="fas fa-chart-line text-7xl"></i>
                         </div>
                         <span class="text-[10px] font-bold uppercase tracking-wider text-white/80 block mb-2">Daily Requests</span>
-                        <h3 class="text-3xl font-bold" id="stats-daily">{{ number_format($daily_requests) }}</h3>
+                        <h3 class="text-3xl font-bold stats-daily-val" id="stats-daily">{{ number_format($daily_requests) }}</h3>
                     </div>
 
                     <!-- Total Requests Card -->
@@ -230,7 +230,7 @@ new class extends Component
                             <i class="fas fa-server text-7xl"></i>
                         </div>
                         <span class="text-[10px] font-bold uppercase tracking-wider text-white/80 block mb-2">Total Requests</span>
-                        <h3 class="text-3xl font-bold" id="stats-total">{{ number_format($total_requests) }}</h3>
+                        <h3 class="text-3xl font-bold stats-total-val" id="stats-total">{{ number_format($total_requests) }}</h3>
                     </div>
 
                     <!-- Total Users Card (Admin version: Replaces User IP) -->
@@ -299,7 +299,7 @@ new class extends Component
                             <i class="fas fa-code-branch text-lg"></i>
                         </div>
                         <div>
-                            <h4 class="text-lg font-bold text-slate-800 dark:text-white leading-tight font-cute">{{ $total_endpoints }}</h4>
+                            <h4 class="text-lg font-bold text-slate-800 dark:text-white leading-tight font-cute stats-endpoints-val">{{ $total_endpoints }}</h4>
                             <span class="text-[9px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest block mt-0.5">Total Endpoints</span>
                         </div>
                     </div>
@@ -408,7 +408,7 @@ new class extends Component
                                     </div>
                                     <div class="flex justify-between">
                                         <span>Endpoints:</span>
-                                        <span class="text-slate-700 dark:text-slate-300">{{ $total_endpoints }}</span>
+                                        <span class="text-slate-700 dark:text-slate-300 stats-endpoints-val">{{ $total_endpoints }}</span>
                                     </div>
                                 </div>
                             @else
@@ -450,7 +450,7 @@ new class extends Component
                             <i class="fas fa-chart-line text-7xl"></i>
                         </div>
                         <span class="text-[10px] font-bold uppercase tracking-wider text-white/80 block mb-2">Daily Requests</span>
-                        <h3 class="text-3xl font-bold" id="stats-daily">{{ number_format($daily_requests) }}</h3>
+                        <h3 class="text-3xl font-bold stats-daily-val" id="stats-daily">{{ number_format($daily_requests) }}</h3>
                     </div>
 
                     <!-- Total Requests -->
@@ -459,7 +459,7 @@ new class extends Component
                             <i class="fas fa-server text-7xl"></i>
                         </div>
                         <span class="text-[10px] font-bold uppercase tracking-wider text-white/80 block mb-2">Total Requests</span>
-                        <h3 class="text-3xl font-bold" id="stats-total">{{ number_format($total_requests) }}</h3>
+                        <h3 class="text-3xl font-bold stats-total-val" id="stats-total">{{ number_format($total_requests) }}</h3>
                     </div>
 
                     <!-- User IP (User version: Replaces Endpoints) -->

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="scroll-smooth {{ (request()->cookie('theme', 'light') === 'dark') ? 'dark' : '' }}">
 
 <head>
     <meta charset="UTF-8">
@@ -62,21 +62,29 @@
 
         if (!sidebar || !sidebarToggle || !sidebarOverlay || !themeToggleBtn) return;
 
-        // Init Theme
-        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        // Init Theme & Cookie
+        const updateThemeCookie = (theme) => {
+            document.cookie = "theme=" + theme + "; path=/; max-age=31536000; SameSite=Lax";
+        };
+
+        const activeTheme = localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+        if (activeTheme === 'dark') {
             htmlElement.classList.add('dark');
         } else {
             htmlElement.classList.remove('dark');
         }
+        updateThemeCookie(activeTheme);
 
         // Theme Toggle Click
         themeToggleBtn.addEventListener('click', () => {
             if (htmlElement.classList.contains('dark')) {
                 htmlElement.classList.remove('dark');
                 localStorage.theme = 'light';
+                updateThemeCookie('light');
             } else {
                 htmlElement.classList.add('dark');
                 localStorage.theme = 'dark';
+                updateThemeCookie('dark');
             }
         });
 

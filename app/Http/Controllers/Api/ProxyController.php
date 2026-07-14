@@ -59,6 +59,7 @@ class ProxyController extends Controller
                 $userData = [
                     'id' => $user->id,
                     'username' => $user->username,
+                    'plan_name' => $user->plan ? $user->plan->name : 'Free',
                     'role' => $user->role,
                     'plan_id' => $user->plan_id,
                     'plan_expired_at' => $user->plan_expired_at ? $user->plan_expired_at->toIso8601String() : null,
@@ -78,6 +79,7 @@ class ProxyController extends Controller
                     return [
                         'id' => $user->id,
                         'username' => $user->username,
+                        'plan_name' => $user->plan ? $user->plan->name : 'Free',
                         'role' => $user->role,
                         'plan_id' => $user->plan_id,
                         'plan_expired_at' => $user->plan_expired_at ? $user->plan_expired_at->toIso8601String() : null,
@@ -230,7 +232,7 @@ class ProxyController extends Controller
                 try {
                     $logFile = storage_path('logs/api-access.log');
                     $timestamp = date('Y-m-d H:i:s');
-                    $userStr = $userData ? ($userData['username'] ?? 'User ID ' . $userData['id']) : 'guest';
+                    $userStr = $userData ? ($userData['username'] ?? 'User ID ' . $userData['id']) . ' [' . ($userData['plan_name'] ?? 'Free') . ']' : 'guest';
                     $logLine = sprintf(
                         "[%s] %s %s %d %dms - %s (%s)\n",
                         $timestamp,
@@ -295,7 +297,7 @@ class ProxyController extends Controller
                     $logFile = storage_path('logs/api-access.log');
                     $timestamp = date('Y-m-d H:i:s');
                     $duration = (int) round((microtime(true) - $startTime) * 1000);
-                    $userStr = $userData ? ($userData['username'] ?? 'User ID ' . $userData['id']) : 'guest';
+                    $userStr = $userData ? ($userData['username'] ?? 'User ID ' . $userData['id']) . ' [' . ($userData['plan_name'] ?? 'Free') . ']' : 'guest';
                     $logLine = sprintf(
                         "[%s] %s %s %d %dms - %s (%s) [Connection Failed]\n",
                         $timestamp,
