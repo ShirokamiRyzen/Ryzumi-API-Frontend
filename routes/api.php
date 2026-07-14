@@ -14,7 +14,7 @@ Route::post('/stats/increment', [StatsController::class, 'increment']);
 Route::post('/stats/update', [StatsController::class, 'update']);
 Route::post('/stats/reset-daily', [StatsController::class, 'resetDaily']);
 
-Route::post('/callback/mustika', [App\Http\Controllers\Api\PaymentController::class, 'handleCallback']);
+Route::post('/pg/callback/mustika', [App\Http\Controllers\Api\PaymentController::class, 'handleCallback']);
 
 // Catch-all route to proxy requests dynamically to the active backend node
 Route::any('{any}', [ProxyController::class, 'proxy'])->where('any', '.*');
