@@ -3,6 +3,10 @@
 use Livewire\Component;
 use App\Models\Statistic;
 use App\Models\User;
+use App\Models\Plan;
+use App\Models\UserIp;
+use App\Models\CategoryPlan;
+use App\Models\BackendConfig;
 
 new class extends Component
 {
@@ -11,6 +15,20 @@ new class extends Component
     public $total_endpoints;
     public $total_users;
     public $cooldown = 0;
+
+    // Admin Stats
+    public $total_plans;
+    public $total_ips;
+    public $total_nodes;
+    public $total_restrictions;
+
+    // User Stats
+    public $user_plan_name;
+    public $user_ip_count;
+    public $user_max_ips;
+    public $user_req_min;
+    public $user_req_day;
+    public $user_expired_str;
 
     public function mount()
     {
@@ -31,6 +49,30 @@ new class extends Component
             $diff = now()->diffInSeconds($lastSent);
             if ($diff < 60) {
                 $this->cooldown = 60 - $diff;
+            }
+        }
+
+        // Admin Stats
+        $this->total_plans = Plan::count();
+        $this->total_ips = UserIp::count();
+        $this->total_nodes = BackendConfig::count();
+        $this->total_restrictions = CategoryPlan::distinct('category')->count();
+
+        // User Stats
+        $user = auth()->user();
+        if ($user) {
+            $this->user_plan_name = $user->plan ? $user->plan->name : 'No Active Plan';
+            $this->user_ip_count = $user->ips()->count();
+            $this->user_max_ips = $user->getEffectiveMaxWhitelistIps();
+            $this->user_req_min = $user->getEffectiveLimitPerMinute();
+            $this->user_req_day = $user->getEffectiveLimitPerDay();
+            
+            if ($user->isPlanExpired()) {
+                $this->user_expired_str = $user->plan_expired_at ? 'Expired on ' . $user->plan_expired_at->format('d M Y') : 'Expired';
+            } elseif ($user->plan_expired_at) {
+                $this->user_expired_str = now()->diffInDays($user->plan_expired_at) . ' Days Left';
+            } else {
+                $this->user_expired_str = 'Lifetime Access';
             }
         }
     }
@@ -158,53 +200,53 @@ new class extends Component
                     </div>
                 </div>
 
-                <!-- Infrastructure Header -->
+                <!-- API Infrastructure Stats Header -->
                 <div class="mb-4 pt-4">
-                    <h2 class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider font-sans">Infrastructure</h2>
+                    <h2 class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider font-sans">API Infrastructure Overview</h2>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                    <!-- Endpoints Block -->
+                    <!-- Connected Nodes Block -->
                     <div class="bg-white dark:bg-[#181a24] rounded-2xl p-4 shadow-sm border border-slate-200 dark:border-transparent flex items-center gap-4">
                         <div class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-[#202230] text-pink-500 flex items-center justify-center shrink-0">
-                            <i class="fas fa-code-branch text-lg"></i>
+                            <i class="fas fa-server text-lg"></i>
                         </div>
                         <div>
-                            <h4 class="text-lg font-bold text-slate-800 dark:text-white leading-tight font-cute" id="stats-endpoints">{{ $total_endpoints }}</h4>
-                            <span class="text-[9px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest block mt-0.5">Endpoints</span>
+                            <h4 class="text-lg font-bold text-slate-800 dark:text-white leading-tight font-cute">{{ $total_nodes }}</h4>
+                            <span class="text-[9px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest block mt-0.5">Active API Nodes</span>
                         </div>
                     </div>
 
-                    <!-- Server OS Block -->
+                    <!-- Plan Templates Block -->
                     <div class="bg-white dark:bg-[#181a24] rounded-2xl p-4 shadow-sm border border-slate-200 dark:border-transparent flex items-center gap-4">
                         <div class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-[#202230] text-blue-500 flex items-center justify-center shrink-0">
-                            <i class="fas fa-laptop-code text-lg"></i>
-                        </div>
-                        <div class="overflow-hidden">
-                            <h4 class="text-xs font-bold text-slate-800 dark:text-white leading-tight truncate" id="server-os">Linux 6.12.95+deb13-amd64</h4>
-                            <span class="text-[9px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest block mt-0.5">Server OS</span>
-                        </div>
-                    </div>
-
-                    <!-- CPU Model Block -->
-                    <div class="bg-white dark:bg-[#181a24] rounded-2xl p-4 shadow-sm border border-slate-200 dark:border-transparent flex items-center gap-4">
-                        <div class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-[#202230] text-emerald-500 flex items-center justify-center shrink-0">
-                            <i class="fas fa-microchip text-lg"></i>
-                        </div>
-                        <div class="overflow-hidden">
-                            <h4 class="text-xs font-bold text-slate-800 dark:text-white leading-tight truncate" id="cpu-model">Intel(R) Xeon(R) CPU E5-2699A v4 @ 2.40GHz</h4>
-                            <span class="text-[9px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest block mt-0.5">Cpu Model</span>
-                        </div>
-                    </div>
-
-                    <!-- RAM Usage Block -->
-                    <div class="bg-white dark:bg-[#181a24] rounded-2xl p-4 shadow-sm border border-slate-200 dark:border-transparent flex items-center gap-4">
-                        <div class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-[#202230] text-orange-500 flex items-center justify-center shrink-0">
-                            <i class="fas fa-memory text-lg"></i>
+                            <i class="fas fa-gem text-lg"></i>
                         </div>
                         <div>
-                            <h4 class="text-sm font-bold text-slate-800 dark:text-white leading-tight font-cute" id="ram-text">1.91 GB / 15.62 GB</h4>
-                            <span class="text-[9px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest block mt-0.5">Ram</span>
+                            <h4 class="text-lg font-bold text-slate-800 dark:text-white leading-tight font-cute">{{ $total_plans }}</h4>
+                            <span class="text-[9px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest block mt-0.5">Plan Templates</span>
+                        </div>
+                    </div>
+
+                    <!-- Whitelisted IPs Block -->
+                    <div class="bg-white dark:bg-[#181a24] rounded-2xl p-4 shadow-sm border border-slate-200 dark:border-transparent flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-[#202230] text-emerald-500 flex items-center justify-center shrink-0">
+                            <i class="fas fa-network-wired text-lg"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-bold text-slate-800 dark:text-white leading-tight font-cute">{{ $total_ips }}</h4>
+                            <span class="text-[9px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest block mt-0.5">Whitelisted IPs</span>
+                        </div>
+                    </div>
+
+                    <!-- Restricted Categories Block -->
+                    <div class="bg-white dark:bg-[#181a24] rounded-2xl p-4 shadow-sm border border-slate-200 dark:border-transparent flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-[#202230] text-orange-500 flex items-center justify-center shrink-0">
+                            <i class="fas fa-shield-halved text-lg"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-bold text-slate-800 dark:text-white leading-tight font-cute">{{ $total_restrictions }}</h4>
+                            <span class="text-[9px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest block mt-0.5">Restricted Tags</span>
                         </div>
                     </div>
                 </div>
@@ -225,47 +267,47 @@ new class extends Component
                 <!-- Stats & Clock Grid -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                     <!-- Local Clock -->
-                    <div class="bg-gradient-to-br from-[#ff758c] to-[#ff7eb3] rounded-2xl p-6 shadow-lg shadow-pink-500/20 text-white relative overflow-hidden">
-                        <div class="absolute right-[-10px] bottom-[-20px] w-24 h-24 text-white opacity-20">
+                    <div class="bg-gradient-to-br from-[#ff758c] to-[#ff7eb3] rounded-2xl p-6 shadow-lg shadow-pink-500/20 text-white relative overflow-hidden group">
+                        <div class="absolute right-[-10px] bottom-[-20px] w-32 h-32 text-white opacity-20 transform rotate-6">
                             <i class="fas fa-clock text-7xl"></i>
                         </div>
                         <span class="text-[10px] font-bold uppercase tracking-wider text-white/80 block mb-2">Local Time</span>
-                        <h3 class="text-2xl font-bold" id="client-time">--:--:--</h3>
+                        <h3 class="text-3xl font-bold" id="client-time">--:--:--</h3>
                     </div>
 
                     <!-- Daily Requests -->
-                    <div class="bg-gradient-to-br from-[#11998e] to-[#38ef7d] rounded-2xl p-6 shadow-lg shadow-emerald-500/20 text-white relative overflow-hidden">
-                        <div class="absolute right-[-10px] bottom-[-20px] w-24 h-24 text-white opacity-20">
+                    <div class="bg-gradient-to-br from-[#11998e] to-[#38ef7d] rounded-2xl p-6 shadow-lg shadow-emerald-500/20 text-white relative overflow-hidden group">
+                        <div class="absolute right-[-10px] bottom-[-20px] w-32 h-32 text-white opacity-20 transform rotate-6">
                             <i class="fas fa-chart-line text-7xl"></i>
                         </div>
                         <span class="text-[10px] font-bold uppercase tracking-wider text-white/80 block mb-2">Daily Requests</span>
-                        <h3 class="text-2xl font-bold" id="stats-daily">{{ number_format($daily_requests) }}</h3>
+                        <h3 class="text-3xl font-bold" id="stats-daily">{{ number_format($daily_requests) }}</h3>
                     </div>
 
                     <!-- Total Requests -->
-                    <div class="bg-gradient-to-br from-[#fc4a1a] to-[#f7b733] rounded-2xl p-6 shadow-lg shadow-orange-500/20 text-white relative overflow-hidden">
-                        <div class="absolute right-[-10px] bottom-[-20px] w-24 h-24 text-white opacity-20">
+                    <div class="bg-gradient-to-br from-[#fc4a1a] to-[#f7b733] rounded-2xl p-6 shadow-lg shadow-orange-500/20 text-white relative overflow-hidden group">
+                        <div class="absolute right-[-10px] bottom-[-20px] w-32 h-32 text-white opacity-20 transform -rotate-12">
                             <i class="fas fa-server text-7xl"></i>
                         </div>
                         <span class="text-[10px] font-bold uppercase tracking-wider text-white/80 block mb-2">Total Requests</span>
-                        <h3 class="text-2xl font-bold" id="stats-total">{{ number_format($total_requests) }}</h3>
+                        <h3 class="text-3xl font-bold" id="stats-total">{{ number_format($total_requests) }}</h3>
                     </div>
 
                     <!-- User IP (User version: Replaces Endpoints) -->
-                    <div class="bg-gradient-to-br from-[#a18cd1] to-[#fbc2eb] rounded-2xl p-6 shadow-lg shadow-indigo-500/20 text-white relative overflow-hidden">
-                        <div class="absolute right-[-10px] bottom-[-20px] w-24 h-24 text-white opacity-20">
+                    <div class="bg-gradient-to-br from-[#a18cd1] to-[#fbc2eb] rounded-2xl p-6 shadow-lg shadow-indigo-500/20 text-white relative overflow-hidden group">
+                        <div class="absolute right-[-10px] bottom-[-20px] w-32 h-32 text-white opacity-20 transform rotate-6">
                             <i class="fas fa-wifi text-7xl"></i>
                         </div>
                         <span class="text-[10px] font-bold uppercase tracking-wider text-white/80 block mb-2">User IP</span>
-                        <h3 class="text-2xl font-bold" id="user-ip">Loading...</h3>
+                        <h3 class="text-3xl font-bold" id="user-ip">Loading...</h3>
                     </div>
                 </div>
             </div>
 
             <!-- API Keys and Status Panel -->
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
                 <!-- Left: API Key -->
-                <div class="lg:col-span-2 glass-card-static p-6 md:p-8 rounded-[2rem] shadow-sm flex flex-col justify-between">
+                <div class="lg:col-span-2 glass-card-static p-6 md:p-8 rounded-[2rem] shadow-sm flex flex-col justify-between h-full">
                     <div>
                         <h3 class="text-sm font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-2">Your API Authorization Token</h3>
                         <p class="text-xs text-slate-400 mb-6">Include this API Key header in all requests: <code class="font-bold text-violet-500 bg-slate-100 dark:bg-slate-900 px-1 py-0.5 rounded">Authorization: Bearer <span class="text-pink-500">yourkey</span></code></p>
@@ -291,27 +333,41 @@ new class extends Component
                     </div>
                 </div>
 
-                <!-- Right: Profile Info -->
-                <div class="glass-card-static p-6 md:p-8 rounded-[2rem] shadow-sm flex flex-col justify-between">
+                <!-- Right: Profile & Subscription Info -->
+                <div class="glass-card-static p-6 md:p-8 rounded-[2rem] shadow-sm flex flex-col justify-between h-full">
                     <div>
-                        <h3 class="text-sm font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-6">Developer Account</h3>
+                        <h3 class="text-sm font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-6">Subscription & Quotas</h3>
                         
                         <div class="space-y-4">
                             <div class="flex justify-between items-center text-xs pb-3 border-b border-slate-100 dark:border-[#202230]">
-                                <span class="text-slate-400">Account Type</span>
-                                <span class="font-bold text-slate-700 dark:text-slate-200">Developer</span>
+                                <span class="text-slate-500 dark:text-slate-400 flex items-center font-semibold">
+                                    <i class="fas fa-gem mr-2 text-pink-500 text-xs"></i> Active Plan
+                                </span>
+                                <span class="px-2.5 py-0.5 rounded-lg text-[9px] font-bold bg-pink-100 dark:bg-pink-500/10 text-pink-600 dark:text-pink-400 border border-pink-200 dark:border-pink-500/30 uppercase tracking-wider">{{ $user_plan_name }}</span>
                             </div>
                             <div class="flex justify-between items-center text-xs pb-3 border-b border-slate-100 dark:border-[#202230]">
-                                <span class="text-slate-400">Username</span>
-                                <span class="font-bold text-slate-700 dark:text-slate-200">{{ auth()->user()->username }}</span>
+                                <span class="text-slate-500 dark:text-slate-400 flex items-center font-semibold">
+                                    <i class="far fa-clock mr-2 text-violet-500 text-xs"></i> Status / Duration
+                                </span>
+                                <span class="font-bold text-slate-700 dark:text-slate-200">{{ $user_expired_str }}</span>
                             </div>
                             <div class="flex justify-between items-center text-xs pb-3 border-b border-slate-100 dark:border-[#202230]">
-                                <span class="text-slate-400">Email address</span>
-                                <span class="font-bold text-slate-700 dark:text-slate-200 truncate max-w-[150px]">{{ auth()->user()->email }}</span>
+                                <span class="text-slate-500 dark:text-slate-400 flex items-center font-semibold">
+                                    <i class="fas fa-network-wired mr-2 text-emerald-500 text-xs"></i> IP Whitelist Usage
+                                </span>
+                                <span class="font-bold text-slate-700 dark:text-slate-200">{{ $user_ip_count }} / {{ $user_max_ips }} IP(s)</span>
+                            </div>
+                            <div class="flex justify-between items-center text-xs pb-3 border-b border-slate-100 dark:border-[#202230]">
+                                <span class="text-slate-500 dark:text-slate-400 flex items-center font-semibold">
+                                    <i class="fas fa-bolt mr-2 text-amber-500 text-xs"></i> Rate Limit
+                                </span>
+                                <span class="font-bold text-slate-700 dark:text-slate-200">{{ number_format($user_req_min) }} reqs/m</span>
                             </div>
                             <div class="flex justify-between items-center text-xs">
-                                <span class="text-slate-400">Joined Platform</span>
-                                <span class="font-bold text-slate-700 dark:text-slate-200">{{ auth()->user()->created_at->format('d M Y') }}</span>
+                                <span class="text-slate-500 dark:text-slate-400 flex items-center font-semibold">
+                                    <i class="fas fa-chart-bar mr-2 text-blue-500 text-xs"></i> Daily Request Quota
+                                </span>
+                                <span class="font-bold text-slate-700 dark:text-slate-200">{{ number_format($user_req_day) }} reqs/d</span>
                             </div>
                         </div>
                     </div>
@@ -372,7 +428,7 @@ new class extends Component
                     });
             }
 
-            // 5. Connect to WebSocket (without charts)
+            // 5. Connect to WebSocket
             try {
                 const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
                 const wsUrl = `${protocol}//${window.location.host}`;
@@ -388,59 +444,19 @@ new class extends Component
 
                             const totalEl = document.getElementById('stats-total');
                             if (totalEl) totalEl.innerText = (data.stats.request || 0).toLocaleString();
-
-                            const endpointsEl = document.getElementById('stats-endpoints');
-                            if (endpointsEl) endpointsEl.innerText = (data.stats.endpoint || 0).toLocaleString();
-                        }
-
-                        // Update Server metrics
-                        if (data.server) {
-                            const s = data.server;
-                            
-                            const osEl = document.getElementById('server-os');
-                            if (osEl) osEl.innerText = s.os.type + ' ' + s.os.release;
-
-                            const cpuModelEl = document.getElementById('cpu-model');
-                            if (cpuModelEl) cpuModelEl.innerText = s.cpu.model;
-
-                            const ramTextEl = document.getElementById('ram-text');
-                            if (ramTextEl) ramTextEl.innerText = `${s.ram.used} / ${s.ram.total}`;
                         }
                     } catch(err) {
                         console.error('WebSocket message parsing error:', err);
                     }
                 };
 
-                window.dashWS.onerror = () => {
-                    startMockSimulation();
-                };
-
                 window.dashWS.onclose = () => {
-                    console.log('WS disconnected, starting fallback simulation');
-                    startMockSimulation();
+                    console.log('WS disconnected');
                 };
 
             } catch(wsErr) {
                 console.error('WS Connection failed:', wsErr);
-                startMockSimulation();
             }
         });
-
-        // Fallback mockup update loop
-        function startMockSimulation() {
-            // Check if mock simulation is already running
-            if (window.dashWS && window.dashWS.readyState === WebSocket.OPEN) return;
-
-            const simulateInterval = setInterval(() => {
-                const ramTxt = document.getElementById('ram-text');
-                if (ramTxt) {
-                    const total = 16.0;
-                    const free = (total - (total * (Math.floor(Math.random() * 4) + 43) / 100)).toFixed(2);
-                    const used = (total - free).toFixed(2);
-                    ramTxt.innerText = `${used} GB / ${total.toFixed(2)} GB`;
-                }
-            }, 3000);
-            window.dashIntervals.push(simulateInterval);
-        }
     </script>
 </div>

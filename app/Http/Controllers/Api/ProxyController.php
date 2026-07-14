@@ -205,17 +205,21 @@ class ProxyController extends Controller
                     ]);
             }
 
-            // 4. Update request stats on success
-            if ($response->successful()) {
-                try {
-                    $stats = Statistic::first();
-                    if ($stats) {
-                        $stats->increment('total_requests');
-                        $stats->increment('daily_requests');
+            // 4. Update request stats on hit (any forwarded response status)
+            try {
+                $stats = Statistic::first();
+                if ($stats) {
+                    $nowWib = now('Asia/Jakarta');
+                    $lastUpdateWib = $stats->updated_at ? $stats->updated_at->timezone('Asia/Jakarta') : null;
+                    if ($lastUpdateWib && $lastUpdateWib->format('Y-m-d') !== $nowWib->format('Y-m-d')) {
+                        $stats->daily_requests = 0;
                     }
-                } catch (\Exception $e) {
-                    Log::error('Proxy stats increment failed: ' . $e->getMessage());
+                    $stats->total_requests++;
+                    $stats->daily_requests++;
+                    $stats->save();
                 }
+            } catch (\Exception $e) {
+                Log::error('Proxy stats increment failed: ' . $e->getMessage());
             }
 
             // 5. Construct response to return to client

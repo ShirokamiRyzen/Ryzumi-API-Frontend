@@ -7,12 +7,48 @@ Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
 })->purpose('Display an inspiring quote');
 
-use Illuminate\Support\Facades\Schedule;
 use App\Models\Statistic;
+use Illuminate\Support\Facades\Schedule;
 
-Schedule::call(function () {
+// Explicit command to reset daily request counter
+Artisan::command('stats:reset-daily', function () {
     $stats = Statistic::first();
     if ($stats) {
         $stats->update(['daily_requests' => 0]);
+        $this->info('Daily API requests statistic reset to 0 successfully.');
+    } else {
+        $this->error('No statistics record found.');
     }
-})->dailyAt('00:00')->timezone('Asia/Jakarta');
+})->purpose('Reset the daily API requests counter to 0');
+
+// Schedule daily reset at 00:00 WIB
+Schedule::command('stats:reset-daily')->dailyAt('00:00')->timezone('Asia/Jakarta');
+
+// Schedule plan expiration check every minute
+Schedule::call(function () {
+    $now = now();
+    $defaultPlan = \App\Models\Plan::where('is_default', true)->first();
+    if ($defaultPlan) {
+        $expiredUsers = \App\Models\User::whereNotNull('plan_expired_at')
+            ->where('plan_expired_at', '<', $now)
+            ->where('plan_id', '!=', $defaultPlan->id)
+            ->with('ips')
+            ->get();
+        
+        foreach ($expiredUsers as $user) {
+            // Invalidate IP authorization cache for their IPs
+            foreach ($user->ips as $ip) {
+                \Illuminate\Support\Facades\Cache::forget('ip_auth_' . str_replace(':', '_', $ip->ip_address));
+            }
+            
+            // Downgrade user back to default plan and clear override limits
+            $user->update([
+                'plan_id' => $defaultPlan->id,
+                'plan_expired_at' => null,
+                'max_whitelist_ips' => null,
+                'limit_per_minute' => null,
+                'limit_per_day' => null,
+            ]);
+        }
+    }
+})->everyMinute();
