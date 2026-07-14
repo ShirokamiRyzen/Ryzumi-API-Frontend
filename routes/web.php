@@ -23,6 +23,22 @@ Route::middleware('guest')->group(function () {
     })->name('password.reset');
 });
 
+Route::get('/terms', function () {
+    return view('pages.terms');
+})->name('terms');
+
+Route::get('/privacy', function () {
+    return view('pages.privacy');
+})->name('privacy');
+
+Route::get('/whitelist-ip-checker', function () {
+    return view('pages.ip-check');
+})->name('whitelist-ip-checker');
+
+Route::get('/pricing', function () {
+    return view('pages.pricing');
+})->name('pricing');
+
 Route::middleware('auth')->group(function () {
     Route::get('/dashboard', function () {
         return view('dashboards.homes.index');
@@ -56,6 +72,13 @@ Route::middleware('auth')->group(function () {
         return view('dashboards.plans.index');
     })->name('dashboard.plans');
 
+    Route::get('/dashboard/ip-users', function () {
+        if (auth()->user()->role != 1) {
+            abort(403);
+        }
+        return view('dashboards.ip-users.index');
+    })->name('dashboard.ip-users');
+
     Route::get('/dashboard/my-plan', function () {
         return view('dashboards.plans.my-plan');
     })->name('dashboard.my-plan');
@@ -70,6 +93,10 @@ Route::middleware('auth')->group(function () {
     Route::get('/dashboard/ips', function () {
         return view('dashboards.ips.index');
     })->name('dashboard.ips');
+
+    Route::get('/dashboard/ip-check', function () {
+        return view('dashboards.ip-check.index');
+    })->name('dashboard.ip-check');
 
     Route::get('/dashboard/services/{tag}', function ($tag) {
         return view('dashboards.services.index', compact('tag'));

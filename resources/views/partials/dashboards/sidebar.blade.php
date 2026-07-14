@@ -43,6 +43,12 @@
             <span>IP Manager</span>
         </a>
 
+        <a href="/dashboard/ip-check" wire:navigate
+            class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all {{ request()->is('dashboard/ip-check*') ? 'bg-pink-50 dark:bg-pink-500/10 text-pink-600 dark:text-pink-400 font-semibold' : 'text-slate-500 hover:text-slate-700 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-[#202230] dark:hover:text-slate-200' }}">
+            <i class="fas fa-search-location"></i>
+            <span>IP Checker</span>
+        </a>
+
         @if ($role == 1)
             <!-- Admin Specific Navigation -->
             <div class="pt-4 pb-2">
@@ -53,6 +59,12 @@
                 class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all {{ request()->is('dashboard/users*') ? 'bg-pink-50 dark:bg-pink-500/10 text-pink-600 dark:text-pink-400 font-semibold' : 'text-slate-500 hover:text-slate-700 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-[#202230] dark:hover:text-slate-200' }}">
                 <i class="fas fa-users"></i>
                 <span>Users Manager</span>
+            </a>
+
+            <a href="/dashboard/ip-users" wire:navigate
+                class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all {{ request()->is('dashboard/ip-users*') ? 'bg-pink-50 dark:bg-pink-500/10 text-pink-600 dark:text-pink-400 font-semibold' : 'text-slate-500 hover:text-slate-700 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-[#202230] dark:hover:text-slate-200' }}">
+                <i class="fas fa-globe"></i>
+                <span>IP User Manager</span>
             </a>
 
             <a href="/dashboard/plans" wire:navigate

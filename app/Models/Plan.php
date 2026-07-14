@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 
 #[Fillable([
     'name',
+    'price',
     'duration_type',
     'duration_value',
     'max_whitelist_ips',

@@ -21,6 +21,7 @@ new class extends Component
 
     // Plan Template fields
     public $planName = '';
+    public $planPrice = 0;
     public $planDurationType = 'lifetime'; // 'days', 'lifetime'
     public $planDurationValue = ''; // numeric days
     public $planMaxWhitelistIps = 1;
@@ -53,6 +54,7 @@ new class extends Component
     {
         $this->validate([
             'planName' => 'required|string|max:255',
+            'planPrice' => 'required|integer|min:0',
             'planDurationType' => 'required|in:days,lifetime',
             'planDurationValue' => 'required_if:planDurationType,days|nullable|integer|min:1',
             'planMaxWhitelistIps' => 'required|integer|min:0',
@@ -62,6 +64,7 @@ new class extends Component
 
         $data = [
             'name' => $this->planName,
+            'price' => (int)$this->planPrice,
             'duration_type' => $this->planDurationType,
             'duration_value' => $this->planDurationType === 'lifetime' ? null : (int)$this->planDurationValue,
             'max_whitelist_ips' => (int)$this->planMaxWhitelistIps,
@@ -96,6 +99,7 @@ new class extends Component
         if ($plan) {
             $this->editingPlanId = $plan->id;
             $this->planName = $plan->name;
+            $this->planPrice = $plan->price;
             $this->planDurationType = $plan->duration_type;
             $this->planDurationValue = $plan->duration_value;
             $this->planMaxWhitelistIps = $plan->max_whitelist_ips;
@@ -148,6 +152,7 @@ new class extends Component
     {
         $this->editingPlanId = null;
         $this->planName = '';
+        $this->planPrice = 0;
         $this->planDurationType = 'lifetime';
         $this->planDurationValue = '';
         $this->planMaxWhitelistIps = 1;
@@ -291,6 +296,18 @@ new class extends Component
                         @error('planName') <span class="text-rose-500 text-[9px] font-semibold block mt-0.5">{{ $message }}</span> @enderror
                     </div>
 
+                    <!-- Price (IDR) -->
+                    <div class="space-y-1">
+                        <label class="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">Price (IDR)</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-xs text-slate-400 font-bold">Rp</span>
+                            <input type="number" wire:model.defer="planPrice"
+                                class="w-full pl-9 pr-4 py-2.5 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold"
+                                placeholder="e.g. 50000">
+                        </div>
+                        @error('planPrice') <span class="text-rose-500 text-[9px] font-semibold block mt-0.5">{{ $message }}</span> @enderror
+                    </div>
+
                     <!-- Duration Type -->
                     <div class="grid grid-cols-2 gap-3">
                         <div class="space-y-1">
@@ -387,6 +404,7 @@ new class extends Component
                                 <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/10 transition-colors">
                                     <td class="py-3.5 px-3">
                                         <span class="font-bold text-slate-700 dark:text-slate-200 block">{{ $plan->name }}</span>
+                                        <span class="text-[10px] text-slate-400 block mt-0.5">Rp {{ number_format($plan->price, 0, ',', '.') }}</span>
                                     </td>
                                     <td class="py-3.5 px-3 font-semibold text-slate-600 dark:text-slate-300">
                                         @if($plan->duration_type === 'lifetime')

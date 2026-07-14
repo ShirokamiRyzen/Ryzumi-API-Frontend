@@ -37,6 +37,20 @@ class ProxyController extends Controller
         $isSystemRoute = str_contains($path, 'api-route-list') || str_contains($path, 'stats');
 
         if (!$isSystemRoute) {
+            $clientIp = $request->ip();
+
+            // Enforce Blacklist Check
+            $isBlacklisted = \Illuminate\Support\Facades\Cache::remember('ip_blacklisted_' . str_replace(':', '_', $clientIp), 86400, function() use ($clientIp) {
+                return \App\Models\BlacklistedIp::where('ip_address', $clientIp)->exists();
+            });
+
+            if ($isBlacklisted) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Access Denied: Your IP address (' . $clientIp . ') has been blacklisted.'
+                ], 403);
+            }
+
             // Get user data by Session or IP Whitelist Cache
             $userData = null;
             if (auth()->check()) {

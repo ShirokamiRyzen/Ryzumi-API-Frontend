@@ -31,6 +31,13 @@ new class extends Component
             return;
         }
 
+        // Check if the IP is blacklisted
+        $isBlacklisted = \App\Models\BlacklistedIp::where('ip_address', $this->newIpAddress)->exists();
+        if ($isBlacklisted) {
+            session()->flash('error', 'This IP address has been blacklisted and cannot be whitelisted.');
+            return;
+        }
+
         $this->validate([
             'newIpAddress' => 'required|ip|unique:user_ips,ip_address',
             'newIpLabel' => 'nullable|string|max:100',
@@ -57,6 +64,12 @@ new class extends Component
     {
         $ip = auth()->user()->ips()->find($ipId);
         if ($ip) {
+            // Check if the IP is blacklisted
+            $isBlacklisted = \App\Models\BlacklistedIp::where('ip_address', $ip->ip_address)->exists();
+            if ($isBlacklisted) {
+                session()->flash('error', 'This IP address is blacklisted and cannot be removed by users.');
+                return;
+            }
             $ipAddress = $ip->ip_address;
             $ip->delete();
             // Clear IP Auth cache
@@ -69,6 +82,12 @@ new class extends Component
     {
         $ip = auth()->user()->ips()->find($ipId);
         if ($ip) {
+            // Check if the IP is blacklisted
+            $isBlacklisted = \App\Models\BlacklistedIp::where('ip_address', $ip->ip_address)->exists();
+            if ($isBlacklisted) {
+                session()->flash('error', 'This IP address is blacklisted and cannot be edited.');
+                return;
+            }
             $this->editingIpId = $ipId;
             $this->editingLabel = $ip->label;
         }
@@ -221,12 +240,18 @@ new class extends Component
                     <tbody class="divide-y divide-slate-100 dark:divide-[#202230] text-xs">
                         @forelse ($user->ips as $ip)
                             <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/10 transition-colors">
+                                @php
+                                    $isBlacklisted = \App\Models\BlacklistedIp::where('ip_address', $ip->ip_address)->exists();
+                                @endphp
                                 <td class="py-3.5 px-3">
                                     <code class="font-mono font-bold text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-slate-800/20 px-2 py-1 rounded-lg">
                                         {{ $ip->ip_address }}
                                     </code>
                                     @if ($ip->ip_address === $clientIp)
                                         <span class="ml-1.5 px-2 py-0.5 rounded text-[8px] font-bold bg-pink-100 dark:bg-pink-500/10 text-pink-600 dark:text-pink-400 border border-pink-200 dark:border-pink-500/30 uppercase">Current Device</span>
+                                    @endif
+                                    @if ($isBlacklisted)
+                                        <span class="ml-1.5 px-2 py-0.5 rounded text-[8px] font-bold bg-rose-100 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-500/30 uppercase">Blacklisted</span>
                                     @endif
                                 </td>
                                 <td class="py-3.5 px-3">
@@ -240,9 +265,11 @@ new class extends Component
                                     @else
                                         <span class="text-slate-500 dark:text-slate-400 font-semibold flex items-center gap-2">
                                             {{ $ip->label }}
-                                            <button wire:click="startEdit({{ $ip->id }})" class="text-[9px] text-slate-400 hover:text-slate-600 dark:hover:text-slate-300">
-                                                <i class="fas fa-pen"></i>
-                                            </button>
+                                            @if (!$isBlacklisted)
+                                                <button wire:click="startEdit({{ $ip->id }})" class="text-[9px] text-slate-400 hover:text-slate-600 dark:hover:text-slate-300">
+                                                    <i class="fas fa-pen"></i>
+                                                </button>
+                                            @endif
                                         </span>
                                     @endif
                                 </td>
@@ -250,10 +277,14 @@ new class extends Component
                                     {{ $ip->created_at->format('d M Y, H:i') }}
                                 </td>
                                 <td class="py-3.5 px-3 text-right">
-                                    <button wire:click="deleteIp({{ $ip->id }})" title="Remove Whitelist"
-                                        class="p-1.5 rounded-lg bg-rose-50 dark:bg-rose-950/20 text-rose-600 hover:bg-rose-100 border border-rose-100 dark:border-rose-900/30 transition-colors cursor-pointer">
-                                        <i class="fas fa-trash text-[10px]"></i>
-                                    </button>
+                                    @if ($isBlacklisted)
+                                        <span class="text-[10px] text-rose-500 font-bold uppercase select-none"><i class="fas fa-lock mr-1"></i>Blocked</span>
+                                    @else
+                                        <button wire:click="deleteIp({{ $ip->id }})" title="Remove Whitelist"
+                                            class="p-1.5 rounded-lg bg-rose-50 dark:bg-rose-950/20 text-rose-600 hover:bg-rose-100 border border-rose-100 dark:border-rose-900/30 transition-colors cursor-pointer">
+                                            <i class="fas fa-trash text-[10px]"></i>
+                                        </button>
+                                    @endif
                                 </td>
                             </tr>
                         @empty

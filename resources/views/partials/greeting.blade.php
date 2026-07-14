@@ -26,18 +26,17 @@
         <!-- Body Text -->
         <div class="text-center space-y-4 md:space-y-6 mb-6 md:mb-10">
             <p class="text-slate-600 dark:text-slate-300 text-base md:text-lg font-medium">
-                Rest Api ini akan selamanya <span class="font-bold text-pink-600 dark:text-pink-400">Gratis!</span>
+                This REST API will always have a <span class="font-bold text-pink-600 dark:text-pink-400">Free plan!</span>
             </p>
             <p class="text-slate-500 dark:text-slate-400 text-xs md:text-sm leading-relaxed">
-                Jika Menurut kamu ini bermanfaat, jangan lupa <span
-                    class="font-bold text-slate-700 dark:text-slate-200">share</span> ya :D.
+                Enjoy high-performance API access with rate limits and request quotas tailored to your subscription plan.
             </p>
             <p class="text-slate-500 dark:text-slate-400 text-xs md:text-sm leading-relaxed">
-                Jika Anda berkenan ingin berdonasi untuk biaya server, silakan klik tombol <span
-                    class="font-bold text-slate-700 dark:text-slate-200">Donate</span>.
+                Make sure to whitelist your client IP addresses in the <span
+                    class="font-bold text-slate-700 dark:text-slate-200">IP Manager</span> menu to authorize your API requests securely.
             </p>
             <p class="text-sm md:text-base font-semibold text-slate-700 dark:text-slate-200">
-                Terima kasih!
+                Thank you!
             </p>
         </div>
 
@@ -45,11 +44,11 @@
         <div class="flex justify-center gap-4 mb-2 md:mb-6">
             <button onclick="handleGreetingAction('ok')"
                 class="px-6 py-2 rounded-lg bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white font-semibold shadow-md shadow-pink-500/20 transition-all hover:-translate-y-0.5 text-sm md:text-base">
-                Oke
+                Ok
             </button>
-            <a href="/pricing" onclick="handleGreetingAction('donate')"
+            <a href="/dashboard/my-plan" onclick="handleGreetingAction('my-plan')"
                 class="px-6 py-2 rounded-lg bg-slate-500 hover:bg-slate-600 text-white font-semibold shadow-lg shadow-slate-500/30 transition-all hover:-translate-y-0.5 text-sm md:text-base">
-                Donate
+                My Plan
             </a>
         </div>
 
