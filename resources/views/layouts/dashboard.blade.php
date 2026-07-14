@@ -26,7 +26,7 @@
     <!-- Thin Top Accent Line -->
     <div class="fixed top-0 w-full h-1 bg-gradient-to-r from-pink-500 to-rose-500 z-50"></div>
 
-    <div class="flex h-screen overflow-hidden">
+    <div class="flex h-dvh overflow-hidden">
         <!-- Sidebar Partial -->
         @include('partials.dashboards.sidebar')
 
@@ -36,7 +36,7 @@
         </div>
 
         <!-- Main Content -->
-        <main class="flex-1 flex flex-col h-screen overflow-hidden relative">
+        <main class="flex-1 flex flex-col h-full overflow-hidden relative">
             <!-- Top Header Partial -->
             @include('partials.dashboards.header')
 
