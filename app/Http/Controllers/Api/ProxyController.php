@@ -165,7 +165,6 @@ class ProxyController extends Controller
         $method = $request->method();
         $queryParams = $request->query();
         $hasFiles = !empty($request->allFiles());
-
         try {
             if ($hasFiles) {
                 // For files/multipart data, we use attach()
@@ -206,7 +205,8 @@ class ProxyController extends Controller
                 }
 
                 $response = $pendingRequest->send($method, $targetUrl, [
-                    'query' => $queryParams
+                    'query' => $queryParams,
+                    'multipart' => []
                 ]);
             } else {
                 // Non-multipart requests (GET, JSON, urlencoded POST, etc.)
