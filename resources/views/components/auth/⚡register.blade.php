@@ -16,7 +16,7 @@ new class extends Component
     protected function rules()
     {
         return [
-            'username' => 'required|string|min:3|max:30|unique:users,username',
+            'username' => ['required', 'string', 'min:3', 'max:30', 'regex:/^[a-z0-9._-]+$/', 'unique:users,username'],
             'email' => 'required|email|max:255|unique:users,email',
             'phone' => ['required', 'string', 'regex:/^08\d{7,}$/', 'unique:users,phone'],
             'password' => 'required|string|min:6|confirmed',
@@ -24,6 +24,7 @@ new class extends Component
     }
 
     protected $messages = [
+        'username.regex' => 'Username may only contain lowercase letters, numbers, dots, hyphens, and underscores.',
         'phone.regex' => 'Phone number format must start with 08 and have at least 9 digits.',
     ];
 
@@ -34,7 +35,7 @@ new class extends Component
         $defaultPlan = \App\Models\Plan::where('is_default', true)->first();
 
         $user = User::create([
-            'username' => $this->username,
+            'username' => strtolower($this->username),
             'email' => $this->email,
             'phone' => $this->phone,
             'password' => Hash::make($this->password),

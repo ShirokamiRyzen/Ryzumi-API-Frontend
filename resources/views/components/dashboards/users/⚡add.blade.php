@@ -17,11 +17,12 @@ new class extends Component
     public function save()
     {
         $this->validate([
-            'username' => 'required|string|min:4|max:255|unique:users,username',
+            'username' => ['required', 'string', 'min:4', 'max:255', 'regex:/^[a-z0-9._-]+$/', 'unique:users,username'],
             'email' => 'required|email|max:255|unique:users,email',
             'phone' => ['required', 'string', 'regex:/^08\d{7,}$/', 'unique:users,phone'],
             'role' => 'required|in:1,2',
         ], [
+            'username.regex' => 'Username may only contain lowercase letters, numbers, dots, hyphens, and underscores.',
             'phone.regex' => 'Phone number format must start with 08 and contain at least 9 digits.',
         ]);
 
@@ -32,7 +33,7 @@ new class extends Component
 
         // Create User
         $user = User::create([
-            'username' => $this->username,
+            'username' => strtolower($this->username),
             'email' => $this->email,
             'phone' => $this->phone,
             'password' => Hash::make($password),

@@ -295,6 +295,121 @@ new class extends Component
                     </div>
                 </div>
 
+                <!-- Admin Quick Actions & Recent Users -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+                    <!-- Left: Recent Users (2 cols) -->
+                    <div class="lg:col-span-2 glass-card-static p-6 md:p-8 rounded-[2rem] shadow-sm">
+                        <div class="flex items-center justify-between mb-5">
+                            <h3 class="text-sm font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">Recent Users</h3>
+                            <a href="/dashboard/users" wire:navigate class="text-[10px] font-bold text-pink-500 hover:underline uppercase tracking-wider">View All <i class="fas fa-arrow-right ml-0.5"></i></a>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="border-b border-slate-100 dark:border-[#202230] text-slate-400 text-[9px] font-bold uppercase tracking-widest">
+                                        <th class="py-3 px-3">User</th>
+                                        <th class="py-3 px-3">Email</th>
+                                        <th class="py-3 px-3">Plan</th>
+                                        <th class="py-3 px-3">Joined</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-100 dark:divide-[#202230] text-xs">
+                                    @foreach (User::with('plan')->latest()->take(5)->get() as $recentUser)
+                                        <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/10 transition-colors">
+                                            <td class="py-3 px-3 font-bold text-slate-700 dark:text-slate-200 flex items-center gap-2">
+                                                <div class="w-7 h-7 rounded-lg bg-pink-100 dark:bg-pink-900/30 text-pink-600 dark:text-pink-400 flex items-center justify-center text-[10px] font-bold font-cute">
+                                                    {{ strtoupper(substr($recentUser->username, 0, 2)) }}
+                                                </div>
+                                                <span>{{ $recentUser->username }}</span>
+                                            </td>
+                                            <td class="py-3 px-3 text-slate-500 dark:text-slate-400">
+                                                <span class="inline-flex items-center gap-1">
+                                                    {{ $recentUser->email }}
+                                                    @if ($recentUser->email_verified_at)
+                                                        <i class="fas fa-check-circle text-emerald-500 text-[9px]"></i>
+                                                    @endif
+                                                </span>
+                                            </td>
+                                            <td class="py-3 px-3">
+                                                <span class="px-2 py-0.5 rounded-md text-[8px] font-bold {{ $recentUser->plan && !$recentUser->plan->is_default ? 'bg-pink-100 dark:bg-pink-500/10 text-pink-600 dark:text-pink-400 border border-pink-200 dark:border-pink-500/30' : 'bg-slate-100 dark:bg-slate-700/50 text-slate-500 dark:text-slate-400' }}">
+                                                    {{ $recentUser->plan ? $recentUser->plan->name : 'None' }}
+                                                </span>
+                                            </td>
+                                            <td class="py-3 px-3 text-slate-400 text-[11px]">{{ $recentUser->created_at->diffForHumans() }}</td>
+                                        </tr>
+                                    @endforeach
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Right: Quick Admin Actions + Active Node -->
+                    <div class="space-y-6">
+                        <!-- Quick Actions -->
+                        <div class="glass-card-static p-6 rounded-[2rem] shadow-sm">
+                            <h3 class="text-sm font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-4">Quick Actions</h3>
+                            <div class="space-y-2">
+                                <a href="/dashboard/users" wire:navigate class="flex items-center gap-3 p-3 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-100 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all cursor-pointer group">
+                                    <div class="w-8 h-8 rounded-lg bg-pink-100 dark:bg-pink-500/10 text-pink-500 flex items-center justify-center shrink-0"><i class="fas fa-users text-xs"></i></div>
+                                    <div>
+                                        <span class="text-xs font-bold text-slate-700 dark:text-slate-200 block">User Management</span>
+                                        <span class="text-[10px] text-slate-400">Add, edit, or remove users</span>
+                                    </div>
+                                </a>
+                                <a href="/dashboard/plans" wire:navigate class="flex items-center gap-3 p-3 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-100 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all cursor-pointer group">
+                                    <div class="w-8 h-8 rounded-lg bg-violet-100 dark:bg-violet-500/10 text-violet-500 flex items-center justify-center shrink-0"><i class="fas fa-gem text-xs"></i></div>
+                                    <div>
+                                        <span class="text-xs font-bold text-slate-700 dark:text-slate-200 block">Plan Templates</span>
+                                        <span class="text-[10px] text-slate-400">Manage subscription plans</span>
+                                    </div>
+                                </a>
+                                <a href="/dashboard/configs" wire:navigate class="flex items-center gap-3 p-3 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-100 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all cursor-pointer group">
+                                    <div class="w-8 h-8 rounded-lg bg-emerald-100 dark:bg-emerald-500/10 text-emerald-500 flex items-center justify-center shrink-0"><i class="fas fa-server text-xs"></i></div>
+                                    <div>
+                                        <span class="text-xs font-bold text-slate-700 dark:text-slate-200 block">Backend Nodes</span>
+                                        <span class="text-[10px] text-slate-400">Configure API backend nodes</span>
+                                    </div>
+                                </a>
+                                <a href="/dashboard/ip-users" wire:navigate class="flex items-center gap-3 p-3 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-100 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all cursor-pointer group">
+                                    <div class="w-8 h-8 rounded-lg bg-amber-100 dark:bg-amber-500/10 text-amber-500 flex items-center justify-center shrink-0"><i class="fas fa-network-wired text-xs"></i></div>
+                                    <div>
+                                        <span class="text-xs font-bold text-slate-700 dark:text-slate-200 block">IP User Manager</span>
+                                        <span class="text-[10px] text-slate-400">Assign IP whitelist to users</span>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Active Node Status -->
+                        @php
+                            $activeNode = BackendConfig::where('is_active', true)->first();
+                        @endphp
+                        <div class="glass-card-static p-6 rounded-[2rem] shadow-sm">
+                            <h3 class="text-sm font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-4">Active Backend Node</h3>
+                            @if ($activeNode)
+                                <div class="flex items-center gap-3 mb-3">
+                                    <div class="w-3 h-3 rounded-full bg-emerald-500 animate-pulse shadow-md shadow-emerald-500/30"></div>
+                                    <span class="text-xs font-extrabold text-slate-700 dark:text-slate-200">{{ $activeNode->name }}</span>
+                                </div>
+                                <div class="space-y-2 text-[11px] text-slate-500 dark:text-slate-400 font-semibold">
+                                    <div class="flex justify-between">
+                                        <span>URL:</span>
+                                        <span class="text-slate-700 dark:text-slate-300 truncate max-w-[150px]" title="{{ $activeNode->api_url }}">{{ $activeNode->api_url }}</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span>Endpoints:</span>
+                                        <span class="text-slate-700 dark:text-slate-300">{{ $total_endpoints }}</span>
+                                    </div>
+                                </div>
+                            @else
+                                <div class="flex items-center gap-3">
+                                    <div class="w-3 h-3 rounded-full bg-red-500 animate-pulse shadow-md shadow-red-500/30"></div>
+                                    <span class="text-xs font-bold text-red-500">No active node configured</span>
+                                </div>
+                            @endif
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     @else
@@ -348,36 +463,76 @@ new class extends Component
                 </div>
             </div>
 
-            <!-- API Keys and Status Panel -->
+            <!-- Account & Subscription Panel -->
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
-                <!-- Left: API Key -->
+                <!-- Left: Account Profile -->
                 <div class="lg:col-span-2 glass-card-static p-6 md:p-8 rounded-[2rem] shadow-sm flex flex-col justify-between h-full">
                     <div>
-                        <h3 class="text-sm font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-2">Your API Authorization Token</h3>
-                        <p class="text-xs text-slate-400 mb-6">Include this API Key header in all requests: <code class="font-bold text-violet-500 bg-slate-100 dark:bg-slate-900 px-1 py-0.5 rounded">Authorization: Bearer <span class="text-pink-500">yourkey</span></code></p>
+                        <h3 class="text-sm font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-6">Account Profile</h3>
 
-                        <!-- Mock Key Display -->
-                        <div class="flex items-center gap-4 bg-white/40 dark:bg-slate-900/40 border border-slate-200 dark:border-slate-800 p-4 rounded-2xl">
-                            <div class="w-10 h-10 rounded-xl bg-violet-100 dark:bg-violet-900/20 text-violet-600 flex items-center justify-center shrink-0">
-                                <i class="fas fa-key"></i>
+                        <div class="flex items-center gap-5 mb-6">
+                            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-pink-500 to-rose-500 text-white flex items-center justify-center text-xl font-bold font-cute shadow-lg shadow-pink-500/20">
+                                {{ strtoupper(substr(auth()->user()->username, 0, 2)) }}
                             </div>
-                            <div class="flex-1 overflow-hidden">
-                                <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wide">Developer Token</span>
-                                <h4 class="text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200 truncate mt-1 select-all" id="developer-token-str">ryz_dev_{{ md5(auth()->user()->email) }}</h4>
+                            <div>
+                                <h4 class="text-base font-extrabold text-slate-800 dark:text-white font-cute">{{ auth()->user()->username }}</h4>
+                                <div class="flex items-center gap-1.5 mt-0.5">
+                                    <span class="text-xs text-slate-500 dark:text-slate-400">{{ auth()->user()->email }}</span>
+                                    @if (auth()->user()->hasVerifiedEmail())
+                                        <i class="fas fa-check-circle text-emerald-500 text-[10px]" title="Email Verified"></i>
+                                    @else
+                                        <i class="fas fa-times-circle text-slate-300 dark:text-slate-600 text-[10px]" title="Not Verified"></i>
+                                    @endif
+                                </div>
+                                @if (auth()->user()->phone)
+                                    <span class="text-[11px] text-slate-400 dark:text-slate-500 flex items-center gap-1 mt-0.5">
+                                        <i class="fab fa-whatsapp text-emerald-500 text-[10px]"></i> {{ auth()->user()->phone }}
+                                    </span>
+                                @endif
                             </div>
-                            <button onclick="copyToken()" class="px-4 py-2 rounded-xl bg-pink-500 hover:bg-pink-600 text-white font-bold transition-all text-xs cursor-pointer shadow-md shadow-pink-500/10">
-                                Copy Key
-                            </button>
                         </div>
 
-                        <!-- Info Alert -->
-                        <div class="mt-6 p-4 rounded-2xl bg-pink-50 dark:bg-pink-950/20 border border-pink-200 dark:border-pink-900/50 text-[11px] leading-relaxed text-pink-600 dark:text-pink-400">
-                            <i class="fas fa-info-circle mr-1"></i> <strong>Note:</strong> Free plans are rate-limited to 200 requests per 10 seconds. Join our WhatsApp group to request whitelisting, custom rate limits, or premium enterprise endpoints.
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                            <div class="bg-white/60 dark:bg-slate-900/40 border border-slate-100 dark:border-slate-800 rounded-xl p-3 text-center">
+                                <span class="text-lg font-extrabold text-pink-500 font-cute block">{{ $user_plan_name }}</span>
+                                <span class="text-[9px] font-bold text-slate-400 uppercase tracking-widest">Active Plan</span>
+                            </div>
+                            <div class="bg-white/60 dark:bg-slate-900/40 border border-slate-100 dark:border-slate-800 rounded-xl p-3 text-center">
+                                <span class="text-lg font-extrabold text-violet-500 font-cute block">{{ $user_ip_count }}/{{ $user_max_ips }}</span>
+                                <span class="text-[9px] font-bold text-slate-400 uppercase tracking-widest">IP Slots</span>
+                            </div>
+                            <div class="bg-white/60 dark:bg-slate-900/40 border border-slate-100 dark:border-slate-800 rounded-xl p-3 text-center">
+                                <span class="text-lg font-extrabold text-emerald-500 font-cute block">{{ number_format($user_req_min) }}</span>
+                                <span class="text-[9px] font-bold text-slate-400 uppercase tracking-widest">Reqs / Min</span>
+                            </div>
+                            <div class="bg-white/60 dark:bg-slate-900/40 border border-slate-100 dark:border-slate-800 rounded-xl p-3 text-center">
+                                <span class="text-lg font-extrabold text-amber-500 font-cute block">{{ number_format($user_req_day) }}</span>
+                                <span class="text-[9px] font-bold text-slate-400 uppercase tracking-widest">Reqs / Day</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="mt-6 pt-5 border-t border-slate-100 dark:border-slate-800">
+                        <span class="text-[9px] font-bold text-slate-400 uppercase tracking-widest block mb-3">Quick Actions</span>
+                        <div class="flex flex-wrap gap-2">
+                            <a href="/dashboard/ips" wire:navigate class="px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-[#11131e] border border-slate-200 dark:border-slate-800 text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all cursor-pointer">
+                                <i class="fas fa-network-wired mr-1.5 text-emerald-500"></i> Manage IPs
+                            </a>
+                            <a href="/dashboard/my-plan" wire:navigate class="px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-[#11131e] border border-slate-200 dark:border-slate-800 text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all cursor-pointer">
+                                <i class="fas fa-gem mr-1.5 text-pink-500"></i> My Plan
+                            </a>
+                            <a href="/pricing" wire:navigate class="px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-[#11131e] border border-slate-200 dark:border-slate-800 text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all cursor-pointer">
+                                <i class="fas fa-arrow-up-right-from-square mr-1.5 text-violet-500"></i> Upgrade Plan
+                            </a>
+                            <a href="/docs" wire:navigate class="px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-[#11131e] border border-slate-200 dark:border-slate-800 text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all cursor-pointer">
+                                <i class="fas fa-book mr-1.5 text-blue-500"></i> API Docs
+                            </a>
                         </div>
                     </div>
                 </div>
 
-                <!-- Right: Profile & Subscription Info -->
+                <!-- Right: Subscription & Quotas -->
                 <div class="glass-card-static p-6 md:p-8 rounded-[2rem] shadow-sm flex flex-col justify-between h-full">
                     <div>
                         <h3 class="text-sm font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-6">Subscription & Quotas</h3>
@@ -423,14 +578,6 @@ new class extends Component
 
     <!-- Dynamic JavaScript scripts that run inside Livewire -->
     <script data-navigate-once>
-        // Copy key helper (defined globally once)
-        window.copyToken = function() {
-            const keyEl = document.getElementById('developer-token-str');
-            if (keyEl) {
-                navigator.clipboard.writeText(keyEl.innerText);
-                alert('API Key copied to clipboard! (ryz_dev_...)');
-            }
-        }
 
         document.addEventListener('livewire:navigated', () => {
             // 1. Cleanup old intervals

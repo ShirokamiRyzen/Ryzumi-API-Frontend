@@ -29,11 +29,12 @@ new class extends Component
     public function save()
     {
         $this->validate([
-            'username' => 'required|string|min:4|max:255|unique:users,username,' . $this->user->id,
+            'username' => ['required', 'string', 'min:4', 'max:255', 'regex:/^[a-z0-9._-]+$/', 'unique:users,username,' . $this->user->id],
             'email' => 'required|email|max:255|unique:users,email,' . $this->user->id,
             'phone' => ['required', 'string', 'regex:/^08\d{7,}$/', 'unique:users,phone,' . $this->user->id],
             'role' => 'required|in:1,2',
         ], [
+            'username.regex' => 'Username may only contain lowercase letters, numbers, dots, hyphens, and underscores.',
             'phone.regex' => 'Phone number format must start with 08 and contain at least 9 digits.',
         ]);
 
@@ -50,7 +51,7 @@ new class extends Component
         }
 
         $this->user->update([
-            'username' => $this->username,
+            'username' => strtolower($this->username),
             'email' => $this->email,
             'phone' => $this->phone,
             'role' => $this->role,

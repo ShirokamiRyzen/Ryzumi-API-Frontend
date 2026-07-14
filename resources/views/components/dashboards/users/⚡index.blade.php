@@ -95,7 +95,16 @@ new class extends Component
                                 </div>
                                 <span>{{ $usr->username }}</span>
                             </td>
-                            <td class="py-4 px-4 text-slate-500 dark:text-slate-400">{{ $usr->email }}</td>
+                            <td class="py-4 px-4 text-slate-500 dark:text-slate-400">
+                                <span class="inline-flex items-center gap-1.5">
+                                    {{ $usr->email }}
+                                    @if ($usr->email_verified_at)
+                                        <i class="fas fa-check-circle text-emerald-500 text-[10px]" title="Verified"></i>
+                                    @else
+                                        <i class="fas fa-times-circle text-slate-300 dark:text-slate-600 text-[10px]" title="Not verified"></i>
+                                    @endif
+                                </span>
+                            </td>
                             <td class="py-4 px-4 text-slate-500 dark:text-slate-400 font-semibold">{{ $usr->phone ?? '-' }}</td>
                             <td class="py-4 px-4">
                                 @if ($usr->role == 1)
