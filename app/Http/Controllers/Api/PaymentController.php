@@ -70,7 +70,7 @@ class PaymentController extends Controller
         $redirectUrl = route('dashboard.my-plan') . '?mustika_ref=' . $merchantRef;
 
         try {
-            $apiKey = env('MUSTIKA_X_APIKEY');
+            $apiKey = config('services.mustika.api_key');
             if (empty($apiKey)) {
                 Log::error('[Mustika Checkout] API Key is missing in env.');
                 return back()->withInput()->with('error', 'Payment gateway is not configured.');

@@ -35,4 +35,8 @@ return [
         ],
     ],
 
+    'mustika' => [
+        'api_key' => env('MUSTIKA_X_APIKEY'),
+    ],
+
 ];
