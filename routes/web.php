@@ -83,6 +83,9 @@ Route::middleware('auth')->group(function () {
         return view('dashboards.plans.my-plan');
     })->name('dashboard.my-plan');
 
+    Route::get('/dashboard/pay/{planId}', [App\Http\Controllers\Api\PaymentController::class, 'checkout'])->name('dashboard.pay');
+    Route::post('/dashboard/pay/{planId}', [App\Http\Controllers\Api\PaymentController::class, 'processPayment'])->name('dashboard.pay.process');
+
     Route::get('/dashboard/routes', function () {
         if (auth()->user()->role != 1) {
             abort(403);

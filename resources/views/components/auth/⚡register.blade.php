@@ -9,6 +9,7 @@ new class extends Component
 {
     public $username = '';
     public $email = '';
+    public $phone = '';
     public $password = '';
     public $password_confirmation = '';
 
@@ -17,9 +18,14 @@ new class extends Component
         return [
             'username' => 'required|string|min:3|max:30|unique:users,username',
             'email' => 'required|email|max:255|unique:users,email',
+            'phone' => ['required', 'string', 'regex:/^08\d{7,}$/', 'unique:users,phone'],
             'password' => 'required|string|min:6|confirmed',
         ];
     }
+
+    protected $messages = [
+        'phone.regex' => 'Phone number format must start with 08 and have at least 9 digits.',
+    ];
 
     public function submit()
     {
@@ -30,6 +36,7 @@ new class extends Component
         $user = User::create([
             'username' => $this->username,
             'email' => $this->email,
+            'phone' => $this->phone,
             'password' => Hash::make($this->password),
             'role' => 2, // default is 2 (user)
             'plan_id' => $defaultPlan ? $defaultPlan->id : null,
@@ -90,6 +97,22 @@ new class extends Component
                             placeholder="Enter email address" required>
                     </div>
                     @error('email')
+                        <span class="text-xs text-rose-500 mt-1 block">{{ $message }}</span>
+                    @enderror
+                </div>
+
+                <!-- Phone -->
+                <div>
+                    <label for="phone" class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">WhatsApp Phone Number</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400">
+                            <i class="fab fa-whatsapp text-emerald-500"></i>
+                        </span>
+                        <input type="text" id="phone" wire:model="phone"
+                            class="w-full pl-11 pr-4 py-2.5 rounded-2xl bg-white/50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 focus:border-violet-500 focus:ring-1 focus:ring-violet-500 text-sm outline-none transition-all dark:text-white"
+                            placeholder="e.g. 08123456789" required>
+                    </div>
+                    @error('phone')
                         <span class="text-xs text-rose-500 mt-1 block">{{ $message }}</span>
                     @enderror
                 </div>

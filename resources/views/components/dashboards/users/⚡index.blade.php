@@ -77,6 +77,7 @@ new class extends Component
                     <tr class="border-b border-slate-100 dark:border-[#202230] text-slate-400 text-[10px] font-bold uppercase tracking-widest">
                         <th class="py-4 px-4">User</th>
                         <th class="py-4 px-4">Email</th>
+                        <th class="py-4 px-4">Phone</th>
                         <th class="py-4 px-4">Role</th>
                         <th class="py-4 px-4">Joined Date</th>
                         <th class="py-4 px-4 text-right">Actions</th>
@@ -95,6 +96,7 @@ new class extends Component
                                 <span>{{ $usr->username }}</span>
                             </td>
                             <td class="py-4 px-4 text-slate-500 dark:text-slate-400">{{ $usr->email }}</td>
+                            <td class="py-4 px-4 text-slate-500 dark:text-slate-400 font-semibold">{{ $usr->phone ?? '-' }}</td>
                             <td class="py-4 px-4">
                                 @if ($usr->role == 1)
                                     <span class="px-2 py-0.5 rounded-md text-[9px] font-bold bg-pink-100 dark:bg-pink-500/10 text-pink-600 dark:text-pink-400 border border-pink-200 dark:border-pink-500/30">ADMIN</span>

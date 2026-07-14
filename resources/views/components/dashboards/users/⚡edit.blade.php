@@ -8,6 +8,7 @@ new class extends Component
     public User $user;
     public $username;
     public $email;
+    public $phone;
     public $role;
 
     public function mount(User $user)
@@ -21,6 +22,7 @@ new class extends Component
 
         $this->username = $user->username;
         $this->email = $user->email;
+        $this->phone = $user->phone;
         $this->role = $user->role;
     }
 
@@ -29,7 +31,10 @@ new class extends Component
         $this->validate([
             'username' => 'required|string|min:4|max:255|unique:users,username,' . $this->user->id,
             'email' => 'required|email|max:255|unique:users,email,' . $this->user->id,
+            'phone' => ['required', 'string', 'regex:/^08\d{7,}$/', 'unique:users,phone,' . $this->user->id],
             'role' => 'required|in:1,2',
+        ], [
+            'phone.regex' => 'Phone number format must start with 08 and contain at least 9 digits.',
         ]);
 
         // Prevent demoting oneself
@@ -47,6 +52,7 @@ new class extends Component
         $this->user->update([
             'username' => $this->username,
             'email' => $this->email,
+            'phone' => $this->phone,
             'role' => $this->role,
         ]);
 
@@ -104,6 +110,20 @@ new class extends Component
                         placeholder="Enter email address">
                 </div>
                 @error('email') <span class="text-rose-500 text-[10px] font-semibold block mt-1">{{ $message }}</span> @enderror
+            </div>
+
+            <!-- Phone Input -->
+            <div class="space-y-2">
+                <label for="phone" class="text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">WhatsApp Phone Number</label>
+                <div class="relative">
+                    <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400 dark:text-slate-600">
+                        <i class="fab fa-whatsapp text-emerald-500"></i>
+                    </div>
+                    <input type="text" id="phone" wire:model.defer="phone"
+                        class="w-full pl-11 pr-4 py-3 rounded-2xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] focus:border-pink-500 dark:focus:border-pink-500 focus:ring-1 focus:ring-pink-500/20 text-slate-700 dark:text-slate-200 text-xs transition-all outline-none font-semibold"
+                        placeholder="e.g. 08123456789">
+                </div>
+                @error('phone') <span class="text-rose-500 text-[10px] font-semibold block mt-1">{{ $message }}</span> @enderror
             </div>
 
             <!-- Role Selector -->

@@ -10,6 +10,16 @@
         <p class="text-slate-500 dark:text-slate-400 text-sm md:text-base leading-relaxed">
             Choose the perfect plan for your developer workflow. Scale your API requests, whitelist more IP addresses, and unlock restricted endpoints.
         </p>
+        @if (session()->has('error'))
+            <div class="mt-4 p-4 max-w-xl mx-auto rounded-2xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900/50 text-rose-600 dark:text-rose-300 text-xs font-semibold">
+                <i class="fas fa-exclamation-circle mr-1.5"></i> {{ session('error') }}
+            </div>
+        @endif
+        @if (session()->has('success'))
+            <div class="mt-4 p-4 max-w-xl mx-auto rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900/50 text-emerald-600 dark:text-emerald-300 text-xs font-semibold">
+                <i class="fas fa-check-circle mr-1.5"></i> {{ session('success') }}
+            </div>
+        @endif
     </div>
 
     <!-- Plans Grid -->
@@ -164,12 +174,12 @@
                         </button>
                     @else
                         @guest
-                            <a href="/register?plan_id={{ $plan->id }}"
+                            <a href="/login"
                                 class="w-full py-3 rounded-2xl bg-gradient-to-r {{ $plan->is_default ? 'from-slate-700 to-slate-800 shadow-md' : 'from-pink-500 to-rose-500 shadow-lg shadow-pink-500/20' }} text-white font-bold text-xs uppercase tracking-widest text-center block transition-all hover:scale-[1.02] cursor-pointer">
                                 Upgrade Plan
                             </a>
                         @else
-                            <a href="/dashboard/my-plan"
+                            <a href="/dashboard/pay/{{ $plan->id }}"
                                 class="w-full py-3 rounded-2xl bg-gradient-to-r {{ $plan->is_default ? 'from-slate-700 to-slate-800 shadow-md' : 'from-pink-500 to-rose-500 shadow-lg shadow-pink-500/20' }} text-white font-bold text-xs uppercase tracking-widest text-center block transition-all hover:scale-[1.02] cursor-pointer">
                                 Upgrade Plan
                             </a>

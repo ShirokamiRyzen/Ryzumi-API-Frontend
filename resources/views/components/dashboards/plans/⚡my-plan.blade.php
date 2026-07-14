@@ -61,6 +61,19 @@ new class extends Component
                     <span class="text-[10px] text-white/75 mt-1 block">Your access token does not expire.</span>
                 @endif
             </div>
+
+            @php
+                $highestPlan = \App\Models\Plan::orderBy('price', 'desc')->first();
+                $isHighest = $highestPlan && $plan && $plan->id == $highestPlan->id;
+            @endphp
+            @if (!$isHighest)
+                <div class="mt-6 pt-6 border-t border-white/20">
+                    <a href="/pricing"
+                        class="w-full py-2.5 rounded-2xl bg-white text-pink-600 font-extrabold text-xs uppercase tracking-widest text-center block transition-all hover:scale-[1.02] shadow-md shadow-pink-600/10 cursor-pointer">
+                        Upgrade Plan
+                    </a>
+                </div>
+            @endif
         </div>
 
         <!-- Limits & Quotas Details -->

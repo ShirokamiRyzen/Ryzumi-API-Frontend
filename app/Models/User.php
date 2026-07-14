@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-#[Fillable(['username', 'email', 'password', 'role', 'plan_id', 'plan_expired_at', 'max_whitelist_ips', 'limit_per_minute', 'limit_per_day'])]
+#[Fillable(['username', 'email', 'phone', 'password', 'role', 'plan_id', 'plan_expired_at', 'max_whitelist_ips', 'limit_per_minute', 'limit_per_day'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable implements MustVerifyEmail
 {
