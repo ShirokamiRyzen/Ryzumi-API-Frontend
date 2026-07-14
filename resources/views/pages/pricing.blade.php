@@ -167,11 +167,19 @@
 
                 <!-- Action Button -->
                 <div>
+                    @php
+                        $userPlan = $user ? \App\Models\Plan::find($user->plan_id) : null;
+                        $userPlanPrice = $userPlan ? (int)$userPlan->price : 0;
+                        $isLowerOrEqual = $user && !$isUserPlan && (int)$plan->price <= $userPlanPrice;
+                    @endphp
+
                     @if ($isUserPlan)
                         <button disabled
                             class="w-full py-3 rounded-2xl bg-emerald-500/10 text-emerald-500 font-bold text-xs uppercase tracking-widest border border-emerald-500/20 flex items-center justify-center gap-2 select-none">
                             <i class="fas fa-check-circle"></i> Active Plan
                         </button>
+                    @elseif ($isLowerOrEqual)
+                        {{-- Plan is same price or cheaper than current, no upgrade needed --}}
                     @else
                         @guest
                             <a href="/login"
