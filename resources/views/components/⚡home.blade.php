@@ -35,10 +35,20 @@ new class extends Component
         }
         return (string)$num;
     }
+
+    public function refreshStats()
+    {
+        $stats = Statistic::first();
+        if ($stats) {
+            $this->totalRequests = $stats->total_requests;
+            $this->dailyRequests = $stats->daily_requests;
+            $this->totalEndpoints = $stats->total_endpoints;
+        }
+    }
 };
 ?>
 
-<div>
+<div wire:poll.5s="refreshStats">
     <!-- Hero Section -->
     <div class="relative min-h-screen flex items-center pt-44 pb-20 lg:pt-0 lg:pb-0">
         <div class="w-full max-w-7xl mx-auto px-4 md:px-6">

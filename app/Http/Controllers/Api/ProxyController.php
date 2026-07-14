@@ -16,6 +16,7 @@ class ProxyController extends Controller
      */
     public function proxy(Request $request, $any = '')
     {
+        $startTime = microtime(true);
         // 1. Get the active backend node config
         $node = BackendConfig::where('is_active', true)->first();
         if (!$node) {
@@ -57,6 +58,7 @@ class ProxyController extends Controller
                 $user = auth()->user();
                 $userData = [
                     'id' => $user->id,
+                    'username' => $user->username,
                     'role' => $user->role,
                     'plan_id' => $user->plan_id,
                     'plan_expired_at' => $user->plan_expired_at ? $user->plan_expired_at->toIso8601String() : null,
@@ -75,6 +77,7 @@ class ProxyController extends Controller
                     $user = $userIp->user;
                     return [
                         'id' => $user->id,
+                        'username' => $user->username,
                         'role' => $user->role,
                         'plan_id' => $user->plan_id,
                         'plan_expired_at' => $user->plan_expired_at ? $user->plan_expired_at->toIso8601String() : null,
@@ -219,6 +222,31 @@ class ProxyController extends Controller
                     ]);
             }
 
+            // Calculate request duration
+            $duration = (int) round((microtime(true) - $startTime) * 1000);
+
+            // Log API request to storage/logs/api-access.log (morgan style)
+            if (!$isSystemRoute) {
+                try {
+                    $logFile = storage_path('logs/api-access.log');
+                    $timestamp = date('Y-m-d H:i:s');
+                    $userStr = $userData ? ($userData['username'] ?? 'User ID ' . $userData['id']) : 'guest';
+                    $logLine = sprintf(
+                        "[%s] %s %s %d %dms - %s (%s)\n",
+                        $timestamp,
+                        $method,
+                        '/' . ltrim($any, '/'),
+                        $response->status(),
+                        $duration,
+                        $request->ip(),
+                        $userStr
+                    );
+                    file_put_contents($logFile, $logLine, FILE_APPEND | LOCK_EX);
+                } catch (\Exception $exLog) {
+                    Log::error('Proxy API logging to file failed: ' . $exLog->getMessage());
+                }
+            }
+
             // 4. Update request stats on hit (any forwarded response status)
             try {
                 $stats = Statistic::first();
@@ -260,6 +288,30 @@ class ProxyController extends Controller
 
         } catch (\Exception $e) {
             Log::error('Proxy request failed: ' . $e->getMessage());
+
+            // Log failed request to api-access.log
+            if (!$isSystemRoute) {
+                try {
+                    $logFile = storage_path('logs/api-access.log');
+                    $timestamp = date('Y-m-d H:i:s');
+                    $duration = (int) round((microtime(true) - $startTime) * 1000);
+                    $userStr = $userData ? ($userData['username'] ?? 'User ID ' . $userData['id']) : 'guest';
+                    $logLine = sprintf(
+                        "[%s] %s %s %d %dms - %s (%s) [Connection Failed]\n",
+                        $timestamp,
+                        $method,
+                        '/' . ltrim($any, '/'),
+                        502,
+                        $duration,
+                        $request->ip(),
+                        $userStr
+                    );
+                    file_put_contents($logFile, $logLine, FILE_APPEND | LOCK_EX);
+                } catch (\Exception $exLog) {
+                    Log::error('Proxy API error logging to file failed: ' . $exLog->getMessage());
+                }
+            }
+
             return response()->json([
                 'success' => false,
                 'message' => 'Failed to connect to the backend server.',

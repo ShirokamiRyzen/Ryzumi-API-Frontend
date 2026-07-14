@@ -84,6 +84,12 @@
                 <i class="fas fa-sliders-h"></i>
                 <span>Backend Config</span>
             </a>
+
+            <a href="/dashboard/logs" wire:navigate
+                class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all {{ request()->is('dashboard/logs*') ? 'bg-pink-50 dark:bg-pink-500/10 text-pink-600 dark:text-pink-400 font-semibold' : 'text-slate-500 hover:text-slate-700 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-[#202230] dark:hover:text-slate-200' }}">
+                <i class="fas fa-terminal"></i>
+                <span>System Logs</span>
+            </a>
         @endif
 
             @php

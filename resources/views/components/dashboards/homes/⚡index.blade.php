@@ -128,10 +128,20 @@ new class extends Component
 
         session()->flash('verification-sent', true);
     }
+
+    public function refreshStats()
+    {
+        $stats = Statistic::first();
+        if ($stats) {
+            $this->total_requests = $stats->total_requests;
+            $this->daily_requests = $stats->daily_requests;
+            $this->total_endpoints = $stats->total_endpoints;
+        }
+    }
 };
 ?>
 
-<div>
+<div wire:poll.5s="refreshStats">
     @if (!auth()->user()->hasVerifiedEmail())
         <!-- Alert: Email Verification Required -->
         <div class="mb-8 glass-card-static p-6 md:p-8 rounded-[2.5rem] shadow-sm relative overflow-hidden flex flex-col md:flex-row items-center gap-6 border-rose-500/30 dark:border-rose-500/20 bg-rose-50/30 dark:bg-rose-950/5">
@@ -586,15 +596,7 @@ new class extends Component
             }
             window.dashIntervals = [];
 
-            // 2. Cleanup old WebSockets
-            if (window.dashWS) {
-                try {
-                    window.dashWS.close();
-                } catch(e) {}
-            }
-            window.dashWS = null;
-
-            // 3. Initialize dynamic local clock
+            // 2. Initialize dynamic local clock
             const timeEl = document.getElementById('client-time');
             if (timeEl) {
                 const updateTime = () => {
@@ -606,7 +608,7 @@ new class extends Component
                 window.dashIntervals.push(clockInterval);
             }
 
-            // 4. Fetch User IP
+            // 3. Fetch User IP
             const userIpEl = document.getElementById('user-ip');
             if (userIpEl) {
                 fetch('https://api.ipify.org?format=json')
@@ -617,36 +619,6 @@ new class extends Component
                     .catch(() => {
                         userIpEl.innerText = '192.135.210.29';
                     });
-            }
-
-            // 5. Connect to WebSocket
-            try {
-                const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-                const wsUrl = `${protocol}//${window.location.host}`;
-                window.dashWS = new WebSocket(wsUrl);
-
-                window.dashWS.onmessage = (event) => {
-                    try {
-                        const data = JSON.parse(event.data);
-                        // Update Stats counters
-                        if (data.stats) {
-                            const dailyEl = document.getElementById('stats-daily');
-                            if (dailyEl) dailyEl.innerText = (data.stats.request_daily || 0).toLocaleString();
-
-                            const totalEl = document.getElementById('stats-total');
-                            if (totalEl) totalEl.innerText = (data.stats.request || 0).toLocaleString();
-                        }
-                    } catch(err) {
-                        console.error('WebSocket message parsing error:', err);
-                    }
-                };
-
-                window.dashWS.onclose = () => {
-                    console.log('WS disconnected');
-                };
-
-            } catch(wsErr) {
-                console.error('WS Connection failed:', wsErr);
             }
         });
     </script>

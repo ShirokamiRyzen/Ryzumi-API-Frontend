@@ -93,6 +93,13 @@ Route::middleware('auth')->group(function () {
         return view('dashboards.routes.index');
     })->name('dashboard.routes');
 
+    Route::get('/dashboard/logs', function () {
+        if (auth()->user()->role != 1) {
+            abort(403);
+        }
+        return view('dashboards.logs.index');
+    })->name('dashboard.logs');
+
     Route::get('/dashboard/ips', function () {
         return view('dashboards.ips.index');
     })->name('dashboard.ips');
