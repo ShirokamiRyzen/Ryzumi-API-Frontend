@@ -2,9 +2,18 @@
 
 use Livewire\Component;
 use App\Models\User;
+use Livewire\WithPagination;
 
 new class extends Component
 {
+    use WithPagination;
+
+    public $perPage = 10;
+
+    public function updatedPerPage()
+    {
+        $this->resetPage();
+    }
     public function deleteUser($userId)
     {
         if (auth()->user()->role != 1) return;
@@ -74,7 +83,10 @@ new class extends Component
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100 dark:divide-[#202230] text-xs">
-                    @foreach (User::all() as $usr)
+                    @php
+                        $users = User::paginate($this->perPage);
+                    @endphp
+                    @foreach ($users as $usr)
                         <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/10 transition-colors">
                             <td class="py-4 px-4 font-bold text-slate-700 dark:text-slate-200 flex items-center gap-2.5">
                                 <div class="w-8 h-8 rounded-lg bg-pink-100 dark:bg-pink-900/30 text-pink-600 dark:text-pink-400 flex items-center justify-center font-bold font-cute">
@@ -118,6 +130,23 @@ new class extends Component
                     @endforeach
                 </tbody>
             </table>
+        </div>
+
+        <!-- Pagination Controls -->
+        <div class="flex flex-col sm:flex-row justify-between items-center gap-4 mt-6 pt-4 border-t border-slate-100 dark:border-[#202230]">
+            <div class="flex items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
+                <span>Show</span>
+                <select wire:model.live="perPage" class="px-2 py-1.5 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 outline-none focus:border-pink-500 transition-all font-semibold cursor-pointer">
+                    <option value="10">10</option>
+                    <option value="50">50</option>
+                    <option value="100">100</option>
+                    <option value="500">500</option>
+                </select>
+                <span>entries</span>
+            </div>
+            <div>
+                {{ $users->links() }}
+            </div>
         </div>
     </div>
 </div>

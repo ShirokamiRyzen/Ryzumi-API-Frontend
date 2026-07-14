@@ -33,6 +33,112 @@ class ProxyController extends Controller
         }
         $targetUrl = rtrim($node->api_url, '/') . '/' . $path;
 
+        // Bypasses check for system config/status routes
+        $isSystemRoute = str_contains($path, 'api-route-list') || str_contains($path, 'stats');
+
+        if (!$isSystemRoute) {
+            // Get user data by Session or IP Whitelist Cache
+            $userData = null;
+            if (auth()->check()) {
+                $user = auth()->user();
+                $userData = [
+                    'id' => $user->id,
+                    'role' => $user->role,
+                    'plan_id' => $user->plan_id,
+                    'plan_expired_at' => $user->plan_expired_at ? $user->plan_expired_at->toIso8601String() : null,
+                    'effective_limit_per_minute' => $user->getEffectiveLimitPerMinute(),
+                    'effective_limit_per_day' => $user->getEffectiveLimitPerDay(),
+                ];
+            } else {
+                $clientIp = $request->ip();
+                $cacheKey = 'ip_auth_' . str_replace(':', '_', $clientIp);
+                
+                $userData = \Illuminate\Support\Facades\Cache::remember($cacheKey, 86400, function() use ($clientIp) {
+                    $userIp = \App\Models\UserIp::where('ip_address', $clientIp)->with('user.plan')->first();
+                    if (!$userIp || !$userIp->user) {
+                        return null;
+                    }
+                    $user = $userIp->user;
+                    return [
+                        'id' => $user->id,
+                        'role' => $user->role,
+                        'plan_id' => $user->plan_id,
+                        'plan_expired_at' => $user->plan_expired_at ? $user->plan_expired_at->toIso8601String() : null,
+                        'effective_limit_per_minute' => $user->getEffectiveLimitPerMinute(),
+                        'effective_limit_per_day' => $user->getEffectiveLimitPerDay(),
+                    ];
+                });
+            }
+
+            if (!$userData) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Unauthorized IP Address: ' . $request->ip() . '. Please whitelist this IP in your account first.'
+                ], 403);
+            }
+
+            // Enforce role check
+            if ($userData['role'] != 1) { // Admin has no restrictions
+                // Check subscription expiration
+                $isExpired = false;
+                if ($userData['plan_expired_at']) {
+                    $isExpired = now()->greaterThan(\Carbon\Carbon::parse($userData['plan_expired_at']));
+                }
+
+                if ($isExpired) {
+                    return response()->json([
+                        'success' => false,
+                        'message' => 'Your subscription plan has expired.'
+                    ], 403);
+                }
+
+                // Check category permissions
+                $category = $this->getCategoryForPath($node, $path);
+                if ($category) {
+                    $restrictedPlans = \Illuminate\Support\Facades\Cache::remember('cat_plans_' . $category, 86400, function() use ($category) {
+                        return \App\Models\CategoryPlan::where('category', $category)->pluck('plan_id')->toArray();
+                    });
+
+                    if (!empty($restrictedPlans)) {
+                        if (!in_array($userData['plan_id'], $restrictedPlans)) {
+                            return response()->json([
+                                'success' => false,
+                                'message' => 'Access Denied: Your plan does not have access to "' . $category . '" category endpoints. Please upgrade your plan.'
+                            ], 403);
+                        }
+                    }
+                }
+
+                // Enforce Daily Quota
+                $dailyLimit = $userData['effective_limit_per_day'];
+                if ($dailyLimit > 0) {
+                    $dailyKey = 'user_daily_reqs_' . $userData['id'] . '_' . date('Y-m-d');
+                    $dailyCount = \Illuminate\Support\Facades\Cache::get($dailyKey, 0);
+                    if ($dailyCount >= $dailyLimit) {
+                        return response()->json([
+                            'success' => false,
+                            'message' => 'Daily API request quota reached (' . $dailyLimit . ' reqs/day).'
+                        ], 429);
+                    }
+                    \Illuminate\Support\Facades\Cache::put($dailyKey, $dailyCount + 1, now()->addDay());
+                }
+
+                // Enforce Per-Minute Rate Limit
+                $minLimit = $userData['effective_limit_per_minute'];
+                if ($minLimit > 0) {
+                    $minuteKey = 'user_min_reqs_' . $userData['id'] . '_' . floor(time() / 60);
+                    $minuteCount = \Illuminate\Support\Facades\Cache::get($minuteKey, 0);
+                    if ($minuteCount >= $minLimit) {
+                        return response()->json([
+                            'success' => false,
+                            'message' => 'Rate limit exceeded (' . $minLimit . ' reqs/min).'
+                        ], 429);
+                    }
+                    \Illuminate\Support\Facades\Cache::put($minuteKey, $minuteCount + 1, 60);
+                }
+            }
+        }
+
         // 3. Prepare HTTP headers
         $headers = [
             'x-api-key' => $node->api_key,
@@ -142,5 +248,61 @@ class ProxyController extends Controller
                 'error' => $e->getMessage()
             ], 502);
         }
+    }
+
+    /**
+     * Resolve category for dynamic path based on Swagger definitions.
+     */
+    protected function getCategoryForPath($node, $path)
+    {
+        // Ensure path starts with /
+        $path = '/' . ltrim($path, '/');
+        // Ensure path has /api/ prefix
+        if (!str_starts_with($path, '/api/')) {
+            $path = '/api/' . ltrim($path, '/');
+        }
+
+        $cacheKey = 'swagger_data_' . $node->id;
+        $swagger = \Illuminate\Support\Facades\Cache::get($cacheKey);
+        if (empty($swagger)) {
+            try {
+                $response = Http::timeout(5)
+                    ->withoutVerifying()
+                    ->withHeaders(['x-api-key' => $node->api_key])
+                    ->get($node->api_url . '/api/misc/api-route-list');
+                if ($response->successful()) {
+                    $swagger = $response->json();
+                    \Illuminate\Support\Facades\Cache::put($cacheKey, $swagger, 60);
+                }
+            } catch (\Exception $e) {
+                Log::error('Proxy tag resolver fetch error: ' . $e->getMessage());
+            }
+        }
+
+        if (isset($swagger['paths'])) {
+            // 1. Direct match
+            if (isset($swagger['paths'][$path])) {
+                foreach ($swagger['paths'][$path] as $method => $details) {
+                    if (isset($details['tags']) && is_array($details['tags']) && !empty($details['tags'])) {
+                        return $details['tags'][0];
+                    }
+                }
+            }
+
+            // 2. Pattern match (for dynamic routes like /api/stalk/github/{username})
+            foreach ($swagger['paths'] as $swaggerPath => $methods) {
+                $pattern = preg_replace('/\{[a-zA-Z0-9_]+\}/', '[^/]+', $swaggerPath);
+                $pattern = '#^' . $pattern . '$#';
+                if (preg_match($pattern, $path)) {
+                    foreach ($methods as $method => $details) {
+                        if (isset($details['tags']) && is_array($details['tags']) && !empty($details['tags'])) {
+                            return $details['tags'][0];
+                        }
+                    }
+                }
+            }
+        }
+
+        return null;
     }
 }

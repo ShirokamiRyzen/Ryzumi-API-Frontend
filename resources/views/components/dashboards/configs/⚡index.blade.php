@@ -2,9 +2,19 @@
 
 use Livewire\Component;
 use App\Models\BackendConfig;
+use Livewire\WithPagination;
 
 new class extends Component
 {
+    use WithPagination;
+
+    public $perPage = 10;
+
+    public function updatedPerPage()
+    {
+        $this->resetPage();
+    }
+
     public $name = '';
     public $region = '';
     public $api_url = '';
@@ -184,7 +194,10 @@ new class extends Component
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-slate-100 dark:divide-[#202230] text-xs">
-                        @forelse (BackendConfig::all() as $node)
+                        @php
+                            $nodes = BackendConfig::paginate($this->perPage);
+                        @endphp
+                        @forelse ($nodes as $node)
                             <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/10 transition-colors">
                                 <td class="py-3.5 px-3">
                                     <span class="font-bold text-slate-700 dark:text-slate-200 block">{{ $node->name }}</span>
@@ -230,6 +243,23 @@ new class extends Component
                         @endforelse
                     </tbody>
                 </table>
+            </div>
+
+            <!-- Pagination Controls -->
+            <div class="flex flex-col sm:flex-row justify-between items-center gap-4 mt-6 pt-4 border-t border-slate-100 dark:border-[#202230]">
+                <div class="flex items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
+                    <span>Show</span>
+                    <select wire:model.live="perPage" class="px-2 py-1.5 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 outline-none focus:border-pink-500 transition-all font-semibold cursor-pointer">
+                        <option value="10">10</option>
+                        <option value="50">50</option>
+                        <option value="100">100</option>
+                        <option value="500">500</option>
+                    </select>
+                    <span>entries</span>
+                </div>
+                <div>
+                    {{ $nodes->links() }}
+                </div>
             </div>
         </div>
     </div>

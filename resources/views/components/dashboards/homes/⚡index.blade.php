@@ -209,22 +209,6 @@ new class extends Component
                     </div>
                 </div>
 
-                <!-- Live Charts row -->
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 pt-4">
-                    <!-- CPU Chart -->
-                    <div class="bg-white dark:bg-[#181a24] rounded-3xl p-6 shadow-sm border border-slate-200 dark:border-transparent relative">
-                        <div class="absolute right-4 top-4 text-[10px] font-semibold px-2 py-0.5 bg-pink-100 dark:bg-violet-900/30 text-pink-600 dark:text-pink-400 rounded-md">Live</div>
-                        <h3 class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-6 font-sans">CPU Usage (%)</h3>
-                        <canvas id="cpuChart" height="150"></canvas>
-                    </div>
-
-                    <!-- RAM Chart -->
-                    <div class="bg-white dark:bg-[#181a24] rounded-3xl p-6 shadow-sm border border-slate-200 dark:border-transparent relative">
-                        <div class="absolute right-4 top-4 text-[10px] font-semibold px-2 py-0.5 bg-pink-100 dark:bg-violet-900/30 text-pink-600 dark:text-pink-400 rounded-md">Live</div>
-                        <h3 class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-6 font-sans">RAM Usage (%)</h3>
-                        <canvas id="ramChart" height="150"></canvas>
-                    </div>
-                </div>
             </div>
         </div>
     @else
@@ -334,21 +318,6 @@ new class extends Component
                 </div>
             </div>
 
-            <!-- Server Charts Mock Section for Users -->
-            <div class="glass-card-static p-6 md:p-8 rounded-[2rem] shadow-sm">
-                <h3 class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-6">Live Infrastructure Load Metrics</h3>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div class="bg-white/40 dark:bg-slate-900/40 border border-slate-200 dark:border-transparent p-4 rounded-2xl relative">
-                        <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wide block mb-4">CPU Usage (%)</span>
-                        <canvas id="cpuChart" height="130"></canvas>
-                    </div>
-                    <div class="bg-white/40 dark:bg-slate-900/40 border border-slate-200 dark:border-transparent p-4 rounded-2xl relative">
-                        <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wide block mb-4">RAM Utilization (%)</span>
-                        <span class="absolute right-4 top-4 text-[10px] text-slate-400" id="ram-text">Loading...</span>
-                        <canvas id="ramChart" height="130"></canvas>
-                    </div>
-                </div>
-            </div>
         </div>
     @endif
 
@@ -403,143 +372,66 @@ new class extends Component
                     });
             }
 
-            // 5. Initialize charts if elements exist
-            const cpuCtx = document.getElementById('cpuChart')?.getContext('2d');
-            const ramCtx = document.getElementById('ramChart')?.getContext('2d');
+            // 5. Connect to WebSocket (without charts)
+            try {
+                const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+                const wsUrl = `${protocol}//${window.location.host}`;
+                window.dashWS = new WebSocket(wsUrl);
 
-            if (cpuCtx && ramCtx) {
-                const commonOptions = {
-                    responsive: true,
-                    scales: {
-                        y: { beginAtZero: true, max: 100, grid: { color: 'rgba(156, 163, 175, 0.05)' } },
-                        x: { grid: { display: false } }
-                    },
-                    plugins: { legend: { display: false } },
-                    elements: { line: { tension: 0.4 }, point: { radius: 0 } }
-                };
+                window.dashWS.onmessage = (event) => {
+                    try {
+                        const data = JSON.parse(event.data);
+                        // Update Stats counters
+                        if (data.stats) {
+                            const dailyEl = document.getElementById('stats-daily');
+                            if (dailyEl) dailyEl.innerText = (data.stats.request_daily || 0).toLocaleString();
 
-                const createGradient = (ctx, color) => {
-                    const gradient = ctx.createLinearGradient(0, 0, 0, 200);
-                    gradient.addColorStop(0, color.replace('1)', '0.3)'));
-                    gradient.addColorStop(1, color.replace('1)', '0)'));
-                    return gradient;
-                };
+                            const totalEl = document.getElementById('stats-total');
+                            if (totalEl) totalEl.innerText = (data.stats.request || 0).toLocaleString();
 
-                const cpuChart = new Chart(cpuCtx, {
-                    type: 'line',
-                    data: {
-                        labels: Array(15).fill(''),
-                        datasets: [{
-                            data: Array(15).fill(0).map(() => Math.floor(Math.random() * 20) + 10),
-                            borderColor: '#ec4899',
-                            backgroundColor: createGradient(cpuCtx, 'rgba(236, 72, 153, 1)'),
-                            fill: true,
-                            borderWidth: 2
-                        }]
-                    },
-                    options: commonOptions
-                });
-
-                const ramChart = new Chart(ramCtx, {
-                    type: 'line',
-                    data: {
-                        labels: Array(15).fill(''),
-                        datasets: [{
-                            data: Array(15).fill(0).map(() => Math.floor(Math.random() * 10) + 40),
-                            borderColor: '#3b82f6',
-                            backgroundColor: createGradient(ramCtx, 'rgba(59, 130, 246, 1)'),
-                            fill: true,
-                            borderWidth: 2
-                        }]
-                    },
-                    options: commonOptions
-                });
-
-                // 6. Connect to WebSocket
-                try {
-                    const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-                    const wsUrl = `${protocol}//${window.location.host}`;
-                    window.dashWS = new WebSocket(wsUrl);
-
-                    window.dashWS.onmessage = (event) => {
-                        try {
-                            const data = JSON.parse(event.data);
-                            // Update Stats counters
-                            if (data.stats) {
-                                const dailyEl = document.getElementById('stats-daily');
-                                if (dailyEl) dailyEl.innerText = (data.stats.request_daily || 0).toLocaleString();
-
-                                const totalEl = document.getElementById('stats-total');
-                                if (totalEl) totalEl.innerText = (data.stats.request || 0).toLocaleString();
-
-                                const endpointsEl = document.getElementById('stats-endpoints');
-                                if (endpointsEl) endpointsEl.innerText = (data.stats.endpoint || 0).toLocaleString();
-                            }
-
-                            // Update Server metrics
-                            if (data.server) {
-                                const s = data.server;
-                                
-                                const osEl = document.getElementById('server-os');
-                                if (osEl) osEl.innerText = s.os.type + ' ' + s.os.release;
-
-                                const cpuModelEl = document.getElementById('cpu-model');
-                                if (cpuModelEl) cpuModelEl.innerText = s.cpu.model;
-
-                                const ramTextEl = document.getElementById('ram-text');
-                                if (ramTextEl) ramTextEl.innerText = `${s.ram.used} / ${s.ram.total}`;
-
-                                // Push CPU data to chart
-                                cpuChart.data.datasets[0].data.shift();
-                                cpuChart.data.datasets[0].data.push(s.cpu.usage);
-                                cpuChart.update('none');
-
-                                // Push RAM data to chart
-                                const totalRam = parseFloat(s.ram.total);
-                                const freeRam = parseFloat(s.ram.free);
-                                const usedRam = totalRam - freeRam;
-                                const ramUsagePercent = (usedRam / totalRam) * 100;
-                                ramChart.data.datasets[0].data.shift();
-                                ramChart.data.datasets[0].data.push(ramUsagePercent);
-                                ramChart.update('none');
-                            }
-                        } catch(err) {
-                            console.error('WebSocket message parsing error:', err);
+                            const endpointsEl = document.getElementById('stats-endpoints');
+                            if (endpointsEl) endpointsEl.innerText = (data.stats.endpoint || 0).toLocaleString();
                         }
-                    };
 
-                    window.dashWS.onerror = () => {
-                        startMockSimulation(cpuChart, ramChart);
-                    };
+                        // Update Server metrics
+                        if (data.server) {
+                            const s = data.server;
+                            
+                            const osEl = document.getElementById('server-os');
+                            if (osEl) osEl.innerText = s.os.type + ' ' + s.os.release;
 
-                    window.dashWS.onclose = () => {
-                        console.log('WS disconnected, starting fallback simulation');
-                        startMockSimulation(cpuChart, ramChart);
-                    };
+                            const cpuModelEl = document.getElementById('cpu-model');
+                            if (cpuModelEl) cpuModelEl.innerText = s.cpu.model;
 
-                } catch(wsErr) {
-                    console.error('WS Connection failed:', wsErr);
-                    startMockSimulation(cpuChart, ramChart);
-                }
+                            const ramTextEl = document.getElementById('ram-text');
+                            if (ramTextEl) ramTextEl.innerText = `${s.ram.used} / ${s.ram.total}`;
+                        }
+                    } catch(err) {
+                        console.error('WebSocket message parsing error:', err);
+                    }
+                };
+
+                window.dashWS.onerror = () => {
+                    startMockSimulation();
+                };
+
+                window.dashWS.onclose = () => {
+                    console.log('WS disconnected, starting fallback simulation');
+                    startMockSimulation();
+                };
+
+            } catch(wsErr) {
+                console.error('WS Connection failed:', wsErr);
+                startMockSimulation();
             }
         });
 
         // Fallback mockup update loop
-        function startMockSimulation(cpuChart, ramChart) {
+        function startMockSimulation() {
             // Check if mock simulation is already running
             if (window.dashWS && window.dashWS.readyState === WebSocket.OPEN) return;
 
             const simulateInterval = setInterval(() => {
-                if (cpuChart && cpuChart.data) {
-                    cpuChart.data.datasets[0].data.shift();
-                    cpuChart.data.datasets[0].data.push(Math.floor(Math.random() * 25) + 12);
-                    cpuChart.update('none');
-                }
-                if (ramChart && ramChart.data) {
-                    ramChart.data.datasets[0].data.shift();
-                    ramChart.data.datasets[0].data.push(Math.floor(Math.random() * 4) + 43);
-                    ramChart.update('none');
-                }
                 const ramTxt = document.getElementById('ram-text');
                 if (ramTxt) {
                     const total = 16.0;

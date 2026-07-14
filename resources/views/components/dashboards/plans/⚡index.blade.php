@@ -1,0 +1,694 @@
+<?php
+
+use Livewire\Component;
+use App\Models\Plan;
+use App\Models\User;
+use Livewire\WithPagination;
+
+new class extends Component
+{
+    use WithPagination;
+
+    public $perPage = 10;
+
+    public function updatedPerPage()
+    {
+        $this->resetPage();
+    }
+
+    // Active Tab: 'templates' or 'users'
+    public $activeTab = 'templates';
+
+    // Plan Template fields
+    public $planName = '';
+    public $planDurationType = 'lifetime'; // 'days', 'lifetime'
+    public $planDurationValue = ''; // numeric days
+    public $planMaxWhitelistIps = 1;
+    public $planLimitPerMinute = 200;
+    public $planLimitPerDay = 10000;
+    public $planIsDefault = false;
+    public $editingPlanId = null;
+
+    // User Plan assignment fields
+    public $editingUserId = null;
+    public $userPlanId = '';
+    public $userDurationType = 'lifetime'; // 'days', 'lifetime'
+    public $userDurationValue = 30; // numeric days
+    public $userMaxWhitelistIps = ''; // override
+    public $userLimitPerMinute = ''; // override
+    public $userLimitPerDay = ''; // override
+
+    // Search query for users
+    public $searchUser = '';
+
+    public function setTab($tab)
+    {
+        $this->activeTab = $tab;
+        $this->resetPlanFields();
+        $this->resetUserFields();
+    }
+
+    // Save Plan Template
+    public function savePlan()
+    {
+        $this->validate([
+            'planName' => 'required|string|max:255',
+            'planDurationType' => 'required|in:days,lifetime',
+            'planDurationValue' => 'required_if:planDurationType,days|nullable|integer|min:1',
+            'planMaxWhitelistIps' => 'required|integer|min:0',
+            'planLimitPerMinute' => 'required|integer|min:1',
+            'planLimitPerDay' => 'required|integer|min:1',
+        ]);
+
+        $data = [
+            'name' => $this->planName,
+            'duration_type' => $this->planDurationType,
+            'duration_value' => $this->planDurationType === 'lifetime' ? null : (int)$this->planDurationValue,
+            'max_whitelist_ips' => (int)$this->planMaxWhitelistIps,
+            'limit_per_minute' => (int)$this->planLimitPerMinute,
+            'limit_per_day' => (int)$this->planLimitPerDay,
+            'is_default' => (bool)$this->planIsDefault,
+        ];
+
+        if ($this->planIsDefault) {
+            // Set all other plans to not default
+            Plan::where('id', '!=', $this->editingPlanId)->update(['is_default' => false]);
+        }
+
+        if ($this->editingPlanId) {
+            $plan = Plan::find($this->editingPlanId);
+            if ($plan) {
+                $plan->update($data);
+                $this->clearIPCacheForPlan($plan->id);
+                session()->flash('success', 'Plan template "' . $plan->name . '" updated successfully.');
+            }
+        } else {
+            $plan = Plan::create($data);
+            session()->flash('success', 'Plan template "' . $plan->name . '" created successfully.');
+        }
+
+        $this->resetPlanFields();
+    }
+
+    public function editPlan($id)
+    {
+        $plan = Plan::find($id);
+        if ($plan) {
+            $this->editingPlanId = $plan->id;
+            $this->planName = $plan->name;
+            $this->planDurationType = $plan->duration_type;
+            $this->planDurationValue = $plan->duration_value;
+            $this->planMaxWhitelistIps = $plan->max_whitelist_ips;
+            $this->planLimitPerMinute = $plan->limit_per_minute;
+            $this->planLimitPerDay = $plan->limit_per_day;
+            $this->planIsDefault = $plan->is_default;
+        }
+    }
+
+    public function deletePlan($id)
+    {
+        $plan = Plan::find($id);
+        if ($plan) {
+            if ($plan->is_default) {
+                session()->flash('error', 'Cannot delete default plan. Set another plan as default first.');
+                return;
+            }
+            
+            // Clear cached IP auth for users under this plan before dissociation
+            $this->clearIPCacheForPlan($plan->id);
+
+            // Dissociate from users (set plan_id to null or assign default plan if possible)
+            $defaultPlan = Plan::where('is_default', true)->first();
+            User::where('plan_id', $plan->id)->update([
+                'plan_id' => $defaultPlan ? $defaultPlan->id : null,
+            ]);
+
+            $plan->delete();
+            session()->flash('success', 'Plan template deleted successfully.');
+        }
+    }
+
+    public function setAsDefaultPlan($id)
+    {
+        Plan::where('id', '!=', $id)->update(['is_default' => false]);
+        Plan::where('id', $id)->update(['is_default' => true]);
+        
+        // Clear all IP auth caches to force updates to new defaults
+        $users = User::with('ips')->get();
+        foreach ($users as $u) {
+            foreach ($u->ips as $ip) {
+                \Illuminate\Support\Facades\Cache::forget('ip_auth_' . str_replace(':', '_', $ip->ip_address));
+            }
+        }
+
+        session()->flash('success', 'Default plan set successfully.');
+    }
+
+    public function resetPlanFields()
+    {
+        $this->editingPlanId = null;
+        $this->planName = '';
+        $this->planDurationType = 'lifetime';
+        $this->planDurationValue = '';
+        $this->planMaxWhitelistIps = 1;
+        $this->planLimitPerMinute = 200;
+        $this->planLimitPerDay = 10000;
+        $this->planIsDefault = false;
+    }
+
+    // Load User details for plan override edit
+    public function selectUserForPlan($userId)
+    {
+        $user = User::find($userId);
+        if ($user) {
+            $this->editingUserId = $user->id;
+            $this->userPlanId = $user->plan_id ?? '';
+            
+            if ($user->plan_expired_at) {
+                $this->userDurationType = 'days';
+                $this->userDurationValue = max(1, now()->diffInDays($user->plan_expired_at, false));
+            } else {
+                $this->userDurationType = 'lifetime';
+                $this->userDurationValue = 30;
+            }
+
+            $this->userMaxWhitelistIps = $user->max_whitelist_ips ?? '';
+            $this->userLimitPerMinute = $user->limit_per_minute ?? '';
+            $this->userLimitPerDay = $user->limit_per_day ?? '';
+        }
+    }
+
+    // Save User specific plan overrides
+    public function saveUserPlan()
+    {
+        $this->validate([
+            'editingUserId' => 'required',
+            'userPlanId' => 'required|exists:plans,id',
+            'userDurationType' => 'required|in:days,lifetime',
+            'userDurationValue' => 'required_if:userDurationType,days|nullable|integer|min:1',
+            'userMaxWhitelistIps' => 'nullable|integer|min:0',
+            'userLimitPerMinute' => 'nullable|integer|min:1',
+            'userLimitPerDay' => 'nullable|integer|min:1',
+        ]);
+
+        $user = User::find($this->editingUserId);
+        if ($user) {
+            $expiredAt = null;
+            if ($this->userDurationType === 'days') {
+                $expiredAt = now()->addDays((int)$this->userDurationValue);
+            }
+
+            $user->update([
+                'plan_id' => $this->userPlanId,
+                'plan_expired_at' => $expiredAt,
+                'max_whitelist_ips' => $this->userMaxWhitelistIps === '' ? null : (int)$this->userMaxWhitelistIps,
+                'limit_per_minute' => $this->userLimitPerMinute === '' ? null : (int)$this->userLimitPerMinute,
+                'limit_per_day' => $this->userLimitPerDay === '' ? null : (int)$this->userLimitPerDay,
+            ]);
+
+            // Clear cached IP auth for this user's IPs
+            foreach ($user->ips as $ip) {
+                \Illuminate\Support\Facades\Cache::forget('ip_auth_' . str_replace(':', '_', $ip->ip_address));
+            }
+
+            session()->flash('user_success', 'User plan configuration updated successfully.');
+            $this->resetUserFields();
+        }
+    }
+
+    public function resetUserFields()
+    {
+        $this->editingUserId = null;
+        $this->userPlanId = '';
+        $this->userDurationType = 'lifetime';
+        $this->userDurationValue = 30;
+        $this->userMaxWhitelistIps = '';
+        $this->userLimitPerMinute = '';
+        $this->userLimitPerDay = '';
+    }
+
+    private function clearIPCacheForPlan($planId)
+    {
+        $users = User::where('plan_id', $planId)->with('ips')->get();
+        foreach ($users as $u) {
+            foreach ($u->ips as $ip) {
+                \Illuminate\Support\Facades\Cache::forget('ip_auth_' . str_replace(':', '_', $ip->ip_address));
+            }
+        }
+    }
+};
+?>
+
+<div class="space-y-6">
+    <!-- Header -->
+    <div class="mb-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+            <h2 class="text-xl font-extrabold text-slate-800 dark:text-white font-cute">Plan Manager</h2>
+            <p class="text-xs text-slate-400 mt-1">Configure global plan templates and override custom limits for specific API users.</p>
+        </div>
+        
+        <!-- Tab Switchers -->
+        <div class="flex gap-2 bg-slate-100 dark:bg-[#11131e] p-1 rounded-2xl border border-slate-200 dark:border-[#202230] self-start">
+            <button wire:click="setTab('templates')"
+                class="px-4 py-2 text-xs font-bold rounded-xl transition-all cursor-pointer {{ $activeTab === 'templates' ? 'bg-pink-500 text-white shadow-md shadow-pink-500/10' : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200' }}">
+                <i class="fas fa-gem mr-1.5"></i> Plan Templates
+            </button>
+            <button wire:click="setTab('users')"
+                class="px-4 py-2 text-xs font-bold rounded-xl transition-all cursor-pointer {{ $activeTab === 'users' ? 'bg-pink-500 text-white shadow-md shadow-pink-500/10' : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200' }}">
+                <i class="fas fa-users mr-1.5"></i> User Plans
+            </button>
+        </div>
+    </div>
+
+    <!-- Alert Notifications -->
+    @if (session()->has('success'))
+        <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900/50 text-emerald-600 dark:text-emerald-300 text-xs font-semibold">
+            <i class="fas fa-check-circle mr-1.5"></i> {{ session('success') }}
+        </div>
+    @endif
+    @if (session()->has('error'))
+        <div class="p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900/50 text-rose-600 dark:text-rose-300 text-xs font-semibold">
+            <i class="fas fa-exclamation-circle mr-1.5"></i> {{ session('error') }}
+        </div>
+    @endif
+
+    @if ($activeTab === 'templates')
+        <!-- ================= TAB 1: PLAN TEMPLATES ================= -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+            <!-- Form Card -->
+            <div class="glass-card-static p-6 rounded-[2rem] shadow-sm space-y-4">
+                <h3 class="text-sm font-bold text-slate-700 dark:text-white uppercase tracking-wider mb-2 font-cute">
+                    {{ $editingPlanId ? 'Edit Plan Template' : 'Create Plan Template' }}
+                </h3>
+
+                <form wire:submit.prevent="savePlan" class="space-y-4">
+                    <!-- Name -->
+                    <div class="space-y-1">
+                        <label class="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">Plan Name</label>
+                        <input type="text" wire:model.defer="planName"
+                            class="w-full px-4 py-2.5 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold"
+                            placeholder="e.g. Starter Plan, VIP Plan">
+                        @error('planName') <span class="text-rose-500 text-[9px] font-semibold block mt-0.5">{{ $message }}</span> @enderror
+                    </div>
+
+                    <!-- Duration Type -->
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="space-y-1">
+                            <label class="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">Duration Type</label>
+                            <select wire:model.live="planDurationType"
+                                class="w-full px-3 py-2.5 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold cursor-pointer">
+                                <option value="lifetime">Lifetime</option>
+                                <option value="days">Limit Days</option>
+                            </select>
+                        </div>
+
+                        <!-- Duration Value -->
+                        <div class="space-y-1">
+                            <label class="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">Duration (Days)</label>
+                            <input type="number" wire:model.defer="planDurationValue"
+                                class="w-full px-4 py-2.5 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold {{ $planDurationType === 'lifetime' ? 'opacity-50 bg-slate-200 dark:bg-[#202230] cursor-not-allowed' : '' }}"
+                                placeholder="e.g. 30"
+                                {{ $planDurationType === 'lifetime' ? 'disabled' : '' }}>
+                            @error('planDurationValue') <span class="text-rose-500 text-[9px] font-semibold block mt-0.5">{{ $message }}</span> @enderror
+                        </div>
+                    </div>
+
+                    <!-- IP Whitelisting limit -->
+                    <div class="space-y-1">
+                        <label class="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">Max Whitelist IP</label>
+                        <input type="number" wire:model.defer="planMaxWhitelistIps"
+                            class="w-full px-4 py-2.5 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold"
+                            placeholder="e.g. 3">
+                        @error('planMaxWhitelistIps') <span class="text-rose-500 text-[9px] font-semibold block mt-0.5">{{ $message }}</span> @enderror
+                    </div>
+
+                    <!-- Limits -->
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="space-y-1">
+                            <label class="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">Req / Minute</label>
+                            <input type="number" wire:model.defer="planLimitPerMinute"
+                                class="w-full px-4 py-2.5 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold"
+                                placeholder="e.g. 200">
+                            @error('planLimitPerMinute') <span class="text-rose-500 text-[9px] font-semibold block mt-0.5">{{ $message }}</span> @enderror
+                        </div>
+
+                        <div class="space-y-1">
+                            <label class="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">Req / Day</label>
+                            <input type="number" wire:model.defer="planLimitPerDay"
+                                class="w-full px-4 py-2.5 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold"
+                                placeholder="e.g. 10000">
+                            @error('planLimitPerDay') <span class="text-rose-500 text-[9px] font-semibold block mt-0.5">{{ $message }}</span> @enderror
+                        </div>
+                    </div>
+
+                    <!-- Set as default checkbox -->
+                    <div class="flex items-center gap-3 pt-2">
+                        <input type="checkbox" id="planIsDefault" wire:model="planIsDefault"
+                            class="w-4 h-4 rounded text-pink-500 focus:ring-pink-500/20 border-slate-300 dark:border-slate-800 bg-slate-50 dark:bg-[#11131e]">
+                        <label for="planIsDefault" class="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider select-none cursor-pointer">Set as Default Plan</label>
+                    </div>
+
+                    <!-- Actions buttons -->
+                    <div class="flex gap-2 pt-2">
+                        <button type="submit"
+                            class="flex-1 py-2.5 rounded-xl bg-pink-500 hover:bg-pink-600 text-white font-bold text-xs shadow-md shadow-pink-500/10 transition-all cursor-pointer">
+                            {{ $editingPlanId ? 'Update Template' : 'Create Template' }}
+                        </button>
+                        @if ($editingPlanId)
+                            <button type="button" wire:click="resetPlanFields"
+                                class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 font-bold text-xs transition-all cursor-pointer">
+                                Cancel
+                            </button>
+                        @endif
+                    </div>
+                </form>
+            </div>
+
+            <!-- List Card -->
+            <div class="lg:col-span-2 glass-card-static p-6 rounded-[2rem] shadow-sm overflow-hidden">
+                <h3 class="text-sm font-bold text-slate-700 dark:text-white uppercase tracking-wider mb-6 font-cute">Configured Plans</h3>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="border-b border-slate-100 dark:border-[#202230] text-slate-400 text-[9px] font-bold uppercase tracking-widest">
+                                <th class="py-3 px-3">Plan Details</th>
+                                <th class="py-3 px-3">Duration</th>
+                                <th class="py-3 px-3">Limits</th>
+                                <th class="py-3 px-3">Status</th>
+                                <th class="py-3 px-3 text-right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100 dark:divide-[#202230] text-xs">
+                            @php
+                                $plans = Plan::paginate($this->perPage, ['*'], 'plans_page');
+                            @endphp
+                            @forelse ($plans as $plan)
+                                <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/10 transition-colors">
+                                    <td class="py-3.5 px-3">
+                                        <span class="font-bold text-slate-700 dark:text-slate-200 block">{{ $plan->name }}</span>
+                                    </td>
+                                    <td class="py-3.5 px-3 font-semibold text-slate-600 dark:text-slate-300">
+                                        @if($plan->duration_type === 'lifetime')
+                                            <span class="text-emerald-500 font-bold"><i class="fas fa-infinity text-[10px]"></i> Lifetime</span>
+                                        @else
+                                            <span>{{ $plan->duration_value }} Days</span>
+                                        @endif
+                                    </td>
+                                    <td class="py-3.5 px-3 space-y-1 font-semibold text-slate-500 dark:text-slate-400 text-[11px]">
+                                        <div><i class="fas fa-shield-halved text-[9px] mr-1 text-slate-400"></i> Max IP: <span class="text-slate-700 dark:text-slate-200">{{ $plan->max_whitelist_ips }}</span></div>
+                                        <div><i class="fas fa-bolt text-[9px] mr-1 text-slate-400"></i> Speed limit: <span class="text-slate-700 dark:text-slate-200">{{ number_format($plan->limit_per_minute) }}/m</span></div>
+                                        <div><i class="fas fa-chart-bar text-[9px] mr-1 text-slate-400"></i> Daily quota: <span class="text-slate-700 dark:text-slate-200">{{ number_format($plan->limit_per_day) }}/d</span></div>
+                                    </td>
+                                    <td class="py-3.5 px-3">
+                                        @if ($plan->is_default)
+                                            <span class="px-2 py-0.5 rounded-md text-[8px] font-bold bg-pink-100 dark:bg-pink-500/10 text-pink-600 dark:text-pink-400 border border-pink-200 dark:border-pink-500/30">DEFAULT</span>
+                                        @else
+                                            <button wire:click="setAsDefaultPlan({{ $plan->id }})"
+                                                class="text-[9px] font-bold text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer">
+                                                Set Default
+                                            </button>
+                                        @endif
+                                    </td>
+                                    <td class="py-3.5 px-3 text-right">
+                                        <div class="flex items-center justify-end gap-1.5">
+                                            <button wire:click="editPlan({{ $plan->id }})" title="Edit Plan"
+                                                class="p-1.5 rounded-lg border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 transition-colors cursor-pointer">
+                                                <i class="fas fa-edit text-[10px]"></i>
+                                            </button>
+                                            <button wire:click="deletePlan({{ $plan->id }})" title="Delete Plan"
+                                                class="p-1.5 rounded-lg bg-rose-50 dark:bg-rose-950/20 text-rose-600 hover:bg-rose-100 border border-rose-100 dark:border-rose-900/30 transition-colors cursor-pointer">
+                                                <i class="fas fa-trash text-[10px]"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            @empty
+                                <tr>
+                                    <td colspan="5" class="py-6 text-center text-slate-400 dark:text-slate-600 italic">No plan templates found. Create one.</td>
+                                </tr>
+                            @endforelse
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Pagination Controls -->
+                <div class="flex flex-col sm:flex-row justify-between items-center gap-4 mt-6 pt-4 border-t border-slate-100 dark:border-[#202230]">
+                    <div class="flex items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
+                        <span>Show</span>
+                        <select wire:model.live="perPage" class="px-2 py-1.5 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 outline-none focus:border-pink-500 transition-all font-semibold cursor-pointer">
+                            <option value="10">10</option>
+                            <option value="50">50</option>
+                            <option value="100">100</option>
+                            <option value="500">500</option>
+                        </select>
+                        <span>entries</span>
+                    </div>
+                    <div>
+                        {{ $plans->links() }}
+                    </div>
+                </div>
+            </div>
+            </div>
+        </div>
+    @else
+        <!-- ================= TAB 2: USER PLAN ASSIGNMENTS ================= -->
+        <!-- User plan notifications -->
+        @if (session()->has('user_success'))
+            <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900/50 text-emerald-600 dark:text-emerald-300 text-xs font-semibold">
+                <i class="fas fa-check-circle mr-1.5"></i> {{ session('user_success') }}
+            </div>
+        @endif
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+            <!-- Left Panel: User Specific Overrides Form -->
+            <div class="glass-card-static p-6 rounded-[2rem] shadow-sm space-y-4">
+                <h3 class="text-sm font-bold text-slate-700 dark:text-white uppercase tracking-wider mb-2 font-cute">
+                    Modify User Plan Limits
+                </h3>
+
+                @if ($editingUserId)
+                    @php
+                        $selectedUser = User::find($editingUserId);
+                    @endphp
+                    <div class="p-3 bg-pink-50/50 dark:bg-pink-950/5 border border-pink-100 dark:border-pink-900/20 rounded-2xl text-xs space-y-1">
+                        <div class="font-bold text-slate-700 dark:text-slate-300">Target User Details</div>
+                        <div class="text-slate-500">Username: <strong class="text-pink-500">{{ $selectedUser->username }}</strong></div>
+                        <div class="text-slate-500">Email: <strong class="text-slate-600 dark:text-slate-400">{{ $selectedUser->email }}</strong></div>
+                    </div>
+
+                    <form wire:submit.prevent="saveUserPlan" class="space-y-4">
+                        <!-- Select Template -->
+                        <div class="space-y-1">
+                            <label class="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">Base Plan Template</label>
+                            <select wire:model="userPlanId"
+                                class="w-full px-3 py-2.5 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold cursor-pointer">
+                                <option value="">Select a template...</option>
+                                @foreach(Plan::all() as $p)
+                                    <option value="{{ $p->id }}">{{ $p->name }}</option>
+                                @endforeach
+                            </select>
+                            @error('userPlanId') <span class="text-rose-500 text-[9px] font-semibold block mt-0.5">{{ $message }}</span> @enderror
+                        </div>
+
+                        <!-- Plan Duration -->
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="space-y-1">
+                                <label class="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">Duration Type</label>
+                                <select wire:model.live="userDurationType"
+                                    class="w-full px-3 py-2.5 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold cursor-pointer">
+                                    <option value="lifetime">Lifetime</option>
+                                    <option value="days">Limit Days</option>
+                                </select>
+                            </div>
+
+                            <div class="space-y-1">
+                                <label class="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">Days Remaining</label>
+                                <input type="number" wire:model.defer="userDurationValue"
+                                    class="w-full px-4 py-2.5 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold {{ $userDurationType === 'lifetime' ? 'opacity-50 bg-slate-200 dark:bg-[#202230] cursor-not-allowed' : '' }}"
+                                    placeholder="e.g. 30"
+                                    {{ $userDurationType === 'lifetime' ? 'disabled' : '' }}>
+                                @error('userDurationValue') <span class="text-rose-500 text-[9px] font-semibold block mt-0.5">{{ $message }}</span> @enderror
+                            </div>
+                        </div>
+
+                        <!-- Limit Overrides -->
+                        <div class="pt-2 border-t border-slate-100 dark:border-[#202230]">
+                            <span class="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest block mb-2">Custom Override Limits (Optional)</span>
+                            <p class="text-[9px] text-slate-400 mb-3">Leave inputs empty to inherit default values from base Plan template.</p>
+                        </div>
+
+                        <div class="space-y-3">
+                            <!-- IP Override -->
+                            <div class="space-y-1">
+                                <label class="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">Override Max Whitelist IP</label>
+                                <input type="number" wire:model.defer="userMaxWhitelistIps"
+                                    class="w-full px-4 py-2.5 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold"
+                                    placeholder="e.g. Inherit template value">
+                                @error('userMaxWhitelistIps') <span class="text-rose-500 text-[9px] font-semibold block mt-0.5">{{ $message }}</span> @enderror
+                            </div>
+
+                            <!-- Req/Minute & Day Override -->
+                            <div class="grid grid-cols-2 gap-3">
+                                <div class="space-y-1">
+                                    <label class="text-[9px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">Override Req/Min</label>
+                                    <input type="number" wire:model.defer="userLimitPerMinute"
+                                        class="w-full px-4 py-2.5 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold"
+                                        placeholder="Inherit">
+                                    @error('userLimitPerMinute') <span class="text-rose-500 text-[9px] font-semibold block mt-0.5">{{ $message }}</span> @enderror
+                                </div>
+
+                                <div class="space-y-1">
+                                    <label class="text-[9px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">Override Req/Day</label>
+                                    <input type="number" wire:model.defer="userLimitPerDay"
+                                        class="w-full px-4 py-2.5 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold"
+                                        placeholder="Inherit">
+                                    @error('userLimitPerDay') <span class="text-rose-500 text-[9px] font-semibold block mt-0.5">{{ $message }}</span> @enderror
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Action buttons -->
+                        <div class="flex gap-2 pt-2">
+                            <button type="submit"
+                                class="flex-1 py-2.5 rounded-xl bg-pink-500 hover:bg-pink-600 text-white font-bold text-xs shadow-md shadow-pink-500/10 transition-all cursor-pointer">
+                                Save Assignments
+                            </button>
+                            <button type="button" wire:click="resetUserFields"
+                                class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 font-bold text-xs transition-all cursor-pointer">
+                                Cancel
+                            </button>
+                        </div>
+                    </form>
+                @else
+                    <div class="p-6 text-center text-slate-400 dark:text-slate-600 bg-slate-50/50 dark:bg-slate-900/10 rounded-2xl italic text-xs">
+                        <i class="fas fa-mouse-pointer block text-xl text-slate-300 dark:text-slate-700 mb-2"></i>
+                        Select a user from the table on the right to edit their active plan and limit overrides.
+                    </div>
+                @endif
+            </div>
+
+            <!-- Right Panel: Users Table with search -->
+            <div class="lg:col-span-2 glass-card-static p-6 rounded-[2rem] shadow-sm overflow-hidden space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <h3 class="text-sm font-bold text-slate-700 dark:text-white uppercase tracking-wider font-cute">User Account Plans</h3>
+                    
+                    <!-- Search Input -->
+                    <div class="relative w-full sm:w-64">
+                        <i class="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-[10px] text-slate-400"></i>
+                        <input type="text" wire:model.live="searchUser"
+                            class="w-full pl-9 pr-4 py-2 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold"
+                            placeholder="Search by username/email...">
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="border-b border-slate-100 dark:border-[#202230] text-slate-400 text-[9px] font-bold uppercase tracking-widest">
+                                <th class="py-3 px-3">User Details</th>
+                                <th class="py-3 px-3">Active Plan</th>
+                                <th class="py-3 px-3">Limits Details</th>
+                                <th class="py-3 px-3">Duration Status</th>
+                                <th class="py-3 px-3 text-right">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100 dark:divide-[#202230] text-xs">
+                            @php
+                                $usersQuery = User::query();
+                                if ($searchUser) {
+                                    $usersQuery->where(function($q) {
+                                        $q->where('username', 'like', '%' . $this->searchUser . '%')
+                                          ->orWhere('email', 'like', '%' . $this->searchUser . '%');
+                                    });
+                                }
+                                $usersList = $usersQuery->with('plan')->paginate($this->perPage, ['*'], 'users_page');
+                            @endphp
+
+                            @forelse ($usersList as $user)
+                                <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/10 transition-colors {{ $editingUserId === $user->id ? 'bg-pink-50/20 dark:bg-pink-500/5' : '' }}">
+                                    <td class="py-3.5 px-3">
+                                        <span class="font-bold text-slate-700 dark:text-slate-200 block">{{ $user->username }}</span>
+                                        <span class="text-[10px] text-slate-400 block mt-0.5">{{ $user->email }}</span>
+                                    </td>
+                                    <td class="py-3.5 px-3">
+                                        @if ($user->plan)
+                                            <span class="font-bold text-slate-700 dark:text-slate-300 block">{{ $user->plan->name }}</span>
+                                        @else
+                                            <span class="italic text-slate-400 block">No Active Plan</span>
+                                        @endif
+                                    </td>
+                                    <td class="py-3.5 px-3 space-y-1 text-[10px] text-slate-500 dark:text-slate-400">
+                                        <!-- Max Whitelist IP info -->
+                                        <div>
+                                            IP Limit: 
+                                            <strong class="text-slate-700 dark:text-slate-200">{{ $user->getEffectiveMaxWhitelistIps() }}</strong>
+                                            @if(!is_null($user->max_whitelist_ips))
+                                                <span class="text-[8px] bg-amber-100 dark:bg-amber-950/20 text-amber-600 dark:text-amber-400 px-1 py-0.2 rounded font-bold ml-1">OVERRIDE</span>
+                                            @endif
+                                        </div>
+                                        <!-- Rate limit per min info -->
+                                        <div>
+                                            Req/Min: 
+                                            <strong class="text-slate-700 dark:text-slate-200">{{ number_format($user->getEffectiveLimitPerMinute()) }}</strong>
+                                            @if(!is_null($user->limit_per_minute))
+                                                <span class="text-[8px] bg-amber-100 dark:bg-amber-950/20 text-amber-600 dark:text-amber-400 px-1 py-0.2 rounded font-bold ml-1">OVERRIDE</span>
+                                            @endif
+                                        </div>
+                                        <!-- Daily quota info -->
+                                        <div>
+                                            Req/Day: 
+                                            <strong class="text-slate-700 dark:text-slate-200">{{ number_format($user->getEffectiveLimitPerDay()) }}</strong>
+                                            @if(!is_null($user->limit_per_day))
+                                                <span class="text-[8px] bg-amber-100 dark:bg-amber-950/20 text-amber-600 dark:text-amber-400 px-1 py-0.2 rounded font-bold ml-1">OVERRIDE</span>
+                                            @endif
+                                        </div>
+                                    </td>
+                                    <td class="py-3.5 px-3 font-semibold text-slate-600 dark:text-slate-400">
+                                        @if($user->isPlanExpired())
+                                            <span class="px-2 py-0.5 rounded text-[8px] font-bold bg-rose-100 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-500/30">EXPIRED</span>
+                                            <span class="text-[9px] text-slate-400 block mt-1">On {{ $user->plan_expired_at->format('d M Y') }}</span>
+                                        @elseif($user->plan_expired_at)
+                                            <span class="px-2 py-0.5 rounded text-[8px] font-bold bg-emerald-100 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/30">ACTIVE</span>
+                                            <span class="text-[9px] text-slate-400 block mt-1">{{ now()->diffInDays($user->plan_expired_at) }} Days Left</span>
+                                        @else
+                                            <span class="px-2 py-0.5 rounded text-[8px] font-bold bg-emerald-100 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/30">LIFETIME</span>
+                                        @endif
+                                    </td>
+                                    <td class="py-3.5 px-3 text-right">
+                                        <button wire:click="selectUserForPlan({{ $user->id }})"
+                                            class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-pink-500 hover:text-white dark:hover:bg-pink-500 hover:border-pink-500 transition-all font-bold text-[10px] cursor-pointer">
+                                            Modify Plan
+                                        </button>
+                                    </td>
+                                </tr>
+                            @empty
+                                <tr>
+                                    <td colspan="5" class="py-6 text-center text-slate-400 dark:text-slate-600 italic">No users found matching query.</td>
+                                </tr>
+                            @endforelse
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Pagination Controls -->
+                <div class="flex flex-col sm:flex-row justify-between items-center gap-4 mt-6 pt-4 border-t border-slate-100 dark:border-[#202230]">
+                    <div class="flex items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
+                        <span>Show</span>
+                        <select wire:model.live="perPage" class="px-2 py-1.5 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 outline-none focus:border-pink-500 transition-all font-semibold cursor-pointer">
+                            <option value="10">10</option>
+                            <option value="50">50</option>
+                            <option value="100">100</option>
+                            <option value="500">500</option>
+                        </select>
+                        <span>entries</span>
+                    </div>
+                    <div>
+                        {{ $usersList->links() }}
+                    </div>
+                </div>
+            </div>
+            </div>
+        </div>
+    @endif
+</div>

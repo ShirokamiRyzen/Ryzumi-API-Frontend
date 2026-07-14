@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-#[Fillable(['username', 'email', 'password', 'role'])]
+#[Fillable(['username', 'email', 'password', 'role', 'plan_id', 'plan_expired_at', 'max_whitelist_ips', 'limit_per_minute', 'limit_per_day'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable implements MustVerifyEmail
 {
@@ -27,6 +27,70 @@ class User extends Authenticatable implements MustVerifyEmail
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'plan_expired_at' => 'datetime',
         ];
+    }
+
+    /**
+     * Get the plan associated with the user.
+     */
+    public function plan()
+    {
+        return $this->belongsTo(Plan::class);
+    }
+
+    /**
+     * Get the whitelisted IPs for the user.
+     */
+    public function ips()
+    {
+        return $this->hasMany(UserIp::class);
+    }
+
+    /**
+     * Get the effective max whitelist IPs for the user (taking override or default plan value).
+     */
+    public function getEffectiveMaxWhitelistIps(): int
+    {
+        if (!is_null($this->max_whitelist_ips)) {
+            return $this->max_whitelist_ips;
+        }
+        return $this->plan ? $this->plan->max_whitelist_ips : 1;
+    }
+
+    /**
+     * Get the effective limit per minute for the user.
+     */
+    public function getEffectiveLimitPerMinute(): int
+    {
+        if (!is_null($this->limit_per_minute)) {
+            return $this->limit_per_minute;
+        }
+        return $this->plan ? $this->plan->limit_per_minute : 200;
+    }
+
+    /**
+     * Get the effective limit per day for the user.
+     */
+    public function getEffectiveLimitPerDay(): int
+    {
+        if (!is_null($this->limit_per_day)) {
+            return $this->limit_per_day;
+        }
+        return $this->plan ? $this->plan->limit_per_day : 10000;
+    }
+
+    /**
+     * Check if the user's plan is expired.
+     */
+    public function isPlanExpired(): bool
+    {
+        if ($this->plan && $this->plan->duration_type === 'lifetime') {
+            return false;
+        }
+        if (!$this->plan_expired_at) {
+            return false;
+        }
+        return now()->gt($this->plan_expired_at);
     }
 }

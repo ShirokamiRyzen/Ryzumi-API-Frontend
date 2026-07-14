@@ -25,11 +25,14 @@ new class extends Component
     {
         $this->validate();
 
+        $defaultPlan = \App\Models\Plan::where('is_default', true)->first();
+
         $user = User::create([
             'username' => $this->username,
             'email' => $this->email,
             'password' => Hash::make($this->password),
             'role' => 2, // default is 2 (user)
+            'plan_id' => $defaultPlan ? $defaultPlan->id : null,
         ]);
 
         event(new \Illuminate\Auth\Events\Registered($user));

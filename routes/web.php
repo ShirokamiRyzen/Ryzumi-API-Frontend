@@ -49,6 +49,28 @@ Route::middleware('auth')->group(function () {
         return view('dashboards.configs.index');
     })->name('dashboard.backend-config');
 
+    Route::get('/dashboard/plans', function () {
+        if (auth()->user()->role != 1) {
+            abort(403);
+        }
+        return view('dashboards.plans.index');
+    })->name('dashboard.plans');
+
+    Route::get('/dashboard/my-plan', function () {
+        return view('dashboards.plans.my-plan');
+    })->name('dashboard.my-plan');
+
+    Route::get('/dashboard/routes', function () {
+        if (auth()->user()->role != 1) {
+            abort(403);
+        }
+        return view('dashboards.routes.index');
+    })->name('dashboard.routes');
+
+    Route::get('/dashboard/ips', function () {
+        return view('dashboards.ips.index');
+    })->name('dashboard.ips');
+
     Route::get('/dashboard/services/{tag}', function ($tag) {
         return view('dashboards.services.index', compact('tag'));
     })->name('dashboard.services');

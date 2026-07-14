@@ -10,10 +10,26 @@ new class extends Component
     public $api_url = '';
     public $api_key = '';
     public $node_name = '';
+    public $hasAccess = true;
 
     public function mount($tag)
     {
         $this->tag = urldecode($tag);
+        
+        // Check plan access permissions for the category
+        $user = auth()->user();
+        if ($user && $user->role != 1) { // admin always has access
+            $restrictedPlansCount = \App\Models\CategoryPlan::where('category', $this->tag)->count();
+            if ($restrictedPlansCount > 0) {
+                $hasPlanAccess = \App\Models\CategoryPlan::where('category', $this->tag)
+                    ->where('plan_id', $user->plan_id)
+                    ->exists();
+                if (!$hasPlanAccess) {
+                    $this->hasAccess = false;
+                }
+            }
+        }
+
         $node = BackendConfig::where('is_active', true)->first();
         if ($node) {
             $this->api_url = $node->api_url;
@@ -65,7 +81,7 @@ new class extends Component
 
 <div>
 
-<div id="endpoints-wrapper" data-endpoints="{{ json_encode($endpoints) }}" class="space-y-6 max-w-7xl mx-auto">
+<div id="endpoints-wrapper" data-endpoints="{{ json_encode($endpoints) }}" data-has-access="{{ $hasAccess ? 'true' : 'false' }}" class="space-y-6 max-w-7xl mx-auto">
     <!-- Header -->
     <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 shrink-0">
         <div>
@@ -204,9 +220,12 @@ new class extends Component
         const rowsPerPage = 10;
         let currentEndpoint = null;
 
+        let hasAccess = true;
+
         window.initEndpoints = function() {
             const wrapper = document.getElementById('endpoints-wrapper');
             if (!wrapper) return;
+            hasAccess = wrapper.getAttribute('data-has-access') === 'true';
             let endpointsData = [];
             try {
                 endpointsData = JSON.parse(wrapper.getAttribute('data-endpoints') || '[]');
@@ -404,38 +423,57 @@ new class extends Component
             document.getElementById('responseContainer').classList.add('hidden');
             document.getElementById('modalResponse').innerHTML = '';
 
-            if (endpoint.rawParameters && endpoint.rawParameters.length > 0) {
-                endpoint.rawParameters.forEach(param => {
-                    const div = document.createElement('div');
-                    div.className = 'space-y-1.5';
-                    const requiredStar = param.required ? '<span class="text-red-500">*</span>' : '';
-
-                    let inputHtml = '';
-                    const enumValues = param.enum || (param.schema && param.schema.enum);
-
-                    if (param.format === 'binary' || (param.in === 'formData' && param.type === 'string' && param.format === 'binary')) { // Detect file
-                        inputHtml = `<input type="file" id="param-${param.name}" class="w-full px-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-white focus:outline-none focus:border-pink-500 text-sm transition-colors param-input" data-name="${param.name}" data-in="${param.in}" data-type="file">`;
-                    } else if (enumValues && enumValues.length > 0) {
-                        const options = enumValues.map(val => `<option value="${val}">${val}</option>`).join('');
-                        inputHtml = `<select id="param-${param.name}" class="w-full px-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-white focus:outline-none focus:border-pink-500 text-sm transition-colors param-input cursor-pointer" data-name="${param.name}" data-in="${param.in}">
-                                        <option value="" disabled selected>Select option</option>
-                                        ${options}
-                                     </select>`;
-                    } else {
-                        const exampleVal = param.example || (param.schema && param.schema.example) || '';
-                        inputHtml = `<input type="text" id="param-${param.name}" value="${exampleVal}" placeholder="Type here..." class="w-full px-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-white focus:outline-none focus:border-pink-500 text-sm transition-colors param-input" data-name="${param.name}" data-in="${param.in}">`;
-                    }
-
-                    div.innerHTML = `
-                        <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5 uppercase tracking-wide">
-                            ${param.name} ${requiredStar} <span class="text-[10px] text-slate-400 font-normal normal-case">(${param.in})</span>
-                        </label>
-                        ${inputHtml}
-                    `;
-                    paramsContainer.appendChild(div);
-                });
+            const executeBtn = document.getElementById('executeBtn');
+            if (!hasAccess) {
+                executeBtn.innerHTML = '<i class="fas fa-lock mr-1.5"></i> Upgrade Plan';
+                executeBtn.className = "px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-amber-500 hover:bg-amber-600 transition-all flex items-center gap-2 cursor-pointer";
+                executeBtn.onclick = function() {
+                    window.location.href = '/dashboard/my-plan';
+                };
+                
+                paramsContainer.innerHTML = '<div class="text-sm text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/15 p-4 rounded-xl border border-amber-200 dark:border-amber-900/30 flex items-center gap-3 font-semibold"><i class="fas fa-exclamation-triangle text-base shrink-0"></i> You need to upgrade your subscription plan to fetch or test this service.</div>';
             } else {
-                paramsContainer.innerHTML = '<div class="text-sm text-slate-400 italic bg-slate-50 dark:bg-slate-800/50 p-3 rounded-lg border border-slate-100 dark:border-slate-800">No parameters required for this endpoint.</div>';
+                executeBtn.innerHTML = '<i class="fas fa-play"></i> Execute';
+                executeBtn.className = "px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 shadow-sm shadow-pink-500/20 transition-all flex items-center gap-2 cursor-pointer";
+                executeBtn.onclick = function() {
+                    executeEndpoint();
+                };
+            }
+
+            if (hasAccess) {
+                if (endpoint.rawParameters && endpoint.rawParameters.length > 0) {
+                    endpoint.rawParameters.forEach(param => {
+                        const div = document.createElement('div');
+                        div.className = 'space-y-1.5';
+                        const requiredStar = param.required ? '<span class="text-red-500">*</span>' : '';
+
+                        let inputHtml = '';
+                        const enumValues = param.enum || (param.schema && param.schema.enum);
+
+                        if (param.format === 'binary' || (param.in === 'formData' && param.type === 'string' && param.format === 'binary')) { // Detect file
+                            inputHtml = `<input type="file" id="param-${param.name}" class="w-full px-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-white focus:outline-none focus:border-pink-500 text-sm transition-colors param-input" data-name="${param.name}" data-in="${param.in}" data-type="file">`;
+                        } else if (enumValues && enumValues.length > 0) {
+                            const options = enumValues.map(val => `<option value="${val}">${val}</option>`).join('');
+                            inputHtml = `<select id="param-${param.name}" class="w-full px-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-white focus:outline-none focus:border-pink-500 text-sm transition-colors param-input cursor-pointer" data-name="${param.name}" data-in="${param.in}">
+                                            <option value="" disabled selected>Select option</option>
+                                            ${options}
+                                         </select>`;
+                        } else {
+                            const exampleVal = param.example || (param.schema && param.schema.example) || '';
+                            inputHtml = `<input type="text" id="param-${param.name}" value="${exampleVal}" placeholder="Type here..." class="w-full px-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-white focus:outline-none focus:border-pink-500 text-sm transition-colors param-input" data-name="${param.name}" data-in="${param.in}">`;
+                        }
+
+                        div.innerHTML = `
+                            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5 uppercase tracking-wide">
+                                ${param.name} ${requiredStar} <span class="text-[10px] text-slate-400 font-normal normal-case">(${param.in})</span>
+                            </label>
+                            ${inputHtml}
+                        `;
+                        paramsContainer.appendChild(div);
+                    });
+                } else {
+                    paramsContainer.innerHTML = '<div class="text-sm text-slate-400 italic bg-slate-50 dark:bg-slate-800/50 p-3 rounded-lg border border-slate-100 dark:border-slate-800">No parameters required for this endpoint.</div>';
+                }
             }
 
             const tryModal = document.getElementById('tryModal');
@@ -458,6 +496,10 @@ new class extends Component
 
         // Execute Endpoint sandbox
         window.executeEndpoint = async function() {
+            if (!hasAccess) {
+                window.location.href = '/dashboard/my-plan';
+                return;
+            }
             if (!currentEndpoint) return;
 
             const inputs = document.querySelectorAll('.param-input');
