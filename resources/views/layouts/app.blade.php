@@ -39,7 +39,7 @@
         class="fixed inset-0 -z-30 h-[100dvh] w-screen pointer-events-none bg-slate-50 dark:bg-[#11131e] transition-colors duration-300">
         <!-- Soft Top Accent Line -->
         <div
-            class="absolute top-0 w-full h-1.5 bg-gradient-to-r from-pink-400 via-pink-500 to-rose-500 shadow-[0_0_15px_rgba(244,63,94,0.3)]">
+            class="absolute top-0 w-full h-1 bg-gradient-to-r from-pink-500 to-rose-500">
         </div>
 
         <!-- Cute pastel gradients in background corners -->
