@@ -3,8 +3,7 @@
 use Livewire\Component;
 use Illuminate\Support\Facades\Auth;
 
-new class extends Component
-{
+new class extends Component {
     public $login = '';
     public $password = '';
     public $remember = false;
@@ -52,10 +51,28 @@ new class extends Component
     <div class="w-full max-w-md mx-auto px-4">
         <!-- Back to Home -->
         <div class="mb-6 text-center lg:text-left">
-            <a href="/" wire:navigate class="text-xs font-bold uppercase tracking-wider text-pink-500 dark:text-pink-400 hover:underline">
+            <a href="/" wire:navigate
+                class="text-xs font-bold uppercase tracking-wider text-pink-500 dark:text-pink-400 hover:underline">
                 <i class="fas fa-arrow-left mr-1"></i> Back to Landing Page
             </a>
         </div>
+
+        <!-- Suspended Warning Alert -->
+        @error('login')
+            @if(str_contains($message, 'suspended'))
+                <div
+                    class="mb-6 p-4 rounded-2xl bg-rose-500/10 border border-rose-500/20 text-rose-600 dark:text-rose-400 text-xs font-semibold backdrop-blur-md shadow-xl flex gap-3 items-center">
+                    <div
+                        class="w-8 h-8 rounded-xl bg-rose-500/20 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0">
+                        <i class="fas fa-circle-exclamation text-sm"></i>
+                    </div>
+                    <div class="space-y-0.5 text-left">
+                        <span class="font-bold block uppercase tracking-wider text-[9px] text-rose-500">Account Suspended</span>
+                        <span class="text-slate-700 dark:text-slate-300 leading-relaxed text-[11px] block">{{ $message }}</span>
+                    </div>
+                </div>
+            @endif
+        @enderror
 
         <!-- Glass Card Form -->
         <div class="glass-card-static p-8 md:p-10 rounded-[2.5rem] shadow-2xl relative overflow-hidden">
@@ -68,7 +85,9 @@ new class extends Component
             <form wire:submit="submit" class="space-y-6">
                 <!-- Username / Email / Phone Field -->
                 <div>
-                    <label for="login" class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">Username, Email, or Phone Number</label>
+                    <label for="login"
+                        class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">Username,
+                        Email, or Phone Number</label>
                     <div class="relative">
                         <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400">
                             <i class="fas fa-user"></i>
@@ -78,15 +97,20 @@ new class extends Component
                             placeholder="Enter username, email, or phone number" required>
                     </div>
                     @error('login')
-                        <span class="text-xs text-rose-500 mt-1 block">{{ $message }}</span>
+                        @if(!str_contains($message, 'suspended'))
+                            <span class="text-xs text-rose-500 mt-1 block">{{ $message }}</span>
+                        @endif
                     @enderror
                 </div>
 
                 <!-- Password Field -->
                 <div>
                     <div class="flex justify-between items-center mb-2">
-                        <label for="password" class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Password</label>
-                        <a href="/forgot-password" wire:navigate class="text-xs text-pink-500 dark:text-pink-400 hover:underline font-semibold">Forgot Password?</a>
+                        <label for="password"
+                            class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Password</label>
+                        <a href="/forgot-password" wire:navigate
+                            class="text-xs text-pink-500 dark:text-pink-400 hover:underline font-semibold">Forgot
+                            Password?</a>
                     </div>
                     <div class="relative">
                         <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400">
@@ -105,7 +129,8 @@ new class extends Component
                 <div class="flex items-center">
                     <input type="checkbox" id="remember" wire:model="remember"
                         class="h-4 w-4 rounded border-gray-300 text-violet-600 focus:ring-violet-500">
-                    <label for="remember" class="ml-2 block text-xs text-slate-500 dark:text-slate-400 font-semibold select-none cursor-pointer">
+                    <label for="remember"
+                        class="ml-2 block text-xs text-slate-500 dark:text-slate-400 font-semibold select-none cursor-pointer">
                         Remember me
                     </label>
                 </div>
@@ -127,8 +152,9 @@ new class extends Component
             <!-- Bottom Link -->
             <div class="mt-8 text-center border-t border-slate-100 dark:border-slate-800 pt-6">
                 <p class="text-xs text-slate-500 dark:text-slate-400">
-                    Don't have an account? 
-                    <a href="/register" wire:navigate class="text-pink-500 dark:text-pink-400 font-bold hover:underline">Register here</a>
+                    Don't have an account?
+                    <a href="/register" wire:navigate
+                        class="text-pink-500 dark:text-pink-400 font-bold hover:underline">Register here</a>
                 </p>
             </div>
         </div>
