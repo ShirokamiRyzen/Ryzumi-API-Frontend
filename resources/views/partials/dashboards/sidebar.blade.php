@@ -115,6 +115,9 @@
                                 if (isset($swagger['paths'])) {
                                     $localTags = [];
                                     foreach ($swagger['paths'] as $path => $methods) {
+                                        if (str_contains($path, 'api-route-list') || str_contains($path, 'stats')) {
+                                            continue;
+                                        }
                                         foreach ($methods as $method => $details) {
                                             if (isset($details['tags']) && is_array($details['tags'])) {
                                                 foreach ($details['tags'] as $tg) {

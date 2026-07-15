@@ -271,7 +271,7 @@ class ProxyController extends Controller
             $this->incrementStats();
 
             // Construct response
-            return $this->buildClientResponse($response);
+            return $this->buildClientResponse($response, $any);
 
         } catch (\Exception $e) {
             Log::error('Proxy request failed: ' . $e->getMessage());
@@ -400,9 +400,24 @@ class ProxyController extends Controller
     /**
      * Build the Laravel response from the backend HTTP response, forwarding headers.
      */
-    private function buildClientResponse(\Illuminate\Http\Client\Response $response): Response
+    private function buildClientResponse(\Illuminate\Http\Client\Response $response, string $path = ''): Response
     {
-        $laravelResponse = response($response->body(), $response->status());
+        $body = $response->body();
+
+        // If it's the api-route-list endpoint, decode and remove the api-route-list and stats paths
+        if (str_contains($path, 'api-route-list')) {
+            $data = $response->json();
+            if (isset($data['paths']) && is_array($data['paths'])) {
+                foreach ($data['paths'] as $routePath => $methods) {
+                    if (str_contains($routePath, 'api-route-list') || str_contains($routePath, 'stats')) {
+                        unset($data['paths'][$routePath]);
+                    }
+                }
+                $body = json_encode($data);
+            }
+        }
+
+        $laravelResponse = response($body, $response->status());
 
         $excludeHeaders = [
             'connection', 'transfer-encoding', 'content-length',

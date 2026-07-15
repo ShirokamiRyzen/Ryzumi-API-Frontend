@@ -60,6 +60,9 @@ new class extends Component
             if (isset($swagger['paths'])) {
                 $count = 0;
                 foreach ($swagger['paths'] as $path => $methods) {
+                    if (str_contains($path, 'api-route-list') || str_contains($path, 'stats')) {
+                        continue;
+                    }
                     $count += count($methods);
                 }
                 if ($count > 0) {
@@ -77,6 +80,9 @@ new class extends Component
             if (isset($swagger['paths'])) {
                 $filtered = [];
                 foreach ($swagger['paths'] as $path => $methods) {
+                    if (str_contains($path, 'api-route-list') || str_contains($path, 'stats')) {
+                        continue;
+                    }
                     foreach ($methods as $method => $details) {
                         if ($this->tag === 'All Feature' || (isset($details['tags']) && is_array($details['tags']) && in_array($this->tag, $details['tags']))) {
                             $filtered[] = [

@@ -66,6 +66,9 @@ new class extends Component
             if (isset($swagger['paths'])) {
                 $count = 0;
                 foreach ($swagger['paths'] as $path => $methods) {
+                    if (str_contains($path, 'api-route-list') || str_contains($path, 'stats')) {
+                        continue;
+                    }
                     $count += count($methods);
                 }
                 if ($count > 0 && $count != $stats->total_endpoints) {
