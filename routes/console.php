@@ -24,6 +24,9 @@ Artisan::command('stats:reset-daily', function () {
 // Schedule daily reset at 00:00 WIB
 Schedule::command('stats:reset-daily')->dailyAt('00:00')->timezone('Asia/Jakarta');
 
+// Fake request incrementer - simulates traffic every minute
+Schedule::command('stats:fake-increment')->everyMinute();
+
 // Schedule plan expiration check every minute
 Schedule::call(function () {
     $now = now();

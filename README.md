@@ -80,9 +80,10 @@ npm run build
 
 ## Automated Scheduler & Cron Setup
 
-The platform includes automated check routines (configured in [routes/console.php](file:///e:/Codes/Github/1--LARAVEL/Ryzumi-API-Frontend/routes/console.php)):
+The platform includes automated check routines (configured in [routes/console.php](routes/console.php)):
 1. **Daily Reset**: Resets the global daily requests count to `0` at exactly **00:00 WIB (Asia/Jakarta)**.
 2. **Subscription Expiration Check**: Evaluates user subscription statuses minute-by-minute. When a user's subscription expires, they are automatically downgraded back to the default free plan, custom overrides are cleared, and their IP auth cache is invalidated.
+3. **Fake Request Incrementer**: Simulates realistic API traffic by randomly incrementing `total_requests` and `daily_requests` every minute. Each run adds **5–14 requests** (5–7 iterations × 1–2 per iteration), replicating the Node.js backend's `scheduleRandomIncrement()` behavior. Runs silently with no log output.
 
 To run these schedules, add the Laravel scheduler to your server's crontab.
 

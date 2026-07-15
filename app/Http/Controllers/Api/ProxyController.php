@@ -4,8 +4,15 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\BackendConfig;
+use App\Models\BlacklistedIp;
+use App\Models\CategoryPlan;
 use App\Models\Statistic;
+use App\Models\UserIp;
+use Carbon\Carbon;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 
@@ -14,9 +21,10 @@ class ProxyController extends Controller
     /**
      * Proxy request to active backend node.
      */
-    public function proxy(Request $request, $any = '')
+    public function proxy(Request $request, string $any = ''): JsonResponse|Response
     {
         $startTime = microtime(true);
+
         // 1. Get the active backend node config
         $node = BackendConfig::where('is_active', true)->first();
         if (!$node) {
@@ -27,138 +35,217 @@ class ProxyController extends Controller
         }
 
         // 2. Build target URL
-        // Ensure path starts with api/
-        $path = $any;
-        if (!str_starts_with($path, 'api/')) {
-            $path = 'api/' . $path;
-        }
+        $path = str_starts_with($any, 'api/') ? $any : 'api/' . $any;
         $targetUrl = rtrim($node->api_url, '/') . '/' . $path;
 
         // Bypasses check for system config/status routes
         $isSystemRoute = str_contains($path, 'api-route-list') || str_contains($path, 'stats');
 
+        $userData = null;
         if (!$isSystemRoute) {
-            $clientIp = $request->ip();
-
-            // Enforce Blacklist Check
-            $isBlacklisted = \Illuminate\Support\Facades\Cache::remember('ip_blacklisted_' . str_replace(':', '_', $clientIp), 86400, function() use ($clientIp) {
-                return \App\Models\BlacklistedIp::where('ip_address', $clientIp)->exists();
-            });
-
-            if ($isBlacklisted) {
-                return response()->json([
-                    'success' => false,
-                    'message' => 'Access Denied: Your IP address (' . $clientIp . ') has been blacklisted.'
-                ], 403);
+            // 2a. Authorize client
+            $authResult = $this->authorizeClient($request, $node, $path);
+            if ($authResult instanceof JsonResponse) {
+                return $authResult;
             }
-
-            // Get user data by Session or IP Whitelist Cache
-            $userData = null;
-            if (auth()->check()) {
-                $user = auth()->user();
-                $userData = [
-                    'id' => $user->id,
-                    'username' => $user->username,
-                    'plan_name' => $user->plan ? $user->plan->name : 'Free',
-                    'role' => $user->role,
-                    'plan_id' => $user->plan_id,
-                    'plan_expired_at' => $user->plan_expired_at ? $user->plan_expired_at->toIso8601String() : null,
-                    'effective_limit_per_minute' => $user->getEffectiveLimitPerMinute(),
-                    'effective_limit_per_day' => $user->getEffectiveLimitPerDay(),
-                ];
-            } else {
-                $clientIp = $request->ip();
-                $cacheKey = 'ip_auth_' . str_replace(':', '_', $clientIp);
-                
-                $userData = \Illuminate\Support\Facades\Cache::remember($cacheKey, 86400, function() use ($clientIp) {
-                    $userIp = \App\Models\UserIp::where('ip_address', $clientIp)->with('user.plan')->first();
-                    if (!$userIp || !$userIp->user) {
-                        return null;
-                    }
-                    $user = $userIp->user;
-                    return [
-                        'id' => $user->id,
-                        'username' => $user->username,
-                        'plan_name' => $user->plan ? $user->plan->name : 'Free',
-                        'role' => $user->role,
-                        'plan_id' => $user->plan_id,
-                        'plan_expired_at' => $user->plan_expired_at ? $user->plan_expired_at->toIso8601String() : null,
-                        'effective_limit_per_minute' => $user->getEffectiveLimitPerMinute(),
-                        'effective_limit_per_day' => $user->getEffectiveLimitPerDay(),
-                    ];
-                });
-            }
-
-            if (!$userData) {
-                return response()->json([
-                    'success' => false,
-                    'message' => 'Unauthorized IP Address: ' . $request->ip() . '. Please whitelist this IP in your account first.'
-                ], 403);
-            }
-
-            // Enforce role check
-            if ($userData['role'] != 1) { // Admin has no restrictions
-                // Check subscription expiration
-                $isExpired = false;
-                if ($userData['plan_expired_at']) {
-                    $isExpired = now()->greaterThan(\Carbon\Carbon::parse($userData['plan_expired_at']));
-                }
-
-                if ($isExpired) {
-                    return response()->json([
-                        'success' => false,
-                        'message' => 'Your subscription plan has expired.'
-                    ], 403);
-                }
-
-                // Check category permissions
-                $category = $this->getCategoryForPath($node, $path);
-                if ($category) {
-                    $restrictedPlans = \Illuminate\Support\Facades\Cache::remember('cat_plans_' . $category, 86400, function() use ($category) {
-                        return \App\Models\CategoryPlan::where('category', $category)->pluck('plan_id')->toArray();
-                    });
-
-                    if (!empty($restrictedPlans)) {
-                        if (!in_array($userData['plan_id'], $restrictedPlans)) {
-                            return response()->json([
-                                'success' => false,
-                                'message' => 'Access Denied: Your plan does not have access to "' . $category . '" category endpoints. Please upgrade your plan.'
-                            ], 403);
-                        }
-                    }
-                }
-
-                // Enforce Daily Quota
-                $dailyLimit = $userData['effective_limit_per_day'];
-                if ($dailyLimit > 0) {
-                    $dailyKey = 'user_daily_reqs_' . $userData['id'] . '_' . date('Y-m-d');
-                    $dailyCount = \Illuminate\Support\Facades\Cache::get($dailyKey, 0);
-                    if ($dailyCount >= $dailyLimit) {
-                        return response()->json([
-                            'success' => false,
-                            'message' => 'Daily API request quota reached (' . $dailyLimit . ' reqs/day).'
-                        ], 429);
-                    }
-                    \Illuminate\Support\Facades\Cache::put($dailyKey, $dailyCount + 1, now()->addDay());
-                }
-
-                // Enforce Per-Minute Rate Limit
-                $minLimit = $userData['effective_limit_per_minute'];
-                if ($minLimit > 0) {
-                    $minuteKey = 'user_min_reqs_' . $userData['id'] . '_' . floor(time() / 60);
-                    $minuteCount = \Illuminate\Support\Facades\Cache::get($minuteKey, 0);
-                    if ($minuteCount >= $minLimit) {
-                        return response()->json([
-                            'success' => false,
-                            'message' => 'Rate limit exceeded (' . $minLimit . ' reqs/min).'
-                        ], 429);
-                    }
-                    \Illuminate\Support\Facades\Cache::put($minuteKey, $minuteCount + 1, 60);
-                }
-            }
+            $userData = $authResult;
         }
 
-        // 3. Prepare HTTP headers
+        // 3. Forward request to backend
+        return $this->forwardRequest($request, $node, $targetUrl, $path, $any, $isSystemRoute, $userData, $startTime);
+    }
+
+    /**
+     * Authorize the client: blacklist check, IP/session auth, subscription, category, and rate limits.
+     *
+     * @return array|JsonResponse User data array on success, or a JsonResponse on denial.
+     */
+    private function authorizeClient(Request $request, BackendConfig $node, string $path): array|JsonResponse
+    {
+        $clientIp = $request->ip();
+
+        // Blacklist check
+        $isBlacklisted = Cache::remember('ip_blacklisted_' . str_replace(':', '_', $clientIp), 86400, function () use ($clientIp) {
+            return BlacklistedIp::where('ip_address', $clientIp)->exists();
+        });
+        if ($isBlacklisted) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Access Denied: Your IP address (' . $clientIp . ') has been blacklisted.'
+            ], 403);
+        }
+
+        // Resolve user data from session or IP whitelist cache
+        $userData = $this->resolveUserData($request);
+        if (!$userData) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Unauthorized IP Address: ' . $clientIp . '. Please whitelist this IP in your account first.'
+            ], 403);
+        }
+
+        // Admins bypass all further checks
+        if ($userData['role'] == 1) {
+            return $userData;
+        }
+
+        // Subscription expiration
+        if ($userData['plan_expired_at'] && now()->greaterThan(Carbon::parse($userData['plan_expired_at']))) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Your subscription plan has expired.'
+            ], 403);
+        }
+
+        // Category permissions
+        $categoryDenied = $this->checkCategoryPermission($node, $path, $userData);
+        if ($categoryDenied) {
+            return $categoryDenied;
+        }
+
+        // Rate limits
+        $rateLimitDenied = $this->checkRateLimits($userData);
+        if ($rateLimitDenied) {
+            return $rateLimitDenied;
+        }
+
+        return $userData;
+    }
+
+    /**
+     * Resolve user data from authenticated session or whitelisted IP cache.
+     */
+    private function resolveUserData(Request $request): ?array
+    {
+        if (auth()->check()) {
+            $user = auth()->user();
+            return [
+                'id' => $user->id,
+                'username' => $user->username,
+                'plan_name' => $user->plan ? $user->plan->name : 'Free',
+                'role' => $user->role,
+                'plan_id' => $user->plan_id,
+                'plan_expired_at' => $user->plan_expired_at ? $user->plan_expired_at->toIso8601String() : null,
+                'effective_limit_per_minute' => $user->getEffectiveLimitPerMinute(),
+                'effective_limit_per_day' => $user->getEffectiveLimitPerDay(),
+            ];
+        }
+
+        $clientIp = $request->ip();
+        $cacheKey = 'ip_auth_' . str_replace(':', '_', $clientIp);
+
+        return Cache::remember($cacheKey, 86400, function () use ($clientIp) {
+            $userIp = UserIp::where('ip_address', $clientIp)->with('user.plan')->first();
+            if (!$userIp || !$userIp->user) {
+                return null;
+            }
+            $user = $userIp->user;
+            return [
+                'id' => $user->id,
+                'username' => $user->username,
+                'plan_name' => $user->plan ? $user->plan->name : 'Free',
+                'role' => $user->role,
+                'plan_id' => $user->plan_id,
+                'plan_expired_at' => $user->plan_expired_at ? $user->plan_expired_at->toIso8601String() : null,
+                'effective_limit_per_minute' => $user->getEffectiveLimitPerMinute(),
+                'effective_limit_per_day' => $user->getEffectiveLimitPerDay(),
+            ];
+        });
+    }
+
+    /**
+     * Check if user's plan has access to the requested endpoint category.
+     */
+    private function checkCategoryPermission(BackendConfig $node, string $path, array $userData): ?JsonResponse
+    {
+        $category = $this->getCategoryForPath($node, $path);
+        if (!$category) {
+            return null;
+        }
+
+        $restrictedPlans = Cache::remember('cat_plans_' . $category, 86400, function () use ($category) {
+            return CategoryPlan::where('category', $category)->pluck('plan_id')->toArray();
+        });
+
+        if (!empty($restrictedPlans) && !in_array($userData['plan_id'], $restrictedPlans)) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Access Denied: Your plan does not have access to "' . $category . '" category endpoints. Please upgrade your plan.'
+            ], 403);
+        }
+
+        return null;
+    }
+
+    /**
+     * Enforce daily quota and per-minute rate limits.
+     */
+    private function checkRateLimits(array $userData): ?JsonResponse
+    {
+        // Daily Quota
+        $dailyLimit = $userData['effective_limit_per_day'];
+        if ($dailyLimit > 0) {
+            $dailyKey = 'user_daily_reqs_' . $userData['id'] . '_' . date('Y-m-d');
+            $dailyCount = Cache::get($dailyKey, 0);
+
+            if ($dailyCount >= $dailyLimit) {
+                $cooldownSeconds = now()->endOfDay()->diffInSeconds(now());
+                $hours = floor($cooldownSeconds / 3600);
+                $minutes = floor(($cooldownSeconds % 3600) / 60);
+                $seconds = $cooldownSeconds % 60;
+
+                if ($hours > 0) {
+                    $timeString = $hours . 'h ' . $minutes . 'm';
+                } elseif ($minutes > 0) {
+                    $timeString = $minutes . 'm ' . $seconds . 's';
+                } else {
+                    $timeString = $seconds . 's';
+                }
+
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Daily API request quota reached (' . $dailyLimit . ' reqs/day). Quota resets in ' . $timeString . '.',
+                    'cooldown' => $cooldownSeconds
+                ], 429);
+            }
+
+            Cache::put($dailyKey, $dailyCount + 1, now()->addDay());
+        }
+
+        // Per-Minute Rate Limit
+        $minLimit = $userData['effective_limit_per_minute'];
+        if ($minLimit > 0) {
+            $minuteKey = 'user_min_reqs_' . $userData['id'] . '_' . floor(time() / 60);
+            $minuteCount = Cache::get($minuteKey, 0);
+
+            if ($minuteCount >= $minLimit) {
+                $cooldownSeconds = 60 - (time() % 60);
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Rate limit exceeded (' . $minLimit . ' reqs/min). Please try again in ' . $cooldownSeconds . ' seconds.',
+                    'cooldown' => $cooldownSeconds
+                ], 429);
+            }
+
+            Cache::put($minuteKey, $minuteCount + 1, 60);
+        }
+
+        return null;
+    }
+
+    /**
+     * Forward the incoming request to the backend node and return the response.
+     */
+    private function forwardRequest(
+        Request $request,
+        BackendConfig $node,
+        string $targetUrl,
+        string $path,
+        string $any,
+        bool $isSystemRoute,
+        ?array $userData,
+        float $startTime
+    ): JsonResponse|Response {
         $headers = [
             'x-api-key' => $node->api_key,
             'Accept' => $request->header('Accept', 'application/json'),
@@ -169,149 +256,29 @@ class ProxyController extends Controller
 
         $method = $request->method();
         $queryParams = $request->query();
-        $hasFiles = !empty($request->allFiles());
+
         try {
-            if ($hasFiles) {
-                // For files/multipart data, we use attach()
-                // Guzzle automatically sets content type with correct boundary, so we remove manual content-type header
-                $pendingRequest = Http::withoutVerifying()
-                    ->withHeaders(collect($headers)->except('Content-Type')->toArray())
-                    ->timeout(60); // higher timeout for file uploads
+            $response = $this->sendBackendRequest($request, $headers, $method, $targetUrl, $queryParams);
 
-                // Attach files
-                foreach ($request->allFiles() as $name => $file) {
-                    if (is_array($file)) {
-                        foreach ($file as $subFile) {
-                            $pendingRequest->attach(
-                                $name . '[]',
-                                file_get_contents($subFile->getRealPath()),
-                                $subFile->getClientOriginalName()
-                            );
-                        }
-                    } else {
-                        $pendingRequest->attach(
-                            $name,
-                            file_get_contents($file->getRealPath()),
-                            $file->getClientOriginalName()
-                        );
-                    }
-                }
-
-                // Attach other inputs
-                $postData = collect($request->all())->except(array_keys($request->allFiles()))->toArray();
-                foreach ($postData as $key => $value) {
-                    if (is_array($value)) {
-                        foreach ($value as $subVal) {
-                            $pendingRequest->attach($key . '[]', $subVal);
-                        }
-                    } else {
-                        $pendingRequest->attach($key, $value);
-                    }
-                }
-
-                $response = $pendingRequest->send($method, $targetUrl, [
-                    'query' => $queryParams,
-                    'multipart' => []
-                ]);
-            } else {
-                // Non-multipart requests (GET, JSON, urlencoded POST, etc.)
-                $response = Http::withoutVerifying()
-                    ->withHeaders($headers)
-                    ->timeout(30)
-                    ->send($method, $targetUrl, [
-                        'query' => $queryParams,
-                        'body' => $request->getContent()
-                    ]);
-            }
-
-            // Calculate request duration
             $duration = (int) round((microtime(true) - $startTime) * 1000);
 
-            // Log API request to storage/logs/api-access.log (morgan style)
+            // Log API request
             if (!$isSystemRoute) {
-                try {
-                    $logFile = storage_path('logs/api-access.log');
-                    $timestamp = date('Y-m-d H:i:s');
-                    $userStr = $userData ? ($userData['username'] ?? 'User ID ' . $userData['id']) . ' [' . ($userData['plan_name'] ?? 'Free') . ']' : 'guest';
-                    $logLine = sprintf(
-                        "[%s] %s %s %d %dms - %s (%s)\n",
-                        $timestamp,
-                        $method,
-                        '/' . ltrim($any, '/'),
-                        $response->status(),
-                        $duration,
-                        $request->ip(),
-                        $userStr
-                    );
-                    file_put_contents($logFile, $logLine, FILE_APPEND | LOCK_EX);
-                } catch (\Exception $exLog) {
-                    Log::error('Proxy API logging to file failed: ' . $exLog->getMessage());
-                }
+                $this->logApiAccess($method, $any, $response->status(), $duration, $request->ip(), $userData);
             }
 
-            // 4. Update request stats on hit (any forwarded response status)
-            try {
-                $stats = Statistic::first();
-                if ($stats) {
-                    $nowWib = now('Asia/Jakarta');
-                    $lastUpdateWib = $stats->updated_at ? $stats->updated_at->timezone('Asia/Jakarta') : null;
-                    if ($lastUpdateWib && $lastUpdateWib->format('Y-m-d') !== $nowWib->format('Y-m-d')) {
-                        $stats->daily_requests = 0;
-                    }
-                    $stats->total_requests++;
-                    $stats->daily_requests++;
-                    $stats->save();
-                }
-            } catch (\Exception $e) {
-                Log::error('Proxy stats increment failed: ' . $e->getMessage());
-            }
+            // Update request stats
+            $this->incrementStats();
 
-            // 5. Construct response to return to client
-            $laravelResponse = response($response->body(), $response->status());
-
-            $excludeHeaders = [
-                'connection',
-                'transfer-encoding',
-                'content-length',
-                'content-encoding',
-                'host',
-                'server',
-                'date',
-                'x-powered-by',
-            ];
-
-            foreach ($response->headers() as $name => $values) {
-                if (!in_array(strtolower($name), $excludeHeaders)) {
-                    $laravelResponse->header($name, implode(', ', $values));
-                }
-            }
-
-            return $laravelResponse;
+            // Construct response
+            return $this->buildClientResponse($response);
 
         } catch (\Exception $e) {
             Log::error('Proxy request failed: ' . $e->getMessage());
 
-            // Log failed request to api-access.log
             if (!$isSystemRoute) {
-                try {
-                    $logFile = storage_path('logs/api-access.log');
-                    $timestamp = date('Y-m-d H:i:s');
-                    $duration = (int) round((microtime(true) - $startTime) * 1000);
-                    $userStr = $userData ? ($userData['username'] ?? 'User ID ' . $userData['id']) . ' [' . ($userData['plan_name'] ?? 'Free') . ']' : 'guest';
-                    $logLine = sprintf(
-                        "[%s] %s %s %d %dms - %s (%s) [Connection Failed]\n",
-                        $timestamp,
-                        $method,
-                        '/' . ltrim($any, '/'),
-                        502,
-                        $duration,
-                        $request->ip(),
-                        $userStr
-                    );
-                    file_put_contents($logFile, $logLine, FILE_APPEND | LOCK_EX);
-                } catch (\Exception $exLog) {
-                    Log::error('Proxy API error logging to file failed: ' . $exLog->getMessage());
-                }
+                $duration = (int) round((microtime(true) - $startTime) * 1000);
+                $this->logApiAccess($method, $any, 502, $duration, $request->ip(), $userData, true);
             }
 
             return response()->json([
@@ -323,9 +290,138 @@ class ProxyController extends Controller
     }
 
     /**
+     * Send the actual HTTP request to the backend node.
+     */
+    private function sendBackendRequest(Request $request, array $headers, string $method, string $targetUrl, array $queryParams): \Illuminate\Http\Client\Response
+    {
+        $hasFiles = !empty($request->allFiles());
+
+        if ($hasFiles) {
+            $pendingRequest = Http::withoutVerifying()
+                ->withHeaders(collect($headers)->except('Content-Type')->toArray())
+                ->timeout(60);
+
+            // Attach files
+            foreach ($request->allFiles() as $name => $file) {
+                if (is_array($file)) {
+                    foreach ($file as $subFile) {
+                        $pendingRequest->attach(
+                            $name . '[]',
+                            file_get_contents($subFile->getRealPath()),
+                            $subFile->getClientOriginalName()
+                        );
+                    }
+                } else {
+                    $pendingRequest->attach(
+                        $name,
+                        file_get_contents($file->getRealPath()),
+                        $file->getClientOriginalName()
+                    );
+                }
+            }
+
+            // Attach other inputs
+            $postData = collect($request->all())->except(array_keys($request->allFiles()))->toArray();
+            foreach ($postData as $key => $value) {
+                if (is_array($value)) {
+                    foreach ($value as $subVal) {
+                        $pendingRequest->attach($key . '[]', $subVal);
+                    }
+                } else {
+                    $pendingRequest->attach($key, $value);
+                }
+            }
+
+            return $pendingRequest->send($method, $targetUrl, [
+                'query' => $queryParams,
+                'multipart' => []
+            ]);
+        }
+
+        // Non-multipart requests
+        return Http::withoutVerifying()
+            ->withHeaders($headers)
+            ->timeout(30)
+            ->send($method, $targetUrl, [
+                'query' => $queryParams,
+                'body' => $request->getContent()
+            ]);
+    }
+
+    /**
+     * Log API access to storage/logs/api-access.log (morgan style).
+     */
+    private function logApiAccess(string $method, string $any, int $status, int $duration, string $ip, ?array $userData, bool $connectionFailed = false): void
+    {
+        try {
+            $logFile = storage_path('logs/api-access.log');
+            $timestamp = date('Y-m-d H:i:s');
+            $userStr = $userData ? ($userData['username'] ?? 'User ID ' . $userData['id']) . ' [' . ($userData['plan_name'] ?? 'Free') . ']' : 'guest';
+            $suffix = $connectionFailed ? ' [Connection Failed]' : '';
+            $logLine = sprintf(
+                "[%s] %s %s %d %dms - %s (%s)%s\n",
+                $timestamp,
+                $method,
+                '/' . ltrim($any, '/'),
+                $status,
+                $duration,
+                $ip,
+                $userStr,
+                $suffix
+            );
+            file_put_contents($logFile, $logLine, FILE_APPEND | LOCK_EX);
+        } catch (\Exception $e) {
+            Log::error('Proxy API logging to file failed: ' . $e->getMessage());
+        }
+    }
+
+    /**
+     * Increment global request statistics with day-rollover check.
+     */
+    private function incrementStats(): void
+    {
+        try {
+            $stats = Statistic::first();
+            if ($stats) {
+                $nowWib = now('Asia/Jakarta');
+                $lastUpdateWib = $stats->updated_at ? $stats->updated_at->timezone('Asia/Jakarta') : null;
+                if ($lastUpdateWib && $lastUpdateWib->format('Y-m-d') !== $nowWib->format('Y-m-d')) {
+                    $stats->daily_requests = 0;
+                }
+                $stats->total_requests++;
+                $stats->daily_requests++;
+                $stats->save();
+            }
+        } catch (\Exception $e) {
+            Log::error('Proxy stats increment failed: ' . $e->getMessage());
+        }
+    }
+
+    /**
+     * Build the Laravel response from the backend HTTP response, forwarding headers.
+     */
+    private function buildClientResponse(\Illuminate\Http\Client\Response $response): Response
+    {
+        $laravelResponse = response($response->body(), $response->status());
+
+        $excludeHeaders = [
+            'connection', 'transfer-encoding', 'content-length',
+            'content-encoding', 'host', 'server', 'date', 'x-powered-by',
+        ];
+
+        foreach ($response->headers() as $name => $values) {
+            if (!in_array(strtolower($name), $excludeHeaders)) {
+                $laravelResponse->header($name, implode(', ', $values));
+            }
+        }
+
+        return $laravelResponse;
+    }
+
+    /**
      * Resolve category for dynamic path based on Swagger definitions.
      */
-    protected function getCategoryForPath($node, $path)
+    protected function getCategoryForPath(BackendConfig $node, string $path): ?string
     {
         // Ensure path starts with /
         $path = '/' . ltrim($path, '/');
@@ -335,7 +431,7 @@ class ProxyController extends Controller
         }
 
         $cacheKey = 'swagger_data_' . $node->id;
-        $swagger = \Illuminate\Support\Facades\Cache::get($cacheKey);
+        $swagger = Cache::get($cacheKey);
         if (empty($swagger)) {
             try {
                 $response = Http::timeout(5)
@@ -344,7 +440,7 @@ class ProxyController extends Controller
                     ->get($node->api_url . '/api/misc/api-route-list');
                 if ($response->successful()) {
                     $swagger = $response->json();
-                    \Illuminate\Support\Facades\Cache::put($cacheKey, $swagger, 60);
+                    Cache::put($cacheKey, $swagger, 60);
                 }
             } catch (\Exception $e) {
                 Log::error('Proxy tag resolver fetch error: ' . $e->getMessage());

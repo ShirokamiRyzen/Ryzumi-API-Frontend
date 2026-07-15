@@ -39,6 +39,10 @@ Route::get('/pricing', function () {
     return view('pages.pricing');
 })->name('pricing');
 
+Route::get('/docs', function () {
+    return view('pages.docs');
+})->name('docs');
+
 Route::middleware('auth')->group(function () {
     Route::get('/dashboard', function () {
         return view('dashboards.homes.index');
