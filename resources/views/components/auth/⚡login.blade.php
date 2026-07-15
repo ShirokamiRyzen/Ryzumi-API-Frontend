@@ -67,7 +67,7 @@ new class extends Component {
                         <i class="fas fa-circle-exclamation text-sm"></i>
                     </div>
                     <div class="space-y-0.5 text-left">
-                        <span class="font-bold block uppercase tracking-wider text-[9px] text-rose-500">Account Suspended</span>
+                        <span class="font-bold block uppercase tracking-wider text-[9px] text-rose-500">Access Restricted</span>
                         <span class="text-slate-700 dark:text-slate-300 leading-relaxed text-[11px] block">{{ $message }}</span>
                     </div>
                 </div>
