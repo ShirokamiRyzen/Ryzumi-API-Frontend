@@ -114,7 +114,7 @@ new class extends Component
                         <div class="space-y-1 text-center md:text-left">
                             <h4 class="text-base font-extrabold text-rose-600 dark:text-rose-400 font-cute">IP is Blacklisted</h4>
                             <p class="text-xs text-rose-500 dark:text-rose-400/80 leading-relaxed">
-                                The IP address <strong class="underline select-all">{{ $checkedIp }}</strong> is currently **Blacklisted** on our platform. This IP is blocked from initiating any API requests or accessing any endpoint.
+                                The IP address <strong class="underline select-all">{{ $checkedIp }}</strong> is currently <strong>Blacklisted</strong> on our platform. This IP is blocked from initiating any API requests or accessing any endpoint.
                             </p>
                         </div>
                     </div>
@@ -127,7 +127,7 @@ new class extends Component
                         <div class="space-y-1 text-center md:text-left">
                             <h4 class="text-base font-extrabold text-emerald-600 dark:text-emerald-400 font-cute">IP is Whitelisted</h4>
                             <p class="text-xs text-emerald-500 dark:text-emerald-400/80 leading-relaxed">
-                                The IP address <strong class="underline select-all">{{ $checkedIp }}</strong> is successfully **Whitelisted** on our network. It is fully authorized to perform requests subject to its associated user subscription limits.
+                                The IP address <strong class="underline select-all">{{ $checkedIp }}</strong> is successfully <strong>Whitelisted</strong> on our network. It is fully authorized to perform requests subject to its associated user subscription limits.
                             </p>
                         </div>
                     </div>
@@ -140,7 +140,7 @@ new class extends Component
                         <div class="space-y-1 text-center md:text-left">
                             <h4 class="text-base font-extrabold text-amber-600 dark:text-amber-400 font-cute">IP is Unregistered</h4>
                             <p class="text-xs text-amber-500 dark:text-amber-400/80 leading-relaxed">
-                                The IP address <strong class="underline select-all">{{ $checkedIp }}</strong> is **Neither Whitelisted nor Blacklisted**. To use the API from this IP, you must whitelist it under your dashboard's **IP Manager** first.
+                                The IP address <strong class="underline select-all">{{ $checkedIp }}</strong> is <strong>Neither Whitelisted nor Blacklisted</strong>. To use the API from this IP, you must whitelist it under your dashboard's <strong>IP Manager</strong> first.
                             </p>
                         </div>
                     </div>
