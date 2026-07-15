@@ -84,6 +84,18 @@ class ProxyController extends Controller
             ], 403);
         }
 
+        // Suspend check
+        if (!empty($userData['is_suspended'])) {
+            $msg = 'Access Denied: Your account has been suspended.';
+            if (!empty($userData['suspended_note'])) {
+                $msg .= ' Reason: ' . $userData['suspended_note'];
+            }
+            return response()->json([
+                'success' => false,
+                'message' => $msg
+            ], 403);
+        }
+
         // Admins bypass all further checks
         if ($userData['role'] == 1) {
             return $userData;
@@ -128,6 +140,8 @@ class ProxyController extends Controller
                 'plan_expired_at' => $user->plan_expired_at ? $user->plan_expired_at->toIso8601String() : null,
                 'effective_limit_per_minute' => $user->getEffectiveLimitPerMinute(),
                 'effective_limit_per_day' => $user->getEffectiveLimitPerDay(),
+                'is_suspended' => $user->is_suspended,
+                'suspended_note' => $user->suspended_note,
             ];
         }
 
@@ -149,6 +163,8 @@ class ProxyController extends Controller
                 'plan_expired_at' => $user->plan_expired_at ? $user->plan_expired_at->toIso8601String() : null,
                 'effective_limit_per_minute' => $user->getEffectiveLimitPerMinute(),
                 'effective_limit_per_day' => $user->getEffectiveLimitPerDay(),
+                'is_suspended' => $user->is_suspended,
+                'suspended_note' => $user->suspended_note,
             ];
         });
     }

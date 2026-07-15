@@ -29,6 +29,16 @@ new class extends Component
         }
 
         if (Auth::attempt([$fieldType => $this->login, 'password' => $this->password], $this->remember)) {
+            $user = Auth::user();
+            if ($user->is_suspended) {
+                Auth::logout();
+                $msg = 'Your account has been suspended.';
+                if ($user->suspended_note) {
+                    $msg .= ' Reason: ' . $user->suspended_note;
+                }
+                $this->addError('login', $msg);
+                return;
+            }
             session()->regenerate();
             return $this->redirect(route('dashboard'), navigate: true);
         }

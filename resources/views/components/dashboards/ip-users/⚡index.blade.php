@@ -126,6 +126,7 @@ new class extends Component {
     {
         BlacklistedIp::where('ip_address', $ipAddress)->delete();
         Cache::forget('ip_blacklisted_' . str_replace(':', '_', $ipAddress));
+        Cache::forget('ip_auth_' . str_replace(':', '_', $ipAddress));
         session()->flash('list_success', 'IP address removed from blacklist.');
     }
 
@@ -230,7 +231,7 @@ new class extends Component {
                     @if ($showUserDropdown && strlen($userSearchQuery) > 0)
                         @php
                             $search = $userSearchQuery;
-                            $users = \App\Models\User::where('id', 'like', $search . '%')
+                            $users = User::where('id', 'like', $search . '%')
                                 ->orWhere('username', 'like', '%' . $search . '%')
                                 ->orWhere('email', 'like', '%' . $search . '%')
                                 ->limit(5)
@@ -420,6 +421,11 @@ new class extends Component {
                                             <button wire:click="blacklistExistingIp('{{ $ip->ip_address }}')" title="Blacklist IP"
                                                 class="p-1.5 rounded-lg bg-orange-50 dark:bg-orange-950/20 text-orange-600 hover:bg-orange-100 border border-orange-100 dark:border-orange-900/30 transition-colors cursor-pointer">
                                                 <i class="fas fa-ban text-[10px]"></i>
+                                            </button>
+                                        @else
+                                            <button wire:click="removeBlacklist('{{ $ip->ip_address }}')" title="Remove from Blacklist"
+                                                class="p-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/20 text-emerald-600 hover:bg-emerald-100 border border-emerald-100 dark:border-emerald-900/30 transition-colors cursor-pointer">
+                                                <i class="fas fa-unlock text-[10px]"></i>
                                             </button>
                                         @endif
                                         <button wire:click="deleteUserIp({{ $ip->id }})" title="Delete Whitelist"

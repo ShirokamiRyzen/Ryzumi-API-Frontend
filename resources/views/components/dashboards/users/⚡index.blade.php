@@ -10,6 +10,8 @@ new class extends Component
 
     public $perPage = 10;
     public $searchQuery = '';
+    public $suspendingUserId = null;
+    public $suspendNote = '';
 
     public function updatingSearchQuery()
     {
@@ -19,6 +21,64 @@ new class extends Component
     public function updatedPerPage()
     {
         $this->resetPage();
+    }
+
+    public function startSuspend($userId)
+    {
+        if (auth()->user()->role != 1) return;
+        $this->suspendingUserId = $userId;
+        $this->suspendNote = '';
+    }
+
+    public function cancelSuspend()
+    {
+        $this->suspendingUserId = null;
+        $this->suspendNote = '';
+    }
+
+    public function confirmSuspend()
+    {
+        if (auth()->user()->role != 1) return;
+        if (!$this->suspendingUserId) return;
+
+        $usr = User::find($this->suspendingUserId);
+        if (!$usr || $usr->role == 1) return;
+
+        $usr->is_suspended = true;
+        $usr->suspended_note = $this->suspendNote ?: 'Violating API usage policies';
+        $usr->save();
+
+        // Flush all IP cache for this user
+        foreach ($usr->ips as $ip) {
+            \Illuminate\Support\Facades\Cache::forget('ip_auth_' . str_replace(':', '_', $ip->ip_address));
+        }
+
+        // Force logout: delete database sessions
+        \Illuminate\Support\Facades\DB::table('sessions')->where('user_id', $usr->id)->delete();
+
+        session()->flash('user_success', 'Pengguna ' . $usr->username . ' berhasil di-suspend.');
+
+        $this->suspendingUserId = null;
+        $this->suspendNote = '';
+    }
+
+    public function unsuspendUser($userId)
+    {
+        if (auth()->user()->role != 1) return;
+
+        $usr = User::find($userId);
+        if (!$usr) return;
+
+        $usr->is_suspended = false;
+        $usr->suspended_note = null;
+        $usr->save();
+
+        // Flush all IP cache for this user
+        foreach ($usr->ips as $ip) {
+            \Illuminate\Support\Facades\Cache::forget('ip_auth_' . str_replace(':', '_', $ip->ip_address));
+        }
+
+        session()->flash('user_success', 'Pengguna ' . $usr->username . ' berhasil diaktifkan kembali.');
     }
     public function deleteUser($userId)
     {
@@ -114,12 +174,24 @@ new class extends Component
                         $users = $query->paginate($this->perPage, ['*'], 'page', $this->getPage('page'));
                     @endphp
                     @foreach ($users as $usr)
-                        <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/10 transition-colors">
+                        <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/10 transition-colors {{ $usr->is_suspended ? 'bg-rose-500/5' : '' }}">
                             <td class="py-4 px-4 font-bold text-slate-700 dark:text-slate-200 flex items-center gap-2.5">
                                 <div class="w-8 h-8 rounded-lg bg-pink-100 dark:bg-pink-900/30 text-pink-600 dark:text-pink-400 flex items-center justify-center font-bold font-cute">
                                     {{ strtoupper(substr($usr->username, 0, 2)) }}
                                 </div>
-                                <span>{{ $usr->username }}</span>
+                                <div class="flex flex-col">
+                                    <div class="flex items-center gap-1.5">
+                                        <span>{{ $usr->username }}</span>
+                                        @if ($usr->is_suspended)
+                                            <span class="px-1.5 py-0.5 rounded text-[8px] font-bold bg-rose-100 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-500/30 uppercase tracking-wider animate-pulse">SUSPENDED</span>
+                                        @endif
+                                    </div>
+                                    @if ($usr->is_suspended && $usr->suspended_note)
+                                        <span class="text-[9px] text-rose-500/70 font-normal italic mt-0.5 max-w-xs truncate" title="{{ $usr->suspended_note }}">
+                                            Note: {{ $usr->suspended_note }}
+                                        </span>
+                                    @endif
+                                </div>
                             </td>
                             <td class="py-4 px-4 text-slate-500 dark:text-slate-400">
                                 <span class="inline-flex items-center gap-1.5">
@@ -141,34 +213,81 @@ new class extends Component
                             </td>
                             <td class="py-4 px-4 text-slate-400">{{ $usr->created_at->format('d M Y') }}</td>
                             <td class="py-4 px-4 text-right">
-                                <div class="flex items-center justify-end gap-2">
-                                    <!-- Edit Action -->
-                                    @if ($usr->role != 1 || $usr->id == auth()->id())
-                                        <a href="/dashboard/users/edit/{{ $usr->id }}" wire:navigate
-                                            class="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors text-[10px] font-bold text-slate-600 dark:text-slate-300 cursor-pointer">
-                                            Edit
-                                        </a>
-                                    @else
-                                        <span class="text-[10px] font-bold text-slate-400 dark:text-slate-500 px-2.5 py-1.5 italic bg-slate-50 dark:bg-[#181a24] rounded-lg border border-slate-200 dark:border-transparent select-none">
-                                            <i class="fas fa-lock text-[8px] mr-1"></i> Protected
-                                        </span>
-                                    @endif
+                                <div class="grid grid-cols-3 gap-1.5 w-[100px] justify-items-center items-center ml-auto">
+                                    <!-- Suspend / Unsuspend Action (Col 1) -->
+                                    <div>
+                                        @if ($usr->role == 2)
+                                            @if ($usr->is_suspended)
+                                                <button wire:click="unsuspendUser({{ $usr->id }})" title="Unsuspend User"
+                                                    class="p-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/20 text-emerald-600 dark:text-emerald-400 border border-emerald-100 dark:border-emerald-900/30 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 transition-colors cursor-pointer inline-flex items-center justify-center">
+                                                    <i class="fas fa-user-check text-[10px]"></i>
+                                                </button>
+                                            @else
+                                                <button wire:click="startSuspend({{ $usr->id }})" title="Suspend User"
+                                                    class="p-1.5 rounded-lg bg-amber-50 dark:bg-amber-950/20 text-amber-600 dark:text-amber-400 border border-amber-100 dark:border-amber-900/30 hover:bg-amber-100 dark:hover:bg-amber-900/50 transition-colors cursor-pointer inline-flex items-center justify-center">
+                                                    <i class="fas fa-user-slash text-[10px]"></i>
+                                                </button>
+                                            @endif
+                                        @endif
+                                    </div>
 
-                                    <!-- Delete Action -->
-                                    @if ($usr->role == 2)
-                                        <button wire:click="deleteUser({{ $usr->id }})"
-                                            wire:loading.attr="disabled"
-                                            wire:target="deleteUser({{ $usr->id }})"
-                                            class="px-2.5 py-1.5 rounded-lg bg-red-50 dark:bg-red-950/20 text-red-600 dark:text-red-400 border border-red-100 dark:border-red-900/30 hover:bg-red-100 transition-colors text-[10px] font-bold cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center gap-1">
-                                            <span wire:loading.remove wire:target="deleteUser({{ $usr->id }})">Delete</span>
-                                            <span wire:loading wire:target="deleteUser({{ $usr->id }})" class="inline-flex items-center gap-1">
-                                                <i class="fas fa-spinner fa-spin"></i>
+                                    <!-- Edit / Protected Action (Col 2) -->
+                                    <div>
+                                        @if ($usr->role != 1 || $usr->id == auth()->id())
+                                            <a href="/dashboard/users/edit/{{ $usr->id }}" wire:navigate title="Edit User"
+                                                class="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors text-slate-500 dark:text-slate-400 cursor-pointer inline-flex items-center justify-center">
+                                                <i class="fas fa-edit text-[10px]"></i>
+                                            </a>
+                                        @else
+                                            <span title="Administrator Protected"
+                                                class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-500 border border-slate-200 dark:border-slate-700 select-none inline-flex items-center justify-center cursor-not-allowed">
+                                                <i class="fas fa-lock text-[10px]"></i>
                                             </span>
-                                        </button>
-                                    @endif
+                                        @endif
+                                    </div>
+
+                                    <!-- Delete Action (Col 3) -->
+                                    <div>
+                                        @if ($usr->role == 2)
+                                            <button wire:click="deleteUser({{ $usr->id }})"
+                                                wire:loading.attr="disabled"
+                                                wire:target="deleteUser({{ $usr->id }})"
+                                                title="Delete User"
+                                                class="p-1.5 rounded-lg bg-rose-50 dark:bg-rose-950/20 text-rose-600 dark:text-rose-400 border border-rose-100 dark:border-rose-900/30 hover:bg-rose-100 dark:hover:bg-rose-900/50 transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center justify-center">
+                                                <i wire:loading.remove wire:target="deleteUser({{ $usr->id }})" class="fas fa-trash text-[10px]"></i>
+                                                <i wire:loading wire:target="deleteUser({{ $usr->id }})" class="fas fa-spinner fa-spin text-[10px]"></i>
+                                            </button>
+                                        @endif
+                                    </div>
                                 </div>
                             </td>
                         </tr>
+
+                        <!-- Suspend Form Row -->
+                        @if ($suspendingUserId === $usr->id)
+                            <tr class="bg-amber-500/[0.03] dark:bg-amber-500/[0.02]">
+                                <td colspan="6" class="p-4 border-b border-amber-200/20">
+                                    <div class="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 max-w-4xl mx-auto">
+                                        <div class="space-y-1.5 w-full">
+                                            <label class="text-[9px] font-bold text-amber-500 uppercase tracking-widest block">Reason for Suspend (Optional Note)</label>
+                                            <input type="text" wire:model.defer="suspendNote"
+                                                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-amber-500 transition-all font-semibold"
+                                                placeholder="e.g. Terms of service violations, spamming endpoints...">
+                                        </div>
+                                        <div class="flex gap-2 shrink-0">
+                                            <button wire:click="confirmSuspend"
+                                                class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs shadow-md shadow-amber-500/10 transition-all cursor-pointer">
+                                                Confirm Suspend
+                                            </button>
+                                            <button wire:click="cancelSuspend"
+                                                class="px-4 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs transition-all cursor-pointer">
+                                                Cancel
+                                            </button>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        @endif
                     @endforeach
                 </tbody>
             </table>

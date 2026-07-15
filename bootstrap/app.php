@@ -17,6 +17,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'theme',
         ]);
         $middleware->web(append: [
+            \App\Http\Middleware\RedirectIfSuspended::class,
             \App\Http\Middleware\ForcePasswordChange::class,
         ]);
     })
