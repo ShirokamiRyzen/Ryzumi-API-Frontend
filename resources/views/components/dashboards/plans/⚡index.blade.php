@@ -415,7 +415,7 @@ new class extends Component
                         </thead>
                         <tbody class="divide-y divide-slate-100 dark:divide-[#202230] text-xs">
                             @php
-                                $plans = Plan::paginate($this->perPage, ['*'], 'plans_page');
+                                $plans = Plan::paginate($this->perPage, ['*'], 'plans_page', $this->getPage('plans_page'));
                             @endphp
                             @forelse ($plans as $plan)
                                 <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/10 transition-colors">
@@ -653,7 +653,7 @@ new class extends Component
                                           ->orWhere('email', 'like', '%' . $this->searchUser . '%');
                                     });
                                 }
-                                $usersList = $usersQuery->with('plan')->paginate($this->perPage, ['*'], 'users_page');
+                                $usersList = $usersQuery->with('plan')->paginate($this->perPage, ['*'], 'users_page', $this->getPage('users_page'));
                             @endphp
 
                             @forelse ($usersList as $user)

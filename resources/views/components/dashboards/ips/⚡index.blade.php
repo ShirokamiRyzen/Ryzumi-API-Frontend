@@ -1,14 +1,25 @@
 <?php
 
 use Livewire\Component;
+use Livewire\WithPagination;
 use App\Models\UserIp;
 use Illuminate\Support\Facades\Request;
 
 new class extends Component {
+    use WithPagination;
+
     public $newIpAddress = '';
     public $newIpLabel = '';
     public $editingIpId = null;
     public $editingLabel = '';
+    public $searchQuery = '';
+
+    protected $paginationTheme = 'tailwind';
+
+    public function updatingSearchQuery()
+    {
+        $this->resetPage();
+    }
 
     public function mount()
     {
@@ -135,6 +146,17 @@ new class extends Component {
         $maxLimit = $user->getEffectiveMaxWhitelistIps();
         $currentCount = $user->ips()->count();
         $clientIp = request()->ip();
+
+        // Query for Whitelisted IPs with Search and Pagination
+        $query = $user->ips();
+        if ($searchQuery) {
+            $q = $searchQuery;
+            $query->where(function($sub) use ($q) {
+                $sub->where('ip_address', 'like', '%' . $q . '%')
+                    ->orWhere('label', 'like', '%' . $q . '%');
+            });
+        }
+        $ipsList = $query->paginate(10, ['*'], 'page', $this->getPage('page'));
     @endphp
 
     <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
@@ -275,8 +297,20 @@ new class extends Component {
 
         <!-- IP Whitelist List Table -->
         <div class="lg:col-span-2 glass-card-static p-6 rounded-[2rem] shadow-sm overflow-hidden">
-            <h3 class="text-sm font-bold text-slate-700 dark:text-white uppercase tracking-wider mb-6 font-cute">
-                Whitelisted IP Addresses</h3>
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6 pb-4 border-b border-slate-100 dark:border-[#202230]">
+                <h3 class="text-sm font-bold text-slate-700 dark:text-white uppercase tracking-wider font-cute">
+                    Whitelisted IP Addresses</h3>
+                
+                <!-- Search Input -->
+                <div class="relative w-full sm:w-64">
+                    <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
+                        <i class="fas fa-search text-xs"></i>
+                    </span>
+                    <input type="text" wire:model.live="searchQuery"
+                        class="w-full pl-9 pr-4 py-1.5 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold"
+                        placeholder="Search IP, label...">
+                </div>
+            </div>
 
             <div class="overflow-x-auto">
                 <table class="w-full text-left border-collapse">
@@ -290,7 +324,7 @@ new class extends Component {
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-slate-100 dark:divide-[#202230] text-xs">
-                        @forelse ($user->ips as $ip)
+                        @forelse ($ipsList as $ip)
                             <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/10 transition-colors">
                                 @php
                                     $isBlacklisted = \App\Models\BlacklistedIp::where('ip_address', $ip->ip_address)->exists();
@@ -358,6 +392,11 @@ new class extends Component {
                         @endforelse
                     </tbody>
                 </table>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pt-4 border-t border-slate-100 dark:border-[#202230] mt-4">
+                {{ $ipsList->links() }}
             </div>
         </div>
     </div>

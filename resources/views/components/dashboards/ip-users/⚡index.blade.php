@@ -8,8 +8,7 @@ use App\Models\BlacklistedIp;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
 
-new class extends Component
-{
+new class extends Component {
     use WithPagination;
 
     // Tabs
@@ -161,7 +160,8 @@ new class extends Component
     <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
             <h2 class="text-2xl font-extrabold text-slate-800 dark:text-white font-cute">IP User Manager</h2>
-            <p class="text-xs text-slate-400 mt-1">Manage all whitelisted client IPs and control system blacklists globally.</p>
+            <p class="text-xs text-slate-400 mt-1">Manage all whitelisted client IPs and control system blacklists
+                globally.</p>
         </div>
     </div>
 
@@ -174,12 +174,14 @@ new class extends Component
             </h3>
 
             @if (session()->has('assign_success'))
-                <div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-900/30 text-emerald-600 dark:text-emerald-400 text-xs font-semibold">
+                <div
+                    class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-900/30 text-emerald-600 dark:text-emerald-400 text-xs font-semibold">
                     <i class="fas fa-check-circle mr-1"></i> {{ session('assign_success') }}
                 </div>
             @endif
             @if (session()->has('assign_error'))
-                <div class="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/20 border border-rose-200 dark:border-rose-900/30 text-rose-600 dark:text-rose-400 text-xs font-semibold">
+                <div
+                    class="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/20 border border-rose-200 dark:border-rose-900/30 text-rose-600 dark:text-rose-400 text-xs font-semibold">
                     <i class="fas fa-exclamation-circle mr-1"></i> {{ session('assign_error') }}
                 </div>
             @endif
@@ -187,35 +189,42 @@ new class extends Component
             <form wire:submit.prevent="assignUserIp" class="space-y-3">
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                     <div class="space-y-1">
-                        <label class="text-[9px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest block">IP Address</label>
+                        <label
+                            class="text-[9px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest block">IP
+                            Address</label>
                         <input type="text" wire:model.defer="assignIp"
                             class="w-full px-3 py-2 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold"
                             placeholder="e.g. 192.168.1.1">
-                        @error('assignIp') <span class="text-rose-500 text-[9px] font-semibold block mt-0.5">{{ $message }}</span> @enderror
+                        @error('assignIp') <span
+                        class="text-rose-500 text-[9px] font-semibold block mt-0.5">{{ $message }}</span> @enderror
                     </div>
                     <div class="space-y-1">
-                        <label class="text-[9px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest block">Label</label>
+                        <label
+                            class="text-[9px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest block">Label</label>
                         <input type="text" wire:model.defer="assignLabel"
                             class="w-full px-3 py-2 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold"
                             placeholder="e.g. Office VPS">
-                        @error('assignLabel') <span class="text-rose-500 text-[9px] font-semibold block mt-0.5">{{ $message }}</span> @enderror
+                        @error('assignLabel') <span
+                        class="text-rose-500 text-[9px] font-semibold block mt-0.5">{{ $message }}</span> @enderror
                     </div>
                 </div>
 
                 <div class="space-y-1 relative">
-                    <label class="text-[9px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest block">Assign User Account</label>
+                    <label
+                        class="text-[9px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest block">Assign
+                        User Account</label>
                     <div class="relative">
                         <input type="text" wire:model.live="userSearchQuery"
                             class="w-full px-3 py-2 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold"
-                            placeholder="Type Username, Email, or User ID..."
-                            autocomplete="off">
+                            placeholder="Type Username, Email, or User ID..." autocomplete="off">
                         @if ($assignUserId)
                             <span class="absolute inset-y-0 right-0 flex items-center pr-3 text-emerald-500">
                                 <i class="fas fa-check-circle text-sm"></i>
                             </span>
                         @endif
                     </div>
-                    @error('assignUserId') <span class="text-rose-500 text-[9px] font-semibold block mt-0.5">{{ $message }}</span> @enderror
+                    @error('assignUserId') <span
+                    class="text-rose-500 text-[9px] font-semibold block mt-0.5">{{ $message }}</span> @enderror
 
                     <!-- Dropdown Results -->
                     @if ($showUserDropdown && strlen($userSearchQuery) > 0)
@@ -228,17 +237,21 @@ new class extends Component
                                 ->get();
                         @endphp
                         @if ($users->count() > 0)
-                            <div class="absolute z-50 left-0 right-0 mt-1 bg-white dark:bg-[#1a1c29] border border-slate-200 dark:border-[#202230] rounded-xl shadow-xl max-h-48 overflow-y-auto divide-y divide-slate-100 dark:divide-[#202230]">
+                            <div
+                                class="absolute z-50 left-0 right-0 mt-1 bg-white dark:bg-[#1a1c29] border border-slate-200 dark:border-[#202230] rounded-xl shadow-xl max-h-48 overflow-y-auto divide-y divide-slate-100 dark:divide-[#202230]">
                                 @foreach ($users as $u)
-                                    <button type="button" wire:click="selectUser({{ $u->id }}, '{{ $u->username }}', '{{ $u->email }}')"
+                                    <button type="button"
+                                        wire:click="selectUser({{ $u->id }}, '{{ $u->username }}', '{{ $u->email }}')"
                                         class="w-full text-left px-4 py-2.5 hover:bg-slate-50 dark:hover:bg-slate-800/50 text-xs flex flex-col gap-0.5 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer">
-                                        <span class="font-bold">{{ $u->username }} <span class="text-[9px] text-slate-400 font-normal ml-1">#{{ $u->id }}</span></span>
+                                        <span class="font-bold">{{ $u->username }} <span
+                                                class="text-[9px] text-slate-400 font-normal ml-1">#{{ $u->id }}</span></span>
                                         <span class="text-[10px] text-slate-400">{{ $u->email }}</span>
                                     </button>
                                 @endforeach
                             </div>
                         @else
-                            <div class="absolute z-50 left-0 right-0 mt-1 bg-white dark:bg-[#1a1c29] border border-slate-200 dark:border-[#202230] rounded-xl shadow-xl p-3 text-xs text-slate-400 italic">
+                            <div
+                                class="absolute z-50 left-0 right-0 mt-1 bg-white dark:bg-[#1a1c29] border border-slate-200 dark:border-[#202230] rounded-xl shadow-xl p-3 text-xs text-slate-400 italic">
                                 No users found matching "{{ $userSearchQuery }}".
                             </div>
                         @endif
@@ -259,31 +272,39 @@ new class extends Component
             </h3>
 
             @if (session()->has('blacklist_success'))
-                <div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-900/30 text-emerald-600 dark:text-emerald-400 text-xs font-semibold">
+                <div
+                    class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-900/30 text-emerald-600 dark:text-emerald-400 text-xs font-semibold">
                     <i class="fas fa-check-circle mr-1"></i> {{ session('blacklist_success') }}
                 </div>
             @endif
             @if (session()->has('blacklist_error'))
-                <div class="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/20 border border-rose-200 dark:border-rose-900/30 text-rose-600 dark:text-rose-400 text-xs font-semibold">
+                <div
+                    class="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/20 border border-rose-200 dark:border-rose-900/30 text-rose-600 dark:text-rose-400 text-xs font-semibold">
                     <i class="fas fa-exclamation-circle mr-1"></i> {{ session('blacklist_error') }}
                 </div>
             @endif
 
             <form wire:submit.prevent="addBlacklist" class="space-y-3">
                 <div class="space-y-1">
-                    <label class="text-[9px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest block">IP Address</label>
+                    <label
+                        class="text-[9px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest block">IP
+                        Address</label>
                     <input type="text" wire:model.defer="blacklistIp"
                         class="w-full px-3 py-2 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold"
                         placeholder="e.g. 182.253.11.12">
-                    @error('blacklistIp') <span class="text-rose-500 text-[9px] font-semibold block mt-0.5">{{ $message }}</span> @enderror
+                    @error('blacklistIp') <span
+                    class="text-rose-500 text-[9px] font-semibold block mt-0.5">{{ $message }}</span> @enderror
                 </div>
 
                 <div class="space-y-1">
-                    <label class="text-[9px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest block">Reason for Blacklist</label>
+                    <label
+                        class="text-[9px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest block">Reason
+                        for Blacklist</label>
                     <input type="text" wire:model.defer="blacklistReason"
                         class="w-full px-3 py-2 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold"
                         placeholder="e.g. Spamming AI endpoints, NSFW generator loops">
-                    @error('blacklistReason') <span class="text-rose-500 text-[9px] font-semibold block mt-0.5">{{ $message }}</span> @enderror
+                    @error('blacklistReason') <span
+                    class="text-rose-500 text-[9px] font-semibold block mt-0.5">{{ $message }}</span> @enderror
                 </div>
 
                 <button type="submit"
@@ -298,13 +319,15 @@ new class extends Component
     <div class="glass-card-static rounded-[2rem] shadow-sm overflow-hidden p-6 md:p-8 space-y-6">
         <!-- Notification list alert -->
         @if (session()->has('list_success'))
-            <div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-900/30 text-emerald-600 dark:text-emerald-400 text-xs font-semibold">
+            <div
+                class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-900/30 text-emerald-600 dark:text-emerald-400 text-xs font-semibold">
                 <i class="fas fa-check-circle mr-1"></i> {{ session('list_success') }}
             </div>
         @endif
 
         <!-- Tab & Search line -->
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 dark:border-[#202230] pb-4">
+        <div
+            class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 dark:border-[#202230] pb-4">
             <!-- Tabs -->
             <div class="flex gap-2">
                 <button wire:click="setTab('whitelist')"
@@ -334,7 +357,8 @@ new class extends Component
             <div class="overflow-x-auto">
                 <table class="w-full text-left border-collapse">
                     <thead>
-                        <tr class="border-b border-slate-100 dark:border-[#202230] text-slate-400 text-[9px] font-bold uppercase tracking-widest">
+                        <tr
+                            class="border-b border-slate-100 dark:border-[#202230] text-slate-400 text-[9px] font-bold uppercase tracking-widest">
                             <th class="py-3 px-3">IP Address</th>
                             <th class="py-3 px-3">Label</th>
                             <th class="py-3 px-3">Assigned User</th>
@@ -347,28 +371,30 @@ new class extends Component
                             $query = UserIp::with('user');
                             if ($searchQuery) {
                                 $q = $searchQuery;
-                                $query->where(function($sub) use ($q) {
+                                $query->where(function ($sub) use ($q) {
                                     $sub->where('ip_address', 'like', '%' . $q . '%')
                                         ->orWhere('label', 'like', '%' . $q . '%')
-                                        ->orWhereHas('user', function($userQuery) use ($q) {
+                                        ->orWhereHas('user', function ($userQuery) use ($q) {
                                             $userQuery->where('username', 'like', '%' . $q . '%')
                                                 ->orWhere('email', 'like', '%' . $q . '%');
                                         });
                                 });
                             }
-                            $whitelists = $query->paginate(10);
+                            $whitelists = $query->paginate(10, ['*'], 'whitelistPage', $this->getPage('whitelistPage'));
                         @endphp
                         @forelse ($whitelists as $ip)
                             @php
-                                $isBlacklisted = \App\Models\BlacklistedIp::where('ip_address', $ip->ip_address)->exists();
+                                $isBlacklisted = BlacklistedIp::where('ip_address', $ip->ip_address)->exists();
                             @endphp
                             <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/10 transition-colors">
                                 <td class="py-3.5 px-3">
-                                    <code class="font-mono font-bold text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-slate-800/20 px-2 py-1 rounded-lg">
-                                        {{ $ip->ip_address }}
-                                    </code>
+                                    <code
+                                        class="font-mono font-bold text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-slate-800/20 px-2 py-1 rounded-lg">
+                                                {{ $ip->ip_address }}
+                                            </code>
                                     @if ($isBlacklisted)
-                                        <span class="ml-1.5 px-2 py-0.5 rounded text-[8px] font-bold bg-rose-100 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-500/30 uppercase">Blacklisted</span>
+                                        <span
+                                            class="ml-1.5 px-2 py-0.5 rounded text-[8px] font-bold bg-rose-100 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-500/30 uppercase">Blacklisted</span>
                                     @endif
                                 </td>
                                 <td class="py-3.5 px-3 text-slate-500 dark:text-slate-400 font-semibold">
@@ -377,7 +403,8 @@ new class extends Component
                                 <td class="py-3.5 px-3">
                                     @if ($ip->user)
                                         <div class="flex flex-col">
-                                            <span class="font-bold text-slate-700 dark:text-slate-200">{{ $ip->user->username }}</span>
+                                            <span
+                                                class="font-bold text-slate-700 dark:text-slate-200">{{ $ip->user->username }}</span>
                                             <span class="text-[10px] text-slate-400">{{ $ip->user->email }}</span>
                                         </div>
                                     @else
@@ -424,7 +451,8 @@ new class extends Component
             <div class="overflow-x-auto">
                 <table class="w-full text-left border-collapse">
                     <thead>
-                        <tr class="border-b border-slate-100 dark:border-[#202230] text-slate-400 text-[9px] font-bold uppercase tracking-widest">
+                        <tr
+                            class="border-b border-slate-100 dark:border-[#202230] text-slate-400 text-[9px] font-bold uppercase tracking-widest">
                             <th class="py-3 px-3">IP Address</th>
                             <th class="py-3 px-3">Blacklist Reason</th>
                             <th class="py-3 px-3">Blacklisted At</th>
@@ -436,16 +464,17 @@ new class extends Component
                             $query = BlacklistedIp::query();
                             if ($searchQuery) {
                                 $query->where('ip_address', 'like', '%' . $searchQuery . '%')
-                                      ->orWhere('reason', 'like', '%' . $searchQuery . '%');
+                                    ->orWhere('reason', 'like', '%' . $searchQuery . '%');
                             }
-                            $blacklists = $query->paginate(10);
+                            $blacklists = $query->paginate(10, ['*'], 'blacklistPage', $this->getPage('blacklistPage'));
                         @endphp
                         @forelse ($blacklists as $b)
                             <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/10 transition-colors">
                                 <td class="py-3.5 px-3">
-                                    <code class="font-mono font-bold text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-500/10 px-2 py-1 rounded-lg">
-                                        {{ $b->ip_address }}
-                                    </code>
+                                    <code
+                                        class="font-mono font-bold text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-500/10 px-2 py-1 rounded-lg">
+                                                {{ $b->ip_address }}
+                                            </code>
                                 </td>
                                 <td class="py-3.5 px-3 text-slate-500 dark:text-slate-400 font-semibold">
                                     {{ $b->reason }}

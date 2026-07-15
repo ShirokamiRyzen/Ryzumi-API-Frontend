@@ -9,6 +9,12 @@ new class extends Component
     use WithPagination;
 
     public $perPage = 10;
+    public $searchQuery = '';
+
+    public function updatingSearchQuery()
+    {
+        $this->resetPage();
+    }
 
     public function updatedPerPage()
     {
@@ -52,6 +58,16 @@ new class extends Component
             </a>
         </div>
 
+        <!-- Search Control -->
+        <div class="relative mb-6">
+            <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400 pointer-events-none">
+                <i class="fas fa-search text-xs"></i>
+            </span>
+            <input type="text" wire:model.live="searchQuery"
+                class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold"
+                placeholder="Search by username, email, phone, or User ID...">
+        </div>
+
         @if (session()->has('user_success'))
             <div class="p-4 mb-6 rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900/50 text-emerald-600 dark:text-emerald-300 text-xs font-semibold">
                 <i class="fas fa-check-circle mr-1"></i> {{ session('user_success') }}
@@ -85,7 +101,17 @@ new class extends Component
                 </thead>
                 <tbody class="divide-y divide-slate-100 dark:divide-[#202230] text-xs">
                     @php
-                        $users = User::paginate($this->perPage);
+                        $query = User::query();
+                        if ($searchQuery) {
+                            $q = $searchQuery;
+                            $query->where(function($sub) use ($q) {
+                                $sub->where('username', 'like', '%' . $q . '%')
+                                    ->orWhere('email', 'like', '%' . $q . '%')
+                                    ->orWhere('phone', 'like', '%' . $q . '%')
+                                    ->orWhere('id', 'like', $q . '%');
+                            });
+                        }
+                        $users = $query->paginate($this->perPage, ['*'], 'page', $this->getPage('page'));
                     @endphp
                     @foreach ($users as $usr)
                         <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/10 transition-colors">

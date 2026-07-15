@@ -195,7 +195,7 @@ new class extends Component
                     </thead>
                     <tbody class="divide-y divide-slate-100 dark:divide-[#202230] text-xs">
                         @php
-                            $nodes = BackendConfig::paginate($this->perPage);
+                            $nodes = BackendConfig::paginate($this->perPage, ['*'], 'page', $this->getPage('page'));
                         @endphp
                         @forelse ($nodes as $node)
                             <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/10 transition-colors">
