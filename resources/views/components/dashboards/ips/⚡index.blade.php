@@ -4,8 +4,7 @@ use Livewire\Component;
 use App\Models\UserIp;
 use Illuminate\Support\Facades\Request;
 
-new class extends Component
-{
+new class extends Component {
     public $newIpAddress = '';
     public $newIpLabel = '';
     public $editingIpId = null;
@@ -141,96 +140,149 @@ new class extends Component
     <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
             <h2 class="text-xl font-extrabold text-slate-800 dark:text-white font-cute">IP Whitelist Manager</h2>
-            <p class="text-xs text-slate-400 mt-1">Manage IP addresses allowed to send API calls on your active subscription plan.</p>
+            <p class="text-xs text-slate-400 mt-1">Manage IP addresses allowed to send API calls on your active
+                subscription plan.</p>
         </div>
 
         <!-- IP Limits Indicator Card -->
-        <div class="px-5 py-3 rounded-2xl bg-pink-500/5 dark:bg-[#181a27] border border-pink-500/10 dark:border-[#202230] flex items-center gap-4">
+        <div
+            class="px-5 py-3 rounded-2xl bg-pink-500/5 dark:bg-[#181a27] border border-pink-500/10 dark:border-[#202230] flex items-center gap-4">
             <div>
-                <span class="text-[9px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest block">Whitelist Limit</span>
+                <span
+                    class="text-[9px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest block">Whitelist
+                    Limit</span>
                 <span class="text-lg font-black text-slate-800 dark:text-white font-cute">
                     {{ $currentCount }} <span class="text-xs text-slate-400 font-medium">/ {{ $maxLimit }} IP(s)</span>
                 </span>
             </div>
             <!-- Progress Bar -->
             <div class="w-16 h-2 rounded-full bg-slate-100 dark:bg-slate-800/50 overflow-hidden">
-                <div class="h-full bg-pink-500 rounded-full" style="width: {{ $maxLimit > 0 ? min(($currentCount / $maxLimit) * 100, 100) : 0 }}%"></div>
+                <div class="h-full bg-pink-500 rounded-full"
+                    style="width: {{ $maxLimit > 0 ? min(($currentCount / $maxLimit) * 100, 100) : 0 }}%"></div>
             </div>
         </div>
     </div>
 
     <!-- Alert Notifications -->
     @if (session()->has('success'))
-        <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900/50 text-emerald-600 dark:text-emerald-300 text-xs font-semibold">
+        <div
+            class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900/50 text-emerald-600 dark:text-emerald-300 text-xs font-semibold">
             <i class="fas fa-check-circle mr-1.5"></i> {{ session('success') }}
         </div>
     @endif
 
     @if (session()->has('error'))
-        <div class="p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900/50 text-rose-600 dark:text-rose-400 text-xs font-semibold">
+        <div
+            class="p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900/50 text-rose-600 dark:text-rose-400 text-xs font-semibold">
             <i class="fas fa-exclamation-circle mr-1.5"></i> {{ session('error') }}
         </div>
     @endif
 
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
-        <!-- Whitelist Form -->
-        <div class="glass-card-static p-6 rounded-[2rem] shadow-sm space-y-4">
-            <h3 class="text-sm font-bold text-slate-700 dark:text-white uppercase tracking-wider mb-2 font-cute">Whitelist New IP</h3>
+        <!-- Left Column: Form & FAQ -->
+        <div class="space-y-6">
+            <!-- Whitelist Form -->
+            <div class="glass-card-static p-6 rounded-[2rem] shadow-sm space-y-4">
+                <h3 class="text-sm font-bold text-slate-700 dark:text-white uppercase tracking-wider mb-2 font-cute">
+                    Whitelist New IP</h3>
 
-            @if ($currentCount >= $maxLimit)
-                <div class="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/15 border border-amber-200 dark:border-amber-900/30 text-amber-700 dark:text-amber-400 text-xs leading-relaxed">
-                    <i class="fas fa-info-circle mr-1"></i> You have reached your Whitelist IP limit. Delete an existing IP or upgrade your plan to add more.
-                </div>
-            @else
-                <form wire:submit.prevent="addIp" class="space-y-4">
-                    <div class="space-y-1">
-                        <label class="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest block">IP Address</label>
-                        <div class="relative">
-                            <input type="text" wire:model.defer="newIpAddress"
+                @if ($currentCount >= $maxLimit)
+                    <div
+                        class="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/15 border border-amber-200 dark:border-amber-900/30 text-amber-700 dark:text-amber-400 text-xs leading-relaxed">
+                        <i class="fas fa-info-circle mr-1"></i> You have reached your Whitelist IP limit. Delete an existing
+                        IP or upgrade your plan to add more.
+                    </div>
+                @else
+                    <form wire:submit.prevent="addIp" class="space-y-4">
+                        <div class="space-y-1">
+                            <label
+                                class="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest block">IP
+                                Address</label>
+                            <div class="relative">
+                                <input type="text" wire:model.defer="newIpAddress"
+                                    class="w-full px-3 py-2.5 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold"
+                                    placeholder="e.g. 192.168.1.1">
+                            </div>
+                            @error('newIpAddress') <span
+                            class="text-rose-500 text-[9px] font-semibold block mt-0.5">{{ $message }}</span> @enderror
+                        </div>
+
+                        <div class="space-y-1">
+                            <label
+                                class="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest block">Label
+                                / Name</label>
+                            <input type="text" wire:model.defer="newIpLabel"
                                 class="w-full px-3 py-2.5 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold"
-                                placeholder="e.g. 192.168.1.1">
+                                placeholder="e.g. Production VPS, Home Network">
+                            @error('newIpLabel') <span
+                            class="text-rose-500 text-[9px] font-semibold block mt-0.5">{{ $message }}</span> @enderror
                         </div>
-                        @error('newIpAddress') <span class="text-rose-500 text-[9px] font-semibold block mt-0.5">{{ $message }}</span> @enderror
-                    </div>
 
+                        <!-- Client Current IP helper block -->
+                        <div
+                            class="p-3 bg-slate-50 dark:bg-slate-800/10 rounded-2xl flex justify-between items-center text-xs gap-3">
+                            <div class="space-y-0.5">
+                                <span
+                                    class="text-[9px] text-slate-400 dark:text-slate-500 uppercase font-bold tracking-wider block">Your
+                                    Device IP</span>
+                                <code class="font-mono font-bold text-slate-700 dark:text-slate-300">{{ $clientIp }}</code>
+                            </div>
+                            @if ($clientIp && $clientIp !== '127.0.0.1' && $clientIp !== '::1')
+                                <button type="button" wire:click="useCurrentIp"
+                                    class="px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-[10px] font-bold text-slate-600 dark:text-slate-300 transition-all cursor-pointer">
+                                    Use This
+                                </button>
+                            @endif
+                        </div>
+
+                        <button type="submit"
+                            class="w-full py-2.5 rounded-xl bg-pink-500 hover:bg-pink-600 text-white font-bold text-xs shadow-md shadow-pink-500/10 transition-all cursor-pointer">
+                            Add to Whitelist
+                        </button>
+                    </form>
+                @endif
+            </div>
+
+            <!-- ASN Blocking FAQ -->
+            <div
+                class="glass-card-static p-6 rounded-[2rem] shadow-sm space-y-4 border border-rose-500/10 dark:border-[#202230] bg-[#fff]/50 dark:bg-[#11131e]/20">
+                <h3
+                    class="text-xs font-bold text-rose-500 dark:text-rose-400 uppercase tracking-wider flex items-center gap-2 font-cute">
+                    <i class="fas fa-info-circle text-xs"></i> ASN Blocking FAQ
+                </h3>
+                <div class="space-y-3.5 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
                     <div class="space-y-1">
-                        <label class="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest block">Label / Name</label>
-                        <input type="text" wire:model.defer="newIpLabel"
-                            class="w-full px-3 py-2.5 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold"
-                            placeholder="e.g. Production VPS, Home Network">
-                        @error('newIpLabel') <span class="text-rose-500 text-[9px] font-semibold block mt-0.5">{{ $message }}</span> @enderror
+                        <p class="font-extrabold text-slate-700 dark:text-slate-200">1. What is ASN Blocking?</p>
+                        <p>Autonomous System Number (ASN) blocking restricts access from entire hosting or VPS provider
+                            networks (such as DigitalOcean, AWS, Azure, Google Cloud.) due to high rates of abuse/spam.
+                        </p>
                     </div>
-
-                    <!-- Client Current IP helper block -->
-                    <div class="p-3 bg-slate-50 dark:bg-slate-800/10 rounded-2xl flex justify-between items-center text-xs gap-3">
-                        <div class="space-y-0.5">
-                            <span class="text-[9px] text-slate-400 dark:text-slate-500 uppercase font-bold tracking-wider block">Your Device IP</span>
-                            <code class="font-mono font-bold text-slate-700 dark:text-slate-300">{{ $clientIp }}</code>
-                        </div>
-                        @if ($clientIp && $clientIp !== '127.0.0.1' && $clientIp !== '::1')
-                            <button type="button" wire:click="useCurrentIp"
-                                class="px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-[10px] font-bold text-slate-600 dark:text-slate-300 transition-all cursor-pointer">
-                                Use This
-                            </button>
-                        @endif
+                    <div class="space-y-1">
+                        <p class="font-extrabold text-slate-700 dark:text-slate-200">2. Why does my VPS IP still get a
+                            403 response?</p>
+                        <p>Even if your VPS IP is added to the whitelist, our security system will reject requests if
+                            that IP belongs to a blocked hosting provider ASN.</p>
                     </div>
-
-                    <button type="submit"
-                        class="w-full py-2.5 rounded-xl bg-pink-500 hover:bg-pink-600 text-white font-bold text-xs shadow-md shadow-pink-500/10 transition-all cursor-pointer">
-                        Add to Whitelist
-                    </button>
-                </form>
-            @endif
+                    <div class="space-y-1">
+                        <p class="font-extrabold text-slate-700 dark:text-slate-200">3. How can I resolve this and
+                            access the API?</p>
+                        <p>Use another Hosting Provider or Residential IP whose ASN is not blocked. Upgrading Plans
+                            <strong>do not</strong> bypass ASN blocks.</p>
+                    </div>
+                </div>
+            </div>
         </div>
 
         <!-- IP Whitelist List Table -->
         <div class="lg:col-span-2 glass-card-static p-6 rounded-[2rem] shadow-sm overflow-hidden">
-            <h3 class="text-sm font-bold text-slate-700 dark:text-white uppercase tracking-wider mb-6 font-cute">Whitelisted IP Addresses</h3>
+            <h3 class="text-sm font-bold text-slate-700 dark:text-white uppercase tracking-wider mb-6 font-cute">
+                Whitelisted IP Addresses</h3>
 
             <div class="overflow-x-auto">
                 <table class="w-full text-left border-collapse">
                     <thead>
-                        <tr class="border-b border-slate-100 dark:border-[#202230] text-slate-400 text-[9px] font-bold uppercase tracking-widest">
+                        <tr
+                            class="border-b border-slate-100 dark:border-[#202230] text-slate-400 text-[9px] font-bold uppercase tracking-widest">
                             <th class="py-3 px-3">IP Address</th>
                             <th class="py-3 px-3">Label</th>
                             <th class="py-3 px-3">Whitelisted At</th>
@@ -244,14 +296,18 @@ new class extends Component
                                     $isBlacklisted = \App\Models\BlacklistedIp::where('ip_address', $ip->ip_address)->exists();
                                 @endphp
                                 <td class="py-3.5 px-3">
-                                    <code class="font-mono font-bold text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-slate-800/20 px-2 py-1 rounded-lg">
-                                        {{ $ip->ip_address }}
-                                    </code>
+                                    <code
+                                        class="font-mono font-bold text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-slate-800/20 px-2 py-1 rounded-lg">
+                                            {{ $ip->ip_address }}
+                                        </code>
                                     @if ($ip->ip_address === $clientIp)
-                                        <span class="ml-1.5 px-2 py-0.5 rounded text-[8px] font-bold bg-pink-100 dark:bg-pink-500/10 text-pink-600 dark:text-pink-400 border border-pink-200 dark:border-pink-500/30 uppercase">Current Device</span>
+                                        <span
+                                            class="ml-1.5 px-2 py-0.5 rounded text-[8px] font-bold bg-pink-100 dark:bg-pink-500/10 text-pink-600 dark:text-pink-400 border border-pink-200 dark:border-pink-500/30 uppercase">Current
+                                            Device</span>
                                     @endif
                                     @if ($isBlacklisted)
-                                        <span class="ml-1.5 px-2 py-0.5 rounded text-[8px] font-bold bg-rose-100 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-500/30 uppercase">Blacklisted</span>
+                                        <span
+                                            class="ml-1.5 px-2 py-0.5 rounded text-[8px] font-bold bg-rose-100 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-500/30 uppercase">Blacklisted</span>
                                     @endif
                                 </td>
                                 <td class="py-3.5 px-3">
@@ -259,14 +315,17 @@ new class extends Component
                                         <div class="flex items-center gap-1.5">
                                             <input type="text" wire:model="editingLabel"
                                                 class="px-2 py-1 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 outline-none text-[11px] font-semibold">
-                                            <button wire:click="saveEdit" class="text-emerald-500 hover:text-emerald-600"><i class="fas fa-check"></i></button>
-                                            <button wire:click="cancelEdit" class="text-slate-400 hover:text-slate-500"><i class="fas fa-times"></i></button>
+                                            <button wire:click="saveEdit" class="text-emerald-500 hover:text-emerald-600"><i
+                                                    class="fas fa-check"></i></button>
+                                            <button wire:click="cancelEdit" class="text-slate-400 hover:text-slate-500"><i
+                                                    class="fas fa-times"></i></button>
                                         </div>
                                     @else
                                         <span class="text-slate-500 dark:text-slate-400 font-semibold flex items-center gap-2">
                                             {{ $ip->label }}
                                             @if (!$isBlacklisted)
-                                                <button wire:click="startEdit({{ $ip->id }})" class="text-[9px] text-slate-400 hover:text-slate-600 dark:hover:text-slate-300">
+                                                <button wire:click="startEdit({{ $ip->id }})"
+                                                    class="text-[9px] text-slate-400 hover:text-slate-600 dark:hover:text-slate-300">
                                                     <i class="fas fa-pen"></i>
                                                 </button>
                                             @endif
@@ -278,7 +337,8 @@ new class extends Component
                                 </td>
                                 <td class="py-3.5 px-3 text-right">
                                     @if ($isBlacklisted)
-                                        <span class="text-[10px] text-rose-500 font-bold uppercase select-none"><i class="fas fa-lock mr-1"></i>Blocked</span>
+                                        <span class="text-[10px] text-rose-500 font-bold uppercase select-none"><i
+                                                class="fas fa-lock mr-1"></i>Blocked</span>
                                     @else
                                         <button wire:click="deleteIp({{ $ip->id }})" title="Remove Whitelist"
                                             class="p-1.5 rounded-lg bg-rose-50 dark:bg-rose-950/20 text-rose-600 hover:bg-rose-100 border border-rose-100 dark:border-rose-900/30 transition-colors cursor-pointer">
@@ -290,7 +350,8 @@ new class extends Component
                         @empty
                             <tr>
                                 <td colspan="4" class="py-8 text-center text-slate-400 dark:text-slate-600 italic">
-                                    <i class="fas fa-shield-halved block text-xl text-slate-300 dark:text-slate-700 mb-2"></i>
+                                    <i
+                                        class="fas fa-shield-halved block text-xl text-slate-300 dark:text-slate-700 mb-2"></i>
                                     No IP addresses whitelisted. Please add your client IP address to allow API requests.
                                 </td>
                             </tr>

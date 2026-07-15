@@ -14,7 +14,7 @@
     </div>
 
     <!-- Navigation Links -->
-    <nav class="flex-1 overflow-y-auto py-6 px-4 space-y-1.5">
+    <nav id="sidebar-nav" class="flex-1 overflow-y-auto py-6 px-4 space-y-1.5">
         @php
             $role = auth()->user()->role;
         @endphp

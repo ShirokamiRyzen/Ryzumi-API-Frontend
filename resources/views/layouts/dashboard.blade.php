@@ -21,7 +21,7 @@
     @livewireStyles
 </head>
 
-<body class="bg-slate-50 dark:bg-[#11131e] text-slate-800 dark:text-gray-100 transition-colors duration-300 overflow-hidden font-sans">
+<body class="bg-slate-50 dark:bg-[#11131e] text-slate-800 dark:text-gray-100 overflow-hidden font-sans">
 
     <!-- Thin Top Accent Line -->
     <div class="fixed top-0 w-full h-1 bg-gradient-to-r from-pink-500 to-rose-500 z-50"></div>
@@ -41,7 +41,7 @@
             @include('partials.dashboards.header')
 
             <!-- Scrollable Page Slot -->
-            <div class="flex-1 overflow-y-auto p-6 z-10 scroll-smooth">
+            <div id="main-content-scroll" class="flex-1 overflow-y-auto p-6 z-10 scroll-smooth">
                 @if (isset($slot))
                     {{ $slot }}
                 @else
@@ -54,6 +54,18 @@
     <!-- Scripts for Dashboard -->
     <script data-navigate-once>
     document.addEventListener('livewire:navigated', () => {
+        // Sidebar Scroll Position Preservation
+        const sidebarNav = document.getElementById('sidebar-nav');
+        if (sidebarNav) {
+            const savedScrollTop = sessionStorage.getItem('sidebar-scroll-top');
+            if (savedScrollTop) {
+                sidebarNav.scrollTop = parseInt(savedScrollTop, 10);
+            }
+            sidebarNav.addEventListener('scroll', () => {
+                sessionStorage.setItem('sidebar-scroll-top', sidebarNav.scrollTop);
+            });
+        }
+
         const sidebar = document.getElementById('sidebar');
         const sidebarToggle = document.getElementById('sidebar-toggle');
         const sidebarOverlay = document.getElementById('sidebar-overlay');
@@ -77,6 +89,9 @@
 
         // Theme Toggle Click
         themeToggleBtn.addEventListener('click', () => {
+            // Temporarily add transition classes for smooth theme toggle
+            document.body.classList.add('transition-colors', 'duration-300');
+
             if (htmlElement.classList.contains('dark')) {
                 htmlElement.classList.remove('dark');
                 localStorage.theme = 'light';
@@ -86,6 +101,11 @@
                 localStorage.theme = 'dark';
                 updateThemeCookie('dark');
             }
+
+            // Clean up transition classes after transition completes
+            setTimeout(() => {
+                document.body.classList.remove('transition-colors', 'duration-300');
+            }, 300);
         });
 
         // Sidebar Toggle Mobile

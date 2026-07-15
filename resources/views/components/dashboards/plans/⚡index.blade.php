@@ -451,6 +451,7 @@ new class extends Component
                                     <td class="py-3.5 px-3 text-right">
                                         <div class="flex items-center justify-end gap-1.5">
                                             <button wire:click="editPlan({{ $plan->id }})" title="Edit Plan"
+                                                onclick="document.getElementById('main-content-scroll')?.scrollTo({ top: 0, behavior: 'smooth' })"
                                                 wire:loading.attr="disabled"
                                                 wire:target="editPlan({{ $plan->id }})"
                                                 class="p-1.5 rounded-lg border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
@@ -707,6 +708,7 @@ new class extends Component
                                     </td>
                                     <td class="py-3.5 px-3 text-right">
                                         <button wire:click="selectUserForPlan({{ $user->id }})"
+                                            onclick="document.getElementById('main-content-scroll')?.scrollTo({ top: 0, behavior: 'smooth' })"
                                             wire:loading.attr="disabled"
                                             wire:target="selectUserForPlan({{ $user->id }})"
                                             class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-pink-500 hover:text-white dark:hover:bg-pink-500 hover:border-pink-500 transition-all font-bold text-[10px] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center gap-1">

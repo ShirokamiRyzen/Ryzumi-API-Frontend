@@ -46,6 +46,9 @@ h1, h2, h3, h4, h5, h6, .brand-text, .stats-number, .btn-cute {
     -webkit-backdrop-filter: blur(12px);
     border: 2px solid rgba(244, 63, 94, 0.12);
     box-shadow: 0 8px 32px 0 rgba(139, 92, 246, 0.04);
+}
+
+.glass-card {
     transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
@@ -233,5 +236,66 @@ html.dark .solid-card {
 @media (min-width: 768px) {
     #tryModal:not(.hidden) {
         align-items: center;
+    }
+}
+
+/* Responsive font-size scaling for desktop resolutions (1080p / 1024px & up) */
+@media (min-width: 1024px) {
+    html {
+        font-size: 17px; /* Scales all rem units by ~6.25% */
+    }
+    
+    /* Scale arbitrary pixel font classes that normally remain static */
+    .text-\[8px\] {
+        font-size: 11px !important;
+    }
+    .text-\[9px\] {
+        font-size: 12px !important;
+    }
+    .text-\[10px\] {
+        font-size: 13px !important;
+    }
+    .text-\[11px\] {
+        font-size: 14px !important;
+    }
+}
+
+/* Further scaling for high resolution desktops (1440px & up) */
+@media (min-width: 1440px) {
+    html {
+        font-size: 18px; /* Scales all rem units by ~12.5% */
+    }
+    
+    .text-\[8px\] {
+        font-size: 12px !important;
+    }
+    .text-\[9px\] {
+        font-size: 13px !important;
+    }
+    .text-\[10px\] {
+        font-size: 14px !important;
+    }
+    .text-\[11px\] {
+        font-size: 15px !important;
+    }
+}
+
+/* Extra scaling for ultra-high resolutions (1920px & up) */
+@media (min-width: 1920px) {
+    html {
+        font-size: 18.5px;
+    }
+    
+    .text-\[8px\] {
+        font-size: 12.5px !important;
+    }
+    .text-\[9px\] {
+        font-size: 13.5px !important;
+    }
+    .text-\[10px\] {
+        font-size: 14.5px !important;
+    }
+    .text-\[11px\] {
+        font-size: 15.5px !important;
     }
 }
