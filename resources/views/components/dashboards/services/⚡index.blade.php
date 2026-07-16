@@ -165,7 +165,7 @@ new class extends Component
 </div>
 
 <!-- Swagger Modal -->
-<div id="tryModal" class="fixed inset-0 z-50 hidden">
+<div id="tryModal" class="fixed inset-0 z-30 hidden">
     <!-- Overlay -->
     <div class="absolute inset-0 bg-black/60 backdrop-blur-sm transition-opacity" onclick="closeTryModal()"></div>
 

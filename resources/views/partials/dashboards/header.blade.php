@@ -2,7 +2,7 @@
     $role = auth()->user()->role;
 @endphp
 <!-- Top Header -->
-<header class="h-20 bg-white/50 dark:bg-[#181a24]/50 border-b border-slate-200 dark:border-[#202230] backdrop-blur-sm flex items-center justify-between px-6 z-10 shrink-0">
+<header class="h-20 bg-white/50 dark:bg-[#181a24]/50 border-b border-slate-200 dark:border-[#202230] backdrop-blur-sm flex items-center justify-between px-6 z-40 shrink-0">
     <div class="flex items-center gap-4">
         <button id="sidebar-toggle"
             class="lg:hidden text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-white cursor-pointer">

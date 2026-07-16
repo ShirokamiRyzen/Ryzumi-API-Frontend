@@ -87,6 +87,9 @@
     document.addEventListener('livewire:navigating', () => {
         document.querySelectorAll('.page-transition').forEach(el => {
             el.style.opacity = '0';
+            el.style.animation = '';
+            el.style.transform = '';
+            el.style.willChange = '';
         });
     });
 
@@ -97,6 +100,13 @@
             el.offsetHeight; // trigger reflow
             el.style.animation = '';
             el.style.opacity = '';
+            
+            // Clean up to restore viewport context for position: fixed elements (like modals)
+            setTimeout(() => {
+                el.style.animation = 'none';
+                el.style.transform = 'none';
+                el.style.willChange = 'auto';
+            }, 450);
         });
         const themeToggleBtn = document.getElementById('themeToken');
         const htmlElement = document.documentElement;
