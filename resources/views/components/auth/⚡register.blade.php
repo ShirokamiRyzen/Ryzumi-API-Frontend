@@ -146,13 +146,16 @@ new class extends Component
                 <!-- Password -->
                 <div>
                     <label for="password" class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">Password</label>
-                    <div class="relative">
+                    <div x-data="{ show: false }" class="relative">
                         <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400">
                             <i class="fas fa-lock"></i>
                         </span>
-                        <input type="password" id="password" wire:model="password"
-                            class="w-full pl-11 pr-4 py-2.5 rounded-2xl bg-white/50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 focus:border-violet-500 focus:ring-1 focus:ring-violet-500 text-sm outline-none transition-all dark:text-white"
+                        <input :type="show ? 'text' : 'password'" id="password" wire:model="password"
+                            class="w-full pl-11 pr-12 py-2.5 rounded-2xl bg-white/50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 focus:border-violet-500 focus:ring-1 focus:ring-violet-500 text-sm outline-none transition-all dark:text-white"
                             placeholder="••••••••" required>
+                        <button type="button" @click="show = !show" class="absolute inset-y-0 right-0 flex items-center pr-4 text-slate-400 hover:text-violet-500 focus:outline-none">
+                            <i class="fas" :class="show ? 'fa-eye-slash' : 'fa-eye'"></i>
+                        </button>
                     </div>
                     @error('password')
                         <span class="text-xs text-rose-500 mt-1 block">{{ $message }}</span>
@@ -162,13 +165,16 @@ new class extends Component
                 <!-- Confirm Password -->
                 <div>
                     <label for="password_confirmation" class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">Confirm Password</label>
-                    <div class="relative">
+                    <div x-data="{ show: false }" class="relative">
                         <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400">
                             <i class="fas fa-check-double"></i>
                         </span>
-                        <input type="password" id="password_confirmation" wire:model="password_confirmation"
-                            class="w-full pl-11 pr-4 py-2.5 rounded-2xl bg-white/50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 focus:border-violet-500 focus:ring-1 focus:ring-violet-500 text-sm outline-none transition-all dark:text-white"
+                        <input :type="show ? 'text' : 'password'" id="password_confirmation" wire:model="password_confirmation"
+                            class="w-full pl-11 pr-12 py-2.5 rounded-2xl bg-white/50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 focus:border-violet-500 focus:ring-1 focus:ring-violet-500 text-sm outline-none transition-all dark:text-white"
                             placeholder="••••••••" required>
+                        <button type="button" @click="show = !show" class="absolute inset-y-0 right-0 flex items-center pr-4 text-slate-400 hover:text-violet-500 focus:outline-none">
+                            <i class="fas" :class="show ? 'fa-eye-slash' : 'fa-eye'"></i>
+                        </button>
                     </div>
                 </div>
 

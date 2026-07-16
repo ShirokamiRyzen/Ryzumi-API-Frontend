@@ -142,13 +142,16 @@ new class extends Component {
                             class="text-xs text-pink-500 dark:text-pink-400 hover:underline font-semibold">Forgot
                             Password?</a>
                     </div>
-                    <div class="relative">
+                    <div x-data="{ show: false }" class="relative">
                         <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400">
                             <i class="fas fa-lock"></i>
                         </span>
-                        <input type="password" id="password" wire:model="password"
-                            class="w-full pl-11 pr-4 py-3 rounded-2xl bg-white/50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 focus:border-violet-500 focus:ring-1 focus:ring-violet-500 text-sm outline-none transition-all dark:text-white"
+                        <input :type="show ? 'text' : 'password'" id="password" wire:model="password"
+                            class="w-full pl-11 pr-12 py-3 rounded-2xl bg-white/50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 focus:border-violet-500 focus:ring-1 focus:ring-violet-500 text-sm outline-none transition-all dark:text-white"
                             placeholder="••••••••" required>
+                        <button type="button" @click="show = !show" class="absolute inset-y-0 right-0 flex items-center pr-4 text-slate-400 hover:text-violet-500 focus:outline-none">
+                            <i class="fas" :class="show ? 'fa-eye-slash' : 'fa-eye'"></i>
+                        </button>
                     </div>
                     @error('password')
                         <span class="text-xs text-rose-500 mt-1 block">{{ $message }}</span>
@@ -157,10 +160,16 @@ new class extends Component {
 
                 <!-- Remember Me -->
                 <div class="flex items-center">
-                    <input type="checkbox" id="remember" wire:model="remember"
-                        class="h-4 w-4 rounded border-gray-300 text-violet-600 focus:ring-violet-500">
-                    <label for="remember"
-                        class="ml-2 block text-xs text-slate-500 dark:text-slate-400 font-semibold select-none cursor-pointer">
+                    <label for="remember" class="flex items-center cursor-pointer select-none group text-xs text-slate-500 dark:text-slate-400 font-semibold">
+                        <div class="relative w-5 h-5 mr-2.5 flex items-center justify-center">
+                            <input type="checkbox" id="remember" wire:model="remember" class="sr-only peer">
+                            <!-- Checkbox background & border -->
+                            <div class="absolute inset-0 rounded-lg border-2 border-slate-300 dark:border-slate-700 bg-white/40 dark:bg-slate-900/40 transition-all duration-300 peer-checked:border-pink-500 peer-checked:bg-gradient-to-r peer-checked:from-pink-500 peer-checked:to-rose-500 shadow-sm group-hover:border-pink-400 dark:group-hover:border-pink-400"></div>
+                            <!-- Checkmark Icon -->
+                            <svg class="absolute w-3.5 h-3.5 text-white opacity-0 scale-50 transition-all duration-300 peer-checked:opacity-100 peer-checked:scale-100 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3.5">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                            </svg>
+                        </div>
                         Remember me
                     </label>
                 </div>
