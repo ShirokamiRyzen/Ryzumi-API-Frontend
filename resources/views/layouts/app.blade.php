@@ -70,7 +70,7 @@
     <!-- Content Wrapper (Scrollable) -->
     <div class="relative z-10 w-full min-h-screen flex flex-col justify-between">
 
-        <main>
+        <main class="page-transition">
             @if (isset($slot))
                 {{ $slot }}
             @else
@@ -84,7 +84,20 @@
     @include('partials.greeting')
 
     <script data-navigate-once>
+    document.addEventListener('livewire:navigating', () => {
+        document.querySelectorAll('.page-transition').forEach(el => {
+            el.style.opacity = '0';
+        });
+    });
+
     document.addEventListener('livewire:navigated', () => {
+        // Trigger page transition animation
+        document.querySelectorAll('.page-transition').forEach(el => {
+            el.style.animation = 'none';
+            el.offsetHeight; // trigger reflow
+            el.style.animation = '';
+            el.style.opacity = '';
+        });
         const themeToggleBtn = document.getElementById('themeToken');
         const htmlElement = document.documentElement;
         const mobileMenuBtn = document.getElementById('mobileMenuBtn');

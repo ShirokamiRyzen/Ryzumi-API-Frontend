@@ -42,18 +42,34 @@
 
             <!-- Scrollable Page Slot -->
             <div id="main-content-scroll" class="flex-1 overflow-y-auto p-6 z-10 scroll-smooth">
-                @if (isset($slot))
-                    {{ $slot }}
-                @else
-                    @yield('content')
-                @endif
+                <div class="page-transition">
+                    @if (isset($slot))
+                        {{ $slot }}
+                    @else
+                        @yield('content')
+                    @endif
+                </div>
             </div>
         </main>
     </div>
 
     <!-- Scripts for Dashboard -->
     <script data-navigate-once>
+    document.addEventListener('livewire:navigating', () => {
+        document.querySelectorAll('.page-transition').forEach(el => {
+            el.style.opacity = '0';
+        });
+    });
+
     document.addEventListener('livewire:navigated', () => {
+        // Trigger page transition animation
+        document.querySelectorAll('.page-transition').forEach(el => {
+            el.style.animation = 'none';
+            el.offsetHeight; // trigger reflow
+            el.style.animation = '';
+            el.style.opacity = '';
+        });
+
         // Sidebar Scroll Position Preservation
         const sidebarNav = document.getElementById('sidebar-nav');
         if (sidebarNav) {

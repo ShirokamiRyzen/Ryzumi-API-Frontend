@@ -176,9 +176,13 @@ new class extends Component
                     @foreach ($users as $usr)
                         <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/10 transition-colors {{ $usr->is_suspended ? 'bg-rose-500/5' : '' }}">
                             <td class="py-4 px-4 font-bold text-slate-700 dark:text-slate-200 flex items-center gap-2.5">
-                                <div class="w-8 h-8 rounded-lg bg-pink-100 dark:bg-pink-900/30 text-pink-600 dark:text-pink-400 flex items-center justify-center font-bold font-cute">
-                                    {{ strtoupper(substr($usr->username, 0, 2)) }}
-                                </div>
+                                @if ($avatarUrl = $usr->getAvatarUrl())
+                                    <img src="{{ $avatarUrl }}" alt="{{ $usr->username }}" class="w-8 h-8 rounded-lg object-cover border border-slate-200 dark:border-slate-800">
+                                @else
+                                    <div class="w-8 h-8 rounded-lg bg-pink-100 dark:bg-pink-900/30 text-pink-600 dark:text-pink-400 flex items-center justify-center font-bold font-cute">
+                                        {{ strtoupper(substr($usr->username, 0, 2)) }}
+                                    </div>
+                                @endif
                                 <div class="flex flex-col">
                                     <div class="flex items-center gap-1.5">
                                         <span>{{ $usr->username }}</span>

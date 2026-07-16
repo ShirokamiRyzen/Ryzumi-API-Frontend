@@ -255,3 +255,43 @@ html.dark .solid-card {
         font-size: 13px !important;
     }
 }
+
+/* Page Transition Animation */
+@keyframes pageSlideUp {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.page-transition {
+    animation: pageSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+    will-change: transform, opacity;
+}
+
+/* Sidebar Custom Scrollbar */
+#sidebar-nav {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(236, 72, 153, 0.2) transparent;
+}
+
+#sidebar-nav::-webkit-scrollbar {
+    width: 5px;
+}
+
+#sidebar-nav::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+#sidebar-nav::-webkit-scrollbar-thumb {
+    background: rgba(236, 72, 153, 0.2);
+    border-radius: 9999px;
+}
+
+#sidebar-nav::-webkit-scrollbar-thumb:hover {
+    background: rgba(236, 72, 153, 0.5);
+}

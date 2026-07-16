@@ -330,9 +330,13 @@ new class extends Component
                                     @foreach (User::with('plan')->latest()->take(5)->get() as $recentUser)
                                         <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/10 transition-colors">
                                             <td class="py-3 px-3 font-bold text-slate-700 dark:text-slate-200 flex items-center gap-2">
-                                                <div class="w-7 h-7 rounded-lg bg-pink-100 dark:bg-pink-900/30 text-pink-600 dark:text-pink-400 flex items-center justify-center text-[10px] font-bold font-cute">
-                                                    {{ strtoupper(substr($recentUser->username, 0, 2)) }}
-                                                </div>
+                                                @if ($avatarUrl = $recentUser->getAvatarUrl())
+                                                    <img src="{{ $avatarUrl }}" alt="{{ $recentUser->username }}" class="w-7 h-7 rounded-lg object-cover border border-slate-200 dark:border-slate-800">
+                                                @else
+                                                    <div class="w-7 h-7 rounded-lg bg-pink-100 dark:bg-pink-900/30 text-pink-600 dark:text-pink-400 flex items-center justify-center text-[10px] font-bold font-cute">
+                                                        {{ strtoupper(substr($recentUser->username, 0, 2)) }}
+                                                    </div>
+                                                @endif
                                                 <span>{{ $recentUser->username }}</span>
                                             </td>
                                             <td class="py-3 px-3 text-slate-500 dark:text-slate-400">
@@ -484,9 +488,13 @@ new class extends Component
                         <h3 class="text-sm font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-6">Account Profile</h3>
 
                         <div class="flex items-center gap-5 mb-6">
-                            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-pink-500 to-rose-500 text-white flex items-center justify-center text-xl font-bold font-cute shadow-lg shadow-pink-500/20">
-                                {{ strtoupper(substr(auth()->user()->username, 0, 2)) }}
-                            </div>
+                            @if ($avatarUrl = auth()->user()->getAvatarUrl())
+                                                                <img src="{{ $avatarUrl }}" alt="{{ auth()->user()->username }}" class="w-14 h-14 rounded-2xl object-cover shadow-lg shadow-pink-500/10 border border-pink-500/25">
+                                                            @else
+                                                                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-pink-500 to-rose-500 text-white flex items-center justify-center text-xl font-bold font-cute shadow-lg shadow-pink-500/20">
+                                                                    {{ strtoupper(substr(auth()->user()->username, 0, 2)) }}
+                                                                </div>
+                                                            @endif
                             <div>
                                 <h4 class="text-base font-extrabold text-slate-800 dark:text-white font-cute">{{ auth()->user()->username }}</h4>
                                 <div class="flex items-center gap-1.5 mt-0.5">

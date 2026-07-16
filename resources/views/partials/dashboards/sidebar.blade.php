@@ -24,34 +24,34 @@
         </div>
 
         <a href="/dashboard" wire:navigate
-            class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all {{ request()->is('dashboard') ? 'bg-pink-50 dark:bg-pink-500/10 text-pink-600 dark:text-pink-400 font-semibold' : 'text-slate-500 hover:text-slate-700 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-[#202230] dark:hover:text-slate-200' }}">
-            <i class="fas fa-chart-pie"></i>
+            class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all {{ request()->is('dashboard') ? 'bg-pink-50 dark:bg-pink-500/10 text-pink-600 dark:text-pink-400 font-semibold' : 'text-slate-500 dark:text-slate-400 hover:bg-pink-500/5 dark:hover:bg-pink-500/10 hover:text-pink-600 dark:hover:text-pink-400' }}">
+            <i class="fas fa-chart-pie fa-fw"></i>
             <span>Dashboard</span>
         </a>
 
         <a href="/docs" target="_blank"
-            class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-slate-500 hover:text-slate-700 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-[#202230] dark:hover:text-slate-200">
-            <i class="fas fa-book-open"></i>
+            class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-slate-500 dark:text-slate-400 hover:bg-pink-500/5 dark:hover:bg-pink-500/10 hover:text-pink-600 dark:hover:text-pink-400">
+            <i class="fas fa-book-open fa-fw"></i>
             <span>Documentation</span>
         </a>
 
         @if ($role != 1)
             <a href="/dashboard/my-plan" wire:navigate
-                class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all {{ request()->is('dashboard/my-plan*') ? 'bg-pink-50 dark:bg-pink-500/10 text-pink-600 dark:text-pink-400 font-semibold' : 'text-slate-500 hover:text-slate-700 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-[#202230] dark:hover:text-slate-200' }}">
-                <i class="fas fa-gem"></i>
+                class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all {{ request()->is('dashboard/my-plan*') ? 'bg-pink-50 dark:bg-pink-500/10 text-pink-600 dark:text-pink-400 font-semibold' : 'text-slate-500 dark:text-slate-400 hover:bg-pink-500/5 dark:hover:bg-pink-500/10 hover:text-pink-600 dark:hover:text-pink-400' }}">
+                <i class="fas fa-gem fa-fw"></i>
                 <span>My Plan</span>
             </a>
         @endif
 
         <a href="/dashboard/ips" wire:navigate
-            class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all {{ request()->is('dashboard/ips*') ? 'bg-pink-50 dark:bg-pink-500/10 text-pink-600 dark:text-pink-400 font-semibold' : 'text-slate-500 hover:text-slate-700 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-[#202230] dark:hover:text-slate-200' }}">
-            <i class="fas fa-network-wired"></i>
+            class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all {{ request()->is('dashboard/ips*') ? 'bg-pink-50 dark:bg-pink-500/10 text-pink-600 dark:text-pink-400 font-semibold' : 'text-slate-500 dark:text-slate-400 hover:bg-pink-500/5 dark:hover:bg-pink-500/10 hover:text-pink-600 dark:hover:text-pink-400' }}">
+            <i class="fas fa-network-wired fa-fw"></i>
             <span>IP Manager</span>
         </a>
 
         <a href="/dashboard/ip-check" wire:navigate
-            class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all {{ request()->is('dashboard/ip-check*') ? 'bg-pink-50 dark:bg-pink-500/10 text-pink-600 dark:text-pink-400 font-semibold' : 'text-slate-500 hover:text-slate-700 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-[#202230] dark:hover:text-slate-200' }}">
-            <i class="fas fa-search-location"></i>
+            class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all {{ request()->is('dashboard/ip-check*') ? 'bg-pink-50 dark:bg-pink-500/10 text-pink-600 dark:text-pink-400 font-semibold' : 'text-slate-500 dark:text-slate-400 hover:bg-pink-500/5 dark:hover:bg-pink-500/10 hover:text-pink-600 dark:hover:text-pink-400' }}">
+            <i class="fas fa-search-location fa-fw"></i>
             <span>IP Checker</span>
         </a>
 
@@ -62,38 +62,38 @@
             </div>
 
             <a href="/dashboard/users" wire:navigate
-                class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all {{ request()->is('dashboard/users*') ? 'bg-pink-50 dark:bg-pink-500/10 text-pink-600 dark:text-pink-400 font-semibold' : 'text-slate-500 hover:text-slate-700 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-[#202230] dark:hover:text-slate-200' }}">
-                <i class="fas fa-users"></i>
+                class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all {{ request()->is('dashboard/users*') ? 'bg-pink-50 dark:bg-pink-500/10 text-pink-600 dark:text-pink-400 font-semibold' : 'text-slate-500 dark:text-slate-400 hover:bg-pink-500/5 dark:hover:bg-pink-500/10 hover:text-pink-600 dark:hover:text-pink-400' }}">
+                <i class="fas fa-users fa-fw"></i>
                 <span>Users Manager</span>
             </a>
 
             <a href="/dashboard/ip-users" wire:navigate
-                class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all {{ request()->is('dashboard/ip-users*') ? 'bg-pink-50 dark:bg-pink-500/10 text-pink-600 dark:text-pink-400 font-semibold' : 'text-slate-500 hover:text-slate-700 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-[#202230] dark:hover:text-slate-200' }}">
-                <i class="fas fa-globe"></i>
+                class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all {{ request()->is('dashboard/ip-users*') ? 'bg-pink-50 dark:bg-pink-500/10 text-pink-600 dark:text-pink-400 font-semibold' : 'text-slate-500 dark:text-slate-400 hover:bg-pink-500/5 dark:hover:bg-pink-500/10 hover:text-pink-600 dark:hover:text-pink-400' }}">
+                <i class="fas fa-globe fa-fw"></i>
                 <span>IP User Manager</span>
             </a>
 
             <a href="/dashboard/plans" wire:navigate
-                class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all {{ request()->is('dashboard/plans*') ? 'bg-pink-50 dark:bg-pink-500/10 text-pink-600 dark:text-pink-400 font-semibold' : 'text-slate-500 hover:text-slate-700 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-[#202230] dark:hover:text-slate-200' }}">
-                <i class="fas fa-gem"></i>
+                class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all {{ request()->is('dashboard/plans*') ? 'bg-pink-50 dark:bg-pink-500/10 text-pink-600 dark:text-pink-400 font-semibold' : 'text-slate-500 dark:text-slate-400 hover:bg-pink-500/5 dark:hover:bg-pink-500/10 hover:text-pink-600 dark:hover:text-pink-400' }}">
+                <i class="fas fa-gem fa-fw"></i>
                 <span>Plan Manager</span>
             </a>
 
             <a href="/dashboard/routes" wire:navigate
-                class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all {{ request()->is('dashboard/routes*') ? 'bg-pink-50 dark:bg-pink-500/10 text-pink-600 dark:text-pink-400 font-semibold' : 'text-slate-500 hover:text-slate-700 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-[#202230] dark:hover:text-slate-200' }}">
-                <i class="fas fa-route"></i>
+                class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all {{ request()->is('dashboard/routes*') ? 'bg-pink-50 dark:bg-pink-500/10 text-pink-600 dark:text-pink-400 font-semibold' : 'text-slate-500 dark:text-slate-400 hover:bg-pink-500/5 dark:hover:bg-pink-500/10 hover:text-pink-600 dark:hover:text-pink-400' }}">
+                <i class="fas fa-route fa-fw"></i>
                 <span>Route Manager</span>
             </a>
 
             <a href="/dashboard/backend-config" wire:navigate
-                class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all {{ request()->is('dashboard/backend-config*') ? 'bg-pink-50 dark:bg-pink-500/10 text-pink-600 dark:text-pink-400 font-semibold' : 'text-slate-500 hover:text-slate-700 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-[#202230] dark:hover:text-slate-200' }}">
-                <i class="fas fa-sliders-h"></i>
+                class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all {{ request()->is('dashboard/backend-config*') ? 'bg-pink-50 dark:bg-pink-500/10 text-pink-600 dark:text-pink-400 font-semibold' : 'text-slate-500 dark:text-slate-400 hover:bg-pink-500/5 dark:hover:bg-pink-500/10 hover:text-pink-600 dark:hover:text-pink-400' }}">
+                <i class="fas fa-sliders-h fa-fw"></i>
                 <span>Backend Config</span>
             </a>
 
             <a href="/dashboard/logs" wire:navigate
-                class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all {{ request()->is('dashboard/logs*') ? 'bg-pink-50 dark:bg-pink-500/10 text-pink-600 dark:text-pink-400 font-semibold' : 'text-slate-500 hover:text-slate-700 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-[#202230] dark:hover:text-slate-200' }}">
-                <i class="fas fa-terminal"></i>
+                class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all {{ request()->is('dashboard/logs*') ? 'bg-pink-50 dark:bg-pink-500/10 text-pink-600 dark:text-pink-400 font-semibold' : 'text-slate-500 dark:text-slate-400 hover:bg-pink-500/5 dark:hover:bg-pink-500/10 hover:text-pink-600 dark:hover:text-pink-400' }}">
+                <i class="fas fa-terminal fa-fw"></i>
                 <span>System Logs</span>
             </a>
         @endif
@@ -163,8 +163,8 @@
             </div>
 
             <a href="/dashboard/services/All+Feature" wire:navigate
-                class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all {{ request()->is('dashboard/services/All+Feature') || request()->is('dashboard/services/All Feature') ? 'bg-pink-50 dark:bg-pink-500/10 text-pink-600 dark:text-pink-400 font-semibold' : 'text-slate-500 hover:text-slate-700 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-[#202230] dark:hover:text-slate-200' }}">
-                <i class="fas fa-border-all"></i>
+                class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all {{ request()->is('dashboard/services/All+Feature') || request()->is('dashboard/services/All Feature') ? 'bg-pink-50 dark:bg-pink-500/10 text-pink-600 dark:text-pink-400 font-semibold' : 'text-slate-500 dark:text-slate-400 hover:bg-pink-500/5 dark:hover:bg-pink-500/10 hover:text-pink-600 dark:hover:text-pink-400' }}">
+                <i class="fas fa-border-all fa-fw"></i>
                 <span>All Feature</span>
             </a>
 
@@ -185,9 +185,9 @@
                     }
                 @endphp
                 <a href="/dashboard/services/{{ urlencode($tag) }}" wire:navigate
-                    class="flex items-center justify-between px-4 py-3 rounded-xl transition-all {{ request()->is('dashboard/services/' . urlencode($tag)) ? 'bg-pink-50 dark:bg-pink-500/10 text-pink-600 dark:text-pink-400 font-semibold' : 'text-slate-500 hover:text-slate-700 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-[#202230] dark:hover:text-slate-200' }} {{ !$hasAccess ? 'opacity-60' : '' }}">
+                    class="flex items-center justify-between px-4 py-3 rounded-xl transition-all {{ request()->is('dashboard/services/' . urlencode($tag)) ? 'bg-pink-50 dark:bg-pink-500/10 text-pink-600 dark:text-pink-400 font-semibold' : 'text-slate-500 dark:text-slate-400 hover:bg-pink-500/5 dark:hover:bg-pink-500/10 hover:text-pink-600 dark:hover:text-pink-400' }} {{ !$hasAccess ? 'opacity-60' : '' }}">
                     <div class="flex items-center gap-3">
-                        <i class="{{ $icon }}"></i>
+                        <i class="{{ $icon }} fa-fw"></i>
                         <span>{{ $tag }}</span>
                     </div>
                     @if (!$hasAccess)

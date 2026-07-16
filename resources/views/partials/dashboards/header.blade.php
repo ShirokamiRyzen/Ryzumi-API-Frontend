@@ -28,8 +28,12 @@
             <span class="text-sm font-bold text-slate-700 dark:text-slate-200 leading-none">{{ auth()->user()->username }}</span>
             <span class="text-[10px] font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-widest mt-1">{{ $role == 1 ? 'Administrator' : 'Developer' }}</span>
         </div>
-        <div class="w-10 h-10 rounded-xl bg-pink-100 dark:bg-pink-900/30 flex items-center justify-center text-pink-600 dark:text-pink-300 font-bold font-cute">
-            {{ strtoupper(substr(auth()->user()->username, 0, 2)) }}
-        </div>
+        @if ($avatarUrl = auth()->user()->getAvatarUrl())
+            <img src="{{ $avatarUrl }}" alt="{{ auth()->user()->username }}" class="w-10 h-10 rounded-xl object-cover shadow-sm border border-slate-200 dark:border-slate-800">
+        @else
+            <div class="w-10 h-10 rounded-xl bg-pink-100 dark:bg-pink-900/30 flex items-center justify-center text-pink-600 dark:text-pink-300 font-bold font-cute">
+                {{ strtoupper(substr(auth()->user()->username, 0, 2)) }}
+            </div>
+        @endif
     </div>
 </header>

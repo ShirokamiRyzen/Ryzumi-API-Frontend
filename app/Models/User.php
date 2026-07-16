@@ -94,4 +94,31 @@ class User extends Authenticatable implements MustVerifyEmail
         }
         return now()->gt($this->plan_expired_at);
     }
+
+    /**
+     * Get the user's avatar URL from Gravatar if exists, otherwise null.
+     */
+    public function getAvatarUrl(): ?string
+    {
+        $email = strtolower(trim($this->email));
+        $hash = hash('sha256', $email);
+        $gravatarUrl = "https://www.gravatar.com/avatar/{$hash}";
+
+        $cacheKey = "user_gravatar_{$this->id}";
+
+        return \Illuminate\Support\Facades\Cache::remember($cacheKey, now()->addDay(), function () use ($gravatarUrl) {
+            try {
+                $response = \Illuminate\Support\Facades\Http::timeout(3)
+                    ->withoutVerifying()
+                    ->head($gravatarUrl . "?d=404");
+                
+                if ($response->successful()) {
+                    return $gravatarUrl;
+                }
+            } catch (\Exception $e) {
+                // Return null if request fails
+            }
+            return null;
+        });
+    }
 }
