@@ -2,23 +2,51 @@
 
 use Livewire\Component;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Validation\ValidationException;
 
 new class extends Component {
     public $login = '';
     public $password = '';
     public $remember = false;
+    public $turnstileResponse = '';
 
     protected function rules()
     {
         return [
             'login' => 'required|string',
             'password' => 'required|string',
+            'turnstileResponse' => ['required', function ($attribute, $value, $fail) {
+                if (empty($value)) {
+                    $fail('Please complete the Turnstile challenge.');
+                    return;
+                }
+
+                $response = Http::asForm()->post('https://challenges.cloudflare.com/turnstile/v0/siteverify', [
+                    'secret' => config('services.turnstile.secret'),
+                    'response' => $value,
+                    'remoteip' => request()->ip(),
+                ]);
+
+                if (!$response->json('success')) {
+                    $fail('Turnstile verification failed. Please try again.');
+                }
+            }],
         ];
     }
 
+    protected $messages = [
+        'turnstileResponse.required' => 'Please complete the Turnstile challenge.',
+    ];
+
     public function submit()
     {
-        $this->validate();
+        try {
+            $this->validate();
+        } catch (ValidationException $e) {
+            $this->dispatch('reset-turnstile');
+            throw $e;
+        }
 
         $fieldType = 'username';
         if (filter_var($this->login, FILTER_VALIDATE_EMAIL)) {
@@ -36,6 +64,7 @@ new class extends Component {
                     $msg .= ' Reason: ' . $user->suspended_note;
                 }
                 $this->addError('login', $msg);
+                $this->dispatch('reset-turnstile');
                 return;
             }
             session()->regenerate();
@@ -43,6 +72,7 @@ new class extends Component {
         }
 
         $this->addError('login', 'Username/Email/Phone or Password is incorrect.');
+        $this->dispatch('reset-turnstile');
     }
 };
 ?>
@@ -135,6 +165,14 @@ new class extends Component {
                     </label>
                 </div>
 
+                <!-- Turnstile Widget -->
+                <div class="flex flex-col items-center justify-center py-2" wire:ignore id="turnstile-container">
+                    <div id="cf-turnstile-widget"></div>
+                    @error('turnstileResponse')
+                        <span class="text-xs text-rose-500 mt-1 block">{{ $message }}</span>
+                    @enderror
+                </div>
+
                 <!-- Submit Button -->
                 <div>
                     <button type="submit" wire:loading.attr="disabled"
@@ -160,3 +198,50 @@ new class extends Component {
         </div>
     </div>
 </div>
+
+@script
+<script>
+    let widgetId = null;
+
+    function renderTurnstile() {
+        const element = document.getElementById('cf-turnstile-widget');
+        if (!element) return;
+
+        if (window.turnstile) {
+            if (widgetId !== null) {
+                try {
+                    window.turnstile.remove(widgetId);
+                } catch (e) {}
+            }
+            widgetId = window.turnstile.render(element, {
+                sitekey: "{{ config('services.turnstile.site_key') }}",
+                theme: document.documentElement.classList.contains('dark') ? 'dark' : 'light',
+                callback: function(token) {
+                    $wire.set('turnstileResponse', token);
+                },
+                'expired-callback': function() {
+                    $wire.set('turnstileResponse', '');
+                },
+                'error-callback': function() {
+                    $wire.set('turnstileResponse', '');
+                }
+            });
+        } else {
+            setTimeout(renderTurnstile, 100);
+        }
+    }
+
+    renderTurnstile();
+
+    const observer = new MutationObserver(() => {
+        renderTurnstile();
+    });
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+
+    $wire.on('reset-turnstile', () => {
+        if (window.turnstile && widgetId !== null) {
+            window.turnstile.reset(widgetId);
+        }
+    });
+</script>
+@endscript

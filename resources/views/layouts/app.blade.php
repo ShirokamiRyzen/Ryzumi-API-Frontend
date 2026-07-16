@@ -28,6 +28,8 @@
 
 
     @include('partials.theme-init')
+    <!-- Cloudflare Turnstile -->
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" defer></script>
     @livewireStyles
 </head>
 

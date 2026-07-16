@@ -39,4 +39,10 @@ return [
         'api_key' => env('MUSTIKA_X_APIKEY'),
     ],
 
+    'turnstile' => [
+        'site_key' => env('TURNSTILE_SITE_KEY'),
+        'secret' => env('TURNSTILE_SECRET_KEY'),
+    ],
+
 ];
+
