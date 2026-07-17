@@ -86,6 +86,7 @@ new class extends Component
                     <option value="200">200 lines</option>
                     <option value="500">500 lines</option>
                     <option value="1000">1000 lines</option>
+                    <option value="all">All lines</option>
                 </select>
             </div>
         </div>
@@ -128,7 +129,7 @@ new class extends Component
                     }
                     $filteredLogs[] = $parsed;
                 }
-                if (count($filteredLogs) >= $limit) {
+                if ($limit !== 'all' && count($filteredLogs) >= (int) $limit) {
                     break;
                 }
             }
