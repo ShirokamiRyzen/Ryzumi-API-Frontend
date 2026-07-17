@@ -2,6 +2,10 @@
 
 use App\Http\Controllers\HomeController;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Auth;
+use App\Http\Controllers\Api\PaymentController;
+use \App\Models\User;
+use \Illuminate\Foundation\Auth\EmailVerificationRequest;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
@@ -87,8 +91,8 @@ Route::middleware('auth')->group(function () {
         return view('dashboards.plans.my-plan');
     })->name('dashboard.my-plan');
 
-    Route::get('/dashboard/pay/{planId}', [App\Http\Controllers\Api\PaymentController::class, 'checkout'])->name('dashboard.pay');
-    Route::post('/dashboard/pay/{planId}', [App\Http\Controllers\Api\PaymentController::class, 'processPayment'])->name('dashboard.pay.process');
+    Route::get('/dashboard/pay/{planId}', [PaymentController::class, 'checkout'])->name('dashboard.pay');
+    Route::post('/dashboard/pay/{planId}', [PaymentController::class, 'processPayment'])->name('dashboard.pay.process');
 
     Route::get('/dashboard/routes', function () {
         if (auth()->user()->role != 1) {
@@ -116,7 +120,7 @@ Route::middleware('auth')->group(function () {
         return view('dashboards.services.index', compact('tag'));
     })->name('dashboard.services');
 
-    Route::get('/dashboard/users/edit/{user}', function (\App\Models\User $user) {
+    Route::get('/dashboard/users/edit/{user}', function (User $user) {
         if (auth()->user()->role != 1) {
             abort(403);
         }
@@ -127,13 +131,13 @@ Route::middleware('auth')->group(function () {
         return view('dashboards.change-password');
     })->name('password.force-change');
 
-    Route::get('/email/verify/{id}/{hash}', function (\Illuminate\Foundation\Auth\EmailVerificationRequest $request) {
+    Route::get('/email/verify/{id}/{hash}', function (EmailVerificationRequest $request) {
         $request->fulfill();
         return redirect('/dashboard');
     })->middleware(['signed'])->name('verification.verify');
 
     Route::post('/logout', function () {
-        auth()->logout();
+        Auth::logout();
         request()->session()->invalidate();
         request()->session()->regenerateToken();
         return redirect('/');

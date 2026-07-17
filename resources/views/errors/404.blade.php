@@ -37,7 +37,10 @@
             </div>
         </div>
 
-        <p class="text-slate-500 mb-8 text-sm md:text-base font-medium">Please check the URL or return home.</p>
+        <p class="text-slate-400 mb-8 text-sm md:text-base font-medium leading-relaxed">
+            Aww... the page you are looking for has ghosted us, just like your crush did~ <span class="whitespace-nowrap">(；ω；)</span><br>
+            <span class="text-xs text-slate-500 italic">"Why is a 404 page like a soulmate? Because it's impossible to find! <span class="whitespace-nowrap">( • ᴖ • ｡)</span>"</span>
+        </p>
 
         <a href="/"
             class="inline-flex items-center justify-center px-8 py-3.5 rounded-xl bg-purple-600 text-white font-semibold hover:bg-purple-500 hover:scale-95 active:scale-75 transition-all duration-300 shadow-lg shadow-purple-600/25 group">

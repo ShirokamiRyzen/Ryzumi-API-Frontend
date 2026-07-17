@@ -37,7 +37,10 @@
             </div>
         </div>
 
-        <p class="text-slate-500 mb-8 text-sm md:text-base font-medium">Please try reloading the page or check back later.</p>
+        <p class="text-slate-400 mb-8 text-sm md:text-base font-medium leading-relaxed">
+            Our server is taking a little nap because it has been thinking about you too much~ <span class="whitespace-nowrap">(。-ω-)zzz</span><br>
+            <span class="text-xs text-slate-500 italic">"The server crashed not from the load, but from carrying the weight of the universe... Stay strong, server! <span class="whitespace-nowrap">(ง'̀-'́)ง</span>"</span>
+        </p>
 
         <a href="/"
             class="inline-flex items-center justify-center px-8 py-3.5 rounded-xl bg-rose-600 text-white font-semibold hover:bg-rose-500 hover:scale-95 active:scale-75 transition-all duration-300 shadow-lg shadow-rose-600/25 group">
