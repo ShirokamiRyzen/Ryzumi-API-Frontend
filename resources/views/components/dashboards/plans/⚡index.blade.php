@@ -441,7 +441,7 @@ new class extends Component
                                         @else
                                             <button wire:loading.attr="disabled"
                                                 wire:target="setAsDefaultPlan({{ $plan->id }})"
-                                                onclick="Swal.fire({
+                                                @click="Swal.fire({
                                                     title: 'Set Default Plan?',
                                                     text: 'Are you sure you want to set this plan as the default for newly registered users?',
                                                     icon: 'question',
@@ -474,7 +474,7 @@ new class extends Component
                                             </button>
                                             <button wire:loading.attr="disabled"
                                                 wire:target="deletePlan({{ $plan->id }})"
-                                                onclick="Swal.fire({
+                                                @click="Swal.fire({
                                                     title: 'Delete Plan Template?',
                                                     text: 'Are you sure you want to delete this plan template? Users currently assigned to this plan will revert to the default plan.',
                                                     icon: 'warning',

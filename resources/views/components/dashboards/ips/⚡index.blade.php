@@ -379,7 +379,7 @@ new class extends Component {
                                         <span class="text-[10px] text-rose-500 font-bold uppercase select-none"><i
                                                 class="fas fa-lock mr-1"></i>Blocked</span>
                                     @else
-                                        <button onclick="Swal.fire({
+                                        <button @click="Swal.fire({
                                                 title: 'Remove IP Address?',
                                                 text: 'Are you sure you want to remove this IP address from your whitelist?',
                                                 icon: 'warning',

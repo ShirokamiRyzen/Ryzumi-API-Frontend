@@ -418,7 +418,7 @@ new class extends Component {
                                 <td class="py-3.5 px-3 text-right">
                                     <div class="flex justify-end gap-2">
                                         @if (!$isBlacklisted)
-                                            <button onclick="Swal.fire({
+                                            <button @click="Swal.fire({
                                                     title: 'Blacklist IP Address?',
                                                     text: 'Are you sure you want to add this IP address to the blacklist?',
                                                     icon: 'warning',
@@ -438,7 +438,7 @@ new class extends Component {
                                                 <i class="fas fa-ban text-[10px]"></i>
                                             </button>
                                         @else
-                                            <button onclick="Swal.fire({
+                                            <button @click="Swal.fire({
                                                     title: 'Unblacklist IP?',
                                                     text: 'Are you sure you want to remove this IP address from the blacklist?',
                                                     icon: 'question',
@@ -458,7 +458,7 @@ new class extends Component {
                                                 <i class="fas fa-unlock text-[10px]"></i>
                                             </button>
                                         @endif
-                                        <button onclick="Swal.fire({
+                                        <button @click="Swal.fire({
                                                 title: 'Remove IP Whitelist?',
                                                 text: 'Are you sure you want to remove this IP address from the user\'s whitelist?',
                                                 icon: 'warning',
@@ -534,7 +534,7 @@ new class extends Component {
                                     {{ $b->created_at->format('d M Y, H:i') }}
                                 </td>
                                 <td class="py-3.5 px-3 text-right">
-                                    <button onclick="Swal.fire({
+                                    <button @click="Swal.fire({
                                             title: 'Unblacklist IP?',
                                             text: 'Are you sure you want to remove this IP address from the blacklist?',
                                             icon: 'question',

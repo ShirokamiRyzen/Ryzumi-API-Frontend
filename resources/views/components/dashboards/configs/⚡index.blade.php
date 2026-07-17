@@ -229,7 +229,7 @@ new class extends Component
                                             class="p-1.5 rounded-lg border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 transition-colors cursor-pointer">
                                             <i class="fas fa-edit text-[10px]"></i>
                                         </button>
-                                        <button onclick="Swal.fire({
+                                        <button @click="Swal.fire({
                                                 title: 'Delete Backend Node?',
                                                 text: 'Are you sure you want to delete this backend node configuration?',
                                                 icon: 'warning',

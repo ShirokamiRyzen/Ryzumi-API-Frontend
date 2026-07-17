@@ -255,7 +255,7 @@ new class extends Component
                                         @if ($usr->role == 2)
                                             <button wire:loading.attr="disabled"
                                                 wire:target="deleteUser({{ $usr->id }})"
-                                                onclick="Swal.fire({
+                                                @click="Swal.fire({
                                                     title: 'Are you sure?',
                                                     text: 'All data associated with this user will be permanently deleted from the database.',
                                                     icon: 'warning',
