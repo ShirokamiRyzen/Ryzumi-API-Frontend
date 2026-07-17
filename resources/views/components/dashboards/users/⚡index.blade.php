@@ -253,9 +253,23 @@ new class extends Component
                                     <!-- Delete Action (Col 3) -->
                                     <div>
                                         @if ($usr->role == 2)
-                                            <button wire:click="deleteUser({{ $usr->id }})"
-                                                wire:loading.attr="disabled"
+                                            <button wire:loading.attr="disabled"
                                                 wire:target="deleteUser({{ $usr->id }})"
+                                                onclick="Swal.fire({
+                                                    title: 'Are you sure?',
+                                                    text: 'All data associated with this user will be permanently deleted from the database.',
+                                                    icon: 'warning',
+                                                    showCancelButton: true,
+                                                    background: document.documentElement.classList.contains('dark') ? '#1e293b' : '#ffffff',
+                                                    color: document.documentElement.classList.contains('dark') ? '#f8fafc' : '#0f172a',
+                                                    confirmButtonColor: '#f43f5e',
+                                                    cancelButtonColor: '#64748b',
+                                                    confirmButtonText: 'Yes, delete it!'
+                                                }).then((result) => {
+                                                    if (result.isConfirmed) {
+                                                        $wire.deleteUser({{ $usr->id }});
+                                                    }
+                                                })"
                                                 title="Delete User"
                                                 class="p-1.5 rounded-lg bg-rose-50 dark:bg-rose-950/20 text-rose-600 dark:text-rose-400 border border-rose-100 dark:border-rose-900/30 hover:bg-rose-100 dark:hover:bg-rose-900/50 transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center justify-center">
                                                 <i wire:loading.remove wire:target="deleteUser({{ $usr->id }})" class="fas fa-trash text-[10px]"></i>

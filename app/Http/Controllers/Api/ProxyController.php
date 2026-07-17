@@ -84,6 +84,22 @@ class ProxyController extends Controller
             ], 403);
         }
 
+        // Email verification check
+        if (empty($userData['email_verified_at'])) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Access Denied: Your email address has not been verified. Please verify your email first.'
+            ], 403);
+        }
+
+        // Plan assignment check
+        if ($userData['role'] != 1 && empty($userData['plan_id'])) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Access Denied: No active subscription plan is assigned to your account.'
+            ], 403);
+        }
+
         // Suspend check
         if (!empty($userData['is_suspended'])) {
             $msg = 'Access Denied: Your account has been suspended.';
@@ -142,6 +158,7 @@ class ProxyController extends Controller
                 'effective_limit_per_day' => $user->getEffectiveLimitPerDay(),
                 'is_suspended' => $user->is_suspended,
                 'suspended_note' => $user->suspended_note,
+                'email_verified_at' => $user->email_verified_at ? $user->email_verified_at->toIso8601String() : null,
             ];
         }
 
@@ -165,6 +182,7 @@ class ProxyController extends Controller
                 'effective_limit_per_day' => $user->getEffectiveLimitPerDay(),
                 'is_suspended' => $user->is_suspended,
                 'suspended_note' => $user->suspended_note,
+                'email_verified_at' => $user->email_verified_at ? $user->email_verified_at->toIso8601String() : null,
             ];
         });
     }

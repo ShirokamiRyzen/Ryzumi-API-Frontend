@@ -29,8 +29,6 @@ new class extends Component
         // Auto generate password
         $password = Str::random(12);
 
-        $defaultPlan = \App\Models\Plan::where('is_default', true)->first();
-
         // Create User
         $user = User::create([
             'username' => strtolower($this->username),
@@ -39,7 +37,7 @@ new class extends Component
             'password' => Hash::make($password),
             'role' => $this->role,
             'must_change_password' => true, // Flag first login check
-            'plan_id' => $defaultPlan ? $defaultPlan->id : null,
+            'plan_id' => null, // No default plan assigned before email verification
         ]);
 
         // Send email with credentials via SMTP

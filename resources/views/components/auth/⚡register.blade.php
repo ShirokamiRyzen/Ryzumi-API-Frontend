@@ -57,15 +57,13 @@ new class extends Component
             throw $e;
         }
 
-        $defaultPlan = \App\Models\Plan::where('is_default', true)->first();
-
         $user = User::create([
             'username' => strtolower($this->username),
             'email' => $this->email,
             'phone' => $this->phone,
             'password' => Hash::make($this->password),
             'role' => 2, // default is 2 (user)
-            'plan_id' => $defaultPlan ? $defaultPlan->id : null,
+            'plan_id' => null, // No default plan assigned before email verification
         ]);
 
         event(new \Illuminate\Auth\Events\Registered($user));

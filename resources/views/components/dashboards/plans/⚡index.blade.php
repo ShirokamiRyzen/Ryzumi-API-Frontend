@@ -439,9 +439,23 @@ new class extends Component
                                         @if ($plan->is_default)
                                             <span class="px-2 py-0.5 rounded-md text-[8px] font-bold bg-pink-100 dark:bg-pink-500/10 text-pink-600 dark:text-pink-400 border border-pink-200 dark:border-pink-500/30">DEFAULT</span>
                                         @else
-                                            <button wire:click="setAsDefaultPlan({{ $plan->id }})"
-                                                wire:loading.attr="disabled"
+                                            <button wire:loading.attr="disabled"
                                                 wire:target="setAsDefaultPlan({{ $plan->id }})"
+                                                onclick="Swal.fire({
+                                                    title: 'Set Default Plan?',
+                                                    text: 'Are you sure you want to set this plan as the default for newly registered users?',
+                                                    icon: 'question',
+                                                    showCancelButton: true,
+                                                    background: document.documentElement.classList.contains('dark') ? '#1e293b' : '#ffffff',
+                                                    color: document.documentElement.classList.contains('dark') ? '#f8fafc' : '#0f172a',
+                                                    confirmButtonColor: '#ec4899',
+                                                    cancelButtonColor: '#64748b',
+                                                    confirmButtonText: 'Yes, set default'
+                                                }).then((result) => {
+                                                    if (result.isConfirmed) {
+                                                        $wire.setAsDefaultPlan({{ $plan->id }});
+                                                    }
+                                                })"
                                                 class="text-[9px] font-bold text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center gap-1">
                                                 <span wire:loading.remove wire:target="setAsDefaultPlan({{ $plan->id }})">Set Default</span>
                                                 <span wire:loading wire:target="setAsDefaultPlan({{ $plan->id }})"><i class="fas fa-spinner fa-spin"></i></span>
@@ -458,9 +472,24 @@ new class extends Component
                                                 <i wire:loading.remove wire:target="editPlan({{ $plan->id }})" class="fas fa-edit text-[10px]"></i>
                                                 <i wire:loading wire:target="editPlan({{ $plan->id }})" class="fas fa-spinner fa-spin text-[10px]"></i>
                                             </button>
-                                            <button wire:click="deletePlan({{ $plan->id }})" title="Delete Plan"
-                                                wire:loading.attr="disabled"
+                                            <button wire:loading.attr="disabled"
                                                 wire:target="deletePlan({{ $plan->id }})"
+                                                onclick="Swal.fire({
+                                                    title: 'Delete Plan Template?',
+                                                    text: 'Are you sure you want to delete this plan template? Users currently assigned to this plan will revert to the default plan.',
+                                                    icon: 'warning',
+                                                    showCancelButton: true,
+                                                    background: document.documentElement.classList.contains('dark') ? '#1e293b' : '#ffffff',
+                                                    color: document.documentElement.classList.contains('dark') ? '#f8fafc' : '#0f172a',
+                                                    confirmButtonColor: '#f43f5e',
+                                                    cancelButtonColor: '#64748b',
+                                                    confirmButtonText: 'Yes, delete template'
+                                                }).then((result) => {
+                                                    if (result.isConfirmed) {
+                                                        $wire.deletePlan({{ $plan->id }});
+                                                    }
+                                                })"
+                                                title="Delete Plan"
                                                 class="p-1.5 rounded-lg bg-rose-50 dark:bg-rose-950/20 text-rose-600 hover:bg-rose-100 border border-rose-100 dark:border-rose-900/30 transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
                                                 <i wire:loading.remove wire:target="deletePlan({{ $plan->id }})" class="fas fa-trash text-[10px]"></i>
                                                 <i wire:loading wire:target="deletePlan({{ $plan->id }})" class="fas fa-spinner fa-spin text-[10px]"></i>

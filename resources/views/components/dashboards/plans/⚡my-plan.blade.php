@@ -37,7 +37,17 @@ new class extends Component
                     {{ $plan ? $plan->name : 'No Active Plan' }}
                 </h3>
                 <p class="text-xs text-white/80 mt-2 leading-relaxed">
-                    {{ $plan && $plan->is_default ? 'Standard default registration tier.' : 'Premium subscription tier.' }}
+                    @if (!$plan)
+                        @if (!$user->email_verified_at)
+                            Please verify your email address first to activate the default Free Plan.
+                        @else
+                            Your account does not have an active plan. Please purchase or upgrade a plan.
+                        @endif
+                    @elseif ($plan->is_default)
+                        Standard default registration tier.
+                    @else
+                        Premium subscription tier.
+                    @endif
                 </p>
             </div>
 

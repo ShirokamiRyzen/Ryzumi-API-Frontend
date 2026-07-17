@@ -229,7 +229,22 @@ new class extends Component
                                             class="p-1.5 rounded-lg border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 transition-colors cursor-pointer">
                                             <i class="fas fa-edit text-[10px]"></i>
                                         </button>
-                                        <button wire:click="delete({{ $node->id }})" title="Delete"
+                                        <button onclick="Swal.fire({
+                                                title: 'Delete Backend Node?',
+                                                text: 'Are you sure you want to delete this backend node configuration?',
+                                                icon: 'warning',
+                                                showCancelButton: true,
+                                                background: document.documentElement.classList.contains('dark') ? '#1e293b' : '#ffffff',
+                                                color: document.documentElement.classList.contains('dark') ? '#f8fafc' : '#0f172a',
+                                                confirmButtonColor: '#f43f5e',
+                                                cancelButtonColor: '#64748b',
+                                                confirmButtonText: 'Yes, delete node'
+                                            }).then((result) => {
+                                                if (result.isConfirmed) {
+                                                    $wire.delete({{ $node->id }});
+                                                }
+                                            })"
+                                            title="Delete"
                                             class="p-1.5 rounded-lg bg-rose-50 dark:bg-rose-950/20 text-rose-600 hover:bg-rose-100 border border-rose-100 dark:border-rose-900/30 transition-colors cursor-pointer">
                                             <i class="fas fa-trash text-[10px]"></i>
                                         </button>

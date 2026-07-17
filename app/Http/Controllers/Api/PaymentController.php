@@ -28,6 +28,10 @@ class PaymentController extends Controller
             return redirect()->route('login');
         }
 
+        if (!$user->email_verified_at) {
+            return redirect()->route('dashboard')->with('error', 'Please verify your email address first before purchasing or upgrading plans.');
+        }
+
         $amount = (int)$plan->price;
         $fee = (int)ceil($amount * 0.0071);
         $finalAmount = $amount + $fee;
@@ -48,6 +52,10 @@ class PaymentController extends Controller
         $user = auth()->user();
         if (!$user) {
             return redirect()->route('login');
+        }
+
+        if (!$user->email_verified_at) {
+            return redirect()->route('dashboard')->with('error', 'Please verify your email address first before purchasing or upgrading plans.');
         }
 
         if (empty($user->phone)) {

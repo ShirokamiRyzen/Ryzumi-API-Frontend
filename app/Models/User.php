@@ -18,6 +18,30 @@ class User extends Authenticatable implements MustVerifyEmail
     use HasFactory, Notifiable;
 
     /**
+     * The "booted" method of the model.
+     */
+    protected static function booted()
+    {
+        static::creating(function ($user) {
+            if ($user->email_verified_at && !$user->plan_id) {
+                $defaultPlan = \App\Models\Plan::where('is_default', true)->first();
+                if ($defaultPlan) {
+                    $user->plan_id = $defaultPlan->id;
+                }
+            }
+        });
+
+        static::updating(function ($user) {
+            if ($user->isDirty('email_verified_at') && $user->email_verified_at && !$user->plan_id) {
+                $defaultPlan = \App\Models\Plan::where('is_default', true)->first();
+                if ($defaultPlan) {
+                    $user->plan_id = $defaultPlan->id;
+                }
+            }
+        });
+    }
+
+    /**
      * Get the attributes that should be cast.
      *
      * @return array<string, string>
@@ -56,7 +80,7 @@ class User extends Authenticatable implements MustVerifyEmail
         if (!is_null($this->max_whitelist_ips)) {
             return $this->max_whitelist_ips;
         }
-        return $this->plan ? $this->plan->max_whitelist_ips : 1;
+        return $this->plan ? $this->plan->max_whitelist_ips : 0;
     }
 
     /**
@@ -67,7 +91,7 @@ class User extends Authenticatable implements MustVerifyEmail
         if (!is_null($this->limit_per_minute)) {
             return $this->limit_per_minute;
         }
-        return $this->plan ? $this->plan->limit_per_minute : 200;
+        return $this->plan ? $this->plan->limit_per_minute : 0;
     }
 
     /**
@@ -78,7 +102,7 @@ class User extends Authenticatable implements MustVerifyEmail
         if (!is_null($this->limit_per_day)) {
             return $this->limit_per_day;
         }
-        return $this->plan ? $this->plan->limit_per_day : 10000;
+        return $this->plan ? $this->plan->limit_per_day : 0;
     }
 
     /**

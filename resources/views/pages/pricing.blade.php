@@ -187,10 +187,25 @@
                                 Upgrade Plan
                             </a>
                         @else
-                            <a href="/dashboard/pay/{{ $plan->id }}"
-                                class="w-full py-3 rounded-2xl bg-gradient-to-r {{ $plan->is_default ? 'from-slate-700 to-slate-800 shadow-md' : 'from-pink-500 to-rose-500 shadow-lg shadow-pink-500/20' }} text-white font-bold text-xs uppercase tracking-widest text-center block transition-all hover:scale-[1.02] cursor-pointer">
-                                Upgrade Plan
-                            </a>
+                            @if (!$user->email_verified_at)
+                                <button onclick="Swal.fire({
+                                    title: 'Verification Required',
+                                    text: 'Please verify your email address first before purchasing or upgrading plans.',
+                                    icon: 'info',
+                                    background: document.documentElement.classList.contains('dark') ? '#1e293b' : '#ffffff',
+                                    color: document.documentElement.classList.contains('dark') ? '#f8fafc' : '#0f172a',
+                                    confirmButtonColor: '#ec4899',
+                                    confirmButtonText: 'OK'
+                                })"
+                                    class="w-full py-3 rounded-2xl bg-gradient-to-r from-slate-400 to-slate-500 text-white font-bold text-xs uppercase tracking-widest text-center block transition-all hover:scale-[1.02] cursor-pointer opacity-70">
+                                    Upgrade Plan
+                                </button>
+                            @else
+                                <a href="/dashboard/pay/{{ $plan->id }}"
+                                    class="w-full py-3 rounded-2xl bg-gradient-to-r {{ $plan->is_default ? 'from-slate-700 to-slate-800 shadow-md' : 'from-pink-500 to-rose-500 shadow-lg shadow-pink-500/20' }} text-white font-bold text-xs uppercase tracking-widest text-center block transition-all hover:scale-[1.02] cursor-pointer">
+                                    Upgrade Plan
+                                </a>
+                            @endif
                         @endguest
                     @endif
                 </div>

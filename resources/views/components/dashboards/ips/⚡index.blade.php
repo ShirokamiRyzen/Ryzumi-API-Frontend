@@ -36,6 +36,11 @@ new class extends Component {
         $maxLimit = $user->getEffectiveMaxWhitelistIps();
         $currentCount = $user->ips()->count();
 
+        if ($maxLimit <= 0) {
+            session()->flash('error', 'You do not have an active plan. Please verify your email or purchase/upgrade a plan first.');
+            return;
+        }
+
         if ($currentCount >= $maxLimit) {
             session()->flash('error', 'IP Whitelist limit reached. You can only whitelist up to ' . $maxLimit . ' IP address(es) on your current plan.');
             return;
@@ -374,7 +379,22 @@ new class extends Component {
                                         <span class="text-[10px] text-rose-500 font-bold uppercase select-none"><i
                                                 class="fas fa-lock mr-1"></i>Blocked</span>
                                     @else
-                                        <button wire:click="deleteIp({{ $ip->id }})" title="Remove Whitelist"
+                                        <button onclick="Swal.fire({
+                                                title: 'Remove IP Address?',
+                                                text: 'Are you sure you want to remove this IP address from your whitelist?',
+                                                icon: 'warning',
+                                                showCancelButton: true,
+                                                background: document.documentElement.classList.contains('dark') ? '#1e293b' : '#ffffff',
+                                                color: document.documentElement.classList.contains('dark') ? '#f8fafc' : '#0f172a',
+                                                confirmButtonColor: '#f43f5e',
+                                                cancelButtonColor: '#64748b',
+                                                confirmButtonText: 'Yes, remove IP'
+                                            }).then((result) => {
+                                                if (result.isConfirmed) {
+                                                    $wire.deleteIp({{ $ip->id }});
+                                                }
+                                            })"
+                                            title="Remove Whitelist"
                                             class="p-1.5 rounded-lg bg-rose-50 dark:bg-rose-950/20 text-rose-600 hover:bg-rose-100 border border-rose-100 dark:border-rose-900/30 transition-colors cursor-pointer">
                                             <i class="fas fa-trash text-[10px]"></i>
                                         </button>

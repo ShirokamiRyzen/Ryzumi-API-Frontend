@@ -418,17 +418,62 @@ new class extends Component {
                                 <td class="py-3.5 px-3 text-right">
                                     <div class="flex justify-end gap-2">
                                         @if (!$isBlacklisted)
-                                            <button wire:click="blacklistExistingIp('{{ $ip->ip_address }}')" title="Blacklist IP"
+                                            <button onclick="Swal.fire({
+                                                    title: 'Blacklist IP Address?',
+                                                    text: 'Are you sure you want to add this IP address to the blacklist?',
+                                                    icon: 'warning',
+                                                    showCancelButton: true,
+                                                    background: document.documentElement.classList.contains('dark') ? '#1e293b' : '#ffffff',
+                                                    color: document.documentElement.classList.contains('dark') ? '#f8fafc' : '#0f172a',
+                                                    confirmButtonColor: '#f97316',
+                                                    cancelButtonColor: '#64748b',
+                                                    confirmButtonText: 'Yes, blacklist IP'
+                                                }).then((result) => {
+                                                    if (result.isConfirmed) {
+                                                        $wire.blacklistExistingIp('{{ $ip->ip_address }}');
+                                                    }
+                                                })"
+                                                title="Blacklist IP"
                                                 class="p-1.5 rounded-lg bg-orange-50 dark:bg-orange-950/20 text-orange-600 hover:bg-orange-100 border border-orange-100 dark:border-orange-900/30 transition-colors cursor-pointer">
                                                 <i class="fas fa-ban text-[10px]"></i>
                                             </button>
                                         @else
-                                            <button wire:click="removeBlacklist('{{ $ip->ip_address }}')" title="Remove from Blacklist"
+                                            <button onclick="Swal.fire({
+                                                    title: 'Unblacklist IP?',
+                                                    text: 'Are you sure you want to remove this IP address from the blacklist?',
+                                                    icon: 'question',
+                                                    showCancelButton: true,
+                                                    background: document.documentElement.classList.contains('dark') ? '#1e293b' : '#ffffff',
+                                                    color: document.documentElement.classList.contains('dark') ? '#f8fafc' : '#0f172a',
+                                                    confirmButtonColor: '#10b981',
+                                                    cancelButtonColor: '#64748b',
+                                                    confirmButtonText: 'Yes, unblacklist'
+                                                }).then((result) => {
+                                                    if (result.isConfirmed) {
+                                                        $wire.removeBlacklist('{{ $ip->ip_address }}');
+                                                    }
+                                                })"
+                                                title="Remove from Blacklist"
                                                 class="p-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/20 text-emerald-600 hover:bg-emerald-100 border border-emerald-100 dark:border-emerald-900/30 transition-colors cursor-pointer">
                                                 <i class="fas fa-unlock text-[10px]"></i>
                                             </button>
                                         @endif
-                                        <button wire:click="deleteUserIp({{ $ip->id }})" title="Delete Whitelist"
+                                        <button onclick="Swal.fire({
+                                                title: 'Remove IP Whitelist?',
+                                                text: 'Are you sure you want to remove this IP address from the user\'s whitelist?',
+                                                icon: 'warning',
+                                                showCancelButton: true,
+                                                background: document.documentElement.classList.contains('dark') ? '#1e293b' : '#ffffff',
+                                                color: document.documentElement.classList.contains('dark') ? '#f8fafc' : '#0f172a',
+                                                confirmButtonColor: '#f43f5e',
+                                                cancelButtonColor: '#64748b',
+                                                confirmButtonText: 'Yes, remove IP'
+                                            }).then((result) => {
+                                                if (result.isConfirmed) {
+                                                    $wire.deleteUserIp({{ $ip->id }});
+                                                }
+                                            })"
+                                            title="Delete Whitelist"
                                             class="p-1.5 rounded-lg bg-rose-50 dark:bg-rose-950/20 text-rose-600 hover:bg-rose-100 border border-rose-100 dark:border-rose-900/30 transition-colors cursor-pointer">
                                             <i class="fas fa-trash text-[10px]"></i>
                                         </button>
@@ -489,7 +534,22 @@ new class extends Component {
                                     {{ $b->created_at->format('d M Y, H:i') }}
                                 </td>
                                 <td class="py-3.5 px-3 text-right">
-                                    <button wire:click="removeBlacklist('{{ $b->ip_address }}')" title="Remove from Blacklist"
+                                    <button onclick="Swal.fire({
+                                            title: 'Unblacklist IP?',
+                                            text: 'Are you sure you want to remove this IP address from the blacklist?',
+                                            icon: 'question',
+                                            showCancelButton: true,
+                                            background: document.documentElement.classList.contains('dark') ? '#1e293b' : '#ffffff',
+                                            color: document.documentElement.classList.contains('dark') ? '#f8fafc' : '#0f172a',
+                                            confirmButtonColor: '#10b981',
+                                            cancelButtonColor: '#64748b',
+                                            confirmButtonText: 'Yes, unblacklist'
+                                        }).then((result) => {
+                                            if (result.isConfirmed) {
+                                                $wire.removeBlacklist('{{ $b->ip_address }}');
+                                            }
+                                        })"
+                                        title="Remove from Blacklist"
                                         class="p-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/20 text-emerald-600 hover:bg-emerald-100 border border-emerald-100 dark:border-emerald-900/30 transition-colors cursor-pointer">
                                         <i class="fas fa-unlock text-[10px] mr-1"></i> Unblacklist
                                     </button>
