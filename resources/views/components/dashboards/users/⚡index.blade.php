@@ -159,7 +159,7 @@ new class extends Component
                         <th class="py-4 px-4 text-right">Actions</th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-slate-100 dark:divide-[#202230] text-xs">
+                <tbody wire:key="users-tbody-page-{{ $this->getPage('page') }}" class="divide-y divide-slate-100 dark:divide-[#202230] text-xs page-transition">
                     @php
                         $query = User::query();
                         if ($searchQuery) {
@@ -176,13 +176,12 @@ new class extends Component
                     @foreach ($users as $usr)
                         <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/10 transition-colors {{ $usr->is_suspended ? 'bg-rose-500/5' : '' }}">
                             <td class="py-4 px-4 font-bold text-slate-700 dark:text-slate-200 flex items-center gap-2.5">
-                                @if ($avatarUrl = $usr->getAvatarUrl())
-                                    <img src="{{ $avatarUrl }}" alt="{{ $usr->username }}" class="w-8 h-8 rounded-lg object-cover border border-slate-200 dark:border-slate-800">
-                                @else
-                                    <div class="w-8 h-8 rounded-lg bg-pink-100 dark:bg-pink-900/30 text-pink-600 dark:text-pink-400 flex items-center justify-center font-bold font-cute">
+                                <div class="relative w-8 h-8 shrink-0">
+                                    <img src="{{ $usr->getAvatarUrl() }}" alt="{{ $usr->username }}" class="w-8 h-8 rounded-lg object-cover border border-slate-200 dark:border-slate-800" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                    <div class="w-8 h-8 rounded-lg bg-pink-100 dark:bg-pink-900/30 text-pink-600 dark:text-pink-400 flex items-center justify-center font-bold font-cute" style="display: none;">
                                         {{ strtoupper(substr($usr->username, 0, 2)) }}
                                     </div>
-                                @endif
+                                </div>
                                 <div class="flex flex-col">
                                     <div class="flex items-center gap-1.5">
                                         <span>{{ $usr->username }}</span>

@@ -328,7 +328,7 @@ new class extends Component {
                             <th class="py-3 px-3 text-right">Actions</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-slate-100 dark:divide-[#202230] text-xs">
+                    <tbody wire:key="ips-tbody-page-{{ $this->getPage('page') }}" class="divide-y divide-slate-100 dark:divide-[#202230] text-xs page-transition">
                         @forelse ($ipsList as $ip)
                             <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/10 transition-colors">
                                 @php

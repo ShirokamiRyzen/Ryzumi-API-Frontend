@@ -413,7 +413,7 @@ new class extends Component
                                 <th class="py-3 px-3 text-right">Actions</th>
                             </tr>
                         </thead>
-                        <tbody class="divide-y divide-slate-100 dark:divide-[#202230] text-xs">
+                        <tbody wire:key="plans-tbody-page-{{ $this->getPage('plans_page') }}" class="divide-y divide-slate-100 dark:divide-[#202230] text-xs page-transition">
                             @php
                                 $plans = Plan::paginate($this->perPage, ['*'], 'plans_page', $this->getPage('plans_page'));
                             @endphp
@@ -673,7 +673,7 @@ new class extends Component
                                 <th class="py-3 px-3 text-right">Action</th>
                             </tr>
                         </thead>
-                        <tbody class="divide-y divide-slate-100 dark:divide-[#202230] text-xs">
+                        <tbody wire:key="userslist-tbody-page-{{ $this->getPage('users_page') }}" class="divide-y divide-slate-100 dark:divide-[#202230] text-xs page-transition">
                             @php
                                 $usersQuery = User::query();
                                 if ($searchUser) {

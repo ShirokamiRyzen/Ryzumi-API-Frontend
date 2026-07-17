@@ -147,7 +147,7 @@ new class extends Component
                         <th class="py-3.5 px-4 font-semibold text-xs uppercase tracking-wide text-center w-24">Action</th>
                     </tr>
                 </thead>
-                <tbody id="tableBody" class="divide-y divide-slate-100 dark:divide-slate-700">
+                <tbody id="tableBody" class="divide-y divide-slate-100 dark:divide-slate-700 page-transition">
                     <tr id="loadingRow">
                         <td colspan="7" class="p-8 text-center text-slate-500 dark:text-slate-400">
                             <i class="fas fa-spinner fa-spin mr-2"></i> Loading data...
@@ -312,6 +312,12 @@ new class extends Component
         window.renderTable = function() {
             const tbody = document.getElementById('tableBody');
             if (!tbody) return;
+            
+            // Restart transition animation
+            tbody.classList.remove('page-transition');
+            void tbody.offsetWidth; // Trigger reflow
+            tbody.classList.add('page-transition');
+            
             tbody.innerHTML = '';
 
             if (filteredData.length === 0) {
@@ -363,21 +369,97 @@ new class extends Component
             container.innerHTML = '';
             if (totalPages <= 1) return;
 
+            // 1. Prev Button
             const prevBtn = document.createElement('button');
-            prevBtn.innerHTML = '<i class="fas fa-angle-double-left"></i>';
-            prevBtn.className = `w-8 h-8 rounded-lg flex items-center justify-center transition-colors cursor-pointer ${currentPage === 1 ? 'text-slate-300 dark:text-slate-600 cursor-not-allowed' : 'bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-600 dark:text-slate-300'}`;
-            prevBtn.onclick = () => { if (currentPage > 1) { currentPage--; renderTable(); } };
+            prevBtn.innerHTML = '<i class="fas fa-chevron-left text-xs"></i>';
+            if (currentPage === 1) {
+                prevBtn.className = 'relative inline-flex items-center justify-center w-8 h-8 rounded-xl text-slate-400 dark:text-slate-600 bg-slate-50/50 dark:bg-[#11131e]/20 border border-slate-100 dark:border-[#202230]/50 cursor-not-allowed select-none opacity-50';
+            } else {
+                prevBtn.className = 'relative inline-flex items-center justify-center w-8 h-8 rounded-xl text-slate-600 dark:text-slate-400 bg-slate-100/50 hover:bg-slate-200/80 dark:bg-[#11131e]/50 dark:hover:bg-[#202230] hover:text-slate-900 dark:hover:text-white border border-slate-200/60 dark:border-[#202230] transition-all duration-300 cursor-pointer active:scale-90 hover:scale-105';
+                prevBtn.onclick = () => { currentPage--; renderTable(); };
+            }
             container.appendChild(prevBtn);
 
-            const pageBtn = document.createElement('button');
-            pageBtn.innerText = `${currentPage} / ${totalPages}`;
-            pageBtn.className = 'px-4 py-1 bg-pink-600 text-white rounded-lg text-sm font-bold shadow-sm';
-            container.appendChild(pageBtn);
+            // 2. First Page Button
+            if (currentPage > 1) {
+                const firstBtn = document.createElement('button');
+                firstBtn.innerText = '1';
+                firstBtn.className = 'hidden sm:inline-flex items-center justify-center w-8 h-8 text-xs font-bold rounded-xl text-slate-600 dark:text-slate-400 bg-slate-100/50 hover:bg-slate-200/80 dark:bg-[#11131e]/50 dark:hover:bg-[#202230] hover:text-slate-900 dark:hover:text-white border border-slate-200/60 dark:border-[#202230] transition-all duration-300 cursor-pointer active:scale-90 hover:scale-105';
+                firstBtn.onclick = () => { currentPage = 1; renderTable(); };
+                
+                if (currentPage > 3) {
+                    const dots = document.createElement('span');
+                    dots.innerText = '...';
+                    dots.className = 'hidden sm:inline text-xs font-bold text-slate-400 dark:text-slate-600 px-0.5';
+                    container.appendChild(firstBtn);
+                    container.appendChild(dots);
+                } else {
+                    container.appendChild(firstBtn);
+                }
+            }
 
+            // 3. Center Page Input Container
+            const inputWrapper = document.createElement('div');
+            inputWrapper.className = 'flex items-center gap-1.5 px-3 py-1 rounded-xl bg-slate-100/50 dark:bg-[#11131e]/50 border border-slate-200/60 dark:border-[#202230] text-xs font-semibold text-slate-500 dark:text-slate-400 select-none';
+            inputWrapper.innerHTML = `
+                <input type="number" 
+                    min="1" 
+                    max="${totalPages}" 
+                    value="${currentPage}" 
+                    class="w-12 h-6 text-center rounded-lg bg-white dark:bg-[#1e2235] border border-slate-200/60 dark:border-[#2b2e46] text-pink-500 font-extrabold focus:border-pink-500 outline-none transition-all [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none">
+                <span>of</span>
+                <span class="text-slate-800 dark:text-slate-200 font-bold">${totalPages}</span>
+            `;
+            
+            const inputEl = inputWrapper.querySelector('input');
+            const handlePageSubmit = (val) => {
+                let targetPage = parseInt(val);
+                if (isNaN(targetPage)) return;
+                if (targetPage < 1) targetPage = 1;
+                if (targetPage > totalPages) targetPage = totalPages;
+                if (targetPage !== currentPage) {
+                    currentPage = targetPage;
+                    renderTable();
+                } else {
+                    inputEl.value = currentPage;
+                }
+            };
+            
+            inputEl.onkeydown = (e) => {
+                if (e.key === 'Enter') {
+                    handlePageSubmit(e.target.value);
+                }
+            };
+            inputEl.onblur = (e) => {
+                handlePageSubmit(e.target.value);
+            };
+
+            container.appendChild(inputWrapper);
+
+            // 4. Last Page Button
+            if (currentPage < totalPages) {
+                if (currentPage < totalPages - 2) {
+                    const dots = document.createElement('span');
+                    dots.innerText = '...';
+                    dots.className = 'hidden sm:inline text-xs font-bold text-slate-400 dark:text-slate-600 px-0.5';
+                    container.appendChild(dots);
+                }
+                const lastBtn = document.createElement('button');
+                lastBtn.innerText = totalPages;
+                lastBtn.className = 'hidden sm:inline-flex items-center justify-center w-8 h-8 text-xs font-bold rounded-xl text-slate-600 dark:text-slate-400 bg-slate-100/50 hover:bg-slate-200/80 dark:bg-[#11131e]/50 dark:hover:bg-[#202230] hover:text-slate-900 dark:hover:text-white border border-slate-200/60 dark:border-[#202230] transition-all duration-300 cursor-pointer active:scale-90 hover:scale-105';
+                lastBtn.onclick = () => { currentPage = totalPages; renderTable(); };
+                container.appendChild(lastBtn);
+            }
+
+            // 5. Next Button
             const nextBtn = document.createElement('button');
-            nextBtn.innerHTML = '<i class="fas fa-angle-double-right"></i>';
-            nextBtn.className = `w-8 h-8 rounded-lg flex items-center justify-center transition-colors cursor-pointer ${currentPage === totalPages ? 'text-slate-300 dark:text-slate-600 cursor-not-allowed' : 'bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-600 dark:text-slate-300'}`;
-            nextBtn.onclick = () => { if (currentPage < totalPages) { currentPage++; renderTable(); } };
+            nextBtn.innerHTML = '<i class="fas fa-chevron-right text-xs"></i>';
+            if (currentPage === totalPages) {
+                nextBtn.className = 'relative inline-flex items-center justify-center w-8 h-8 rounded-xl text-slate-400 dark:text-slate-600 bg-slate-50/50 dark:bg-[#11131e]/20 border border-slate-100 dark:border-[#202230]/50 cursor-not-allowed select-none opacity-50';
+            } else {
+                nextBtn.className = 'relative inline-flex items-center justify-center w-8 h-8 rounded-xl text-slate-600 dark:text-slate-400 bg-slate-100/50 hover:bg-slate-200/80 dark:bg-[#11131e]/50 dark:hover:bg-[#202230] hover:text-slate-900 dark:hover:text-white border border-slate-200/60 dark:border-[#202230] transition-all duration-300 cursor-pointer active:scale-90 hover:scale-105';
+                nextBtn.onclick = () => { currentPage++; renderTable(); };
+            }
             container.appendChild(nextBtn);
         };
 

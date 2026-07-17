@@ -25,34 +25,53 @@ class ProxyController extends Controller
     {
         $startTime = microtime(true);
 
-        // 1. Get the active backend node config
-        $node = BackendConfig::where('is_active', true)->first();
-        if (!$node) {
+        // 1. Get all active backend node configs (cached)
+        $nodes = Cache::rememberForever('active_backend_nodes', function () {
+            return BackendConfig::where('is_active', true)->get();
+        });
+
+        if ($nodes->isEmpty()) {
             return response()->json([
                 'success' => false,
                 'message' => 'No active backend node configured.'
             ], 503);
         }
 
-        // 2. Build target URL
         $path = str_starts_with($any, 'api/') ? $any : 'api/' . $any;
-        $targetUrl = rtrim($node->api_url, '/') . '/' . $path;
-
-        // Bypasses check for system config/status routes
         $isSystemRoute = str_contains($path, 'api-route-list') || str_contains($path, 'stats');
 
-        $userData = null;
-        if (!$isSystemRoute) {
-            // 2a. Authorize client
-            $authResult = $this->authorizeClient($request, $node, $path);
-            if ($authResult instanceof JsonResponse) {
-                return $authResult;
+        $lastResult = null;
+
+        foreach ($nodes as $node) {
+            // 2. Build target URL for this specific node
+            $targetUrl = rtrim($node->api_url, '/') . '/' . $path;
+
+            $userData = null;
+            if (!$isSystemRoute) {
+                // 2a. Authorize client
+                $authResult = $this->authorizeClient($request, $node, $path);
+                if ($authResult instanceof JsonResponse) {
+                    // Client authorization denial (e.g. 403, 429) is returned immediately
+                    return $authResult;
+                }
+                $userData = $authResult;
             }
-            $userData = $authResult;
+
+            // 3. Forward request to this backend node
+            $response = $this->forwardRequest($request, $node, $targetUrl, $path, $any, $isSystemRoute, $userData, $startTime);
+            $lastResult = $response;
+
+            // If the response status is successful or a client error (< 500), we return it immediately.
+            // Only 5xx server errors or connection failures (502) will trigger failover.
+            if ($response->status() < 500) {
+                return $response;
+            }
+
+            // Log::warning("Backend Node '{$node->name}' failed with status {$response->status()}. Trying next node...");
         }
 
-        // 3. Forward request to backend
-        return $this->forwardRequest($request, $node, $targetUrl, $path, $any, $isSystemRoute, $userData, $startTime);
+        // If all nodes failed (returned >= 500 or threw connection errors), we return the last failed response.
+        return $lastResult;
     }
 
     /**

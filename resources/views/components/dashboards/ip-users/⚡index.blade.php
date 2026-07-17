@@ -367,7 +367,7 @@ new class extends Component {
                             <th class="py-3 px-3 text-right">Actions</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-slate-100 dark:divide-[#202230] text-xs">
+                    <tbody wire:key="whitelist-tbody-page-{{ $this->getPage('whitelistPage') }}" class="divide-y divide-slate-100 dark:divide-[#202230] text-xs page-transition">
                         @php
                             $query = UserIp::with('user');
                             if ($searchQuery) {
@@ -510,7 +510,7 @@ new class extends Component {
                             <th class="py-3 px-3 text-right">Actions</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-slate-100 dark:divide-[#202230] text-xs">
+                    <tbody wire:key="blacklist-tbody-page-{{ $this->getPage('blacklistPage') }}" class="divide-y divide-slate-100 dark:divide-[#202230] text-xs page-transition">
                         @php
                             $query = BlacklistedIp::query();
                             if ($searchQuery) {

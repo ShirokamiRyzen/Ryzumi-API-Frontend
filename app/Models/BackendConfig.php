@@ -13,4 +13,18 @@ class BackendConfig extends Model
         'api_key',
         'is_active',
     ];
+
+    /**
+     * The "booted" method of the model.
+     */
+    protected static function booted()
+    {
+        static::saved(function () {
+            \Illuminate\Support\Facades\Cache::forget('active_backend_nodes');
+        });
+
+        static::deleted(function () {
+            \Illuminate\Support\Facades\Cache::forget('active_backend_nodes');
+        });
+    }
 }

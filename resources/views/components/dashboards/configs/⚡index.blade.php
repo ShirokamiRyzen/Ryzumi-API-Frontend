@@ -193,7 +193,7 @@ new class extends Component
                             <th class="py-3 px-3 text-right">Actions</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-slate-100 dark:divide-[#202230] text-xs">
+                    <tbody wire:key="nodes-tbody-page-{{ $this->getPage('page') }}" class="divide-y divide-slate-100 dark:divide-[#202230] text-xs page-transition">
                         @php
                             $nodes = BackendConfig::paginate($this->perPage, ['*'], 'page', $this->getPage('page'));
                         @endphp
