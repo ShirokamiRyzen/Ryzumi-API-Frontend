@@ -25,17 +25,25 @@ class ProxyController extends Controller
     {
         $startTime = microtime(true);
 
-        // 1. Get all active backend node configs (cached)
-        $nodes = Cache::rememberForever('active_backend_nodes', function () {
-            return BackendConfig::where('is_active', true)->get();
+        // 1. Get all active backend node configs (cached as arrays to prevent serialization errors)
+        $nodesData = Cache::rememberForever('active_backend_nodes', function () {
+            return BackendConfig::where('is_active', true)->get()->toArray();
         });
 
-        if ($nodes->isEmpty()) {
+        if (empty($nodesData)) {
             return response()->json([
                 'success' => false,
                 'message' => 'No active backend node configured.'
             ], 503);
         }
+
+        // Hydrate raw arrays back to BackendConfig models
+        $nodes = collect($nodesData)->map(function ($attributes) {
+            $model = new BackendConfig();
+            $model->forceFill($attributes);
+            $model->exists = true;
+            return $model;
+        });
 
         $path = str_starts_with($any, 'api/') ? $any : 'api/' . $any;
         $isSystemRoute = str_contains($path, 'api-route-list') || str_contains($path, 'stats');
