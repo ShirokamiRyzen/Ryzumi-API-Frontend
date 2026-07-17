@@ -69,11 +69,12 @@ class ProxyController extends Controller
             // Intercept direct uploader request if S3 config is active
             if (preg_match('#^api/uploader/([a-z0-9-]+)$#', $path, $matches)) {
                 $s3Name = $matches[1];
-                $s3Config = Cache::rememberForever('s3_config_' . $s3Name, function () use ($s3Name) {
-                    return \App\Models\S3Config::where('name', $s3Name)->where('is_active', true)->first();
+                $s3ConfigData = Cache::rememberForever('s3_config_' . $s3Name, function () use ($s3Name) {
+                    $config = \App\Models\S3Config::where('name', $s3Name)->where('is_active', true)->first();
+                    return $config ? $config->toArray() : null;
                 });
-                if ($s3Config) {
-                    return $this->handleDirectS3Upload($request, $s3Config, $any, $userData, $startTime);
+                if ($s3ConfigData) {
+                    return $this->handleDirectS3Upload($request, (object) $s3ConfigData, $any, $userData, $startTime);
                 }
             }
 
@@ -568,7 +569,7 @@ class ProxyController extends Controller
     /**
      * Handle S3 uploads directly from the frontend to bypass node/multer compatibility errors.
      */
-    private function handleDirectS3Upload(Request $request, \App\Models\S3Config $s3Config, string $any, ?array $userData, float $startTime): JsonResponse
+    private function handleDirectS3Upload(Request $request, object $s3Config, string $any, ?array $userData, float $startTime): JsonResponse
     {
         if (!$request->hasFile('file') && !$request->hasFile('FILE')) {
             return response()->json([
