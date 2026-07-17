@@ -73,6 +73,13 @@ Route::middleware('auth')->group(function () {
         return view('dashboards.configs.index');
     })->name('dashboard.backend-config');
 
+    Route::get('/dashboard/s3-config', function () {
+        if (auth()->user()->role != 1) {
+            abort(403);
+        }
+        return view('dashboards.s3.index');
+    })->name('dashboard.s3-config');
+
     Route::get('/dashboard/plans', function () {
         if (auth()->user()->role != 1) {
             abort(403);

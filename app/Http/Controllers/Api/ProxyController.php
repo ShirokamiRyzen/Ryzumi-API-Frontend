@@ -66,6 +66,17 @@ class ProxyController extends Controller
                 $userData = $authResult;
             }
 
+            // Intercept direct uploader request if S3 config is active
+            if (preg_match('#^api/uploader/([a-z0-9-]+)$#', $path, $matches)) {
+                $s3Name = $matches[1];
+                $s3Config = Cache::rememberForever('s3_config_' . $s3Name, function () use ($s3Name) {
+                    return \App\Models\S3Config::where('name', $s3Name)->where('is_active', true)->first();
+                });
+                if ($s3Config) {
+                    return $this->handleDirectS3Upload($request, $s3Config, $any, $userData, $startTime);
+                }
+            }
+
             // 3. Forward request to this backend node
             $response = $this->forwardRequest($request, $node, $targetUrl, $path, $any, $isSystemRoute, $userData, $startTime);
             $lastResult = $response;
@@ -552,5 +563,87 @@ class ProxyController extends Controller
         }
 
         return null;
+    }
+
+    /**
+     * Handle S3 uploads directly from the frontend to bypass node/multer compatibility errors.
+     */
+    private function handleDirectS3Upload(Request $request, \App\Models\S3Config $s3Config, string $any, ?array $userData, float $startTime): JsonResponse
+    {
+        if (!$request->hasFile('file') && !$request->hasFile('FILE')) {
+            return response()->json([
+                'error' => 'No file uploaded'
+            ], 400);
+        }
+
+        $file = $request->file('file') ?? $request->file('FILE');
+        if (!$file->isValid()) {
+            return response()->json([
+                'error' => 'Uploaded file is invalid: ' . $file->getErrorMessage()
+            ], 400);
+        }
+
+        // Validate max file size limit (in Megabytes)
+        $maxSizeBytes = $s3Config->max_size * 1024 * 1024;
+        if ($file->getSize() > $maxSizeBytes) {
+            return response()->json([
+                'error' => "File size exceeds the maximum allowed limit of {$s3Config->max_size} MB"
+            ], 400);
+        }
+
+        try {
+            $contents = file_get_contents($file->getRealPath());
+            $extension = $file->getClientOriginalExtension();
+            if (empty($extension)) {
+                $extension = $file->guessExtension() ?? 'bin';
+            }
+
+            $randomString = bin2hex(random_bytes(12));
+            $directory = $s3Config->directory ? trim($s3Config->directory, '/') : 'ryzumi-api';
+            $key = $directory . '/' . $randomString . '.' . $extension;
+
+            // Dynamically configure and build Flysystem S3 disk
+            $diskConfig = [
+                'driver' => 's3',
+                'key' => $s3Config->access_key_id,
+                'secret' => $s3Config->secret_access_key,
+                'region' => 'auto',
+                'bucket' => $s3Config->bucket,
+                'endpoint' => $s3Config->endpoint,
+                'use_path_style_endpoint' => true,
+            ];
+
+            $disk = \Illuminate\Support\Facades\Storage::build($diskConfig);
+            $disk->put($key, $contents, [
+                'visibility' => 'public',
+                'ContentType' => $file->getClientMimeType(),
+            ]);
+
+            // Construct S3 URL
+            $url = rtrim($s3Config->endpoint, '/') . '/' . $s3Config->bucket . '/' . $key;
+
+            $duration = (int) round((microtime(true) - $startTime) * 1000);
+
+            // Log API request
+            $this->logApiAccess($request->method(), $any, 200, $duration, $request->ip(), $userData);
+
+            // Update request stats
+            $this->incrementStats();
+
+            return response()->json([
+                'success' => true,
+                'url' => $url,
+                'fileName' => $key,
+                'size' => strlen($contents)
+            ]);
+
+        } catch (\Exception $e) {
+            $duration = (int) round((microtime(true) - $startTime) * 1000);
+            $this->logApiAccess($request->method(), $any, 500, $duration, $request->ip(), $userData, true);
+
+            return response()->json([
+                'error' => 'Failed to upload to S3 storage: ' . $e->getMessage()
+            ], 500);
+        }
     }
 }

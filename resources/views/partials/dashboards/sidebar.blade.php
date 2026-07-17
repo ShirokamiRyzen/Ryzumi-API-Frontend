@@ -91,6 +91,12 @@
                 <span>Backend Config</span>
             </a>
 
+            <a href="/dashboard/s3-config" wire:navigate
+                class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all {{ request()->is('dashboard/s3-config*') ? 'bg-pink-50 dark:bg-pink-500/10 text-pink-600 dark:text-pink-400 font-semibold' : 'text-slate-500 dark:text-slate-400 hover:bg-pink-500/5 dark:hover:bg-pink-500/10 hover:text-pink-600 dark:hover:text-pink-400' }}">
+                <i class="fas fa-hdd fa-fw"></i>
+                <span>S3 Config</span>
+            </a>
+
             <a href="/dashboard/logs" wire:navigate
                 class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all {{ request()->is('dashboard/logs*') ? 'bg-pink-50 dark:bg-pink-500/10 text-pink-600 dark:text-pink-400 font-semibold' : 'text-slate-500 dark:text-slate-400 hover:bg-pink-500/5 dark:hover:bg-pink-500/10 hover:text-pink-600 dark:hover:text-pink-400' }}">
                 <i class="fas fa-terminal fa-fw"></i>
