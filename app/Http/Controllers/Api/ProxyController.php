@@ -23,6 +23,7 @@ class ProxyController extends Controller
      */
     public function proxy(Request $request, string $any = ''): JsonResponse|Response
     {
+        @set_time_limit(0);
         $startTime = microtime(true);
 
         // 1. Get all active backend node configs (cached as arrays to prevent serialization errors)
@@ -360,7 +361,7 @@ class ProxyController extends Controller
         if ($hasFiles) {
             $pendingRequest = Http::withoutVerifying()
                 ->withHeaders(collect($headers)->except('Content-Type')->toArray())
-                ->timeout(60);
+                ->timeout(0);
 
             // Attach files
             foreach ($request->allFiles() as $name => $file) {
@@ -402,7 +403,7 @@ class ProxyController extends Controller
         // Non-multipart requests
         return Http::withoutVerifying()
             ->withHeaders($headers)
-            ->timeout(30)
+            ->timeout(0)
             ->send($method, $targetUrl, [
                 'query' => $queryParams,
                 'body' => $request->getContent()
