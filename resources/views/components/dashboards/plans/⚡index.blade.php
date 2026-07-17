@@ -291,7 +291,7 @@ new class extends Component
         <!-- ================= TAB 1: PLAN TEMPLATES ================= -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
             <!-- Form Card -->
-            <div class="glass-card-static p-6 rounded-[2rem] shadow-sm space-y-4">
+            <div class="bg-white dark:bg-[#181a24] border border-slate-200 dark:border-[#202230] p-6 rounded-3xl shadow-sm space-y-4">
                 <h3 class="text-sm font-bold text-slate-700 dark:text-white uppercase tracking-wider mb-2 font-cute">
                     {{ $editingPlanId ? 'Edit Plan Template' : 'Create Plan Template' }}
                 </h3>
@@ -399,18 +399,18 @@ new class extends Component
             </div>
 
             <!-- List Card -->
-            <div class="lg:col-span-2 glass-card-static p-6 rounded-[2rem] shadow-sm overflow-hidden">
+            <div class="lg:col-span-2 bg-white dark:bg-[#181a24] border border-slate-200 dark:border-[#202230] p-6 rounded-3xl shadow-sm overflow-hidden">
                 <h3 class="text-sm font-bold text-slate-700 dark:text-white uppercase tracking-wider mb-6 font-cute">Configured Plans</h3>
 
-                <div class="overflow-x-auto">
+                <div class="overflow-x-auto border border-slate-100 dark:border-[#202230]/50 rounded-2xl">
                     <table class="w-full text-left border-collapse">
-                        <thead>
-                            <tr class="border-b border-slate-100 dark:border-[#202230] text-slate-400 text-[9px] font-bold uppercase tracking-widest">
-                                <th class="py-3 px-3">Plan Details</th>
-                                <th class="py-3 px-3">Duration</th>
-                                <th class="py-3 px-3">Limits</th>
-                                <th class="py-3 px-3">Status</th>
-                                <th class="py-3 px-3 text-right">Actions</th>
+                        <thead class="bg-slate-50 dark:bg-[#11131e] text-slate-500 dark:text-slate-400 border-b border-slate-100 dark:border-[#202230]/50">
+                            <tr class="text-[9px] font-bold uppercase tracking-widest">
+                                <th class="py-3.5 px-4">Plan Details</th>
+                                <th class="py-3.5 px-4">Duration</th>
+                                <th class="py-3.5 px-4">Limits</th>
+                                <th class="py-3.5 px-4">Status</th>
+                                <th class="py-3.5 px-4 text-right">Actions</th>
                             </tr>
                         </thead>
                         <tbody wire:key="plans-tbody-page-{{ $this->getPage('plans_page') }}" class="divide-y divide-slate-100 dark:divide-[#202230] text-xs page-transition">
@@ -535,7 +535,7 @@ new class extends Component
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
             <!-- Left Panel: User Specific Overrides Form -->
-            <div class="glass-card-static p-6 rounded-[2rem] shadow-sm space-y-4">
+            <div class="bg-white dark:bg-[#181a24] border border-slate-200 dark:border-[#202230] p-6 rounded-3xl shadow-sm space-y-4">
                 <h3 class="text-sm font-bold text-slate-700 dark:text-white uppercase tracking-wider mb-2 font-cute">
                     Modify User Plan Limits
                 </h3>
@@ -649,7 +649,7 @@ new class extends Component
             </div>
 
             <!-- Right Panel: Users Table with search -->
-            <div class="lg:col-span-2 glass-card-static p-6 rounded-[2rem] shadow-sm overflow-hidden space-y-4">
+            <div class="lg:col-span-2 bg-white dark:bg-[#181a24] border border-slate-200 dark:border-[#202230] p-6 rounded-3xl shadow-sm overflow-hidden space-y-4">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <h3 class="text-sm font-bold text-slate-700 dark:text-white uppercase tracking-wider font-cute">User Account Plans</h3>
                     
@@ -662,15 +662,15 @@ new class extends Component
                     </div>
                 </div>
 
-                <div class="overflow-x-auto">
+                <div class="overflow-x-auto border border-slate-100 dark:border-[#202230]/50 rounded-2xl">
                     <table class="w-full text-left border-collapse">
-                        <thead>
-                            <tr class="border-b border-slate-100 dark:border-[#202230] text-slate-400 text-[9px] font-bold uppercase tracking-widest">
-                                <th class="py-3 px-3">User Details</th>
-                                <th class="py-3 px-3">Active Plan</th>
-                                <th class="py-3 px-3">Limits Details</th>
-                                <th class="py-3 px-3">Duration Status</th>
-                                <th class="py-3 px-3 text-right">Action</th>
+                        <thead class="bg-slate-50 dark:bg-[#11131e] text-slate-500 dark:text-slate-400 border-b border-slate-100 dark:border-[#202230]/50">
+                            <tr class="text-[9px] font-bold uppercase tracking-widest">
+                                <th class="py-3.5 px-4">User Details</th>
+                                <th class="py-3.5 px-4">Active Plan</th>
+                                <th class="py-3.5 px-4">Limits Details</th>
+                                <th class="py-3.5 px-4">Duration Status</th>
+                                <th class="py-3.5 px-4 text-right">Action</th>
                             </tr>
                         </thead>
                         <tbody wire:key="userslist-tbody-page-{{ $this->getPage('users_page') }}" class="divide-y divide-slate-100 dark:divide-[#202230] text-xs page-transition">

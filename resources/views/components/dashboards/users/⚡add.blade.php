@@ -81,7 +81,7 @@ new class extends Component
         <h3 class="text-sm font-extrabold text-slate-500 dark:text-slate-400 uppercase tracking-widest font-sans">Create Profile</h3>
     </div>
 
-    <div class="glass-card-static p-6 md:p-8 rounded-[2rem] shadow-sm relative overflow-hidden">
+    <div class="bg-white dark:bg-[#181a24] border border-slate-200 dark:border-[#202230] p-6 md:p-8 rounded-3xl shadow-sm relative overflow-hidden">
         <div class="mb-6">
             <h2 class="text-xl font-extrabold text-slate-800 dark:text-white font-cute">Add New User Account</h2>
             <p class="text-xs text-slate-400 mt-1">Create a new developer or administrator account. A secure temporary password will be auto-generated and sent via email.</p>

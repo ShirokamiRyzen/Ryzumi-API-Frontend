@@ -209,7 +209,7 @@ new class extends Component {
         <!-- Left Column: Form & FAQ -->
         <div class="space-y-6">
             <!-- Whitelist Form -->
-            <div class="glass-card-static p-6 rounded-[2rem] shadow-sm space-y-4">
+            <div class="bg-white dark:bg-[#181a24] border border-slate-200 dark:border-[#202230] p-6 rounded-3xl shadow-sm space-y-4">
                 <h3 class="text-sm font-bold text-slate-700 dark:text-white uppercase tracking-wider mb-2 font-cute">
                     Whitelist New IP</h3>
 
@@ -272,7 +272,7 @@ new class extends Component {
 
             <!-- ASN Blocking FAQ -->
             <div
-                class="glass-card-static p-6 rounded-[2rem] shadow-sm space-y-4 border border-rose-500/10 dark:border-[#202230] bg-[#fff]/50 dark:bg-[#11131e]/20">
+                class="bg-white dark:bg-[#181a24] p-6 rounded-3xl shadow-sm space-y-4 border border-slate-200 dark:border-[#202230]">
                 <h3
                     class="text-xs font-bold text-rose-500 dark:text-rose-400 uppercase tracking-wider flex items-center gap-2 font-cute">
                     <i class="fas fa-info-circle text-xs"></i> ASN Blocking FAQ
@@ -301,7 +301,7 @@ new class extends Component {
         </div>
 
         <!-- IP Whitelist List Table -->
-        <div class="lg:col-span-2 glass-card-static p-6 rounded-[2rem] shadow-sm overflow-hidden">
+        <div class="lg:col-span-2 bg-white dark:bg-[#181a24] border border-slate-200 dark:border-[#202230] p-6 rounded-3xl shadow-sm overflow-hidden">
             <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6 pb-4 border-b border-slate-100 dark:border-[#202230]">
                 <h3 class="text-sm font-bold text-slate-700 dark:text-white uppercase tracking-wider font-cute">
                     Whitelisted IP Addresses</h3>
@@ -317,15 +317,14 @@ new class extends Component {
                 </div>
             </div>
 
-            <div class="overflow-x-auto">
+            <div class="overflow-x-auto border border-slate-100 dark:border-[#202230]/50 rounded-2xl">
                 <table class="w-full text-left border-collapse">
-                    <thead>
-                        <tr
-                            class="border-b border-slate-100 dark:border-[#202230] text-slate-400 text-[9px] font-bold uppercase tracking-widest">
-                            <th class="py-3 px-3">IP Address</th>
-                            <th class="py-3 px-3">Label</th>
-                            <th class="py-3 px-3">Whitelisted At</th>
-                            <th class="py-3 px-3 text-right">Actions</th>
+                    <thead class="bg-slate-50 dark:bg-[#11131e] text-slate-500 dark:text-slate-400 border-b border-slate-100 dark:border-[#202230]/50">
+                        <tr class="text-[9px] font-bold uppercase tracking-widest">
+                            <th class="py-3.5 px-4">IP Address</th>
+                            <th class="py-3.5 px-4">Label</th>
+                            <th class="py-3.5 px-4">Whitelisted At</th>
+                            <th class="py-3.5 px-4 text-right">Actions</th>
                         </tr>
                     </thead>
                     <tbody wire:key="ips-tbody-page-{{ $this->getPage('page') }}" class="divide-y divide-slate-100 dark:divide-[#202230] text-xs page-transition">

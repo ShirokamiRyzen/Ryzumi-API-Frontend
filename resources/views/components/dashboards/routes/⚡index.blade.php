@@ -124,7 +124,7 @@ new class extends Component
 
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
         <!-- Left Panel: Permissions Editor -->
-        <div class="glass-card-static p-6 rounded-[2rem] shadow-sm space-y-4">
+        <div class="bg-white dark:bg-[#181a24] border border-slate-200 dark:border-[#202230] p-6 rounded-3xl shadow-sm space-y-4">
             <h3 class="text-sm font-bold text-slate-700 dark:text-white uppercase tracking-wider mb-2 font-cute">
                 Access Permissions Editor
             </h3>
@@ -192,7 +192,7 @@ new class extends Component
         </div>
 
         <!-- Right Panel: Categories Table -->
-        <div class="lg:col-span-2 glass-card-static p-6 rounded-[2rem] shadow-sm overflow-hidden">
+        <div class="lg:col-span-2 bg-white dark:bg-[#181a24] border border-slate-200 dark:border-[#202230] p-6 rounded-3xl shadow-sm overflow-hidden">
             <h3 class="text-sm font-bold text-slate-700 dark:text-white uppercase tracking-wider mb-6 font-cute">Endpoint Categories</h3>
 
             @if(!$activeNode)
@@ -200,13 +200,13 @@ new class extends Component
                     <i class="fas fa-exclamation-triangle mr-1 text-amber-500"></i> No active backend node configured. Please activate a node in Backend Config first.
                 </div>
             @else
-                <div class="overflow-x-auto">
+                <div class="overflow-x-auto border border-slate-100 dark:border-[#202230]/50 rounded-2xl">
                     <table class="w-full text-left border-collapse">
-                        <thead>
-                            <tr class="border-b border-slate-100 dark:border-[#202230] text-slate-400 text-[9px] font-bold uppercase tracking-widest">
-                                <th class="py-3 px-3">Category Name</th>
-                                <th class="py-3 px-3">Access Restrictions</th>
-                                <th class="py-3 px-3 text-right">Action</th>
+                        <thead class="bg-slate-50 dark:bg-[#11131e] text-slate-500 dark:text-slate-400 border-b border-slate-100 dark:border-[#202230]/50">
+                            <tr class="text-[9px] font-bold uppercase tracking-widest">
+                                <th class="py-3.5 px-4">Category Name</th>
+                                <th class="py-3.5 px-4">Access Restrictions</th>
+                                <th class="py-3.5 px-4 text-right">Action</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-slate-100 dark:divide-[#202230] text-xs">

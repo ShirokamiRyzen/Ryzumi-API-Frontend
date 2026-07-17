@@ -106,7 +106,7 @@ new class extends Component
 ?>
 
 <div class="space-y-6">
-    <div class="glass-card-static p-6 md:p-8 rounded-[2rem] shadow-sm overflow-hidden">
+    <div class="bg-white dark:bg-[#181a24] p-6 md:p-8 rounded-3xl shadow-sm border border-slate-200 dark:border-[#202230] overflow-hidden">
         <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
             <div>
                 <h3 class="text-lg font-extrabold text-slate-800 dark:text-white font-cute">User Management</h3>
@@ -147,16 +147,16 @@ new class extends Component
         @endif
 
         <!-- Responsive Table -->
-        <div class="overflow-x-auto">
+        <div class="overflow-x-auto border border-slate-100 dark:border-[#202230]/50 rounded-2xl">
             <table class="w-full text-left border-collapse">
-                <thead>
-                    <tr class="border-b border-slate-100 dark:border-[#202230] text-slate-400 text-[10px] font-bold uppercase tracking-widest">
-                        <th class="py-4 px-4">User</th>
-                        <th class="py-4 px-4">Email</th>
-                        <th class="py-4 px-4">Phone</th>
-                        <th class="py-4 px-4">Role</th>
-                        <th class="py-4 px-4">Joined Date</th>
-                        <th class="py-4 px-4 text-right">Actions</th>
+                <thead class="bg-slate-50 dark:bg-[#11131e] text-slate-500 dark:text-slate-400 border-b border-slate-100 dark:border-[#202230]/50">
+                    <tr class="text-[10px] font-bold uppercase tracking-widest">
+                        <th class="py-3.5 px-4">User</th>
+                        <th class="py-3.5 px-4">Email</th>
+                        <th class="py-3.5 px-4">Phone</th>
+                        <th class="py-3.5 px-4">Role</th>
+                        <th class="py-3.5 px-4">Joined Date</th>
+                        <th class="py-3.5 px-4 text-right">Actions</th>
                     </tr>
                 </thead>
                 <tbody wire:key="users-tbody-page-{{ $this->getPage('page') }}" class="divide-y divide-slate-100 dark:divide-[#202230] text-xs page-transition">

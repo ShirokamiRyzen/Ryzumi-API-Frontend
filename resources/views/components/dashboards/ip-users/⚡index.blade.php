@@ -169,7 +169,7 @@ new class extends Component {
     <!-- Forms grid -->
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <!-- Assign IP Form -->
-        <div class="glass-card-static p-6 rounded-[2rem] shadow-sm space-y-4">
+        <div class="bg-white dark:bg-[#181a24] border border-slate-200 dark:border-[#202230] p-6 rounded-3xl shadow-sm space-y-4">
             <h3 class="text-sm font-bold text-slate-700 dark:text-white uppercase tracking-wider mb-2 font-cute">
                 Assign IP to User Account
             </h3>
@@ -267,7 +267,7 @@ new class extends Component {
         </div>
 
         <!-- Direct Blacklist Form -->
-        <div class="glass-card-static p-6 rounded-[2rem] shadow-sm space-y-4">
+        <div class="bg-white dark:bg-[#181a24] border border-slate-200 dark:border-[#202230] p-6 rounded-3xl shadow-sm space-y-4">
             <h3 class="text-sm font-bold text-slate-700 dark:text-white uppercase tracking-wider mb-2 font-cute">
                 Directly Blacklist IP Address
             </h3>
@@ -317,7 +317,7 @@ new class extends Component {
     </div>
 
     <!-- IP Lists Tabbed panel -->
-    <div class="glass-card-static rounded-[2rem] shadow-sm overflow-hidden p-6 md:p-8 space-y-6">
+    <div class="bg-white dark:bg-[#181a24] border border-slate-200 dark:border-[#202230] rounded-3xl shadow-sm overflow-hidden p-6 md:p-8 space-y-6">
         <!-- Notification list alert -->
         @if (session()->has('list_success'))
             <div
@@ -355,16 +355,15 @@ new class extends Component {
         <!-- Tab contents -->
         @if ($activeTab === 'whitelist')
             <!-- Whitelisted User IPs Table -->
-            <div class="overflow-x-auto">
+            <div class="overflow-x-auto border border-slate-100 dark:border-[#202230]/50 rounded-2xl">
                 <table class="w-full text-left border-collapse">
-                    <thead>
-                        <tr
-                            class="border-b border-slate-100 dark:border-[#202230] text-slate-400 text-[9px] font-bold uppercase tracking-widest">
-                            <th class="py-3 px-3">IP Address</th>
-                            <th class="py-3 px-3">Label</th>
-                            <th class="py-3 px-3">Assigned User</th>
-                            <th class="py-3 px-3">Whitelisted At</th>
-                            <th class="py-3 px-3 text-right">Actions</th>
+                    <thead class="bg-slate-50 dark:bg-[#11131e] text-slate-500 dark:text-slate-400 border-b border-slate-100 dark:border-[#202230]/50">
+                        <tr class="text-[9px] font-bold uppercase tracking-widest">
+                            <th class="py-3.5 px-4">IP Address</th>
+                            <th class="py-3.5 px-4">Label</th>
+                            <th class="py-3.5 px-4">Assigned User</th>
+                            <th class="py-3.5 px-4">Whitelisted At</th>
+                            <th class="py-3.5 px-4 text-right">Actions</th>
                         </tr>
                     </thead>
                     <tbody wire:key="whitelist-tbody-page-{{ $this->getPage('whitelistPage') }}" class="divide-y divide-slate-100 dark:divide-[#202230] text-xs page-transition">
@@ -499,15 +498,14 @@ new class extends Component {
         @else
 
             <!-- Blacklisted IPs Table -->
-            <div class="overflow-x-auto">
+            <div class="overflow-x-auto border border-slate-100 dark:border-[#202230]/50 rounded-2xl">
                 <table class="w-full text-left border-collapse">
-                    <thead>
-                        <tr
-                            class="border-b border-slate-100 dark:border-[#202230] text-slate-400 text-[9px] font-bold uppercase tracking-widest">
-                            <th class="py-3 px-3">IP Address</th>
-                            <th class="py-3 px-3">Blacklist Reason</th>
-                            <th class="py-3 px-3">Blacklisted At</th>
-                            <th class="py-3 px-3 text-right">Actions</th>
+                    <thead class="bg-slate-50 dark:bg-[#11131e] text-slate-500 dark:text-slate-400 border-b border-slate-100 dark:border-[#202230]/50">
+                        <tr class="text-[9px] font-bold uppercase tracking-widest">
+                            <th class="py-3.5 px-4">IP Address</th>
+                            <th class="py-3.5 px-4">Blacklist Reason</th>
+                            <th class="py-3.5 px-4">Blacklisted At</th>
+                            <th class="py-3.5 px-4 text-right">Actions</th>
                         </tr>
                     </thead>
                     <tbody wire:key="blacklist-tbody-page-{{ $this->getPage('blacklistPage') }}" class="divide-y divide-slate-100 dark:divide-[#202230] text-xs page-transition">

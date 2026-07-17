@@ -114,7 +114,7 @@ new class extends Component
 
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
         <!-- Form Panel -->
-        <div class="glass-card-static p-6 rounded-[2rem] shadow-sm space-y-4">
+        <div class="bg-white dark:bg-[#181a24] border border-slate-200 dark:border-[#202230] p-6 rounded-3xl shadow-sm space-y-4">
             <h3 class="text-sm font-bold text-slate-700 dark:text-white uppercase tracking-wider mb-2 font-cute">
                 {{ $editingId ? 'Edit Node Config' : 'Add Backend Node' }}
             </h3>
@@ -179,18 +179,18 @@ new class extends Component
         </div>
 
         <!-- Table Panel -->
-        <div class="lg:col-span-2 glass-card-static p-6 rounded-[2rem] shadow-sm overflow-hidden">
+        <div class="lg:col-span-2 bg-white dark:bg-[#181a24] border border-slate-200 dark:border-[#202230] p-6 rounded-3xl shadow-sm overflow-hidden">
             <h3 class="text-sm font-bold text-slate-700 dark:text-white uppercase tracking-wider mb-6 font-cute">Configured Nodes</h3>
 
-            <div class="overflow-x-auto">
+            <div class="overflow-x-auto border border-slate-100 dark:border-[#202230]/50 rounded-2xl">
                 <table class="w-full text-left border-collapse">
-                    <thead>
-                        <tr class="border-b border-slate-100 dark:border-[#202230] text-slate-400 text-[9px] font-bold uppercase tracking-widest">
-                            <th class="py-3 px-3">Node Details</th>
-                            <th class="py-3 px-3">Region</th>
-                            <th class="py-3 px-3">API URL & Auth</th>
-                            <th class="py-3 px-3">Status</th>
-                            <th class="py-3 px-3 text-right">Actions</th>
+                    <thead class="bg-slate-50 dark:bg-[#11131e] text-slate-500 dark:text-slate-400 border-b border-slate-100 dark:border-[#202230]/50">
+                        <tr class="text-[9px] font-bold uppercase tracking-widest">
+                            <th class="py-3.5 px-4">Node Details</th>
+                            <th class="py-3.5 px-4">Region</th>
+                            <th class="py-3.5 px-4">API URL & Auth</th>
+                            <th class="py-3.5 px-4">Status</th>
+                            <th class="py-3.5 px-4 text-right">Actions</th>
                         </tr>
                     </thead>
                     <tbody wire:key="nodes-tbody-page-{{ $this->getPage('page') }}" class="divide-y divide-slate-100 dark:divide-[#202230] text-xs page-transition">

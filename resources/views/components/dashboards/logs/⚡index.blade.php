@@ -67,7 +67,7 @@ new class extends Component
         </div>
     @endif
 
-    <div class="glass-card-static p-6 rounded-[2rem] shadow-sm space-y-4">
+    <div class="bg-white dark:bg-[#181a24] border border-slate-200 dark:border-[#202230] p-6 rounded-3xl shadow-sm space-y-4">
         <!-- Filters header -->
         <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
             <!-- Search bar -->
