@@ -359,8 +359,12 @@ class ProxyController extends Controller
         $hasFiles = !empty($request->allFiles());
 
         if ($hasFiles) {
+            $filteredHeaders = collect($headers)->filter(function ($value, $key) {
+                return strtolower($key) !== 'content-type';
+            })->toArray();
+
             $pendingRequest = Http::withoutVerifying()
-                ->withHeaders(collect($headers)->except('Content-Type')->toArray())
+                ->withHeaders($filteredHeaders)
                 ->timeout(0);
 
             // Attach files
