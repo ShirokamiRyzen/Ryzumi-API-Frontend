@@ -27,7 +27,7 @@ class ProxyController extends Controller
         $startTime = microtime(true);
 
         // 1. Get all active backend node configs (cached as arrays to prevent serialization errors)
-        $nodesData = Cache::rememberForever('active_backend_nodes', function () {
+        $nodesData = Cache::remember('active_backend_nodes_v2', 3600, function () {
             return BackendConfig::where('is_active', true)->get()->toArray();
         });
 

@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use \Illuminate\Support\Facades\Cache;
 
 class BackendConfig extends Model
 {
@@ -20,11 +21,11 @@ class BackendConfig extends Model
     protected static function booted()
     {
         static::saved(function () {
-            \Illuminate\Support\Facades\Cache::forget('active_backend_nodes');
+            Cache::forget('active_backend_nodes_v2');
         });
 
         static::deleted(function () {
-            \Illuminate\Support\Facades\Cache::forget('active_backend_nodes');
+            Cache::forget('active_backend_nodes_v2');
         });
     }
 }
