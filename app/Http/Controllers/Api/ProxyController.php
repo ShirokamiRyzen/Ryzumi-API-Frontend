@@ -399,8 +399,7 @@ class ProxyController extends Controller
             }
 
             return $pendingRequest->send($method, $targetUrl, [
-                'query' => $queryParams,
-                'multipart' => []
+                'query' => $queryParams
             ]);
         }
 
