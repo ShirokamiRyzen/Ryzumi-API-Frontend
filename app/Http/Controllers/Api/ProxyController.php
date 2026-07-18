@@ -345,7 +345,7 @@ class ProxyController extends Controller
             $this->incrementStats();
 
             // Construct response
-            return $this->buildClientResponse($response, $any);
+            return $this->buildClientResponse($response, $any, $node);
 
         } catch (\Exception $e) {
             Log::error('Proxy request failed: ' . $e->getMessage());
@@ -477,21 +477,13 @@ class ProxyController extends Controller
     /**
      * Build the Laravel response from the backend HTTP response, forwarding headers.
      */
-    private function buildClientResponse(\Illuminate\Http\Client\Response $response, string $path = ''): Response
+    private function buildClientResponse(\Illuminate\Http\Client\Response $response, string $path = '', ?BackendConfig $node = null): Response
     {
         $body = $response->body();
 
-        // If it's the api-route-list endpoint, decode and remove the api-route-list and stats paths
+        // If it's the api-route-list endpoint, decode and return the dynamic swagger data
         if (str_contains($path, 'api-route-list')) {
-            $data = $response->json();
-            if (isset($data['paths']) && is_array($data['paths'])) {
-                foreach ($data['paths'] as $routePath => $methods) {
-                    if (str_contains($routePath, 'api-route-list') || str_contains($routePath, 'stats')) {
-                        unset($data['paths'][$routePath]);
-                    }
-                }
-                $body = json_encode($data);
-            }
+            $body = json_encode(BackendConfig::getSwaggerData($node));
         }
 
         $laravelResponse = response($body, $response->status());
@@ -522,22 +514,7 @@ class ProxyController extends Controller
             $path = '/api/' . ltrim($path, '/');
         }
 
-        $cacheKey = 'swagger_data_' . $node->id;
-        $swagger = Cache::get($cacheKey);
-        if (empty($swagger)) {
-            try {
-                $response = Http::timeout(5)
-                    ->withoutVerifying()
-                    ->withHeaders(['x-api-key' => $node->api_key])
-                    ->get($node->api_url . '/api/misc/api-route-list');
-                if ($response->successful()) {
-                    $swagger = $response->json();
-                    Cache::put($cacheKey, $swagger, 60);
-                }
-            } catch (\Exception $e) {
-                Log::error('Proxy tag resolver fetch error: ' . $e->getMessage());
-            }
-        }
+        $swagger = BackendConfig::getSwaggerData($node);
 
         if (isset($swagger['paths'])) {
             // 1. Direct match

@@ -37,24 +37,7 @@ new class extends Component
             $this->node_name = $node->name;
 
             // Fetch live swagger documentation
-            $swaggerCacheKey = 'swagger_data_' . $node->id;
-            $swagger = \Illuminate\Support\Facades\Cache::get($swaggerCacheKey, []);
-            if (empty($swagger)) {
-                try {
-                    $response = \Illuminate\Support\Facades\Http::timeout(10)
-                        ->withoutVerifying()
-                        ->withHeaders(['x-api-key' => $node->api_key])
-                        ->get($node->api_url . '/api/misc/api-route-list');
-                    if ($response->successful()) {
-                        $swagger = $response->json();
-                        \Illuminate\Support\Facades\Cache::put($swaggerCacheKey, $swagger, 60);
-                    } else {
-                        \Illuminate\Support\Facades\Log::warning('Services swagger fetch failed: HTTP ' . $response->status() . ' from ' . $node->api_url);
-                    }
-                } catch (\Exception $e) {
-                    \Illuminate\Support\Facades\Log::error('Services swagger fetch error: ' . $e->getMessage());
-                }
-            }
+            $swagger = \App\Models\BackendConfig::getSwaggerData($node);
 
             // Sync total endpoints count in Statistics database dynamically
             if (isset($swagger['paths'])) {

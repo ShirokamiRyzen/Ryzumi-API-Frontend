@@ -132,7 +132,7 @@
         window.onload = function() {
             // Build the Swagger UI referencing the proxied route list
             const ui = SwaggerUIBundle({
-                url: "/api/misc/api-route-list",
+                url: "/api/misc/api-route-list?t=" + new Date().getTime(),
                 dom_id: '#swagger-ui',
                 deepLinking: true,
                 validatorUrl: null,

@@ -89,35 +89,7 @@ new class extends Component
         $activeNode = BackendConfig::where('is_active', true)->first();
         $tagsList = [];
         if ($activeNode) {
-            $cacheKey = 'swagger_tags_' . $activeNode->id;
-            $tagsList = Cache::get($cacheKey, []);
-            if (empty($tagsList)) {
-                try {
-                    $response = Http::timeout(10)
-                        ->withoutVerifying()
-                        ->withHeaders(['x-api-key' => $activeNode->api_key])
-                        ->get($activeNode->api_url . '/api/misc/api-route-list');
-                    if ($response->successful()) {
-                        $swagger = $response->json();
-                        if (isset($swagger['paths'])) {
-                            $localTags = [];
-                            foreach ($swagger['paths'] as $path => $methods) {
-                                foreach ($methods as $method => $details) {
-                                    if (isset($details['tags']) && is_array($details['tags'])) {
-                                        foreach ($details['tags'] as $tg) {
-                                            $localTags[$tg] = true;
-                                        }
-                                    }
-                                }
-                            }
-                            $tagsList = array_keys($localTags);
-                            Cache::put($cacheKey, $tagsList, 60);
-                        }
-                    }
-                } catch (\Exception $e) {
-                    Log::error('Route Manager swagger fetch error: ' . $e->getMessage());
-                }
-            }
+            $tagsList = \App\Models\BackendConfig::getSwaggerTags($activeNode);
         }
         $plansList = Plan::all();
     @endphp

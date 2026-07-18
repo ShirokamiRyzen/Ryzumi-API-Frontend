@@ -108,40 +108,7 @@
                 $activeNode = \App\Models\BackendConfig::where('is_active', true)->first();
                 $tags = [];
                 if ($activeNode) {
-                    $cacheKey = 'swagger_tags_' . $activeNode->id;
-                    $tags = \Illuminate\Support\Facades\Cache::get($cacheKey, []);
-                    if (empty($tags)) {
-                        try {
-                            $response = \Illuminate\Support\Facades\Http::timeout(10)
-                                ->withoutVerifying()
-                                ->withHeaders(['x-api-key' => $activeNode->api_key])
-                                ->get($activeNode->api_url . '/api/misc/api-route-list');
-                            if ($response->successful()) {
-                                $swagger = $response->json();
-                                if (isset($swagger['paths'])) {
-                                    $localTags = [];
-                                    foreach ($swagger['paths'] as $path => $methods) {
-                                        if (str_contains($path, 'api-route-list') || str_contains($path, 'stats')) {
-                                            continue;
-                                        }
-                                        foreach ($methods as $method => $details) {
-                                            if (isset($details['tags']) && is_array($details['tags'])) {
-                                                foreach ($details['tags'] as $tg) {
-                                                    $localTags[$tg] = true;
-                                                }
-                                            }
-                                        }
-                                    }
-                                    $tags = array_keys($localTags);
-                                    \Illuminate\Support\Facades\Cache::put($cacheKey, $tags, 60);
-                                }
-                            } else {
-                                \Illuminate\Support\Facades\Log::warning('Sidebar swagger fetch failed: HTTP ' . $response->status() . ' from ' . $activeNode->api_url);
-                            }
-                        } catch (\Exception $e) {
-                            \Illuminate\Support\Facades\Log::error('Sidebar swagger fetch error: ' . $e->getMessage());
-                        }
-                    }
+                    $tags = \App\Models\BackendConfig::getSwaggerTags($activeNode);
                 }
                 $iconMap = [
                     'Uploader' => 'fas fa-upload',

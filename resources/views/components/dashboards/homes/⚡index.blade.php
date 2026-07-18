@@ -46,22 +46,7 @@ new class extends Component
         $node = BackendConfig::where('is_active', true)->first();
         $endpointsCount = $stats->total_endpoints;
         if ($node) {
-            $swaggerCacheKey = 'swagger_data_' . $node->id;
-            $swagger = \Illuminate\Support\Facades\Cache::get($swaggerCacheKey, []);
-            if (empty($swagger)) {
-                try {
-                    $response = \Illuminate\Support\Facades\Http::timeout(5)
-                        ->withoutVerifying()
-                        ->withHeaders(['x-api-key' => $node->api_key])
-                        ->get($node->api_url . '/api/misc/api-route-list');
-                    if ($response->successful()) {
-                        $swagger = $response->json();
-                        \Illuminate\Support\Facades\Cache::put($swaggerCacheKey, $swagger, 60);
-                    }
-                } catch (\Exception $e) {
-                    \Illuminate\Support\Facades\Log::error('Dashboard endpoints fetch error: ' . $e->getMessage());
-                }
-            }
+            $swagger = \App\Models\BackendConfig::getSwaggerData($node);
 
             if (isset($swagger['paths'])) {
                 $count = 0;

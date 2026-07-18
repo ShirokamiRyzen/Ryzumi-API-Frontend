@@ -31,10 +31,32 @@ class S3Config extends Model
     {
         static::saved(function ($model) {
             \Illuminate\Support\Facades\Cache::forget('s3_config_' . $model->name);
+            
+            // Clear merged swagger caches for all nodes
+            try {
+                $nodes = \App\Models\BackendConfig::all();
+                foreach ($nodes as $node) {
+                    \Illuminate\Support\Facades\Cache::forget('swagger_data_merged_' . $node->id);
+                    \Illuminate\Support\Facades\Cache::forget('swagger_tags_merged_' . $node->id);
+                }
+            } catch (\Exception $e) {
+                // Ignore errors if table doesn't exist yet
+            }
         });
 
         static::deleted(function ($model) {
             \Illuminate\Support\Facades\Cache::forget('s3_config_' . $model->name);
+            
+            // Clear merged swagger caches for all nodes
+            try {
+                $nodes = \App\Models\BackendConfig::all();
+                foreach ($nodes as $node) {
+                    \Illuminate\Support\Facades\Cache::forget('swagger_data_merged_' . $node->id);
+                    \Illuminate\Support\Facades\Cache::forget('swagger_tags_merged_' . $node->id);
+                }
+            } catch (\Exception $e) {
+                // Ignore errors
+            }
         });
     }
 }
