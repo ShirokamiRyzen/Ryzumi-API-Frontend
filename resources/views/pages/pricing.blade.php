@@ -28,10 +28,10 @@
             $activeNode = \App\Models\BackendConfig::where('is_active', true)->first();
             $allTags = [];
             if ($activeNode) {
-                $allTags = \Illuminate\Support\Facades\Cache::get('swagger_tags_' . $activeNode->id, []);
+                $allTags = \App\Models\BackendConfig::getSwaggerTags($activeNode);
             }
             if (empty($allTags)) {
-                $allTags = ['All Feature', 'Uploader', 'Downloader', 'AI', 'Tool', 'Search', 'Stalk', 'Image', 'Weobs', 'Otakudesu'];
+                $allTags = ['All Feature', 'Uploader', 'Downloader', 'Ai', 'Tool', 'Search', 'Stalk', 'Image', 'Weebs', 'Otakudesu', 'Komiku', 'Misc'];
             }
             
             // Filter out 'All Feature' from list

@@ -198,8 +198,10 @@ new class extends Component
             $activeNode = \App\Models\BackendConfig::where('is_active', true)->first();
             $tagsList = [];
             if ($activeNode) {
-                $cacheKey = 'swagger_tags_' . $activeNode->id;
-                $tagsList = \Illuminate\Support\Facades\Cache::get($cacheKey, []);
+                $tagsList = \App\Models\BackendConfig::getSwaggerTags($activeNode);
+            }
+            if (empty($tagsList)) {
+                $tagsList = ['Uploader', 'Downloader', 'Ai', 'Tool', 'Search', 'Stalk', 'Image', 'Weebs', 'Otakudesu', 'Komiku', 'Misc'];
             }
         @endphp
 
