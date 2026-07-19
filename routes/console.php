@@ -25,6 +25,9 @@ Artisan::command('stats:reset-daily', function () {
 // Schedule daily reset at 00:00 WIB
 Schedule::command('stats:reset-daily')->dailyAt('00:00')->timezone('Asia/Jakarta');
 
+// Schedule database backup to Nextcloud at 00:00 WIB
+Schedule::command('db:backup-nextcloud')->dailyAt('00:00')->timezone('Asia/Jakarta');
+
 // Fake request incrementer - simulates traffic every minute
 Schedule::command('stats:fake-increment')->everyMinute();
 

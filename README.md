@@ -82,8 +82,9 @@ npm run build
 
 The platform includes automated check routines (configured in [routes/console.php](routes/console.php)):
 1. **Daily Reset**: Resets the global daily requests count to `0` at exactly **00:00 WIB (Asia/Jakarta)**.
-2. **Subscription Expiration Check**: Evaluates user subscription statuses minute-by-minute. When a user's subscription expires, they are automatically downgraded back to the default free plan, custom overrides are cleared, and their IP auth cache is invalidated.
-3. **Fake Request Incrementer**: Simulates realistic API traffic by randomly incrementing `total_requests` and `daily_requests` every minute. Each run adds **5–14 requests** (5–7 iterations × 1–2 per iteration), replicating the Node.js backend's `scheduleRandomIncrement()` behavior. Runs silently with no log output.
+2. **Database Backup**: Backs up the database (directly in `.sql` format) and uploads it to Nextcloud via WebDAV, keeping only the last **30 backups** (older backups are deleted automatically). Runs at exactly **00:00 WIB (Asia/Jakarta)**.
+3. **Subscription Expiration Check**: Evaluates user subscription statuses minute-by-minute. When a user's subscription expires, they are automatically downgraded back to the default free plan, custom overrides are cleared, and their IP auth cache is invalidated.
+4. **Fake Request Incrementer**: Simulates realistic API traffic by randomly incrementing `total_requests` and `daily_requests` every minute. Each run adds **5–14 requests** (5–7 iterations × 1–2 per iteration), replicating the Node.js backend's `scheduleRandomIncrement()` behavior. Runs silently with no log output.
 
 To run these schedules, add the Laravel scheduler to your server's crontab.
 
@@ -99,15 +100,47 @@ Add the following line to execute the Laravel scheduler every minute (replace `/
 ```cron
 * * * * * cd /path-to-your-project && php artisan schedule:run >> /dev/null 2>&1
 ```
+*Note: Since the schedules are defined with `->timezone('Asia/Jakarta')` in `routes/console.php`, Laravel will automatically execute the daily tasks at exactly 00:00 WIB (Asia/Jakarta), regardless of your server's system timezone.*
 
-### 3. Alternative Explicit Daily Reset Cron (00:00 Execution)
-If you prefer not to run the scheduler every minute and want to explicitly reset the request statistics at midnight, you can schedule the custom command directly instead:
+### 3. Alternative Explicit Daily Reset & Backup Cron (00:00 Execution)
+If you prefer not to run the scheduler every minute and want to explicitly execute the reset and backup commands directly at midnight (00:00 WIB), you can add these specific entries to your crontab:
 ```cron
+# Reset daily statistics at 00:00 WIB (Asia/Jakarta)
 0 0 * * * cd /path-to-your-project && php artisan stats:reset-daily >> /dev/null 2>&1
+
+# Backup database to Nextcloud at 00:00 WIB (Asia/Jakarta)
+0 0 * * * cd /path-to-your-project && php artisan db:backup-nextcloud >> /dev/null 2>&1
 ```
 
-> [!NOTE]
-> Ensure your server's system timezone is configured to **Asia/Jakarta** (WIB) so that `00:00` aligns correctly. Alternatively, adjust the cron hour field based on your server's timezone (e.g. `0 7 * * *` UTC is equal to `00:00` WIB).
+> [!IMPORTANT]
+> If scheduling the commands directly via system cron (as shown above in Step 3), the execution time is dependent on your server's OS system timezone. 
+> - If your server's system timezone is configured to **Asia/Jakarta** (WIB), you can use `0 0 * * *` directly.
+> - If your server is on **UTC**, you must adjust the hour field. Since **Asia/Jakarta** is **UTC+7**, 00:00 WIB corresponds to **17:00 UTC of the previous day**. Therefore, you would write the cron as:
+>   ```cron
+>   0 17 * * * cd /path-to-your-project && php artisan db:backup-nextcloud >> /dev/null 2>&1
+>   ```
+
+---
+
+## Konfigurasi Backup Database ke Nextcloud (WebDAV)
+
+Aplikasi ini mendukung pencadangan database secara otomatis ke penyimpanan Nextcloud Anda menggunakan protokol WebDAV.
+
+### 1. Konfigurasi Environment (`.env`)
+Tambahkan / sesuaikan variabel berikut pada file `.env` Anda:
+```env
+# Nextcloud WebDAV Backup Settings
+NEXTCLOUD_URL=https://drive.ryzumi.net
+NEXTCLOUD_USER=username_anda
+NEXTCLOUD_PASSWORD=app_password_anda
+NEXTCLOUD_PATH=Automated_MariaDB_Backup/Ryzumi-API-Frontend/
+```
+
+### 2. Uji Coba Backup Manual
+Anda dapat menjalankan backup secara manual kapan saja menggunakan command Artisan berikut:
+```bash
+php artisan db:backup-nextcloud
+```
 
 ---
 

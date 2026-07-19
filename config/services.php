@@ -44,5 +44,12 @@ return [
         'secret' => env('TURNSTILE_SECRET_KEY'),
     ],
 
+    'nextcloud' => [
+        'url' => env('NEXTCLOUD_URL'),
+        'user' => env('NEXTCLOUD_USER'),
+        'password' => env('NEXTCLOUD_PASSWORD'),
+        'path' => env('NEXTCLOUD_PATH', 'Automated_MariaDB_Backup/Ryzumi-API-Frontend/'),
+    ],
+
 ];
 
