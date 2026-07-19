@@ -317,7 +317,7 @@ new class extends Component
                                         <tr wire:key="recent-user-row-{{ $recentUser->id }}" class="hover:bg-slate-50/50 dark:hover:bg-slate-800/10 transition-colors">
                                             <td class="py-3 px-3 font-bold text-slate-700 dark:text-slate-200 flex items-center gap-2">
                                                 <div x-data="{ imageFailed: false }" class="relative w-7 h-7 shrink-0">
-                                                    <img x-show="!imageFailed" src="{{ $recentUser->getAvatarUrl() }}" alt="{{ $recentUser->username }}" class="w-7 h-7 rounded-lg object-cover border border-slate-200 dark:border-slate-800" @error="imageFailed = true">
+                                                    <img x-show="!imageFailed" src="{{ $recentUser->getAvatarUrl() }}" alt="{{ $recentUser->username }}" class="w-7 h-7 rounded-lg object-cover border border-slate-200 dark:border-slate-800" x-on:error="imageFailed = true">
                                                     <div x-show="imageFailed" class="w-7 h-7 rounded-lg bg-pink-100 dark:bg-pink-900/30 text-pink-600 dark:text-pink-400 flex items-center justify-center text-[10px] font-bold font-cute" style="display: none;">
                                                         {{ strtoupper(substr($recentUser->username, 0, 2)) }}
                                                     </div>
@@ -474,7 +474,7 @@ new class extends Component
 
                         <div class="flex items-center gap-5 mb-6">
                             <div x-data="{ imageFailed: false }" class="relative w-14 h-14 shrink-0">
-                                <img x-show="!imageFailed" src="{{ auth()->user()->getAvatarUrl() }}" alt="{{ auth()->user()->username }}" class="w-14 h-14 rounded-2xl object-cover shadow-lg shadow-pink-500/10 border border-pink-500/25" @error="imageFailed = true">
+                                <img x-show="!imageFailed" src="{{ auth()->user()->getAvatarUrl() }}" alt="{{ auth()->user()->username }}" class="w-14 h-14 rounded-2xl object-cover shadow-lg shadow-pink-500/10 border border-pink-500/25" x-on:error="imageFailed = true">
                                 <div x-show="imageFailed" class="w-14 h-14 rounded-2xl bg-gradient-to-br from-pink-500 to-rose-500 text-white flex items-center justify-center text-xl font-bold font-cute shadow-lg shadow-pink-500/20" style="display: none;">
                                     {{ strtoupper(substr(auth()->user()->username, 0, 2)) }}
                                 </div>
