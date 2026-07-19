@@ -86,11 +86,19 @@
             <div class="space-y-4 pt-4">
                 <h2 class="text-lg font-bold text-slate-800 dark:text-white flex items-center gap-2 font-cute">
                     <span class="flex items-center justify-center w-6 h-6 rounded-lg bg-pink-100 dark:bg-pink-900/30 text-pink-600 dark:text-pink-400 text-xs font-bold">6</span>
-                    Prohibition of Commercial Use
+                    Prohibition of Commercial Use & Target Audience
                 </h2>
                 <p>
-                    Commercial use (business, monetization, redistribution for financial gain) is not allowed without prior license or permission from Ryzumi Network.
+                    This API is strictly intended for individuals who want to learn about REST APIs, conduct staging tests, or build personal hobby projects.
                 </p>
+                <p class="font-semibold text-rose-500 dark:text-rose-400">
+                    Commercial use is strictly prohibited:
+                </p>
+                <ul class="list-disc list-inside pl-4 space-y-1.5">
+                    <li>You may not use this API for commercial applications, enterprise environments, or business-critical logic.</li>
+                    <li>You may not monetize, resell, wrap, or redistribute our API endpoints for financial gain.</li>
+                    <li>If we detect commercial traffic patterns or high load indicating commercial operations, your API access will be terminated immediately.</li>
+                </ul>
             </div>
 
             <div class="space-y-4 pt-4">
@@ -120,6 +128,19 @@
                 </h2>
                 <p>
                     Ryzumi Network may change, update, or remove these terms at any time without notice. Users should review regularly to stay informed.
+                </p>
+            </div>
+
+            <div class="space-y-4 pt-4">
+                <h2 class="text-lg font-bold text-slate-800 dark:text-white flex items-center gap-2 font-cute">
+                    <span class="flex items-center justify-center w-6 h-6 rounded-lg bg-pink-100 dark:bg-pink-900/30 text-pink-600 dark:text-pink-400 text-xs font-bold">10</span>
+                    No Stability or SLA Guarantee (Use Official APIs)
+                </h2>
+                <p>
+                    This platform relies on non-official, third-party, and reverse-engineered API integrations. As a result, we provide <strong>NO SLA, NO GUARANTEE OF UPTIME, AND NO ACCURACY WARRANTY</strong>.
+                </p>
+                <p>
+                    If you are looking for stability, reliability, high uptime, and a production-ready environment for your app or service, you must use the official APIs of the respective service providers. Any reliance on our API for production or commercial purposes is done at your own sole risk.
                 </p>
             </div>
         </div>

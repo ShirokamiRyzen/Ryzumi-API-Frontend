@@ -378,11 +378,11 @@ new class extends Component
                 class="bg-white dark:bg-slate-800 shadow-sm border border-slate-200 dark:border-slate-700 hover:border-violet-300 dark:hover:border-violet-500/50 transition-all duration-300 hover:shadow-lg p-6 rounded-3xl text-center flex flex-col items-center group ring-1 ring-transparent hover:ring-violet-100 dark:hover:ring-violet-900/30">
                 <div
                     class="w-12 h-12 rounded-2xl bg-violet-50 dark:bg-violet-900/30 text-violet-600 dark:text-violet-300 flex items-center justify-center text-xl mb-4 group-hover:scale-110 group-hover:bg-violet-600 group-hover:text-white transition-all duration-300">
-                    <i class="fas fa-file-contract"></i>
+                    <i class="fas fa-code"></i>
                 </div>
-                <h3 class="text-lg font-bold text-slate-800 dark:text-white mb-2">99% SLA guarantee</h3>
+                <h3 class="text-lg font-bold text-slate-800 dark:text-white mb-2">Developer Friendly</h3>
                 <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
-                    Our server hosted on Tier III datacenter to ensure great uptime for production.
+                    Easy integration design and simple schema tailored for your learning and testing workflow.
                 </p>
             </div>
 
@@ -404,11 +404,11 @@ new class extends Component
                 class="bg-white dark:bg-slate-800 shadow-sm border border-slate-200 dark:border-slate-700 hover:border-violet-300 dark:hover:border-violet-500/50 transition-all duration-300 hover:shadow-lg p-6 rounded-3xl text-center flex flex-col items-center group ring-1 ring-transparent hover:ring-violet-100 dark:hover:ring-violet-900/30">
                 <div
                     class="w-12 h-12 rounded-2xl bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-300 flex items-center justify-center text-xl mb-4 group-hover:scale-110 group-hover:bg-indigo-600 group-hover:text-white transition-all duration-300">
-                    <i class="fas fa-tools"></i>
+                    <i class="fas fa-users"></i>
                 </div>
-                <h3 class="text-lg font-bold text-slate-800 dark:text-white mb-2">App Maintenance</h3>
+                <h3 class="text-lg font-bold text-slate-800 dark:text-white mb-2">Community Sandbox</h3>
                 <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
-                    Our team ensures website stability, no worries about downtime.
+                    Designed as an open sandbox for students, developers, and hobbyists to test out REST APIs.
                 </p>
             </div>
 
@@ -445,9 +445,9 @@ new class extends Component
                     class="w-12 h-12 rounded-2xl bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-300 flex items-center justify-center text-xl mb-4 group-hover:scale-110 group-hover:bg-indigo-600 group-hover:text-white transition-all duration-300">
                     <i class="fas fa-globe"></i>
                 </div>
-                <h3 class="text-lg font-bold text-slate-800 dark:text-white mb-2">Free For Everyone</h3>
+                <h3 class="text-lg font-bold text-slate-800 dark:text-white mb-2">Free API Access</h3>
                 <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
-                    Free API for everyone, no hidden fees, no registration required.
+                    Access a rich catalog of endpoints completely free to kickstart your next personal side project.
                 </p>
             </div>
         </div>

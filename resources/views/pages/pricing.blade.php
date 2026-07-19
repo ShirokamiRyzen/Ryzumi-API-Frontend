@@ -249,7 +249,7 @@
                     Regarding refunds?
                 </h4>
                 <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed pl-7">
-                    Refunds are not possible. All purchases are final once the payment has been processed.
+                    Refunds are not possible. All transactions are final and non-refundable under any circumstances. We strongly recommend testing our services using the Free Plan before upgrading to a premium tier.
                 </p>
             </div>
 
@@ -276,13 +276,24 @@
             </div>
 
             <!-- Q5 -->
-            <div class="glass-card-static p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 space-y-2.5 md:col-span-2">
+            <div class="glass-card-static p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 space-y-2.5">
                 <h4 class="text-sm font-bold text-slate-800 dark:text-white font-cute flex items-start gap-2">
                     <span class="w-5 h-5 rounded-full bg-pink-500 text-white text-[10px] flex items-center justify-center shrink-0 mt-0.5 font-sans">Q</span>
                     Some features are not working?
                 </h4>
                 <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed pl-7">
                     All features are provided 'as-is' without any guarantee of performance or availability. We utilize non-official API channels. We only give you access to the API. We provide budget-friendly API access; please manage your expectations accordingly as premium stability is reserved for premium-priced official providers.
+                </p>
+            </div>
+
+            <!-- Q6 -->
+            <div class="glass-card-static p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 space-y-2.5">
+                <h4 class="text-sm font-bold text-slate-800 dark:text-white font-cute flex items-start gap-2">
+                    <span class="w-5 h-5 rounded-full bg-pink-500 text-white text-[10px] flex items-center justify-center shrink-0 mt-0.5 font-sans">Q</span>
+                    Is this API stable and production-ready?
+                </h4>
+                <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed pl-7">
+                    <strong>ABSOLUTELY NOT.</strong> This API is strictly for learning REST APIs or personal hobby projects, <strong>AND IS NOT INTENDED FOR COMMERCIAL USE OR PRODUCTION-READY ENVIRONMENTS.</strong> If you require high stability for business or production, please use the official APIs instead (Please read our <a href="/terms" class="text-pink-500 underline font-bold">Terms of Service</a>).
                 </p>
             </div>
         </div>
