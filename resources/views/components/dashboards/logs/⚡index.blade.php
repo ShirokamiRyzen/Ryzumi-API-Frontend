@@ -47,10 +47,23 @@ new class extends Component
             </button>
 
             <!-- Clear Logs button -->
-            <button wire:click="clearLogs"
+            <button @click="Swal.fire({
+                    title: 'Clear Access Logs?',
+                    text: 'Are you sure you want to clear all access logs? This action cannot be undone.',
+                    icon: 'warning',
+                    showCancelButton: true,
+                    background: document.documentElement.classList.contains('dark') ? '#1e293b' : '#ffffff',
+                    color: document.documentElement.classList.contains('dark') ? '#f8fafc' : '#0f172a',
+                    confirmButtonColor: '#f43f5e',
+                    cancelButtonColor: '#64748b',
+                    confirmButtonText: 'Yes, clear logs'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        $wire.clearLogs();
+                    }
+                })"
                 wire:loading.attr="disabled"
                 wire:target="clearLogs"
-                onclick="confirm('Are you sure you want to clear all access logs?') || event.stopImmediatePropagation()"
                 class="px-4 py-2 text-xs font-bold rounded-xl bg-rose-50 dark:bg-rose-950/20 text-rose-600 dark:text-rose-400 border border-rose-100 dark:border-rose-900/30 hover:bg-rose-100 dark:hover:bg-rose-950/45 transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center gap-1.5">
                 <span wire:loading.remove wire:target="clearLogs"><i class="fas fa-trash-can"></i> Clear Logs</span>
                 <span wire:loading wire:target="clearLogs" class="inline-flex items-center gap-1">
@@ -62,9 +75,18 @@ new class extends Component
 
     <!-- Alert Notifications -->
     @if (session()->has('success'))
-        <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900/50 text-emerald-600 dark:text-emerald-300 text-xs font-semibold">
-            <i class="fas fa-check-circle mr-1.5"></i> {{ session('success') }}
-        </div>
+        <div x-data x-init="Swal.fire({
+            title: 'Success!',
+            text: '{{ session('success') }}',
+            icon: 'success',
+            toast: true,
+            position: 'top-end',
+            showConfirmButton: false,
+            timer: 3000,
+            timerProgressBar: true,
+            background: document.documentElement.classList.contains('dark') ? '#1e293b' : '#ffffff',
+            color: document.documentElement.classList.contains('dark') ? '#f8fafc' : '#0f172a'
+        })"></div>
     @endif
 
     <div class="bg-white dark:bg-[#181a24] border border-slate-200 dark:border-[#202230] p-6 rounded-3xl shadow-sm space-y-4">
@@ -92,6 +114,8 @@ new class extends Component
         </div>
 
         @php
+            $search = $this->search;
+            $limit = $this->limit;
             $logFile = storage_path('logs/api-access.log');
             $rawLogs = [];
             if (file_exists($logFile)) {

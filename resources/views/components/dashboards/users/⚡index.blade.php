@@ -129,21 +129,48 @@ new class extends Component
         </div>
 
         @if (session()->has('user_success'))
-            <div class="p-4 mb-6 rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900/50 text-emerald-600 dark:text-emerald-300 text-xs font-semibold">
-                <i class="fas fa-check-circle mr-1"></i> {{ session('user_success') }}
-            </div>
+            <div x-data x-init="Swal.fire({
+                title: 'Success!',
+                text: '{{ session('user_success') }}',
+                icon: 'success',
+                toast: true,
+                position: 'top-end',
+                showConfirmButton: false,
+                timer: 3000,
+                timerProgressBar: true,
+                background: document.documentElement.classList.contains('dark') ? '#1e293b' : '#ffffff',
+                color: document.documentElement.classList.contains('dark') ? '#f8fafc' : '#0f172a'
+            })"></div>
         @endif
 
         @if (session()->has('warning'))
-            <div class="p-4 mb-6 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/50 text-amber-600 dark:text-amber-500 text-xs font-semibold">
-                <i class="fas fa-exclamation-triangle mr-1"></i> {!! session('warning') !!}
-            </div>
+            <div x-data x-init="Swal.fire({
+                title: 'Warning!',
+                text: '{{ strip_tags(session('warning')) }}',
+                icon: 'warning',
+                toast: true,
+                position: 'top-end',
+                showConfirmButton: false,
+                timer: 4000,
+                timerProgressBar: true,
+                background: document.documentElement.classList.contains('dark') ? '#1e293b' : '#ffffff',
+                color: document.documentElement.classList.contains('dark') ? '#f8fafc' : '#0f172a'
+            })"></div>
         @endif
 
         @if (session()->has('user_error'))
-            <div class="p-4 mb-6 rounded-2xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900/50 text-rose-600 dark:text-rose-400 text-xs font-semibold">
-                <i class="fas fa-times-circle mr-1"></i> {{ session('user_error') }}
-            </div>
+            <div x-data x-init="Swal.fire({
+                title: 'Error!',
+                text: '{{ session('user_error') }}',
+                icon: 'error',
+                toast: true,
+                position: 'top-end',
+                showConfirmButton: false,
+                timer: 3000,
+                timerProgressBar: true,
+                background: document.documentElement.classList.contains('dark') ? '#1e293b' : '#ffffff',
+                color: document.documentElement.classList.contains('dark') ? '#f8fafc' : '#0f172a'
+            })"></div>
         @endif
 
         <!-- Responsive Table -->
