@@ -56,6 +56,27 @@
 
     <!-- Scripts for Dashboard -->
     <script data-navigate-once>
+    window.showToast = (title, text, icon) => {
+        Swal.fire({
+            title: title,
+            text: text,
+            icon: icon,
+            toast: true,
+            position: 'top-end',
+            showConfirmButton: false,
+            showCloseButton: true,
+            timer: 3000,
+            timerProgressBar: true,
+            background: document.documentElement.classList.contains('dark') ? '#1e293b' : '#ffffff',
+            color: document.documentElement.classList.contains('dark') ? '#f8fafc' : '#0f172a',
+            didOpen: (toast) => {
+                toast.onmouseenter = Swal.stopTimer;
+                toast.onmouseleave = Swal.resumeTimer;
+                toast.addEventListener('click', Swal.close);
+            }
+        });
+    };
+
     document.addEventListener('livewire:navigating', () => {
         document.querySelectorAll('.page-transition').forEach(el => {
             el.style.opacity = '0';

@@ -192,33 +192,11 @@ new class extends Component {
 
     <!-- Alert Notifications -->
     @if (session()->has('success'))
-        <div x-data x-init="Swal.fire({
-            title: 'Success!',
-            text: '{{ session('success') }}',
-            icon: 'success',
-            toast: true,
-            position: 'top-end',
-            showConfirmButton: false,
-            timer: 3000,
-            timerProgressBar: true,
-            background: document.documentElement.classList.contains('dark') ? '#1e293b' : '#ffffff',
-            color: document.documentElement.classList.contains('dark') ? '#f8fafc' : '#0f172a'
-        })"></div>
+        <div x-data x-init="showToast('Success!', '{{ session('success') }}', 'success')"></div>
     @endif
 
     @if (session()->has('error'))
-        <div x-data x-init="Swal.fire({
-            title: 'Error!',
-            text: '{{ session('error') }}',
-            icon: 'error',
-            toast: true,
-            position: 'top-end',
-            showConfirmButton: false,
-            timer: 3000,
-            timerProgressBar: true,
-            background: document.documentElement.classList.contains('dark') ? '#1e293b' : '#ffffff',
-            color: document.documentElement.classList.contains('dark') ? '#f8fafc' : '#0f172a'
-        })"></div>
+        <div x-data x-init="showToast('Error!', '{{ session('error') }}', 'error')"></div>
     @endif
 
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">

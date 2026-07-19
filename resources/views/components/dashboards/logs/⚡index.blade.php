@@ -75,18 +75,7 @@ new class extends Component
 
     <!-- Alert Notifications -->
     @if (session()->has('success'))
-        <div x-data x-init="Swal.fire({
-            title: 'Success!',
-            text: '{{ session('success') }}',
-            icon: 'success',
-            toast: true,
-            position: 'top-end',
-            showConfirmButton: false,
-            timer: 3000,
-            timerProgressBar: true,
-            background: document.documentElement.classList.contains('dark') ? '#1e293b' : '#ffffff',
-            color: document.documentElement.classList.contains('dark') ? '#f8fafc' : '#0f172a'
-        })"></div>
+        <div x-data x-init="showToast('Success!', '{{ session('success') }}', 'success')"></div>
     @endif
 
     <div class="bg-white dark:bg-[#181a24] border border-slate-200 dark:border-[#202230] p-6 rounded-3xl shadow-sm space-y-4">

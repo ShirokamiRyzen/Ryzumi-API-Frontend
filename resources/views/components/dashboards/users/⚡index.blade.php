@@ -129,48 +129,15 @@ new class extends Component
         </div>
 
         @if (session()->has('user_success'))
-            <div x-data x-init="Swal.fire({
-                title: 'Success!',
-                text: '{{ session('user_success') }}',
-                icon: 'success',
-                toast: true,
-                position: 'top-end',
-                showConfirmButton: false,
-                timer: 3000,
-                timerProgressBar: true,
-                background: document.documentElement.classList.contains('dark') ? '#1e293b' : '#ffffff',
-                color: document.documentElement.classList.contains('dark') ? '#f8fafc' : '#0f172a'
-            })"></div>
+            <div x-data x-init="showToast('Success!', '{{ session('user_success') }}', 'success')"></div>
         @endif
 
         @if (session()->has('warning'))
-            <div x-data x-init="Swal.fire({
-                title: 'Warning!',
-                text: '{{ strip_tags(session('warning')) }}',
-                icon: 'warning',
-                toast: true,
-                position: 'top-end',
-                showConfirmButton: false,
-                timer: 4000,
-                timerProgressBar: true,
-                background: document.documentElement.classList.contains('dark') ? '#1e293b' : '#ffffff',
-                color: document.documentElement.classList.contains('dark') ? '#f8fafc' : '#0f172a'
-            })"></div>
+            <div x-data x-init="showToast('Warning!', '{{ strip_tags(session('warning')) }}', 'warning')"></div>
         @endif
 
         @if (session()->has('user_error'))
-            <div x-data x-init="Swal.fire({
-                title: 'Error!',
-                text: '{{ session('user_error') }}',
-                icon: 'error',
-                toast: true,
-                position: 'top-end',
-                showConfirmButton: false,
-                timer: 3000,
-                timerProgressBar: true,
-                background: document.documentElement.classList.contains('dark') ? '#1e293b' : '#ffffff',
-                color: document.documentElement.classList.contains('dark') ? '#f8fafc' : '#0f172a'
-            })"></div>
+            <div x-data x-init="showToast('Error!', '{{ session('user_error') }}', 'error')"></div>
         @endif
 
         <!-- Responsive Table -->

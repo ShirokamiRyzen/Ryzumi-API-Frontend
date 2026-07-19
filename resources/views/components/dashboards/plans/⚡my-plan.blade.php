@@ -13,6 +13,35 @@ new class extends Component
 ?>
 
 <div class="space-y-8">
+    @if (request()->has('mustika_ref'))
+        @php
+            $tempUser = auth()->user();
+            $isPremium = $tempUser->plan && !$tempUser->plan->is_default;
+        @endphp
+        
+        @if ($isPremium)
+            <div x-data x-init="Swal.fire({
+                title: 'Payment Successful!',
+                text: 'Thank you! Your subscription plan has been successfully upgraded to {{ $tempUser->plan->name }}.',
+                icon: 'success',
+                background: document.documentElement.classList.contains('dark') ? '#1e293b' : '#ffffff',
+                color: document.documentElement.classList.contains('dark') ? '#f8fafc' : '#0f172a',
+                confirmButtonColor: '#10b981',
+                confirmButtonText: 'Awesome!'
+            })"></div>
+        @else
+            <div x-data x-init="Swal.fire({
+                title: 'Payment Processing...',
+                text: 'Your transaction is currently being processed by the gateway. If your plan does not upgrade in a few seconds, please try refreshing this page.',
+                icon: 'info',
+                background: document.documentElement.classList.contains('dark') ? '#1e293b' : '#ffffff',
+                color: document.documentElement.classList.contains('dark') ? '#f8fafc' : '#0f172a',
+                confirmButtonColor: '#ec4899',
+                confirmButtonText: 'OK'
+            })"></div>
+        @endif
+    @endif
+
     <!-- Header -->
     <div class="mb-4">
         <h2 class="text-xl font-extrabold text-slate-800 dark:text-white font-cute">My Subscription Plan</h2>

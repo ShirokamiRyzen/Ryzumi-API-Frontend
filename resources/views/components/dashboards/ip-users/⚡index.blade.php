@@ -175,32 +175,10 @@ new class extends Component {
             </h3>
 
             @if (session()->has('assign_success'))
-                <div x-data x-init="Swal.fire({
-                    title: 'Success!',
-                    text: '{{ session('assign_success') }}',
-                    icon: 'success',
-                    toast: true,
-                    position: 'top-end',
-                    showConfirmButton: false,
-                    timer: 3000,
-                    timerProgressBar: true,
-                    background: document.documentElement.classList.contains('dark') ? '#1e293b' : '#ffffff',
-                    color: document.documentElement.classList.contains('dark') ? '#f8fafc' : '#0f172a'
-                })"></div>
+                <div x-data x-init="showToast('Success!', '{{ session('assign_success') }}', 'success')"></div>
             @endif
             @if (session()->has('assign_error'))
-                <div x-data x-init="Swal.fire({
-                    title: 'Error!',
-                    text: '{{ session('assign_error') }}',
-                    icon: 'error',
-                    toast: true,
-                    position: 'top-end',
-                    showConfirmButton: false,
-                    timer: 3000,
-                    timerProgressBar: true,
-                    background: document.documentElement.classList.contains('dark') ? '#1e293b' : '#ffffff',
-                    color: document.documentElement.classList.contains('dark') ? '#f8fafc' : '#0f172a'
-                })"></div>
+                <div x-data x-init="showToast('Error!', '{{ session('assign_error') }}', 'error')"></div>
             @endif
 
             <form wire:submit.prevent="assignUserIp" class="space-y-3">
@@ -289,32 +267,10 @@ new class extends Component {
             </h3>
 
             @if (session()->has('blacklist_success'))
-                <div x-data x-init="Swal.fire({
-                    title: 'Success!',
-                    text: '{{ session('blacklist_success') }}',
-                    icon: 'success',
-                    toast: true,
-                    position: 'top-end',
-                    showConfirmButton: false,
-                    timer: 3000,
-                    timerProgressBar: true,
-                    background: document.documentElement.classList.contains('dark') ? '#1e293b' : '#ffffff',
-                    color: document.documentElement.classList.contains('dark') ? '#f8fafc' : '#0f172a'
-                })"></div>
+                <div x-data x-init="showToast('Success!', '{{ session('blacklist_success') }}', 'success')"></div>
             @endif
             @if (session()->has('blacklist_error'))
-                <div x-data x-init="Swal.fire({
-                    title: 'Error!',
-                    text: '{{ session('blacklist_error') }}',
-                    icon: 'error',
-                    toast: true,
-                    position: 'top-end',
-                    showConfirmButton: false,
-                    timer: 3000,
-                    timerProgressBar: true,
-                    background: document.documentElement.classList.contains('dark') ? '#1e293b' : '#ffffff',
-                    color: document.documentElement.classList.contains('dark') ? '#f8fafc' : '#0f172a'
-                })"></div>
+                <div x-data x-init="showToast('Error!', '{{ session('blacklist_error') }}', 'error')"></div>
             @endif
 
             <form wire:submit.prevent="addBlacklist" class="space-y-3">
@@ -352,18 +308,7 @@ new class extends Component {
     <div class="bg-white dark:bg-[#181a24] border border-slate-200 dark:border-[#202230] rounded-3xl shadow-sm overflow-hidden p-6 md:p-8 space-y-6">
         <!-- Notification list alert -->
         @if (session()->has('list_success'))
-            <div x-data x-init="Swal.fire({
-                title: 'Success!',
-                text: '{{ session('list_success') }}',
-                icon: 'success',
-                toast: true,
-                position: 'top-end',
-                showConfirmButton: false,
-                timer: 3000,
-                timerProgressBar: true,
-                background: document.documentElement.classList.contains('dark') ? '#1e293b' : '#ffffff',
-                color: document.documentElement.classList.contains('dark') ? '#f8fafc' : '#0f172a'
-            })"></div>
+            <div x-data x-init="showToast('Success!', '{{ session('list_success') }}', 'success')"></div>
         @endif
 
         <!-- Tab & Search line -->
