@@ -48,63 +48,60 @@ class BackendConfig extends Model
             return [];
         }
 
-        $cacheKey = 'swagger_data_merged_' . $node->id;
-        return Cache::remember($cacheKey, 60, function () use ($node) {
-            try {
-                $response = \Illuminate\Support\Facades\Http::timeout(10)
-                    ->withoutVerifying()
-                    ->withHeaders(['x-api-key' => $node->api_key])
-                    ->get($node->api_url . '/api/misc/api-route-list');
-                
-                if ($response->successful()) {
-                    $swagger = $response->json();
-                } else {
-                    $swagger = [];
-                }
-            } catch (\Exception $e) {
-                \Illuminate\Support\Facades\Log::error('Swagger fetch error: ' . $e->getMessage());
+        try {
+            $response = \Illuminate\Support\Facades\Http::timeout(10)
+                ->withoutVerifying()
+                ->withHeaders(['x-api-key' => $node->api_key])
+                ->get($node->api_url . '/api/misc/api-route-list');
+            
+            if ($response->successful()) {
+                $swagger = $response->json();
+            } else {
                 $swagger = [];
             }
+        } catch (\Exception $e) {
+            \Illuminate\Support\Facades\Log::error('Swagger fetch error: ' . $e->getMessage());
+            $swagger = [];
+        }
 
-            // Ensure paths key exists
-            if (!isset($swagger['paths']) || !is_array($swagger['paths'])) {
-                $swagger['paths'] = [];
+        // Ensure paths key exists
+        if (!isset($swagger['paths']) || !is_array($swagger['paths'])) {
+            $swagger['paths'] = [];
+        }
+
+        // Clean internal system routes
+        foreach ($swagger['paths'] as $routePath => $methods) {
+            if (str_contains($routePath, 'api-route-list') || str_contains($routePath, 'stats')) {
+                unset($swagger['paths'][$routePath]);
             }
+        }
 
-            // Clean internal system routes
-            foreach ($swagger['paths'] as $routePath => $methods) {
-                if (str_contains($routePath, 'api-route-list') || str_contains($routePath, 'stats')) {
-                    unset($swagger['paths'][$routePath]);
-                }
-            }
-
-            // Inject Uploader routes from active S3 configurations dynamically
-            try {
-                $s3Configs = \App\Models\S3Config::where('is_active', true)->get();
-                $uploaderPaths = [];
-                
-                // Define the template once since the upload payload schema is identical
-                $uploaderTemplate = [
-                    'post' => [
-                        'tags' => ['Uploader'],
-                        'summary' => 'Upload file to S3',
-                        'description' => 'Upload a file directly to the S3 bucket using the configured storage connector.',
-                        'parameters' => [],
-                        'requestBody' => [
-                            'required' => true,
-                            'content' => [
-                                'multipart/form-data' => [
-                                    'schema' => [
-                                        'type' => 'object',
-                                        'properties' => [
-                                            'file' => [
-                                                'type' => 'string',
-                                                'format' => 'binary',
-                                                'description' => 'The file to upload'
-                                            ]
-                                        ],
-                                        'required' => ['file']
-                                    ]
+        // Inject Uploader routes from active S3 configurations dynamically
+        try {
+            $s3Configs = \App\Models\S3Config::where('is_active', true)->get();
+            $uploaderPaths = [];
+            
+            // Define the template once since the upload payload schema is identical
+            $uploaderTemplate = [
+                'post' => [
+                    'tags' => ['Uploader'],
+                    'summary' => 'Upload file to S3',
+                    'description' => 'Upload a file directly to the S3 bucket using the configured storage connector.',
+                    'parameters' => [],
+                    'requestBody' => [
+                        'required' => true,
+                        'content' => [
+                            'multipart/form-data' => [
+                                'schema' => [
+                                    'type' => 'object',
+                                    'properties' => [
+                                        'file' => [
+                                            'type' => 'string',
+                                            'format' => 'binary',
+                                            'description' => 'The file to upload'
+                                        ]
+                                    ],
+                                    'required' => ['file']
                                 ]
                             ]
                         ],
@@ -135,27 +132,27 @@ class BackendConfig extends Model
                             ]
                         ]
                     ]
-                ];
+                ]
+            ];
 
-                foreach ($s3Configs as $s3) {
-                    $routePath = '/api/uploader/' . $s3->name;
-                    
-                    // Clone template and customize dynamically
-                    $spec = $uploaderTemplate;
-                    $spec['post']['summary'] = ucfirst($s3->name) . ' S3';
-                    $spec['post']['description'] = 'Upload file to S3 storage.';
-                    
-                    $uploaderPaths[$routePath] = $spec;
-                }
-
-                // Place uploader routes at the very beginning of the paths array
-                $swagger['paths'] = array_merge($uploaderPaths, $swagger['paths']);
-            } catch (\Exception $ex) {
-                \Illuminate\Support\Facades\Log::error('Uploader routes injection failed: ' . $ex->getMessage());
+            foreach ($s3Configs as $s3) {
+                $routePath = '/api/uploader/' . $s3->name;
+                
+                // Clone template and customize dynamically
+                $spec = $uploaderTemplate;
+                $spec['post']['summary'] = ucfirst($s3->name) . ' S3';
+                $spec['post']['description'] = 'Upload file to S3 storage.';
+                
+                $uploaderPaths[$routePath] = $spec;
             }
 
-            return $swagger;
-        });
+            // Place uploader routes at the very beginning of the paths array
+            $swagger['paths'] = array_merge($uploaderPaths, $swagger['paths']);
+        } catch (\Exception $ex) {
+            \Illuminate\Support\Facades\Log::error('Uploader routes injection failed: ' . $ex->getMessage());
+        }
+
+        return $swagger;
     }
 
     /**
@@ -173,30 +170,27 @@ class BackendConfig extends Model
             return [];
         }
 
-        $cacheKey = 'swagger_tags_merged_' . $node->id;
-        return Cache::remember($cacheKey, 60, function () use ($node) {
-            $swagger = self::getSwaggerData($node);
-            $tags = [];
-            if (isset($swagger['paths'])) {
-                foreach ($swagger['paths'] as $path => $methods) {
-                    foreach ($methods as $method => $details) {
-                        if (isset($details['tags']) && is_array($details['tags'])) {
-                            foreach ($details['tags'] as $tg) {
-                                $tags[$tg] = true;
-                            }
+        $swagger = self::getSwaggerData($node);
+        $tags = [];
+        if (isset($swagger['paths'])) {
+            foreach ($swagger['paths'] as $path => $methods) {
+                foreach ($methods as $method => $details) {
+                    if (isset($details['tags']) && is_array($details['tags'])) {
+                        foreach ($details['tags'] as $tg) {
+                            $tags[$tg] = true;
                         }
                     }
                 }
             }
-            $tagsList = array_keys($tags);
+        }
+        $tagsList = array_keys($tags);
 
-            // Prioritize 'Uploader' tag by putting it at the very top of the list
-            if (($key = array_search('Uploader', $tagsList)) !== false) {
-                unset($tagsList[$key]);
-                array_unshift($tagsList, 'Uploader');
-            }
+        // Prioritize 'Uploader' tag by putting it at the very top of the list
+        if (($key = array_search('Uploader', $tagsList)) !== false) {
+            unset($tagsList[$key]);
+            array_unshift($tagsList, 'Uploader');
+        }
 
-            return $tagsList;
-        });
+        return $tagsList;
     }
 }
