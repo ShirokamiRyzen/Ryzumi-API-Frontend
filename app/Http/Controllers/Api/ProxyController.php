@@ -458,17 +458,30 @@ class ProxyController extends Controller
     private function incrementStats(): void
     {
         try {
-            $stats = Statistic::first();
-            if ($stats) {
-                $nowWib = now('Asia/Jakarta');
-                $lastUpdateWib = $stats->updated_at ? $stats->updated_at->timezone('Asia/Jakarta') : null;
-                if ($lastUpdateWib && $lastUpdateWib->format('Y-m-d') !== $nowWib->format('Y-m-d')) {
-                    $stats->daily_requests = 0;
+            $nowWib = now('Asia/Jakarta');
+            $todayStr = $nowWib->format('Y-m-d');
+            
+            // Perform daily counter reset check only once per day using Cache
+            $lastCheckedDate = Cache::get('stats_daily_reset_date');
+            if ($lastCheckedDate !== $todayStr) {
+                $stats = Statistic::first();
+                if ($stats) {
+                    $lastUpdateWib = $stats->updated_at ? $stats->updated_at->timezone('Asia/Jakarta')->format('Y-m-d') : null;
+                    if ($lastUpdateWib !== $todayStr) {
+                        Statistic::where('id', $stats->id)->update(['daily_requests' => 0]);
+                    }
                 }
-                $stats->total_requests++;
-                $stats->daily_requests++;
-                $stats->save();
+                Cache::put('stats_daily_reset_date', $todayStr, 86400);
             }
+
+            // Atomic database update without Eloquent instantiation or exclusive row-lock blocking
+            \Illuminate\Support\Facades\DB::table('statistics')
+                ->where('id', 1)
+                ->update([
+                    'total_requests' => \Illuminate\Support\Facades\DB::raw('total_requests + 1'),
+                    'daily_requests' => \Illuminate\Support\Facades\DB::raw('daily_requests + 1'),
+                    'updated_at' => now(),
+                ]);
         } catch (\Exception $e) {
             Log::error('Proxy stats increment failed: ' . $e->getMessage());
         }

@@ -137,13 +137,12 @@ new class extends Component
         Plan::where('id', '!=', $id)->update(['is_default' => false]);
         Plan::where('id', $id)->update(['is_default' => true]);
         
-        // Clear all IP auth caches to force updates to new defaults
-        $users = User::with('ips')->get();
-        foreach ($users as $u) {
-            foreach ($u->ips as $ip) {
+        // Clear all IP auth caches in chunks to prevent memory bottlenecks on production
+        \App\Models\UserIp::chunk(500, function ($ips) {
+            foreach ($ips as $ip) {
                 \Illuminate\Support\Facades\Cache::forget('ip_auth_' . str_replace(':', '_', $ip->ip_address));
             }
-        }
+        });
 
         session()->flash('success', 'Default plan set successfully.');
     }
@@ -234,11 +233,13 @@ new class extends Component
 
     private function clearIPCacheForPlan($planId)
     {
-        $users = User::where('plan_id', $planId)->with('ips')->get();
-        foreach ($users as $u) {
-            foreach ($u->ips as $ip) {
-                \Illuminate\Support\Facades\Cache::forget('ip_auth_' . str_replace(':', '_', $ip->ip_address));
-            }
+        $userIds = User::where('plan_id', $planId)->pluck('id');
+        if ($userIds->isNotEmpty()) {
+            \App\Models\UserIp::whereIn('user_id', $userIds)->chunk(500, function ($ips) {
+                foreach ($ips as $ip) {
+                    \Illuminate\Support\Facades\Cache::forget('ip_auth_' . str_replace(':', '_', $ip->ip_address));
+                }
+            });
         }
     }
 };

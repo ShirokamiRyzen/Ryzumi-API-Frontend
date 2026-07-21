@@ -39,6 +39,30 @@ class BackendConfig extends Model
      * @param BackendConfig|null $node
      * @return array
      */
+    public static function clearSwaggerCache($nodeId = null)
+    {
+        if ($nodeId) {
+            Cache::forget('swagger_data_merged_' . $nodeId);
+            Cache::forget('swagger_tags_merged_' . $nodeId);
+        } else {
+            try {
+                $nodes = self::all();
+                foreach ($nodes as $node) {
+                    Cache::forget('swagger_data_merged_' . $node->id);
+                    Cache::forget('swagger_tags_merged_' . $node->id);
+                }
+            } catch (\Exception $e) {
+                // Ignore if DB not ready
+            }
+        }
+    }
+
+    /**
+     * Get swagger OpenAPI documentation data dynamically from backend node and inject local uploaders.
+     *
+     * @param BackendConfig|null $node
+     * @return array
+     */
     public static function getSwaggerData($node = null)
     {
         if (!$node) {
@@ -48,6 +72,15 @@ class BackendConfig extends Model
             return [];
         }
 
+        $cacheKey = 'swagger_data_merged_' . $node->id;
+        
+        // If valid cached data exists, return it immediately
+        $cached = Cache::get($cacheKey);
+        if (!empty($cached) && is_array($cached) && !empty($cached['paths'])) {
+            return $cached;
+        }
+
+        // Fetch fresh data from backend node
         try {
             $response = \Illuminate\Support\Facades\Http::timeout(10)
                 ->withoutVerifying()
@@ -152,6 +185,11 @@ class BackendConfig extends Model
             \Illuminate\Support\Facades\Log::error('Uploader routes injection failed: ' . $ex->getMessage());
         }
 
+        // Only store in cache if we successfully retrieved paths (never cache empty failed responses)
+        if (!empty($swagger['paths'])) {
+            Cache::put($cacheKey, $swagger, 300); // 5-minute TTL
+        }
+
         return $swagger;
     }
 
@@ -168,6 +206,12 @@ class BackendConfig extends Model
         }
         if (!$node) {
             return [];
+        }
+
+        $cacheKey = 'swagger_tags_merged_' . $node->id;
+        $cached = Cache::get($cacheKey);
+        if (!empty($cached) && is_array($cached)) {
+            return $cached;
         }
 
         $swagger = self::getSwaggerData($node);
@@ -189,6 +233,10 @@ class BackendConfig extends Model
         if (($key = array_search('Uploader', $tagsList)) !== false) {
             unset($tagsList[$key]);
             array_unshift($tagsList, 'Uploader');
+        }
+
+        if (!empty($tagsList)) {
+            Cache::put($cacheKey, $tagsList, 300); // 5-minute TTL
         }
 
         return $tagsList;

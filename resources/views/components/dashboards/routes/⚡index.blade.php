@@ -68,13 +68,27 @@ new class extends Component
         $this->selectedPlans = [];
         $this->allPlansAccess = true;
     }
+
+    public function refreshRouteCache()
+    {
+        BackendConfig::clearSwaggerCache();
+        session()->flash('success', 'Route list and sidebar cache cleared! Fresh endpoints fetched.');
+    }
 };
 ?>
 
 <div class="space-y-6">
-    <div class="mb-4">
-        <h2 class="text-xl font-extrabold text-slate-800 dark:text-white font-cute">Route Manager</h2>
-        <p class="text-xs text-slate-400 mt-1">Set which API subscription plans can access specific categories of endpoints.</p>
+    <div class="mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+            <h2 class="text-xl font-extrabold text-slate-800 dark:text-white font-cute">Route Manager</h2>
+            <p class="text-xs text-slate-400 mt-1">Set which API subscription plans can access specific categories of endpoints.</p>
+        </div>
+        <button wire:click="refreshRouteCache"
+            wire:loading.attr="disabled"
+            class="px-4 py-2 text-xs font-bold rounded-xl bg-pink-500 hover:bg-pink-600 text-white transition-all shadow-md shadow-pink-500/10 inline-flex items-center gap-2 cursor-pointer self-start sm:self-auto disabled:opacity-50">
+            <i class="fas fa-sync-alt" wire:loading.class="fa-spin"></i>
+            <span>Refresh Route Cache</span>
+        </button>
     </div>
 
     <!-- Alert Notifications -->
