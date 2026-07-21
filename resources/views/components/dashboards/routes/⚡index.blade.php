@@ -4,6 +4,7 @@ use Livewire\Component;
 use App\Models\Plan;
 use App\Models\CategoryPlan;
 use App\Models\BackendConfig;
+use App\Models\S3Config;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
@@ -71,8 +72,20 @@ new class extends Component
 
     public function refreshRouteCache()
     {
+        // Clear Swagger and backend route caches
         BackendConfig::clearSwaggerCache();
-        session()->flash('success', 'Route list and sidebar cache cleared! Fresh endpoints fetched.');
+
+        // Clear all S3 config caches
+        try {
+            $s3Configs = S3Config::all();
+            foreach ($s3Configs as $s3) {
+                Cache::forget('s3_config_' . $s3->name);
+            }
+        } catch (\Exception $e) {
+            // Ignore if DB not ready
+        }
+
+        session()->flash('success', 'Backend routes, sidebar, and S3 uploader caches flushed successfully!');
     }
 };
 ?>
