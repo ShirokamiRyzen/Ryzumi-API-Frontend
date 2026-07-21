@@ -4,6 +4,9 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
+use App\Models\S3Config;
 
 class BackendConfig extends Model
 {
@@ -34,12 +37,12 @@ class BackendConfig extends Model
     }
 
     /**
-     * Get swagger OpenAPI documentation data dynamically from backend node and inject local uploaders.
+     * Clear merged swagger cache for a specific node or all active nodes.
      *
-     * @param BackendConfig|null $node
-     * @return array
+     * @param int|string|null $nodeId
+     * @return void
      */
-    public static function clearSwaggerCache($nodeId = null)
+    public static function clearSwaggerCache($nodeId = null): void
     {
         if ($nodeId) {
             Cache::forget('swagger_data_merged_' . $nodeId);
@@ -82,7 +85,7 @@ class BackendConfig extends Model
 
         // Fetch fresh data from backend node
         try {
-            $response = \Illuminate\Support\Facades\Http::timeout(10)
+            $response = Http::timeout(10)
                 ->withoutVerifying()
                 ->withHeaders(['x-api-key' => $node->api_key])
                 ->get($node->api_url . '/api/misc/api-route-list');
@@ -93,7 +96,7 @@ class BackendConfig extends Model
                 $swagger = [];
             }
         } catch (\Exception $e) {
-            \Illuminate\Support\Facades\Log::error('Swagger fetch error: ' . $e->getMessage());
+            Log::error('Swagger fetch error: ' . $e->getMessage());
             $swagger = [];
         }
 
@@ -111,7 +114,7 @@ class BackendConfig extends Model
 
         // Inject Uploader routes from active S3 configurations dynamically
         try {
-            $s3Configs = \App\Models\S3Config::where('is_active', true)->get();
+            $s3Configs = S3Config::where('is_active', true)->get();
             $uploaderPaths = [];
             
             // Define the template once since the upload payload schema is identical
@@ -182,7 +185,7 @@ class BackendConfig extends Model
             // Place uploader routes at the very beginning of the paths array
             $swagger['paths'] = array_merge($uploaderPaths, $swagger['paths']);
         } catch (\Exception $ex) {
-            \Illuminate\Support\Facades\Log::error('Uploader routes injection failed: ' . $ex->getMessage());
+            Log::error('Uploader routes injection failed: ' . $ex->getMessage());
         }
 
         // Only store in cache if we successfully retrieved paths (never cache empty failed responses)

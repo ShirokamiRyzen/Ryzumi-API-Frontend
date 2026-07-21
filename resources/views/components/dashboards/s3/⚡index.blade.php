@@ -2,6 +2,8 @@
 
 use Livewire\Component;
 use App\Models\S3Config;
+use App\Models\BackendConfig;
+use Illuminate\Support\Facades\Cache;
 use Livewire\WithPagination;
 
 new class extends Component
@@ -106,18 +108,43 @@ new class extends Component
         $this->is_active = true;
         $this->max_size = 100;
     }
+
+    public function refreshS3Cache()
+    {
+        try {
+            $configs = S3Config::all();
+            foreach ($configs as $config) {
+                Cache::forget('s3_config_' . $config->name);
+            }
+            BackendConfig::clearSwaggerCache();
+            session()->flash('success', 'S3 configurations and uploader route cache flushed successfully.');
+        } catch (\Exception $e) {
+            session()->flash('error', 'Failed to refresh S3 cache: ' . $e->getMessage());
+        }
+    }
 };
 ?>
 
 <div class="space-y-6">
-    <div class="mb-4">
-        <h2 class="text-xl font-extrabold text-slate-800 dark:text-white font-cute">S3 configurations</h2>
-        <p class="text-xs text-slate-400 mt-1">Configure S3 storage providers to handle file uploads directly on the frontend</p>
+    <div class="mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+            <h2 class="text-xl font-extrabold text-slate-800 dark:text-white font-cute">S3 configurations</h2>
+            <p class="text-xs text-slate-400 mt-1">Configure S3 storage providers to handle file uploads directly on the frontend</p>
+        </div>
+        <button wire:click="refreshS3Cache"
+            wire:loading.attr="disabled"
+            class="px-4 py-2 text-xs font-bold rounded-xl bg-pink-500 hover:bg-pink-600 text-white transition-all shadow-md shadow-pink-500/10 inline-flex items-center gap-2 cursor-pointer self-start sm:self-auto disabled:opacity-50">
+            <i class="fas fa-sync-alt" wire:loading.class="fa-spin"></i>
+            <span>Refresh S3 Cache</span>
+        </button>
     </div>
 
     <!-- Alert Notifications -->
     @if (session()->has('success'))
         <div x-data x-init="showToast('Success!', '{{ session('success') }}', 'success')"></div>
+    @endif
+    @if (session()->has('error'))
+        <div x-data x-init="showToast('Error!', '{{ session('error') }}', 'error')"></div>
     @endif
 
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">

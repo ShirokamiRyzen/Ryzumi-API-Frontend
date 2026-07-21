@@ -55,7 +55,7 @@ new class extends Component
         }
 
         // Clear Category Plan cache key
-        \Illuminate\Support\Facades\Cache::forget('cat_plans_' . $this->editingCategory);
+        Cache::forget('cat_plans_' . $this->editingCategory);
 
         $this->editingCategory = null;
         $this->selectedPlans = [];
@@ -93,9 +93,7 @@ new class extends Component
 
     <!-- Alert Notifications -->
     @if (session()->has('success'))
-        <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900/50 text-emerald-600 dark:text-emerald-300 text-xs font-semibold">
-            <i class="fas fa-check-circle mr-1.5"></i> {{ session('success') }}
-        </div>
+        <div x-data x-init="showToast('Success!', '{{ session('success') }}', 'success')"></div>
     @endif
 
     @php
@@ -103,7 +101,7 @@ new class extends Component
         $activeNode = BackendConfig::where('is_active', true)->first();
         $tagsList = [];
         if ($activeNode) {
-            $tagsList = \App\Models\BackendConfig::getSwaggerTags($activeNode);
+            $tagsList = BackendConfig::getSwaggerTags($activeNode);
         }
         $plansList = Plan::all();
     @endphp

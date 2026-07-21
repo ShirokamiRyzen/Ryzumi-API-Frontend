@@ -3,6 +3,8 @@
 use Livewire\Component;
 use App\Models\Plan;
 use App\Models\User;
+use App\Models\UserIp;
+use Illuminate\Support\Facades\Cache;
 use Livewire\WithPagination;
 
 new class extends Component
@@ -138,9 +140,9 @@ new class extends Component
         Plan::where('id', $id)->update(['is_default' => true]);
         
         // Clear all IP auth caches in chunks to prevent memory bottlenecks on production
-        \App\Models\UserIp::chunk(500, function ($ips) {
+        UserIp::chunk(500, function ($ips) {
             foreach ($ips as $ip) {
-                \Illuminate\Support\Facades\Cache::forget('ip_auth_' . str_replace(':', '_', $ip->ip_address));
+                Cache::forget('ip_auth_' . str_replace(':', '_', $ip->ip_address));
             }
         });
 
@@ -212,7 +214,7 @@ new class extends Component
 
             // Clear cached IP auth for this user's IPs
             foreach ($user->ips as $ip) {
-                \Illuminate\Support\Facades\Cache::forget('ip_auth_' . str_replace(':', '_', $ip->ip_address));
+                Cache::forget('ip_auth_' . str_replace(':', '_', $ip->ip_address));
             }
 
             session()->flash('user_success', 'User plan configuration updated successfully.');
@@ -235,9 +237,9 @@ new class extends Component
     {
         $userIds = User::where('plan_id', $planId)->pluck('id');
         if ($userIds->isNotEmpty()) {
-            \App\Models\UserIp::whereIn('user_id', $userIds)->chunk(500, function ($ips) {
+            UserIp::whereIn('user_id', $userIds)->chunk(500, function ($ips) {
                 foreach ($ips as $ip) {
-                    \Illuminate\Support\Facades\Cache::forget('ip_auth_' . str_replace(':', '_', $ip->ip_address));
+                    Cache::forget('ip_auth_' . str_replace(':', '_', $ip->ip_address));
                 }
             });
         }

@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\BackendConfig;
 use App\Models\BlacklistedIp;
 use App\Models\CategoryPlan;
+use App\Models\S3Config;
 use App\Models\Statistic;
 use App\Models\UserIp;
 use Carbon\Carbon;
@@ -13,8 +14,10 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Storage;
 
 class ProxyController extends Controller
 {
@@ -70,7 +73,7 @@ class ProxyController extends Controller
             if (preg_match('#^api/uploader/([a-z0-9-]+)$#', $path, $matches)) {
                 $s3Name = $matches[1];
                 $s3ConfigData = Cache::rememberForever('s3_config_' . $s3Name, function () use ($s3Name) {
-                    $config = \App\Models\S3Config::where('name', $s3Name)->where('is_active', true)->first();
+                    $config = S3Config::where('name', $s3Name)->where('is_active', true)->first();
                     return $config ? $config->toArray() : null;
                 });
                 if ($s3ConfigData) {
@@ -475,11 +478,11 @@ class ProxyController extends Controller
             }
 
             // Atomic database update without Eloquent instantiation or exclusive row-lock blocking
-            \Illuminate\Support\Facades\DB::table('statistics')
+            DB::table('statistics')
                 ->where('id', 1)
                 ->update([
-                    'total_requests' => \Illuminate\Support\Facades\DB::raw('total_requests + 1'),
-                    'daily_requests' => \Illuminate\Support\Facades\DB::raw('daily_requests + 1'),
+                    'total_requests' => DB::raw('total_requests + 1'),
+                    'daily_requests' => DB::raw('daily_requests + 1'),
                     'updated_at' => now(),
                 ]);
         } catch (\Exception $e) {
@@ -604,7 +607,7 @@ class ProxyController extends Controller
                 'use_path_style_endpoint' => true,
             ];
 
-            $disk = \Illuminate\Support\Facades\Storage::build($diskConfig);
+            $disk = Storage::build($diskConfig);
             $disk->put($key, $contents, [
                 'visibility' => 'public',
                 'ContentType' => $file->getClientMimeType(),
