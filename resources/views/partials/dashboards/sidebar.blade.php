@@ -135,10 +135,24 @@
                 <p class="px-4 text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">Available Services</p>
             </div>
 
+            @php
+                $allFeaturesHasAccess = true;
+                if ($role != 1) {
+                    $user = auth()->user();
+                    if (empty($user->plan_id) || $user->isPlanExpired()) {
+                        $allFeaturesHasAccess = false;
+                    }
+                }
+            @endphp
             <a href="/dashboard/services/All+Feature" wire:navigate
-                class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all {{ request()->is('dashboard/services/All+Feature') || request()->is('dashboard/services/All Feature') ? 'bg-pink-50 dark:bg-pink-500/10 text-pink-600 dark:text-pink-400 font-semibold' : 'text-slate-500 dark:text-slate-400 hover:bg-pink-500/5 dark:hover:bg-pink-500/10 hover:text-pink-600 dark:hover:text-pink-400' }}">
-                <i class="fas fa-border-all fa-fw"></i>
-                <span>All Feature</span>
+                class="flex items-center justify-between px-4 py-3 rounded-xl transition-all {{ request()->is('dashboard/services/All+Feature') || request()->is('dashboard/services/All Feature') ? 'bg-pink-50 dark:bg-pink-500/10 text-pink-600 dark:text-pink-400 font-semibold' : 'text-slate-500 dark:text-slate-400 hover:bg-pink-500/5 dark:hover:bg-pink-500/10 hover:text-pink-600 dark:hover:text-pink-400' }} {{ !$allFeaturesHasAccess ? 'opacity-60' : '' }}">
+                <div class="flex items-center gap-3">
+                    <i class="fas fa-border-all fa-fw"></i>
+                    <span>All Feature</span>
+                </div>
+                @if (!$allFeaturesHasAccess)
+                    <i class="fas fa-lock text-[10px] text-amber-500 dark:text-amber-400" title="Upgrade Plan"></i>
+                @endif
             </a>
 
             @forelse ($tags as $tag)
@@ -146,13 +160,18 @@
                     $icon = $iconMap[$tag] ?? 'fas fa-circle-dot';
                     $hasAccess = true;
                     if ($role != 1) { // only check for non-admin
-                        $restrictedPlansCount = \App\Models\CategoryPlan::where('category', $tag)->count();
-                        if ($restrictedPlansCount > 0) {
-                            $hasPlanAccess = \App\Models\CategoryPlan::where('category', $tag)
-                                ->where('plan_id', auth()->user()->plan_id)
-                                ->exists();
-                            if (!$hasPlanAccess) {
-                                $hasAccess = false;
+                        $user = auth()->user();
+                        if (empty($user->plan_id) || $user->isPlanExpired()) {
+                            $hasAccess = false;
+                        } else {
+                            $restrictedPlansCount = \App\Models\CategoryPlan::where('category', $tag)->count();
+                            if ($restrictedPlansCount > 0) {
+                                $hasPlanAccess = \App\Models\CategoryPlan::where('category', $tag)
+                                    ->where('plan_id', $user->plan_id)
+                                    ->exists();
+                                if (!$hasPlanAccess) {
+                                    $hasAccess = false;
+                                }
                             }
                         }
                     }
@@ -164,7 +183,7 @@
                         <span>{{ $tag }}</span>
                     </div>
                     @if (!$hasAccess)
-                        <span class="px-2 py-0.5 rounded text-[8px] font-bold bg-amber-100 dark:bg-amber-950/30 text-amber-600 dark:text-amber-400 border border-amber-200 dark:border-amber-500/30">Need Upgrade</span>
+                        <i class="fas fa-lock text-[10px] text-amber-500 dark:text-amber-400" title="Upgrade Plan"></i>
                     @endif
                 </a>
             @empty

@@ -213,13 +213,17 @@ new class extends Component
                     @php
                         $hasAccess = true;
                         if ($user->role != 1) { // Admin has access to everything
-                            $restrictedPlansCount = \App\Models\CategoryPlan::where('category', $tag)->count();
-                            if ($restrictedPlansCount > 0) {
-                                $hasPlanAccess = \App\Models\CategoryPlan::where('category', $tag)
-                                    ->where('plan_id', $user->plan_id)
-                                    ->exists();
-                                if (!$hasPlanAccess) {
-                                    $hasAccess = false;
+                            if (empty($user->plan_id) || $user->isPlanExpired()) {
+                                $hasAccess = false;
+                            } else {
+                                $restrictedPlansCount = \App\Models\CategoryPlan::where('category', $tag)->count();
+                                if ($restrictedPlansCount > 0) {
+                                    $hasPlanAccess = \App\Models\CategoryPlan::where('category', $tag)
+                                        ->where('plan_id', $user->plan_id)
+                                        ->exists();
+                                    if (!$hasPlanAccess) {
+                                        $hasAccess = false;
+                                    }
                                 }
                             }
                         }

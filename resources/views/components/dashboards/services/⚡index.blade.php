@@ -2,6 +2,10 @@
 
 use Livewire\Component;
 use App\Models\BackendConfig;
+use App\Models\CategoryPlan;
+use App\Models\Statistic;
+use Illuminate\Support\Facades\Log;
+use Exception;
 
 new class extends Component
 {
@@ -19,13 +23,17 @@ new class extends Component
         // Check plan access permissions for the category
         $user = auth()->user();
         if ($user && $user->role != 1) { // admin always has access
-            $restrictedPlansCount = \App\Models\CategoryPlan::where('category', $this->tag)->count();
-            if ($restrictedPlansCount > 0) {
-                $hasPlanAccess = \App\Models\CategoryPlan::where('category', $this->tag)
-                    ->where('plan_id', $user->plan_id)
-                    ->exists();
-                if (!$hasPlanAccess) {
-                    $this->hasAccess = false;
+            if (empty($user->plan_id) || $user->isPlanExpired()) {
+                $this->hasAccess = false;
+            } else {
+                $restrictedPlansCount = CategoryPlan::where('category', $this->tag)->count();
+                if ($restrictedPlansCount > 0) {
+                    $hasPlanAccess = CategoryPlan::where('category', $this->tag)
+                        ->where('plan_id', $user->plan_id)
+                        ->exists();
+                    if (!$hasPlanAccess) {
+                        $this->hasAccess = false;
+                    }
                 }
             }
         }
@@ -37,7 +45,7 @@ new class extends Component
             $this->node_name = $node->name;
 
             // Fetch live swagger documentation
-            $swagger = \App\Models\BackendConfig::getSwaggerData($node);
+            $swagger = BackendConfig::getSwaggerData($node);
 
             // Sync total endpoints count in Statistics database dynamically
             if (isset($swagger['paths'])) {
@@ -50,12 +58,12 @@ new class extends Component
                 }
                 if ($count > 0) {
                     try {
-                        $stats = \App\Models\Statistic::first();
+                        $stats = Statistic::first();
                         if ($stats && $stats->total_endpoints != $count) {
                             $stats->update(['total_endpoints' => $count]);
                         }
-                    } catch (\Exception $e) {
-                        \Illuminate\Support\Facades\Log::error('Failed to sync dynamic endpoints count: ' . $e->getMessage());
+                    } catch (Exception $e) {
+                        Log::error('Failed to sync dynamic endpoints count: ' . $e->getMessage());
                     }
                 }
             }
@@ -89,6 +97,35 @@ new class extends Component
 <div>
 
 <div id="endpoints-wrapper" data-endpoints="{{ json_encode($endpoints) }}" data-has-access="{{ $hasAccess ? 'true' : 'false' }}" class="space-y-6 max-w-7xl mx-auto">
+    @if (!$hasAccess)
+        @php
+            $user = auth()->user();
+        @endphp
+        <!-- Access Denied Banner -->
+        <div class="p-4 rounded-3xl bg-amber-500/10 border border-amber-500/20 text-amber-600 dark:text-amber-400 text-xs font-semibold backdrop-blur-md shadow-xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+            <div class="flex gap-3 items-center">
+                <div class="w-10 h-10 rounded-2xl bg-amber-500/20 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+                    <i class="fas fa-lock text-base"></i>
+                </div>
+                <div class="space-y-0.5 text-left">
+                    <span class="font-bold block uppercase tracking-wider text-[10px] text-amber-600 dark:text-amber-500">Access Restricted</span>
+                    <span class="text-slate-600 dark:text-slate-300 leading-relaxed text-[11px] block">
+                        @if (empty($user->plan_id))
+                            Please purchase or activate a subscription plan to access and use these API endpoints.
+                        @elseif ($user->isPlanExpired())
+                            Your subscription plan has expired. Please upgrade or renew your plan to restore access.
+                        @else
+                            Your current subscription plan does not support this service category.
+                        @endif
+                    </span>
+                </div>
+            </div>
+            <a href="/dashboard/my-plan" wire:navigate class="px-4 py-2 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-[11px] uppercase tracking-wider shadow-md shadow-amber-500/20 transition-all duration-300 transform hover:-translate-y-0.5 shrink-0 self-stretch sm:self-auto text-center">
+                Manage Plan <i class="fas fa-gem ml-1"></i>
+            </a>
+        </div>
+    @endif
+
     <!-- Header -->
     <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 shrink-0">
         <div>

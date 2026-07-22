@@ -5,6 +5,8 @@ use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Validation\ValidationException;
 
 new class extends Component
 {
@@ -12,6 +14,7 @@ new class extends Component
     public $email;
     public $password;
     public $password_confirmation;
+    public $turnstileResponse = '';
 
     public function mount($token = null, $email = null)
     {
@@ -25,12 +28,37 @@ new class extends Component
             'token' => 'required',
             'email' => 'required|email',
             'password' => 'required|string|min:6|confirmed',
+            'turnstileResponse' => ['required', function ($attribute, $value, $fail) {
+                if (empty($value)) {
+                    $fail('Please complete the Turnstile challenge.');
+                    return;
+                }
+
+                $response = Http::asForm()->post('https://challenges.cloudflare.com/turnstile/v0/siteverify', [
+                    'secret' => config('services.turnstile.secret'),
+                    'response' => $value,
+                    'remoteip' => request()->ip(),
+                ]);
+
+                if (!$response->json('success')) {
+                    $fail('Turnstile verification failed. Please try again.');
+                }
+            }],
         ];
     }
 
+    protected $messages = [
+        'turnstileResponse.required' => 'Please complete the Turnstile challenge.',
+    ];
+
     public function submit()
     {
-        $this->validate();
+        try {
+            $this->validate();
+        } catch (ValidationException $e) {
+            $this->dispatch('reset-turnstile');
+            throw $e;
+        }
 
         $status = Password::reset(
             [
@@ -55,6 +83,7 @@ new class extends Component
             return $this->redirect(route('login'), navigate: true);
         } else {
             $this->addError('email', 'Gagal mereset password. Silakan periksa kembali tautan Anda.');
+            $this->dispatch('reset-turnstile');
         }
     }
 };
@@ -119,14 +148,74 @@ new class extends Component
                     </div>
                 </div>
 
+                <!-- Turnstile Widget -->
+                <div class="flex flex-col items-center justify-center py-2" wire:ignore id="turnstile-container">
+                    <div id="cf-turnstile-widget"></div>
+                    @error('turnstileResponse')
+                        <span class="text-xs text-rose-500 mt-1 block">{{ $message }}</span>
+                    @enderror
+                </div>
+
                 <!-- Submit Button -->
                 <div class="pt-2">
-                    <button type="submit"
-                        class="w-full py-3.5 rounded-full bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white font-bold shadow-lg shadow-pink-500/20 transition-all duration-300 transform hover:-translate-y-0.5 btn-cute cursor-pointer">
-                        Update Password <i class="fas fa-key ml-2"></i>
+                    <button type="submit" wire:loading.attr="disabled"
+                        class="w-full py-3.5 rounded-full bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white font-bold shadow-lg shadow-pink-500/20 transition-all duration-300 transform hover:-translate-y-0.5 btn-cute cursor-pointer disabled:opacity-75 disabled:cursor-not-allowed">
+                        <span wire:loading.remove wire:target="submit">
+                            Update Password <i class="fas fa-key ml-2"></i>
+                        </span>
+                        <span wire:loading wire:target="submit" class="flex items-center justify-center gap-2">
+                            <i class="fas fa-circle-notch fa-spin"></i> Processing...
+                        </span>
                     </button>
                 </div>
             </form>
         </div>
     </div>
 </div>
+
+@script
+<script>
+    let widgetId = null;
+
+    function renderTurnstile() {
+        const element = document.getElementById('cf-turnstile-widget');
+        if (!element) return;
+
+        if (window.turnstile) {
+            if (widgetId !== null) {
+                try {
+                    window.turnstile.remove(widgetId);
+                } catch (e) {}
+            }
+            widgetId = window.turnstile.render(element, {
+                sitekey: "{{ config('services.turnstile.site_key') }}",
+                theme: document.documentElement.classList.contains('dark') ? 'dark' : 'light',
+                callback: function(token) {
+                    $wire.set('turnstileResponse', token);
+                },
+                'expired-callback': function() {
+                    $wire.set('turnstileResponse', '');
+                },
+                'error-callback': function() {
+                    $wire.set('turnstileResponse', '');
+                }
+            });
+        } else {
+            setTimeout(renderTurnstile, 100);
+        }
+    }
+
+    renderTurnstile();
+
+    const observer = new MutationObserver(() => {
+        renderTurnstile();
+    });
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+
+    $wire.on('reset-turnstile', () => {
+        if (window.turnstile && widgetId !== null) {
+            window.turnstile.reset(widgetId);
+        }
+    });
+</script>
+@endscript
