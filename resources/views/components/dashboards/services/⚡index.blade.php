@@ -5,7 +5,6 @@ use App\Models\BackendConfig;
 use App\Models\CategoryPlan;
 use App\Models\Statistic;
 use Illuminate\Support\Facades\Log;
-use Exception;
 
 new class extends Component
 {
