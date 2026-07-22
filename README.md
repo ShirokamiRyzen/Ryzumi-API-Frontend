@@ -88,6 +88,9 @@ The platform includes automated check routines (configured in [routes/console.ph
 
 To run these schedules, add the Laravel scheduler to your server's crontab.
 
+> [!WARNING]
+> **Do NOT combine both methods (Step 2 and Step 3).** Choose **EITHER** the recommended Laravel Scheduler (Step 2) **OR** the individual cron jobs (Step 3). Setting up both will cause tasks like database backups and request counter resets to execute twice, resulting in duplicate backup files.
+
 ### 1. Fallback Day-Rollover Check
 To protect environments where the OS Cron is not configured, the proxy middleware includes a built-in day-rollover check. On the first API request of a new day, the proxy will detect the date change (in `Asia/Jakarta` WIB timezone) and automatically reset the daily count in the database.
 
