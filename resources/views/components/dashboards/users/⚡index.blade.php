@@ -3,6 +3,8 @@
 use Livewire\Component;
 use App\Models\User;
 use Livewire\WithPagination;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
 
 new class extends Component
 {
@@ -10,10 +12,16 @@ new class extends Component
 
     public $perPage = 10;
     public $searchQuery = '';
+    public $filter = 'all';
     public $suspendingUserId = null;
     public $suspendNote = '';
 
     public function updatingSearchQuery()
+    {
+        $this->resetPage();
+    }
+
+    public function updatingFilter()
     {
         $this->resetPage();
     }
@@ -50,11 +58,11 @@ new class extends Component
 
         // Flush all IP cache for this user
         foreach ($usr->ips as $ip) {
-            \Illuminate\Support\Facades\Cache::forget('ip_auth_' . str_replace(':', '_', $ip->ip_address));
+            Cache::forget('ip_auth_' . str_replace(':', '_', $ip->ip_address));
         }
 
         // Force logout: delete database sessions
-        \Illuminate\Support\Facades\DB::table('sessions')->where('user_id', $usr->id)->delete();
+        DB::table('sessions')->where('user_id', $usr->id)->delete();
 
         session()->flash('user_success', 'Pengguna ' . $usr->username . ' berhasil di-suspend.');
 
@@ -75,7 +83,7 @@ new class extends Component
 
         // Flush all IP cache for this user
         foreach ($usr->ips as $ip) {
-            \Illuminate\Support\Facades\Cache::forget('ip_auth_' . str_replace(':', '_', $ip->ip_address));
+            Cache::forget('ip_auth_' . str_replace(':', '_', $ip->ip_address));
         }
 
         session()->flash('user_success', 'Pengguna ' . $usr->username . ' berhasil diaktifkan kembali.');
@@ -118,14 +126,28 @@ new class extends Component
             </a>
         </div>
 
-        <!-- Search Control -->
-        <div class="relative mb-6">
-            <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400 pointer-events-none">
-                <i class="fas fa-search text-xs"></i>
-            </span>
-            <input type="text" wire:model.live="searchQuery"
-                class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold"
-                placeholder="Search by username, email, phone, or User ID...">
+        <!-- Search & Filter Controls -->
+        <div class="flex flex-col sm:flex-row gap-4 mb-6">
+            <div class="relative flex-1">
+                <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400 pointer-events-none">
+                    <i class="fas fa-search text-xs"></i>
+                </span>
+                <input type="text" wire:model.live="searchQuery"
+                    class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold"
+                    placeholder="Search by username, email, phone, or User ID...">
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+                <span class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Filter:</span>
+                <select wire:model.live="filter"
+                    class="px-3.5 py-2.5 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold cursor-pointer">
+                    <option value="all">All Users</option>
+                    <option value="unverified">Unverified Email</option>
+                    <option value="verified">Verified Email</option>
+                    <option value="suspended">Suspended Only</option>
+                    <option value="admin">Admins Only</option>
+                    <option value="user">Users Only</option>
+                </select>
+            </div>
         </div>
 
         @if (session()->has('user_success'))
@@ -164,6 +186,17 @@ new class extends Component
                                     ->orWhere('phone', 'like', '%' . $q . '%')
                                     ->orWhere('id', 'like', $q . '%');
                             });
+                        }
+                        if ($filter === 'unverified') {
+                            $query->whereNull('email_verified_at');
+                        } elseif ($filter === 'verified') {
+                            $query->whereNotNull('email_verified_at');
+                        } elseif ($filter === 'suspended') {
+                            $query->where('is_suspended', true);
+                        } elseif ($filter === 'admin') {
+                            $query->where('role', 1);
+                        } elseif ($filter === 'user') {
+                            $query->where('role', 2);
                         }
                         $users = $query->paginate($this->perPage, ['*'], 'page', $this->getPage('page'));
                     @endphp

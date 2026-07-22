@@ -138,6 +138,10 @@ Route::middleware('auth')->group(function () {
         return view('dashboards.change-password');
     })->name('password.force-change');
 
+    Route::get('/dashboard/profile', function () {
+        return view('dashboards.profile');
+    })->name('dashboard.profile');
+
     Route::get('/email/verify/{id}/{hash}', function (EmailVerificationRequest $request) {
         $request->fulfill();
         return redirect('/dashboard');

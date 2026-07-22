@@ -193,6 +193,15 @@
             @endforelse
             @endif
 
+            <!-- Profile Settings -->
+            <div class="pt-4 pb-2 border-t border-slate-100 dark:border-[#202230]/50 mt-4">
+                <p class="px-4 text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">Account Settings</p>
+            </div>
+            <a href="/dashboard/profile" wire:navigate
+                class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all {{ request()->is('dashboard/profile*') ? 'bg-pink-50 dark:bg-pink-500/10 text-pink-600 dark:text-pink-400 font-semibold' : 'text-slate-500 dark:text-slate-400 hover:bg-pink-500/5 dark:hover:bg-pink-500/10 hover:text-pink-600 dark:hover:text-pink-400' }}">
+                <i class="fas fa-user-cog fa-fw"></i>
+                <span>My Profile</span>
+            </a>
     </nav>
 
     <div class="p-4 border-t border-slate-200 dark:border-[#202230]">
