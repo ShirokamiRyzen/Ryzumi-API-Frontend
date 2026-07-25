@@ -90,9 +90,9 @@
     "semantic_hash": "e66bb13691f6184c762c196427d8e685"
   },
   "bootstrap/app.php": {
-    "mtime": 1784103528.270669,
-    "ast_hash": "5199a96c8307dad2c74ec0e9a0592f38",
-    "semantic_hash": "5199a96c8307dad2c74ec0e9a0592f38"
+    "mtime": 1784945094.1530998,
+    "ast_hash": "22d2293f01e00a397ac2dbdff0348ed7",
+    "semantic_hash": ""
   },
   "bootstrap/providers.php": {
     "mtime": 1779700312.0,
@@ -525,19 +525,19 @@
     "semantic_hash": "112ca02a4633c00dd365c3b49cb08176"
   },
   "resources/views/layouts/app.blade.php": {
-    "mtime": 1784263223.2843132,
-    "ast_hash": "cb5de7b252fea962e30e4596e9c041e7",
-    "semantic_hash": "cb5de7b252fea962e30e4596e9c041e7"
+    "mtime": 1784945098.4381588,
+    "ast_hash": "2fc90eeea333ec559b762e592e0f1165",
+    "semantic_hash": ""
   },
   "resources/views/layouts/dashboard.blade.php": {
-    "mtime": 1784441410.053085,
-    "ast_hash": "989c663fdbf5c64539a879033530ce7d",
-    "semantic_hash": "989c663fdbf5c64539a879033530ce7d"
+    "mtime": 1784945102.5576303,
+    "ast_hash": "76d2aee7e5b47a1b51cacb5200c06ef7",
+    "semantic_hash": ""
   },
   "resources/views/pages/docs.blade.php": {
-    "mtime": 1784343654.6754074,
-    "ast_hash": "2f323305b4beb1b8ecdd88a387447e99",
-    "semantic_hash": "2f323305b4beb1b8ecdd88a387447e99"
+    "mtime": 1784945106.3659172,
+    "ast_hash": "8082ed3fab6083b0498999772043f17a",
+    "semantic_hash": ""
   },
   "resources/views/pages/ip-check.blade.php": {
     "mtime": 1783999808.8985405,
@@ -737,6 +737,21 @@
   "public/favicon-32x32.png": {
     "mtime": 1782504652.0,
     "ast_hash": "869026c8282d5f8e421e9bde372a5475",
+    "semantic_hash": ""
+  },
+  "app/Http/Middleware/AntiDebuggerMiddleware.php": {
+    "mtime": 1784945221.9266038,
+    "ast_hash": "8ac8716346f2bff5d7b16291a35edf94",
+    "semantic_hash": ""
+  },
+  "resources/views/partials/anti-debugger.blade.php": {
+    "mtime": 1784945086.7707021,
+    "ast_hash": "3a2394ff0d881fb2e5800eb3a85c3358",
+    "semantic_hash": ""
+  },
+  "tests/Unit/AntiDebuggerMiddlewareTest.php": {
+    "mtime": 1784945118.9044971,
+    "ast_hash": "d19726e9a6ecb8b4acbb6ed6cd84ff81",
     "semantic_hash": ""
   }
 }

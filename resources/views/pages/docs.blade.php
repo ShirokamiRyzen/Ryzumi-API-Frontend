@@ -93,6 +93,7 @@
             .topbar-dashboard .dash-label { display: inline; }
         }
     </style>
+    @include('partials.anti-debugger')
 </head>
 
 <body>

@@ -19,6 +19,7 @@
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
     @include('partials.theme-init')
+    @include('partials.anti-debugger')
     @livewireStyles
 </head>
 

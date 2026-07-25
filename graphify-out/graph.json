@@ -98,8 +98,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_http_controllers_api_paymentcontroller",
-      "community": 3,
-      "community_name": "BackendConfig",
+      "community": 1,
+      "community_name": "Illuminate\\Database\\Eloquent\\Model",
       "norm_label": "paymentcontroller.php"
     },
     {
@@ -109,8 +109,8 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "app_http_controllers_api_paymentcontroller_paymentcontroller",
-      "community": 3,
-      "community_name": "BackendConfig",
+      "community": 1,
+      "community_name": "Illuminate\\Database\\Eloquent\\Model",
       "norm_label": "paymentcontroller"
     },
     {
@@ -120,8 +120,8 @@
       "source_location": "L19",
       "_origin": "ast",
       "id": "app_http_controllers_api_paymentcontroller_paymentcontroller_checkout",
-      "community": 3,
-      "community_name": "BackendConfig",
+      "community": 1,
+      "community_name": "Illuminate\\Database\\Eloquent\\Model",
       "norm_label": ".checkout()"
     },
     {
@@ -131,8 +131,8 @@
       "source_location": "L45",
       "_origin": "ast",
       "id": "app_http_controllers_api_paymentcontroller_paymentcontroller_processpayment",
-      "community": 3,
-      "community_name": "BackendConfig",
+      "community": 1,
+      "community_name": "Illuminate\\Database\\Eloquent\\Model",
       "norm_label": ".processpayment()"
     },
     {
@@ -142,8 +142,8 @@
       "source_location": "L127",
       "_origin": "ast",
       "id": "app_http_controllers_api_paymentcontroller_paymentcontroller_handlecallback",
-      "community": 3,
-      "community_name": "BackendConfig",
+      "community": 1,
+      "community_name": "Illuminate\\Database\\Eloquent\\Model",
       "norm_label": ".handlecallback()"
     },
     {
@@ -307,8 +307,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_http_controllers_controller",
-      "community": 3,
-      "community_name": "BackendConfig",
+      "community": 1,
+      "community_name": "Illuminate\\Database\\Eloquent\\Model",
       "norm_label": "controller.php"
     },
     {
@@ -318,8 +318,8 @@
       "source_location": "L5",
       "_origin": "ast",
       "id": "app_http_controllers_controller_controller",
-      "community": 3,
-      "community_name": "BackendConfig",
+      "community": 1,
+      "community_name": "Illuminate\\Database\\Eloquent\\Model",
       "norm_label": "controller"
     },
     {
@@ -354,6 +354,39 @@
       "community": 1,
       "community_name": "Illuminate\\Database\\Eloquent\\Model",
       "norm_label": ".index()"
+    },
+    {
+      "label": "AntiDebuggerMiddleware.php",
+      "file_type": "code",
+      "source_file": "app/Http/Middleware/AntiDebuggerMiddleware.php",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "app_http_middleware_antidebuggermiddleware",
+      "community": 111,
+      "community_name": "RedirectIfSuspended.php",
+      "norm_label": "antidebuggermiddleware.php"
+    },
+    {
+      "label": "AntiDebuggerMiddleware",
+      "file_type": "code",
+      "source_file": "app/Http/Middleware/AntiDebuggerMiddleware.php",
+      "source_location": "L9",
+      "_origin": "ast",
+      "id": "app_http_middleware_antidebuggermiddleware_antidebuggermiddleware",
+      "community": 111,
+      "community_name": "RedirectIfSuspended.php",
+      "norm_label": "antidebuggermiddleware"
+    },
+    {
+      "label": ".handle()",
+      "file_type": "code",
+      "source_file": "app/Http/Middleware/AntiDebuggerMiddleware.php",
+      "source_location": "L16",
+      "_origin": "ast",
+      "id": "app_http_middleware_antidebuggermiddleware_antidebuggermiddleware_handle",
+      "community": 111,
+      "community_name": "RedirectIfSuspended.php",
+      "norm_label": ".handle()"
     },
     {
       "label": "ForcePasswordChange.php",
@@ -439,8 +472,8 @@
       "source_location": "L11",
       "_origin": "ast",
       "id": "app_models_backendconfig_backendconfig",
-      "community": 1,
-      "community_name": "Illuminate\\Database\\Eloquent\\Model",
+      "community": 3,
+      "community_name": "BackendConfig",
       "norm_label": "backendconfig"
     },
     {
@@ -450,8 +483,8 @@
       "source_location": "L24",
       "_origin": "ast",
       "id": "app_models_backendconfig_backendconfig_booted",
-      "community": 1,
-      "community_name": "Illuminate\\Database\\Eloquent\\Model",
+      "community": 2,
+      "community_name": "User",
       "norm_label": ".booted()"
     },
     {
@@ -461,8 +494,8 @@
       "source_location": "L45",
       "_origin": "ast",
       "id": "app_models_backendconfig_backendconfig_clearswaggercache",
-      "community": 1,
-      "community_name": "Illuminate\\Database\\Eloquent\\Model",
+      "community": 3,
+      "community_name": "BackendConfig",
       "norm_label": ".clearswaggercache()"
     },
     {
@@ -472,8 +505,8 @@
       "source_location": "L69",
       "_origin": "ast",
       "id": "app_models_backendconfig_backendconfig_getswaggerdata",
-      "community": 1,
-      "community_name": "Illuminate\\Database\\Eloquent\\Model",
+      "community": 3,
+      "community_name": "BackendConfig",
       "norm_label": ".getswaggerdata()"
     },
     {
@@ -483,8 +516,8 @@
       "source_location": "L205",
       "_origin": "ast",
       "id": "app_models_backendconfig_backendconfig_getswaggertags",
-      "community": 1,
-      "community_name": "Illuminate\\Database\\Eloquent\\Model",
+      "community": 3,
+      "community_name": "BackendConfig",
       "norm_label": ".getswaggertags()"
     },
     {
@@ -549,8 +582,8 @@
       "source_location": "L18",
       "_origin": "ast",
       "id": "app_models_categoryplan_categoryplan_booted",
-      "community": 1,
-      "community_name": "Illuminate\\Database\\Eloquent\\Model",
+      "community": 2,
+      "community_name": "User",
       "norm_label": ".booted()"
     },
     {
@@ -582,8 +615,8 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "app_models_plan_plan",
-      "community": 3,
-      "community_name": "BackendConfig",
+      "community": 1,
+      "community_name": "Illuminate\\Database\\Eloquent\\Model",
       "norm_label": "plan"
     },
     {
@@ -593,8 +626,8 @@
       "source_location": "L32",
       "_origin": "ast",
       "id": "app_models_plan_plan_users",
-      "community": 3,
-      "community_name": "BackendConfig",
+      "community": 1,
+      "community_name": "Illuminate\\Database\\Eloquent\\Model",
       "norm_label": ".users()"
     },
     {
@@ -604,8 +637,8 @@
       "source_location": "L40",
       "_origin": "ast",
       "id": "app_models_plan_plan_categoryplans",
-      "community": 3,
-      "community_name": "BackendConfig",
+      "community": 1,
+      "community_name": "Illuminate\\Database\\Eloquent\\Model",
       "norm_label": ".categoryplans()"
     },
     {
@@ -626,8 +659,8 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "app_models_s3config_s3config",
-      "community": 1,
-      "community_name": "Illuminate\\Database\\Eloquent\\Model",
+      "community": 3,
+      "community_name": "BackendConfig",
       "norm_label": "s3config"
     },
     {
@@ -637,8 +670,8 @@
       "source_location": "L31",
       "_origin": "ast",
       "id": "app_models_s3config_s3config_booted",
-      "community": 1,
-      "community_name": "Illuminate\\Database\\Eloquent\\Model",
+      "community": 3,
+      "community_name": "BackendConfig",
       "norm_label": ".booted()"
     },
     {
@@ -692,8 +725,8 @@
       "source_location": "L23",
       "_origin": "ast",
       "id": "app_models_user_user_booted",
-      "community": 1,
-      "community_name": "Illuminate\\Database\\Eloquent\\Model",
+      "community": 2,
+      "community_name": "User",
       "norm_label": ".booted()"
     },
     {
@@ -813,8 +846,8 @@
       "source_location": "L19",
       "_origin": "ast",
       "id": "app_models_userip_userip_booted",
-      "community": 1,
-      "community_name": "Illuminate\\Database\\Eloquent\\Model",
+      "community": 2,
+      "community_name": "User",
       "norm_label": ".booted()"
     },
     {
@@ -1704,8 +1737,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "config_auth",
-      "community": 2,
-      "community_name": "User",
+      "community": 111,
+      "community_name": "RedirectIfSuspended.php",
       "norm_label": "auth.php"
     },
     {
@@ -1858,8 +1891,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "static",
-      "community": 1,
-      "community_name": "Illuminate\\Database\\Eloquent\\Model",
+      "community": 2,
+      "community_name": "User",
       "norm_label": "static"
     },
     {
@@ -4184,6 +4217,17 @@
       "norm_label": "partials.theme-init"
     },
     {
+      "label": "partials.anti-debugger",
+      "file_type": "code",
+      "source_file": "resources/views/layouts/app.blade.php",
+      "source_location": null,
+      "_origin": "ast",
+      "id": "resources_views_layouts_app_blade_php_partials_anti_debugger",
+      "community": 14,
+      "community_name": "app.blade.php",
+      "norm_label": "partials.anti-debugger"
+    },
+    {
       "label": "partials.header",
       "file_type": "code",
       "source_file": "resources/views/layouts/app.blade.php",
@@ -4239,6 +4283,17 @@
       "norm_label": "partials.theme-init"
     },
     {
+      "label": "partials.anti-debugger",
+      "file_type": "code",
+      "source_file": "resources/views/layouts/dashboard.blade.php",
+      "source_location": null,
+      "_origin": "ast",
+      "id": "resources_views_layouts_dashboard_blade_php_partials_anti_debugger",
+      "community": 17,
+      "community_name": "dashboard.blade.php",
+      "norm_label": "partials.anti-debugger"
+    },
+    {
       "label": "partials.dashboards.sidebar",
       "file_type": "code",
       "source_file": "resources/views/layouts/dashboard.blade.php",
@@ -4270,6 +4325,17 @@
       "community": 96,
       "community_name": "docs.blade.php",
       "norm_label": "docs.blade.php"
+    },
+    {
+      "label": "partials.anti-debugger",
+      "file_type": "code",
+      "source_file": "resources/views/pages/docs.blade.php",
+      "source_location": null,
+      "_origin": "ast",
+      "id": "resources_views_pages_docs_blade_php_partials_anti_debugger",
+      "community": 96,
+      "community_name": "docs.blade.php",
+      "norm_label": "partials.anti-debugger"
     },
     {
       "label": "ip-check.blade.php",
@@ -4336,6 +4402,17 @@
       "community": 100,
       "community_name": "terms.blade.php",
       "norm_label": "terms.blade.php"
+    },
+    {
+      "label": "anti-debugger.blade.php",
+      "file_type": "code",
+      "source_file": "resources/views/partials/anti-debugger.blade.php",
+      "source_location": null,
+      "_origin": "ast",
+      "id": "resources_views_partials_anti_debugger_blade",
+      "community": 13,
+      "community_name": "Pest.php",
+      "norm_label": "anti-debugger.blade.php"
     },
     {
       "label": "dashboards/header.blade.php",
@@ -4641,8 +4718,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "routes_web",
-      "community": 2,
-      "community_name": "User",
+      "community": 1,
+      "community_name": "Illuminate\\Database\\Eloquent\\Model",
       "norm_label": "web.php"
     },
     {
@@ -4663,8 +4740,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "tests_pest",
-      "community": 13,
-      "community_name": "Pest.php",
+      "community": 111,
+      "community_name": "RedirectIfSuspended.php",
       "norm_label": "pest.php"
     },
     {
@@ -4674,8 +4751,8 @@
       "source_location": "L47",
       "_origin": "ast",
       "id": "tests_pest_something",
-      "community": 13,
-      "community_name": "Pest.php",
+      "community": 111,
+      "community_name": "RedirectIfSuspended.php",
       "norm_label": "something()"
     },
     {
@@ -4685,8 +4762,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "tests_testcase",
-      "community": 13,
-      "community_name": "Pest.php",
+      "community": 111,
+      "community_name": "RedirectIfSuspended.php",
       "norm_label": "testcase.php"
     },
     {
@@ -4696,9 +4773,64 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "tests_testcase_testcase",
-      "community": 13,
-      "community_name": "Pest.php",
+      "community": 111,
+      "community_name": "RedirectIfSuspended.php",
       "norm_label": "testcase"
+    },
+    {
+      "label": "AntiDebuggerMiddlewareTest.php",
+      "file_type": "code",
+      "source_file": "tests/Unit/AntiDebuggerMiddlewareTest.php",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "tests_unit_antidebuggermiddlewaretest",
+      "community": 111,
+      "community_name": "RedirectIfSuspended.php",
+      "norm_label": "antidebuggermiddlewaretest.php"
+    },
+    {
+      "label": "AntiDebuggerMiddlewareTest",
+      "file_type": "code",
+      "source_file": "tests/Unit/AntiDebuggerMiddlewareTest.php",
+      "source_location": "L10",
+      "_origin": "ast",
+      "id": "tests_unit_antidebuggermiddlewaretest_antidebuggermiddlewaretest",
+      "community": 111,
+      "community_name": "RedirectIfSuspended.php",
+      "norm_label": "antidebuggermiddlewaretest"
+    },
+    {
+      "label": ".test_anti_debugger_is_disabled_when_not_in_production()",
+      "file_type": "code",
+      "source_file": "tests/Unit/AntiDebuggerMiddlewareTest.php",
+      "source_location": "L12",
+      "_origin": "ast",
+      "id": "tests_unit_antidebuggermiddlewaretest_antidebuggermiddlewaretest_test_anti_debugger_is_disabled_when_not_in_production",
+      "community": 111,
+      "community_name": "RedirectIfSuspended.php",
+      "norm_label": ".test_anti_debugger_is_disabled_when_not_in_production()"
+    },
+    {
+      "label": ".test_anti_debugger_is_enabled_when_in_production_for_web_routes()",
+      "file_type": "code",
+      "source_file": "tests/Unit/AntiDebuggerMiddlewareTest.php",
+      "source_location": "L26",
+      "_origin": "ast",
+      "id": "tests_unit_antidebuggermiddlewaretest_antidebuggermiddlewaretest_test_anti_debugger_is_enabled_when_in_production_for_web_routes",
+      "community": 111,
+      "community_name": "RedirectIfSuspended.php",
+      "norm_label": ".test_anti_debugger_is_enabled_when_in_production_for_web_routes()"
+    },
+    {
+      "label": ".test_anti_debugger_is_disabled_for_api_routes_in_production()",
+      "file_type": "code",
+      "source_file": "tests/Unit/AntiDebuggerMiddlewareTest.php",
+      "source_location": "L40",
+      "_origin": "ast",
+      "id": "tests_unit_antidebuggermiddlewaretest_antidebuggermiddlewaretest_test_anti_debugger_is_disabled_for_api_routes_in_production",
+      "community": 111,
+      "community_name": "RedirectIfSuspended.php",
+      "norm_label": ".test_anti_debugger_is_disabled_for_api_routes_in_production()"
     },
     {
       "label": "Unit/ExampleTest.php",
@@ -5081,8 +5213,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "illuminate_database_eloquent_relations_hasmany",
-      "community": 3,
-      "community_name": "BackendConfig",
+      "community": 1,
+      "community_name": "Illuminate\\Database\\Eloquent\\Model",
       "norm_label": "illuminate\\database\\eloquent\\relations\\hasmany"
     },
     {
@@ -5180,8 +5312,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "illuminate_foundation_testing_testcase",
-      "community": 13,
-      "community_name": "Pest.php",
+      "community": 111,
+      "community_name": "RedirectIfSuspended.php",
       "norm_label": "illuminate\\foundation\\testing\\testcase"
     }
   ],
@@ -6438,6 +6570,112 @@
       "_origin": "ast",
       "source": "app_http_controllers_homecontroller_homecontroller_index",
       "target": "app_models_statistic_statistic"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/Http/Middleware/AntiDebuggerMiddleware.php",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_http_middleware_antidebuggermiddleware",
+      "target": "app_http_middleware_antidebuggermiddleware_antidebuggermiddleware",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/Http/Middleware/AntiDebuggerMiddleware.php",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_http_middleware_antidebuggermiddleware",
+      "target": "closure",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/Http/Middleware/AntiDebuggerMiddleware.php",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_http_middleware_antidebuggermiddleware",
+      "target": "illuminate_http_request",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/Http/Middleware/AntiDebuggerMiddleware.php",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_http_middleware_antidebuggermiddleware",
+      "target": "symfony_component_httpfoundation_response",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/Unit/AntiDebuggerMiddlewareTest.php",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "tests_unit_antidebuggermiddlewaretest",
+      "target": "app_http_middleware_antidebuggermiddleware",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "app/Http/Middleware/AntiDebuggerMiddleware.php",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_http_middleware_antidebuggermiddleware_antidebuggermiddleware",
+      "target": "app_http_middleware_antidebuggermiddleware_antidebuggermiddleware_handle",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "app/Http/Middleware/AntiDebuggerMiddleware.php",
+      "source_location": "L16",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast",
+      "source": "app_http_middleware_antidebuggermiddleware_antidebuggermiddleware_handle",
+      "target": "closure",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "app/Http/Middleware/AntiDebuggerMiddleware.php",
+      "source_location": "L16",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast",
+      "source": "app_http_middleware_antidebuggermiddleware_antidebuggermiddleware_handle",
+      "target": "illuminate_http_request",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "app/Http/Middleware/AntiDebuggerMiddleware.php",
+      "source_location": "L16",
+      "weight": 1.0,
+      "context": "return_type",
+      "_origin": "ast",
+      "source": "app_http_middleware_antidebuggermiddleware_antidebuggermiddleware_handle",
+      "target": "symfony_component_httpfoundation_response",
+      "confidence_score": 1.0
     },
     {
       "relation": "contains",
@@ -10611,6 +10849,17 @@
       "weight": 1.0,
       "_origin": "ast",
       "source": "resources_views_layouts_app_blade",
+      "target": "resources_views_layouts_app_blade_php_partials_anti_debugger"
+    },
+    {
+      "relation": "includes",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "resources/views/layouts/app.blade.php",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "resources_views_layouts_app_blade",
       "target": "resources_views_layouts_app_blade_php_partials_theme_init"
     },
     {
@@ -10644,7 +10893,29 @@
       "weight": 1.0,
       "_origin": "ast",
       "source": "resources_views_layouts_dashboard_blade",
+      "target": "resources_views_layouts_dashboard_blade_php_partials_anti_debugger"
+    },
+    {
+      "relation": "includes",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "resources/views/layouts/dashboard.blade.php",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "resources_views_layouts_dashboard_blade",
       "target": "resources_views_layouts_dashboard_blade_php_partials_theme_init"
+    },
+    {
+      "relation": "includes",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "resources/views/pages/docs.blade.php",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "resources_views_pages_docs_blade",
+      "target": "resources_views_pages_docs_blade_php_partials_anti_debugger"
     },
     {
       "relation": "uses_component",
@@ -10812,18 +11083,6 @@
       "target": "home"
     },
     {
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "tests/Pest.php",
-      "source_location": "L4",
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "tests_pest",
-      "target": "tests_testcase",
-      "confidence_score": 1.0
-    },
-    {
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "tests/Pest.php",
@@ -10835,12 +11094,25 @@
       "confidence_score": 1.0
     },
     {
-      "relation": "contains",
+      "relation": "imports",
+      "context": "import",
       "confidence": "EXTRACTED",
-      "source_file": "tests/TestCase.php",
-      "source_location": "L7",
+      "source_file": "tests/Pest.php",
+      "source_location": "L4",
       "weight": 1.0,
       "_origin": "ast",
+      "source": "tests_pest",
+      "target": "tests_testcase_testcase",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/TestCase.php",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast",
+      "context": "import",
       "source": "tests_testcase",
       "target": "tests_testcase_testcase",
       "confidence_score": 1.0
@@ -10854,6 +11126,73 @@
       "_origin": "ast",
       "source": "tests_testcase_testcase",
       "target": "illuminate_foundation_testing_testcase",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/Unit/AntiDebuggerMiddlewareTest.php",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "tests_unit_antidebuggermiddlewaretest",
+      "target": "tests_testcase_testcase",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/Unit/AntiDebuggerMiddlewareTest.php",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "tests_unit_antidebuggermiddlewaretest_antidebuggermiddlewaretest",
+      "target": "tests_testcase_testcase",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/Unit/AntiDebuggerMiddlewareTest.php",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "tests_unit_antidebuggermiddlewaretest",
+      "target": "tests_unit_antidebuggermiddlewaretest_antidebuggermiddlewaretest",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/Unit/AntiDebuggerMiddlewareTest.php",
+      "source_location": "L40",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "tests_unit_antidebuggermiddlewaretest_antidebuggermiddlewaretest",
+      "target": "tests_unit_antidebuggermiddlewaretest_antidebuggermiddlewaretest_test_anti_debugger_is_disabled_for_api_routes_in_production",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/Unit/AntiDebuggerMiddlewareTest.php",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "tests_unit_antidebuggermiddlewaretest_antidebuggermiddlewaretest",
+      "target": "tests_unit_antidebuggermiddlewaretest_antidebuggermiddlewaretest_test_anti_debugger_is_disabled_when_not_in_production",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/Unit/AntiDebuggerMiddlewareTest.php",
+      "source_location": "L26",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "tests_unit_antidebuggermiddlewaretest_antidebuggermiddlewaretest",
+      "target": "tests_unit_antidebuggermiddlewaretest_antidebuggermiddlewaretest_test_anti_debugger_is_enabled_when_in_production_for_web_routes",
       "confidence_score": 1.0
     },
     {
@@ -11089,5 +11428,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "4d45104c10204baa027b3b5c1446333f6f960cbb"
+  "built_at_commit": "42087c10fed33ce731675ad2865ef01896ec599f"
 }
