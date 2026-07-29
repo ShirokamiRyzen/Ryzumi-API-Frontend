@@ -5,7 +5,7 @@
 <header class="h-20 bg-white dark:bg-[#181a24] border-b border-slate-200 dark:border-[#202230] flex items-center justify-between px-6 z-40 shrink-0">
     <div class="flex items-center gap-4">
         <button id="sidebar-toggle" aria-label="Toggle Sidebar"
-            class="lg:hidden w-10 h-10 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-100 hover:bg-pink-100 dark:hover:bg-slate-700 flex items-center justify-center cursor-pointer shrink-0 border border-slate-200 dark:border-slate-700 shadow-sm">
+            class="lg:!hidden w-10 h-10 rounded-lg skeuo-card flex items-center justify-center cursor-pointer shrink-0 text-slate-700 dark:text-slate-200 shadow-sm">
             <i class="fas fa-bars text-base"></i>
         </button>
         <h1 class="text-xl md:text-2xl font-bold text-slate-800 dark:text-white font-cute">

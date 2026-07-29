@@ -43,11 +43,11 @@
         <!-- Buttons -->
         <div class="flex justify-center gap-4 mb-2 md:mb-6">
             <button onclick="handleGreetingAction('ok')"
-                class="px-6 py-2 rounded-lg bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white font-semibold shadow-md shadow-pink-500/20 transition-all hover:-translate-y-0.5 text-sm md:text-base">
+                class="px-6 py-2 rounded-lg bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white font-semibold shadow-md shadow-pink-500/20 transition-all text-sm md:text-base">
                 Ok
             </button>
             <a href="/dashboard/my-plan" onclick="handleGreetingAction('my-plan')"
-                class="px-6 py-2 rounded-lg bg-slate-500 hover:bg-slate-600 text-white font-semibold shadow-lg shadow-slate-500/30 transition-all hover:-translate-y-0.5 text-sm md:text-base">
+                class="px-6 py-2 rounded-lg bg-slate-500 hover:bg-slate-600 text-white font-semibold shadow-lg shadow-slate-500/30 transition-all text-sm md:text-base">
                 My Plan
             </a>
         </div>

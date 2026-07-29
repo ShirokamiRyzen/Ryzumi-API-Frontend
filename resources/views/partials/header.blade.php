@@ -26,29 +26,29 @@
                 <!-- Desktop Menu -->
                 <div class="hidden md:flex items-center gap-8">
                     <a href="/docs" wire:navigate
-                        class="text-gray-600 dark:text-gray-300 hover:text-pink-500 dark:hover:text-pink-400 font-medium transition-colors hover:-translate-y-0.5 transform duration-200">
+                        class="text-gray-600 dark:text-gray-300 hover:text-pink-500 dark:hover:text-pink-400 font-medium transition-colors">
                         <i class="fas fa-book mr-1"></i> Docs
                     </a>
                     <a href="https://chat.whatsapp.com/I5JCuQnIo4f79JsZAGCvDD" target="_blank"
-                        class="text-gray-600 dark:text-gray-300 hover:text-emerald-600 dark:hover:text-emerald-400 font-medium transition-colors hover:-translate-y-0.5 transform duration-200">
+                        class="text-gray-600 dark:text-gray-300 hover:text-emerald-600 dark:hover:text-emerald-400 font-medium transition-colors">
                         <i class="fab fa-whatsapp mr-1"></i> Join
                     </a>
                     <a href="/pricing" wire:navigate
-                        class="text-gray-600 dark:text-gray-300 hover:text-pink-500 dark:hover:text-pink-400 font-medium transition-colors hover:-translate-y-0.5 transform duration-200">
+                        class="text-gray-600 dark:text-gray-300 hover:text-pink-500 dark:hover:text-pink-400 font-medium transition-colors">
                         <i class="fas fa-tags mr-1"></i> Pricing
                     </a>
                     <a href="/whitelist-ip-checker" wire:navigate
-                        class="text-gray-600 dark:text-gray-300 hover:text-pink-500 dark:hover:text-pink-400 font-medium transition-colors hover:-translate-y-0.5 transform duration-200">
+                        class="text-gray-600 dark:text-gray-300 hover:text-pink-500 dark:hover:text-pink-400 font-medium transition-colors">
                         <i class="fas fa-shield-alt mr-1"></i> IP Check
                     </a>
                     @auth
                         <a href="/dashboard" wire:navigate
-                            class="px-6 py-2.5 rounded-lg btn-skeuo-primary text-white font-bold shadow-md hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300">
+                            class="h-10 px-5 inline-flex items-center justify-center rounded-lg btn-skeuo-primary text-white font-bold text-sm shadow-md transition-all duration-300">
                             Dashboard <i class="fas fa-chart-line ml-2 text-sm"></i>
                         </a>
                     @else
                         <a href="/login" wire:navigate
-                            class="px-6 py-2.5 rounded-lg btn-skeuo-primary text-white font-bold shadow-md hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300">
+                            class="h-10 px-5 inline-flex items-center justify-center rounded-lg btn-skeuo-primary text-white font-bold text-sm shadow-md transition-all duration-300">
                             Login <i class="fas fa-sign-in-alt ml-2 text-sm"></i>
                         </a>
                     @endauth

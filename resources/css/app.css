@@ -6,18 +6,18 @@
 @source '../../storage/framework/views/*.php';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
 
 /* Consolidating Custom Layout & Component Styles */
 
 body {
-    font-family: 'Outfit', sans-serif;
+    font-family: 'Plus Jakarta Sans', sans-serif;
 }
 
 .font-cute {
-    font-family: 'Fredoka', 'Outfit', sans-serif;
+    font-family: 'Plus Jakarta Sans', sans-serif;
 }
 
 h1,
@@ -29,7 +29,7 @@ h6,
 .brand-text,
 .stats-number,
 .btn-cute {
-    font-family: 'Fredoka', 'Outfit', sans-serif;
+    font-family: 'Plus Jakarta Sans', sans-serif;
 }
 
 .kawaii-breathing {
@@ -86,25 +86,23 @@ html.dark .skeuo-card-static {
         0 3px 8px -1px rgba(0, 0, 0, 0.3) !important;
 }
 
-.glass-card:hover,
 .skeuo-card:hover {
-    transform: translateY(-3px) !important;
+    transform: none !important;
     border-color: rgba(244, 63, 94, 0.4) !important;
     box-shadow:
         inset 0 2px 0 0 #ffffff,
         inset 0 -2.5px 0 0 rgba(203, 213, 225, 0.8),
-        0 12px 28px -4px rgba(244, 63, 94, 0.15),
-        0 4px 10px -2px rgba(0, 0, 0, 0.08) !important;
+        0 6px 16px -2px rgba(0, 0, 0, 0.12) !important;
 }
 
 html.dark .glass-card:hover,
 html.dark .skeuo-card:hover {
-    border-color: rgba(139, 92, 246, 0.45) !important;
+    transform: none !important;
+    border-color: rgba(244, 63, 94, 0.45) !important;
     box-shadow:
         inset 0 2px 0 0 rgba(255, 255, 255, 0.28),
         inset 0 -3px 0 0 rgba(0, 0, 0, 0.7),
-        0 14px 32px -4px rgba(139, 92, 246, 0.25),
-        0 6px 12px -2px rgba(0, 0, 0, 0.4) !important;
+        0 8px 20px -2px rgba(0, 0, 0, 0.45) !important;
 }
 
 /* Floating decoration animations */
@@ -171,21 +169,45 @@ html.dark .hero-float-card {
 }
 
 @keyframes floatY-1 {
-    0% { transform: translateY(0px); }
-    50% { transform: translateY(-10px); }
-    100% { transform: translateY(0px); }
+    0% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+
+    100% {
+        transform: translateY(0px);
+    }
 }
 
 @keyframes floatY-2 {
-    0% { transform: translateY(0px); }
-    50% { transform: translateY(-12px); }
-    100% { transform: translateY(0px); }
+    0% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+
+    100% {
+        transform: translateY(0px);
+    }
 }
 
 @keyframes floatY-3 {
-    0% { transform: translateY(0px); }
-    50% { transform: translateY(-10px); }
-    100% { transform: translateY(0px); }
+    0% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+
+    100% {
+        transform: translateY(0px);
+    }
 }
 
 .float-updown-1 {
@@ -214,12 +236,13 @@ html.dark .hero-float-card {
 .swal2-popup {
     background: linear-gradient(180deg, #ffffff 0%, #f8fafc 50%, #f1f5f9 100%) !important;
     border: 1px solid rgba(203, 213, 225, 0.9) !important;
-    border-radius: 0.5rem !important; /* Sharp / Tegas boxy corners (8px) */
+    border-radius: 0.5rem !important;
+    /* Sharp / Tegas boxy corners (8px) */
     box-shadow:
         inset 0 1.5px 0 0 #ffffff,
         inset 0 -2.5px 0 0 rgba(203, 213, 225, 0.7),
         0 10px 30px -4px rgba(0, 0, 0, 0.25) !important;
-    font-family: 'Fredoka', 'Outfit', sans-serif !important;
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
     padding: 1.75rem !important;
 }
 
@@ -248,7 +271,7 @@ html.dark .swal2-popup {
 
 /* 3. Swal Typography */
 .swal2-title {
-    font-family: 'Fredoka', 'Outfit', sans-serif !important;
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
     font-weight: 700 !important;
     color: #0f172a !important;
     font-size: 1.35rem !important;
@@ -259,7 +282,7 @@ html.dark .swal2-title {
 }
 
 .swal2-html-container {
-    font-family: 'Outfit', sans-serif !important;
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
     font-weight: 500 !important;
     color: #475569 !important;
     font-size: 0.925rem !important;
@@ -272,8 +295,9 @@ html.dark .swal2-html-container {
 
 /* 4. Swal Buttons (3D Skeuomorphic Buttons) */
 .swal2-styled {
-    border-radius: 0.5rem !important; /* Sharp 8px */
-    font-family: 'Fredoka', 'Outfit', sans-serif !important;
+    border-radius: 0.5rem !important;
+    /* Sharp 8px */
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
     font-weight: 700 !important;
     font-size: 0.875rem !important;
     letter-spacing: 0.025em !important;
@@ -559,31 +583,30 @@ textarea {
     border-radius: 0.625rem !important;
 }
 
-/* Base Hover Effect: 3D Lift & Specular Glow */
+/* Base Hover Effect: Clean Specular Shimmer (Zero Y-axis Slide, No Neon Flare) */
 button:hover:not(:disabled),
 input[type="submit"]:hover:not(:disabled),
 input[type="button"]:hover:not(:disabled),
 .btn:hover:not(:disabled),
 .btn-cute:hover:not(:disabled) {
-    filter: brightness(1.08) contrast(1.02);
-    transform: translateY(-2px);
+    filter: brightness(1.1) contrast(1.02);
+    transform: none !important;
     box-shadow:
-        inset 0 1.5px 0 0 rgba(255, 255, 255, 0.65),
+        inset 0 2px 0 0 rgba(255, 255, 255, 0.65),
         inset 0 -2.5px 0 0 rgba(0, 0, 0, 0.3),
-        0 8px 16px -2px rgba(0, 0, 0, 0.24),
-        0 4px 8px -2px rgba(0, 0, 0, 0.15);
+        0 6px 14px -1px rgba(0, 0, 0, 0.2) !important;
 }
 
-/* Base Active / Clicked Effect: Physical 3D Push (Depressed into screen) */
+/* Base Active / Clicked Effect: Physical 3D Mechanical Press Down */
 button:active:not(:disabled),
 input[type="submit"]:active:not(:disabled),
 input[type="button"]:active:not(:disabled),
 .btn:active:not(:disabled),
 .btn-cute:active:not(:disabled) {
     transform: translateY(1.5px) scale(0.985) !important;
-    filter: brightness(0.93);
+    filter: brightness(0.92);
     box-shadow:
-        inset 0 3.5px 6px 0 rgba(0, 0, 0, 0.42),
+        inset 0 3.5px 6px 0 rgba(0, 0, 0, 0.45),
         inset 0 1px 2px 0 rgba(0, 0, 0, 0.4),
         0 1px 2px 0 rgba(0, 0, 0, 0.1) !important;
 }
@@ -618,21 +641,26 @@ a.bg-pink-500,
     box-shadow:
         inset 0 1.5px 0 0 rgba(255, 255, 255, 0.55),
         inset 0 -3px 0 0 rgba(136, 19, 55, 0.65),
-        0 5px 12px -1px rgba(225, 29, 72, 0.4),
-        0 3px 6px -1px rgba(0, 0, 0, 0.2) !important;
+        0 4px 10px -1px rgba(225, 29, 72, 0.3),
+        0 2px 4px -1px rgba(0, 0, 0, 0.2) !important;
 }
 
 button.bg-gradient-to-r.from-pink-500:hover:not(:disabled),
 a.bg-gradient-to-r.from-pink-500:hover:not(:disabled),
 button.bg-pink-600:hover:not(:disabled),
 a.bg-pink-600:hover:not(:disabled),
-.btn-primary:hover:not(:disabled) {
-    background: linear-gradient(180deg, #fda4af 0%, #fb7185 35%, #f43f5e 70%, #e11d48 100%) !important;
+button.bg-pink-500:hover:not(:disabled),
+a.bg-pink-500:hover:not(:disabled),
+.btn-primary:hover:not(:disabled),
+.btn-skeuo-primary:hover:not(:disabled) {
+    background: linear-gradient(180deg, #ff859b 0%, #ff4d6d 35%, #f43f5e 70%, #e11d48 100%) !important;
+    border-color: #fda4af !important;
+    transform: none !important;
     box-shadow:
-        inset 0 2px 0 0 rgba(255, 255, 255, 0.7),
-        inset 0 -3px 0 0 rgba(136, 19, 55, 0.75),
-        0 8px 18px -2px rgba(225, 29, 72, 0.5),
-        0 4px 8px -2px rgba(0, 0, 0, 0.25) !important;
+        inset 0 2px 0 0 rgba(255, 255, 255, 0.75),
+        inset 0 -3px 0 0 rgba(136, 19, 55, 0.85),
+        0 6px 14px -1px rgba(225, 29, 72, 0.35),
+        0 3px 6px -1px rgba(0, 0, 0, 0.25) !important;
 }
 
 /* --------------------------------------------------------------------------
@@ -657,6 +685,21 @@ a.bg-slate-500,
         0 2px 4px -1px rgba(0, 0, 0, 0.08) !important;
 }
 
+button.bg-white:hover:not(:disabled),
+a.bg-white:hover:not(:disabled),
+button.bg-slate-500:hover:not(:disabled),
+a.bg-slate-500:hover:not(:disabled),
+.btn-secondary:hover:not(:disabled),
+.btn-skeuo-secondary:hover:not(:disabled) {
+    background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 45%, #cbd5e1 85%, #94a3b8 100%) !important;
+    border-color: #cbd5e1 !important;
+    transform: none !important;
+    box-shadow:
+        inset 0 2px 0 0 #ffffff,
+        inset 0 -2.5px 0 0 #64748b,
+        0 6px 12px -1px rgba(0, 0, 0, 0.12) !important;
+}
+
 html.dark button.bg-white,
 html.dark a.bg-white,
 html.dark button.bg-slate-800,
@@ -673,6 +716,24 @@ html.dark .btn-skeuo-secondary {
         inset 0 1.5px 0 0 rgba(255, 255, 255, 0.3),
         inset 0 -3px 0 0 rgba(15, 23, 42, 0.8),
         0 5px 10px -1px rgba(0, 0, 0, 0.45) !important;
+}
+
+html.dark button.bg-white:hover:not(:disabled),
+html.dark a.bg-white:hover:not(:disabled),
+html.dark button.bg-slate-800:hover:not(:disabled),
+html.dark a.bg-slate-800:hover:not(:disabled),
+html.dark button.bg-slate-700:hover:not(:disabled),
+html.dark a.bg-slate-700:hover:not(:disabled),
+html.dark .btn-secondary:hover:not(:disabled),
+html.dark .btn-skeuo-secondary:hover:not(:disabled) {
+    background: linear-gradient(180deg, #64748b 0%, #475569 45%, #334155 85%, #1e293b 100%) !important;
+    border-color: #64748b !important;
+    color: #ffffff !important;
+    transform: none !important;
+    box-shadow:
+        inset 0 2px 0 0 rgba(255, 255, 255, 0.45),
+        inset 0 -3px 0 0 rgba(15, 23, 42, 0.9),
+        0 6px 14px -1px rgba(0, 0, 0, 0.5) !important;
 }
 
 /* --------------------------------------------------------------------------
