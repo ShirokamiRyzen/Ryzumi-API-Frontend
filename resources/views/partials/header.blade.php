@@ -29,7 +29,7 @@
                         class="text-gray-600 dark:text-gray-300 hover:text-pink-500 dark:hover:text-pink-400 font-medium transition-colors">
                         <i class="fas fa-book mr-1"></i> Docs
                     </a>
-                    <a href="https://chat.whatsapp.com/I5JCuQnIo4f79JsZAGCvDD" target="_blank"
+                    <a href="https://chat.whatsapp.com/GP0MGWd8HRD8WkCuqlnEB6" target="_blank"
                         class="text-gray-600 dark:text-gray-300 hover:text-emerald-600 dark:hover:text-emerald-400 font-medium transition-colors">
                         <i class="fab fa-whatsapp mr-1"></i> Join
                     </a>
@@ -89,7 +89,7 @@
                         class="block text-gray-600 dark:text-gray-300 hover:text-pink-500 dark:hover:text-pink-400 font-medium text-lg transition-colors">
                         <i class="fas fa-book mr-2 w-5 text-center"></i> Docs
                     </a>
-                    <a href="https://chat.whatsapp.com/I5JCuQnIo4f79JsZAGCvDD" target="_blank"
+                    <a href="https://chat.whatsapp.com/GP0MGWd8HRD8WkCuqlnEB6" target="_blank"
                         class="block text-gray-600 dark:text-gray-300 hover:text-emerald-600 dark:hover:text-emerald-400 font-medium text-lg transition-colors">
                         <i class="fab fa-whatsapp mr-2 w-5 text-center"></i> Join
                     </a>
@@ -121,4 +121,3 @@
         </div>
     </div>
 </header>
-

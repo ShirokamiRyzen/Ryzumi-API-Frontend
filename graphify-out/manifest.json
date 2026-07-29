@@ -430,8 +430,8 @@
     "semantic_hash": ""
   },
   "resources/views/components/\u26a1home.blade.php": {
-    "mtime": 1785338949.9470813,
-    "ast_hash": "8c5f197964dffee78900d3223fa2b83e",
+    "mtime": 1785340436.2725234,
+    "ast_hash": "4765abad1b666e8887fa9c2a2fba3302",
     "semantic_hash": ""
   },
   "resources/views/dashboards/change-password.blade.php": {
@@ -530,13 +530,13 @@
     "semantic_hash": ""
   },
   "resources/views/layouts/app.blade.php": {
-    "mtime": 1785338129.4807477,
-    "ast_hash": "87054bc7de29b4e65773ffff43920445",
+    "mtime": 1785340367.7315075,
+    "ast_hash": "8b7fc3342b1937e8d56e7a8c62eb61f2",
     "semantic_hash": ""
   },
   "resources/views/layouts/dashboard.blade.php": {
-    "mtime": 1785338135.584027,
-    "ast_hash": "c0879fb6189a8d006e91f67b3fbc2c29",
+    "mtime": 1785340376.6876242,
+    "ast_hash": "779c397ebce9ef66635c9c5c3389e723",
     "semantic_hash": ""
   },
   "resources/views/pages/docs.blade.php": {
@@ -585,8 +585,8 @@
     "semantic_hash": ""
   },
   "resources/views/partials/footer.blade.php": {
-    "mtime": 1785304227.3743136,
-    "ast_hash": "fcd305492114a53e40bb55979c43934b",
+    "mtime": 1785339653.3487363,
+    "ast_hash": "1784b35a1ad886c691f54bec44c9eb18",
     "semantic_hash": ""
   },
   "resources/views/partials/greeting.blade.php": {
@@ -595,8 +595,8 @@
     "semantic_hash": ""
   },
   "resources/views/partials/header.blade.php": {
-    "mtime": 1785338449.94126,
-    "ast_hash": "6f01b7fa677e25771a386e215ea0d5d1",
+    "mtime": 1785339653.3554983,
+    "ast_hash": "96e8c507253d1037023bdf39be434cf7",
     "semantic_hash": ""
   },
   "resources/views/partials/theme-init.blade.php": {

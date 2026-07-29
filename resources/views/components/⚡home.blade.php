@@ -49,23 +49,9 @@ new class extends Component {
 ?>
 
 <div>
-<div>
-    <!-- Geometric Low-Poly Polygon Mesh Background Overlay (Clean & Professional) -->
-    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden opacity-30 dark:opacity-20">
-        <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
-            <defs>
-                <pattern id="poly-mesh" width="120" height="120" patternUnits="userSpaceOnUse">
-                    <path d="M0 0 L60 60 L120 0 M60 60 L60 120 M60 60 L0 120 M60 60 L120 120" fill="none" stroke="currentColor" class="text-slate-400 dark:text-slate-700" stroke-width="0.5"/>
-                    <polygon points="0,0 60,60 120,0" fill="currentColor" class="text-slate-300/30 dark:text-slate-800/30"/>
-                    <polygon points="0,120 60,60 120,120" fill="currentColor" class="text-slate-200/20 dark:text-slate-800/15"/>
-                </pattern>
-            </defs>
-            <rect width="100%" height="100%" fill="url(#poly-mesh)"/>
-        </svg>
-    </div>
 
     <!-- Hero Section -->
-    <div class="relative min-h-[calc(100dvh-70px)] flex items-center justify-center pt-24 pb-12 lg:pt-28 lg:pb-16 z-10">
+    <div class="relative min-h-[calc(100dvh-70px)] flex items-center justify-center pt-32 pb-16 md:pt-28 md:pb-16 lg:pt-28 lg:pb-16 z-10">
         <div class="w-full max-w-7xl mx-auto px-4 md:px-6">
             <div class="flex flex-col lg:flex-row items-center gap-10 lg:gap-14">
 
@@ -154,11 +140,32 @@ new class extends Component {
                                 build?</span>
                         </div>
 
-                        <!-- Skeuomorphic Backdrop Card Frame (Clean & Modern) -->
-                        <div
-                            class="absolute inset-0 -z-10 w-full h-full pointer-events-none flex items-center justify-center">
-                            <div
-                                class="w-[85%] h-[85%] skeuo-card-static rounded-2xl shadow-xl border border-slate-200 dark:border-slate-800">
+                        <!-- 3D Overlapping Floating Squares Cluster Backdrop (Broad & Balanced Composition) -->
+                        <div class="absolute inset-0 -z-10 w-full h-full pointer-events-none flex items-center justify-center">
+                            <div class="relative w-full max-w-xl h-[440px] sm:h-[500px]">
+                                <!-- Square 1 (Far Top Left) -->
+                                <div class="absolute top-[2%] left-[2%] w-28 h-28 sm:w-36 sm:h-36 skeuo-card-static rounded-xl shadow-xl -rotate-6 opacity-80"></div>
+
+                                <!-- Square 2 (Top Center-Left) -->
+                                <div class="absolute top-[8%] left-[22%] w-36 h-36 sm:w-44 sm:h-44 skeuo-card-static rounded-2xl shadow-xl rotate-3 opacity-90"></div>
+
+                                <!-- Square 3 (Top Far Right) -->
+                                <div class="absolute top-[4%] right-[4%] w-32 h-32 sm:w-40 sm:h-40 skeuo-card-static rounded-xl shadow-lg -rotate-4 opacity-85"></div>
+
+                                <!-- Square 4 (Center Main Backdrop) -->
+                                <div class="absolute top-[20%] left-[16%] right-[14%] h-52 sm:h-64 skeuo-card-static rounded-2xl shadow-2xl rotate-1"></div>
+
+                                <!-- Square 5 (Middle Far Left) -->
+                                <div class="absolute top-[40%] left-[-4%] w-32 h-32 sm:w-40 sm:h-40 skeuo-card-static rounded-xl shadow-xl rotate-4 opacity-80"></div>
+
+                                <!-- Square 6 (Middle Far Right) -->
+                                <div class="absolute top-[36%] right-[-2%] w-36 h-36 sm:w-44 sm:h-44 skeuo-card-static rounded-2xl shadow-xl -rotate-3 opacity-85"></div>
+
+                                <!-- Square 7 (Bottom Left) -->
+                                <div class="absolute bottom-[2%] left-[10%] w-36 h-36 sm:w-44 sm:h-44 skeuo-card-static rounded-2xl shadow-xl -rotate-6 opacity-90"></div>
+
+                                <!-- Square 8 (Bottom Far Right) -->
+                                <div class="absolute bottom-[4%] right-[6%] w-32 h-32 sm:w-40 sm:h-40 skeuo-card-static rounded-xl shadow-lg rotate-5 opacity-80"></div>
                             </div>
                         </div>
 
@@ -167,33 +174,33 @@ new class extends Component {
                             class="w-full h-full object-contain relative z-20 drop-shadow-xl"
                             onerror="this.src='https://via.placeholder.com/500x600.png?text=Ryzumi+Starlette'">
 
-                        <!-- Floating Card 1: Status (Floating Up & Down) -->
+                        <!-- Floating Card 1: Status (Visible on Mobile & Desktop) -->
                         <div
-                            class="hidden md:block absolute md:left-0 md:top-1/4 hero-float-card p-3 rounded-lg shadow-xl z-30 float-updown-2">
-                            <div class="flex items-center gap-2.5">
+                            class="absolute left-1 top-1/4 md:left-0 hero-float-card p-2 sm:p-3 rounded-lg shadow-xl z-30 float-updown-2">
+                            <div class="flex items-center gap-2">
                                 <div
-                                    class="w-8 h-8 rounded-md bg-emerald-500/10 text-emerald-500 flex items-center justify-center border border-emerald-500/20">
-                                    <i class="fas fa-heart text-xs"></i>
+                                    class="w-7 h-7 sm:w-8 sm:h-8 rounded-md bg-emerald-500/10 text-emerald-500 flex items-center justify-center border border-emerald-500/20 shrink-0">
+                                    <i class="fas fa-heart text-[10px] sm:text-xs"></i>
                                 </div>
                                 <div class="text-left">
-                                    <p class="text-[9px] text-slate-400 font-bold uppercase tracking-wider">Status</p>
-                                    <p class="text-xs font-black text-slate-800 dark:text-slate-100 font-cute">
+                                    <p class="text-[8px] sm:text-[9px] text-slate-400 font-bold uppercase tracking-wider">Status</p>
+                                    <p class="text-[11px] sm:text-xs font-black text-slate-800 dark:text-slate-100 font-cute">
                                         Operational</p>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Floating Card 2: Speed (Floating Up & Down) -->
+                        <!-- Floating Card 2: Speed (Visible on Mobile & Desktop) -->
                         <div
-                            class="hidden md:block absolute md:right-0 md:bottom-1/4 hero-float-card p-3 rounded-lg shadow-xl z-30 float-updown-3">
-                            <div class="flex items-center gap-2.5">
+                            class="absolute right-1 bottom-1/4 md:right-0 hero-float-card p-2 sm:p-3 rounded-lg shadow-xl z-30 float-updown-3">
+                            <div class="flex items-center gap-2">
                                 <div
-                                    class="w-8 h-8 rounded-md bg-pink-500/10 text-pink-500 flex items-center justify-center border border-pink-500/20">
-                                    <i class="fas fa-bolt text-xs"></i>
+                                    class="w-7 h-7 sm:w-8 sm:h-8 rounded-md bg-pink-500/10 text-pink-500 flex items-center justify-center border border-pink-500/20 shrink-0">
+                                    <i class="fas fa-bolt text-[10px] sm:text-xs"></i>
                                 </div>
                                 <div class="text-left">
-                                    <p class="text-[9px] text-slate-400 font-bold uppercase tracking-wider">Speed</p>
-                                    <p class="text-xs font-black text-slate-800 dark:text-slate-100 font-cute">Lightning
+                                    <p class="text-[8px] sm:text-[9px] text-slate-400 font-bold uppercase tracking-wider">Speed</p>
+                                    <p class="text-[11px] sm:text-xs font-black text-slate-800 dark:text-slate-100 font-cute">Lightning
                                         Fast</p>
                                 </div>
                             </div>

@@ -53,32 +53,61 @@
             class="absolute bottom-[-10%] left-[-10%] w-[50vw] h-[50vw] rounded-full bg-rose-200/20 dark:bg-rose-900/10 blur-[120px] pointer-events-none">
         </div>
 
-        <!-- Subtle, Clean Background Dot Pattern (Spacious & Slightly Clearer) -->
-        <div
-            class="absolute inset-0 bg-[radial-gradient(#ec4899_1.2px,transparent_1.2px)] [background-size:32px_32px] opacity-15 dark:opacity-20 pointer-events-none">
+        <!-- Organic Asymmetrical Low-Poly Triangulated Delaunay Mesh Overlay (Like ServerPoint) -->
+        <div class="absolute inset-0 pointer-events-none z-0 overflow-hidden opacity-40 dark:opacity-25 text-slate-400 dark:text-slate-600">
+            <svg class="w-full h-full object-cover" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMin slice" xmlns="http://www.w3.org/2000/svg">
+                <g fill="currentColor" stroke="currentColor" stroke-width="0.5" stroke-opacity="0.3">
+                    <polygon points="0,0 240,0 180,180" opacity="0.12"/>
+                    <polygon points="0,0 180,180 -50,220" opacity="0.22"/>
+                    <polygon points="240,0 500,0 420,250" opacity="0.15"/>
+                    <polygon points="240,0 420,250 180,180" opacity="0.07"/>
+                    <polygon points="500,0 800,0 720,190" opacity="0.28"/>
+                    <polygon points="500,0 720,190 420,250" opacity="0.10"/>
+                    <polygon points="800,0 1100,0 980,240" opacity="0.08"/>
+                    <polygon points="800,0 980,240 720,190" opacity="0.20"/>
+                    <polygon points="1100,0 1440,0 1220,170" opacity="0.25"/>
+                    <polygon points="1100,0 1220,170 980,240" opacity="0.11"/>
+                    <polygon points="1440,0 1500,210 1220,170" opacity="0.18"/>
+
+                    <polygon points="-50,220 180,180 0,450" opacity="0.16"/>
+                    <polygon points="180,180 420,250 280,480" opacity="0.24"/>
+                    <polygon points="180,180 280,480 0,450" opacity="0.05"/>
+                    <polygon points="420,250 720,190 580,420" opacity="0.19"/>
+                    <polygon points="420,250 580,420 280,480" opacity="0.30"/>
+                    <polygon points="720,190 980,240 880,490" opacity="0.09"/>
+                    <polygon points="720,190 880,490 580,420" opacity="0.21"/>
+                    <polygon points="980,240 1220,170 1180,430" opacity="0.14"/>
+                    <polygon points="980,240 1180,430 880,490" opacity="0.07"/>
+                    <polygon points="1220,170 1500,210 1440,470" opacity="0.26"/>
+                    <polygon points="1220,170 1440,470 1180,430" opacity="0.13"/>
+
+                    <polygon points="0,450 280,480 210,720" opacity="0.18"/>
+                    <polygon points="0,450 210,720 -40,700" opacity="0.09"/>
+                    <polygon points="280,480 580,420 490,680" opacity="0.08"/>
+                    <polygon points="280,480 490,680 210,720" opacity="0.27"/>
+                    <polygon points="580,420 880,490 790,730" opacity="0.15"/>
+                    <polygon points="580,420 790,730 490,680" opacity="0.22"/>
+                    <polygon points="880,490 1180,430 1090,690" opacity="0.10"/>
+                    <polygon points="880,490 1090,690 790,730" opacity="0.32"/>
+                    <polygon points="1180,430 1440,470 1380,740" opacity="0.18"/>
+                    <polygon points="1180,430 1380,740 1090,690" opacity="0.12"/>
+                    <polygon points="1440,470 1500,700 1380,740" opacity="0.20"/>
+
+                    <polygon points="-40,700 210,720 0,900" opacity="0.11"/>
+                    <polygon points="210,720 490,680 300,900" opacity="0.23"/>
+                    <polygon points="210,720 300,900 0,900" opacity="0.06"/>
+                    <polygon points="490,680 790,730 600,900" opacity="0.17"/>
+                    <polygon points="490,680 600,900 300,900" opacity="0.29"/>
+                    <polygon points="790,730 1090,690 900,900" opacity="0.12"/>
+                    <polygon points="790,730 900,900 600,900" opacity="0.25"/>
+                    <polygon points="1090,690 1380,740 1200,900" opacity="0.18"/>
+                    <polygon points="1090,690 1200,900 900,900" opacity="0.09"/>
+                    <polygon points="1380,740 1500,700 1440,900" opacity="0.14"/>
+                    <polygon points="1380,740 1440,900 1200,900" opacity="0.26"/>
+                </g>
+            </svg>
         </div>
 
-        <!-- Floating Decorations -->
-        <div class="absolute inset-0 overflow-hidden pointer-events-none -z-20">
-            <div
-                class="absolute top-[12%] left-[4%] text-pink-300/35 dark:text-pink-500/20 text-xl animate-float-slow select-none">
-                <i class="fas fa-star"></i></div>
-            <div
-                class="absolute top-[28%] right-[6%] text-rose-300/35 dark:text-rose-500/20 text-2xl animate-float-slower select-none">
-                <i class="fas fa-heart"></i></div>
-            <div
-                class="absolute bottom-[38%] left-[6%] text-pink-300/35 dark:text-pink-500/20 text-3xl animate-float-slow select-none">
-                <i class="fas fa-star"></i></div>
-            <div
-                class="absolute bottom-[18%] right-[8%] text-rose-200/35 dark:text-rose-500/15 text-xl animate-float-slower select-none">
-                <i class="fas fa-heart"></i></div>
-            <div
-                class="absolute top-[62%] left-[10%] text-indigo-300/35 dark:text-indigo-500/20 text-2xl animate-float-slower select-none">
-                <i class="fas fa-paw"></i></div>
-            <div
-                class="absolute top-[48%] right-[22%] text-violet-300/35 dark:text-violet-500/20 text-lg animate-float-slow select-none">
-                <i class="fas fa-paw"></i></div>
-        </div>
     </div>
 
     <!-- Header (Fixed to Viewport) -->

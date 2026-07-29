@@ -27,7 +27,7 @@
                         class="w-10 h-10 rounded-full bg-pink-100 dark:bg-pink-900/30 text-pink-600 dark:text-pink-300 flex items-center justify-center hover:bg-pink-600 hover:text-white transition-all duration-300 hover:scale-110">
                         <i class="fab fa-telegram"></i>
                     </a>
-                    <a href="https://chat.whatsapp.com/I5JCuQnIo4f79JsZAGCvDD" aria-label="WhatsApp"
+                    <a href="https://chat.whatsapp.com/GP0MGWd8HRD8WkCuqlnEB6" aria-label="WhatsApp"
                         class="w-10 h-10 rounded-full bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-300 flex items-center justify-center hover:bg-emerald-600 hover:text-white transition-all duration-300 hover:scale-110">
                         <i class="fab fa-whatsapp"></i>
                     </a>
@@ -61,7 +61,7 @@
                             class="text-gray-600 dark:text-gray-400 hover:text-pink-600 dark:hover:text-pink-400 transition-colors flex items-center gap-2 group"><i
                                 class="fas fa-chevron-right text-xs text-pink-300 group-hover:text-pink-600 transition-colors"></i>
                             Changelog</a></li>
-                    <li><a href="https://chat.whatsapp.com/I5JCuQnIo4f79JsZAGCvDD" target="_blank"
+                    <li><a href="https://chat.whatsapp.com/GP0MGWd8HRD8WkCuqlnEB6" target="_blank"
                             class="text-gray-600 dark:text-gray-400 hover:text-pink-600 dark:hover:text-pink-400 transition-colors flex items-center gap-2 group"><i
                                 class="fas fa-chevron-right text-xs text-pink-300 group-hover:text-pink-600 transition-colors"></i>
                             WhatsApp Group</a></li>
