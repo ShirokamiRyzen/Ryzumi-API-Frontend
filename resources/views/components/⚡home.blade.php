@@ -49,148 +49,126 @@ new class extends Component
 ?>
 
 <div>
+    <!-- Ambient Background Glows & Grid Pattern -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div class="absolute -top-40 -left-40 w-96 h-96 bg-pink-500/20 dark:bg-pink-600/15 rounded-full blur-[128px]"></div>
+        <div class="absolute top-1/4 -right-40 w-96 h-96 bg-purple-600/20 dark:bg-purple-600/15 rounded-full blur-[128px]"></div>
+        <div class="absolute top-2/3 left-1/3 w-80 h-80 bg-rose-500/15 dark:bg-rose-600/10 rounded-full blur-[128px]"></div>
+        <div class="absolute inset-0 bg-[radial-gradient(#ec4899_1px,transparent_1px)] [background-size:28px_28px] opacity-[0.07] dark:opacity-[0.12]"></div>
+    </div>
+
     <!-- Hero Section -->
-    <div class="relative min-h-screen flex items-center pt-44 pb-20 lg:pt-0 lg:pb-0">
+    <div class="relative min-h-[calc(100dvh-70px)] flex items-center justify-center pt-28 pb-16 lg:pt-32 lg:pb-20 z-10">
         <div class="w-full max-w-7xl mx-auto px-4 md:px-6">
-            <div class="flex flex-col lg:flex-row items-center gap-12 lg:gap-24">
+            <div class="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
 
                 <!-- Text Content -->
                 <div class="flex-1 text-center lg:text-left z-10 order-1 lg:order-1">
+                    <!-- Tech Pill Badge (Static, no hover) -->
                     <div
-                        class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-pink-50 dark:bg-pink-950/30 border border-pink-200 dark:border-pink-900/50 text-pink-600 dark:text-pink-300 text-sm font-semibold mb-6 animate-fade-in-up">
-                        <span class="flex h-2 w-2 rounded-full bg-pink-500 animate-ping"></span>
-                        Blazing fast & reliable API for developers!
+                        class="inline-flex items-center gap-2 px-4 py-2 rounded-lg skeuo-card-static text-pink-600 dark:text-pink-300 text-xs font-bold mb-6 tracking-wide uppercase border border-pink-500/20 shadow-md">
+                        <span class="flex h-2.5 w-2.5 rounded-full bg-pink-500 animate-ping"></span>
+                        <span class="flex h-2 w-2 rounded-full bg-pink-500 -ml-4"></span>
+                        Blazing Fast & Reliable REST API Engine
                     </div>
 
                     <h1
-                        class="text-4xl lg:text-5xl font-extrabold mb-4 leading-tight tracking-tight text-violet-700 dark:text-violet-400 font-cute">
+                        class="text-4xl sm:text-5xl lg:text-6xl font-black mb-6 leading-tight tracking-tight text-slate-900 dark:text-white font-cute drop-shadow-sm">
                         Power Up Your <br>
-                        <span class="bg-gradient-to-r from-pink-500 via-pink-600 to-rose-500 bg-clip-text text-transparent">Applications</span>
+                        <span class="bg-gradient-to-r from-pink-500 via-rose-500 to-purple-600 bg-clip-text text-transparent drop-shadow-md">Next-Gen Applications</span>
                     </h1>
 
                     <p
-                        class="text-base lg:text-lg text-slate-500 dark:text-slate-400 mb-8 leading-relaxed max-w-2xl mx-auto lg:mx-0">
-                        Access a powerful suite of RESTful tools, utilities, and integrations with a reliable, high-performance API designed for modern development.
+                        class="text-base sm:text-lg text-slate-600 dark:text-slate-300 mb-8 leading-relaxed max-w-2xl mx-auto lg:mx-0 font-medium">
+                        Access a powerful suite of RESTful tools, utilities, and integrations with a high-performance 3D architecture engineered for modern development.
                     </p>
 
-                    <div class="flex flex-wrap justify-center lg:justify-start gap-4">
+                    <div class="flex flex-wrap justify-center lg:justify-start gap-4 mb-10">
                         <a href="/docs" onclick="openGreetingPopup(event)"
-                            class="px-8 py-3.5 rounded-full bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white font-bold shadow-lg shadow-pink-500/20 hover:shadow-pink-500/40 hover:-translate-y-1 transition-all duration-300 flex items-center gap-3 btn-cute">
-                            <i class="fas fa-book"></i> Documentation
+                            class="px-8 py-3.5 rounded-lg btn-skeuo-primary font-bold shadow-lg flex items-center gap-3 text-sm tracking-wide">
+                            <i class="fas fa-book text-base"></i> Documentation
                         </a>
                         <a href="/dashboard" onclick="openGreetingPopup(event)"
-                            class="px-8 py-3.5 rounded-full bg-white dark:bg-slate-800 border-2 border-pink-200 dark:border-pink-900/60 text-pink-600 dark:text-pink-300 font-bold shadow-md hover:bg-pink-50 dark:hover:bg-pink-950/30 hover:-translate-y-1 transition-all duration-300 flex items-center gap-3 btn-cute">
-                            <i class="fas fa-play"></i> Dashboard
+                            class="px-8 py-3.5 rounded-lg btn-skeuo-secondary font-bold shadow-md flex items-center gap-3 text-sm tracking-wide">
+                            <i class="fas fa-gauge-high text-base"></i> Dashboard
                         </a>
                     </div>
 
-                    <!-- Stats -->
-                    <div
-                        class="mt-8 flex flex-row items-center justify-between sm:justify-center lg:justify-start gap-2.5 sm:gap-6 pt-8 border-t border-slate-200/60 dark:border-slate-700 w-full sm:w-auto">
-                        <div class="flex-1 min-w-0 text-center px-2 sm:px-4 py-3 rounded-2xl bg-white/50 dark:bg-slate-800/40 border border-pink-100 dark:border-pink-950/40 shadow-sm hover:scale-105 transition-transform duration-300">
-                            <h4 id="stats-total" class="text-xl sm:text-2xl font-bold text-pink-500 dark:text-pink-400 font-cute truncate">
+                    <!-- 3D Stat Cards (Static, no hover) -->
+                    <div class="grid grid-cols-3 gap-3 sm:gap-4 pt-6 border-t border-slate-200/80 dark:border-slate-800 w-full max-w-lg mx-auto lg:mx-0">
+                        <div class="p-3.5 rounded-lg skeuo-card-static text-center">
+                            <h4 id="stats-total" class="text-lg sm:text-2xl font-black text-pink-600 dark:text-pink-400 font-cute truncate">
                                 {{ $this->formatStat($totalRequests) }}
                             </h4>
-                            <p class="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 font-medium mt-1"><i class="fas fa-chart-line text-[9px] sm:text-[10px] text-pink-400 mr-0.5"></i> Total Requests</p>
+                            <p class="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider mt-1 flex items-center justify-center gap-1">
+                                <i class="fas fa-chart-line text-pink-500"></i> Requests
+                            </p>
                         </div>
-                        <div class="hidden sm:block w-px h-12 bg-slate-200 dark:bg-slate-700"></div>
-                        <div class="flex-1 min-w-0 text-center px-2 sm:px-4 py-3 rounded-2xl bg-white/50 dark:bg-slate-800/40 border border-rose-100 dark:border-rose-950/40 shadow-sm hover:scale-105 transition-transform duration-300">
-                            <h4 id="stats-daily" class="text-xl sm:text-2xl font-bold text-rose-500 dark:text-rose-400 font-cute truncate">
+
+                        <div class="p-3.5 rounded-lg skeuo-card-static text-center">
+                            <h4 id="stats-daily" class="text-lg sm:text-2xl font-black text-rose-600 dark:text-rose-400 font-cute truncate">
                                 {{ $this->formatStat($dailyRequests) }}
                             </h4>
-                            <p class="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 font-medium mt-1"><i class="fas fa-heart text-[9px] sm:text-[10px] text-rose-400 mr-0.5"></i> Daily Requests</p>
+                            <p class="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider mt-1 flex items-center justify-center gap-1">
+                                <i class="fas fa-bolt text-rose-500"></i> Daily
+                            </p>
                         </div>
-                        <div class="hidden sm:block w-px h-12 bg-slate-200 dark:bg-slate-700"></div>
-                        <div class="flex-1 min-w-0 text-center px-2 sm:px-4 py-3 rounded-2xl bg-white/50 dark:bg-slate-800/40 border border-violet-100 dark:border-violet-950/40 shadow-sm hover:scale-105 transition-transform duration-300">
-                            <h4 id="stats-endpoints" class="text-xl sm:text-2xl font-bold text-violet-500 dark:text-violet-400 font-cute truncate">
+
+                        <div class="p-3.5 rounded-lg skeuo-card-static text-center">
+                            <h4 id="stats-endpoints" class="text-lg sm:text-2xl font-black text-purple-600 dark:text-purple-400 font-cute truncate">
                                 {{ $this->formatStat($totalEndpoints) }}
                             </h4>
-                            <p class="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 font-medium mt-1"><i class="fas fa-code text-[9px] sm:text-[10px] text-violet-400 mr-0.5"></i> Total Endpoints</p>
+                            <p class="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider mt-1 flex items-center justify-center gap-1">
+                                <i class="fas fa-code text-purple-500"></i> Endpoints
+                            </p>
                         </div>
                     </div>
                 </div>
 
                 <!-- Hero Image / Mascot -->
-                <div
-                    class="w-full lg:flex-1 relative z-10 flex justify-center order-2 lg:order-2 mt-28 lg:mt-0">
-                    <!-- Stable Container for Mobile -->
-                    <div class="relative w-full max-w-[320px] h-[380px] lg:w-full lg:h-auto lg:max-w-xl">
+                <div class="w-full lg:flex-1 relative z-10 flex justify-center order-2 lg:order-2 mt-8 lg:mt-0">
+                    <div class="relative w-full max-w-[340px] h-[400px] lg:w-full lg:h-auto lg:max-w-xl">
 
-                        <!-- Cute Speech Bubble -->
-                        <div class="absolute -top-14 left-0 right-0 mx-auto w-[90%] max-w-[300px] lg:-top-6 lg:left-0 lg:right-auto lg:mx-0 lg:w-auto lg:max-w-none bg-white dark:bg-slate-800 text-slate-800 dark:text-pink-200 border-2 border-pink-300 dark:border-pink-500/50 px-4 py-2.5 rounded-2xl shadow-lg font-cute text-xs md:text-sm animate-bubble-bounce flex items-center gap-2 z-30 justify-center lg:justify-start">
-                            <i class="fas fa-sparkles text-pink-400 shrink-0"></i>
-                            <span class="text-center lg:text-left leading-tight">Welcome back, Senpai! Ready to build?</span>
+                        <!-- Speech Bubble (Floating Up & Down) -->
+                        <div class="absolute -top-10 left-0 right-0 mx-auto w-[90%] max-w-[300px] lg:-top-4 lg:left-4 lg:right-auto lg:mx-0 bg-white dark:bg-[#1a1e2e] text-slate-800 dark:text-pink-200 border border-pink-400/40 px-4 py-2.5 rounded-lg shadow-xl font-cute text-xs md:text-sm flex items-center gap-2.5 z-30 justify-center lg:justify-start hero-float-card float-updown-1">
+                            <i class="fas fa-sparkles text-pink-500 shrink-0 text-base"></i>
+                            <span class="text-center lg:text-left font-bold">Welcome back, Senpai! Ready to build?</span>
                         </div>
 
-                        <!-- Various lively floating shapes -->
-                        <div class="absolute inset-0 -z-10 w-full h-full pointer-events-none">
-                            <!-- Big soft diamond behind -->
-                            <div
-                                class="absolute top-[15%] left-[20%] w-[60%] h-[60%] bg-pink-50 dark:bg-purple-950/40 rounded-[2.5rem] md:rounded-[3.5rem] rotate-12 border-4 border-white dark:border-slate-700 shadow-xl">
-                            </div>
-                            <div
-                                class="absolute top-[25%] left-[15%] w-[60%] h-[60%] bg-rose-50/80 dark:bg-slate-800/80 rounded-full -rotate-12 border-4 border-dashed border-rose-200 dark:border-slate-600 opacity-80">
-                            </div>
-
-                            <!-- Small floating fuchsia circle -->
-                            <div class="absolute top-[5%] right-[20%] w-8 h-8 md:w-12 md:h-12 bg-pink-400 rounded-full shadow-lg animate-bounce"
-                                style="animation-duration: 4s;"></div>
-
-                            <!-- Small floating violet cross/plus -->
-                            <div class="absolute bottom-[25%] left-[5%] w-8 h-8 flex items-center justify-center animate-spin z-10"
-                                style="animation-duration: 8s;">
-                                <div class="absolute w-2.5 h-full bg-pink-500 rounded-full shadow-sm">
-                                </div>
-                                <div class="absolute w-full h-2.5 bg-pink-500 rounded-full shadow-sm">
-                                </div>
-                            </div>
-
-                            <!-- Small floating dot cluster -->
-                            <div class="absolute top-[50%] right-0 w-8 h-8 grid grid-cols-2 gap-1.5 animate-pulse"
-                                style="animation-duration: 3s;">
-                                <div class="bg-pink-400 rounded-full w-full h-full"></div>
-                                <div class="bg-yellow-400 rounded-full w-full h-full"></div>
-                                <div class="bg-cyan-400 rounded-full w-full h-full"></div>
-                                <div class="bg-rose-400 rounded-full w-full h-full"></div>
-                            </div>
-
-                            <!-- Extra floating triangle -->
-                            <div class="absolute top-[40%] left-[5%] w-0 h-0 border-l-[15px] border-l-transparent border-t-[25px] border-t-yellow-300 border-r-[15px] border-r-transparent rotate-45 animate-bounce z-10"
-                                style="animation-duration: 5s;"></div>
+                        <!-- Skeuomorphic Backdrop Glow Frame -->
+                        <div class="absolute inset-0 -z-10 w-full h-full pointer-events-none flex items-center justify-center">
+                            <div class="w-[85%] h-[85%] bg-gradient-to-br from-pink-500/20 via-purple-600/20 to-rose-500/10 rounded-2xl blur-xl"></div>
+                            <div class="absolute w-[80%] h-[80%] skeuo-card border border-pink-500/30 rounded-lg shadow-2xl opacity-60"></div>
                         </div>
 
-                        <!-- Main Character Image -->
+                        <!-- Main Character Image (Static, no hover scale) -->
                         <img src="/assets/images/ryzumi/ryzumi_starlette_sitting.webp"
                             alt="Ryzumi Starlette"
-                            class="w-full h-full object-contain relative z-20 drop-shadow-2xl"
+                            class="w-full h-full object-contain relative z-20 drop-shadow-[0_20px_35px_rgba(244,63,94,0.3)]"
                             onerror="this.src='https://via.placeholder.com/500x600.png?text=Ryzumi+Starlette'">
 
-                        <!-- Floating Card 1: Status -->
-                        <div class="hidden md:block absolute md:-left-4 md:top-1/4 bg-white dark:bg-slate-800 border-2 border-pink-200 dark:border-pink-800/60 p-3 rounded-2xl shadow-lg animate-bounce z-30"
-                            style="animation-duration: 4s;">
-                            <div class="flex items-center gap-2">
-                                <div
-                                    class="w-8 h-8 rounded-full bg-pink-100 dark:bg-pink-900/40 text-pink-500 dark:text-pink-300 flex items-center justify-center">
+                        <!-- Floating Card 1: Status (Floating Up & Down) -->
+                        <div class="hidden md:block absolute md:left-0 md:top-1/4 hero-float-card p-3 rounded-lg shadow-xl z-30 float-updown-2">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-8 h-8 rounded-md bg-emerald-500/10 text-emerald-500 flex items-center justify-center border border-emerald-500/20">
                                     <i class="fas fa-heart text-xs"></i>
                                 </div>
                                 <div class="text-left">
-                                    <p class="text-[9px] text-slate-400 dark:text-slate-500 font-semibold uppercase tracking-wider">Status</p>
-                                    <p class="text-xs font-bold text-slate-700 dark:text-slate-200 font-cute">Operational</p>
+                                    <p class="text-[9px] text-slate-400 font-bold uppercase tracking-wider">Status</p>
+                                    <p class="text-xs font-black text-slate-800 dark:text-slate-100 font-cute">Operational</p>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Floating Card 2: Speed -->
-                        <div class="hidden md:block absolute md:-right-4 md:bottom-1/4 bg-white dark:bg-slate-800 border-2 border-violet-200 dark:border-purple-800 p-3 rounded-2xl shadow-lg animate-bounce z-30"
-                            style="animation-duration: 5s;">
-                            <div class="flex items-center gap-2">
-                                <div
-                                    class="w-8 h-8 rounded-full bg-violet-100 dark:bg-violet-900/40 text-violet-500 dark:text-violet-300 flex items-center justify-center">
+                        <!-- Floating Card 2: Speed (Floating Up & Down) -->
+                        <div class="hidden md:block absolute md:right-0 md:bottom-1/4 hero-float-card p-3 rounded-lg shadow-xl z-30 float-updown-3">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-8 h-8 rounded-md bg-pink-500/10 text-pink-500 flex items-center justify-center border border-pink-500/20">
                                     <i class="fas fa-bolt text-xs"></i>
                                 </div>
                                 <div class="text-left">
-                                    <p class="text-[9px] text-slate-400 dark:text-slate-500 font-semibold uppercase tracking-wider">Speed</p>
-                                    <p class="text-xs font-bold text-slate-700 dark:text-slate-200 font-cute">Lightning Fast</p>
+                                    <p class="text-[9px] text-slate-400 font-bold uppercase tracking-wider">Speed</p>
+                                    <p class="text-xs font-black text-slate-800 dark:text-slate-100 font-cute">Lightning Fast</p>
                                 </div>
                             </div>
                         </div>
@@ -202,51 +180,47 @@ new class extends Component
     </div>
 
     <!-- Features Grid -->
-    <section id="features" class="w-full max-w-7xl mx-auto px-4 md:px-6 mt-24">
-        <div class="text-center mb-16">
-            <span
-                class="text-pink-500 dark:text-pink-400 font-bold uppercase tracking-wider text-xs font-cute">Why Choose Us</span>
-            <h2 class="text-3xl md:text-4xl font-extrabold text-slate-800 dark:text-white mt-2 font-cute">
-                Everything You Need</h2>
+    <section id="features" class="w-full max-w-7xl mx-auto px-4 md:px-6 mt-24 lg:mt-32 relative z-10">
+        <div class="text-center mb-12">
+            <span class="px-3 py-1 rounded-md skeuo-card text-pink-500 dark:text-pink-400 font-extrabold uppercase tracking-widest text-[10px]">
+                Why Choose Us
+            </span>
+            <h2 class="text-3xl md:text-4xl font-black text-slate-900 dark:text-white mt-3 font-cute tracking-tight">
+                Everything You Need To Build Faster
+            </h2>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
             <!-- Card 1 -->
-            <div
-                class="glass-card p-8 rounded-[2rem] text-center flex flex-col items-center group">
-                <div
-                    class="w-14 h-14 rounded-2xl bg-pink-50 dark:bg-pink-900/40 text-pink-500 dark:text-pink-300 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 group-hover:bg-gradient-to-br group-hover:from-pink-400 group-hover:to-pink-600 group-hover:text-white transition-all duration-300 shadow-md shadow-pink-500/10">
-                    <i class="fas fa-magic"></i>
+            <div class="skeuo-card p-6 rounded-lg text-left flex flex-col items-start group">
+                <div class="w-12 h-12 rounded-lg bg-gradient-to-br from-pink-500 to-rose-600 text-white flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-all shadow-md shadow-pink-500/20">
+                    <i class="fas fa-magic text-base"></i>
                 </div>
-                <h3 class="text-xl font-bold text-slate-800 dark:text-white mb-3 font-cute">Easy Integration</h3>
-                <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
-                    Simple RESTful endpoints that work with any language. Drop into your project and start building in minutes.
+                <h3 class="text-lg font-extrabold text-slate-900 dark:text-white mb-2 font-cute">Easy Integration</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed font-medium">
+                    Simple RESTful endpoints that work with any language. Drop into your codebase and start building in minutes.
                 </p>
             </div>
 
             <!-- Card 2 -->
-            <div
-                class="glass-card p-8 rounded-[2rem] text-center flex flex-col items-center group">
-                <div
-                    class="w-14 h-14 rounded-2xl bg-rose-50 dark:bg-rose-900/40 text-rose-500 dark:text-rose-300 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 group-hover:bg-gradient-to-br group-hover:from-rose-500 group-hover:to-rose-700 group-hover:text-white transition-all duration-300 shadow-md shadow-rose-500/10">
-                    <i class="fas fa-shield-alt"></i>
+            <div class="skeuo-card p-6 rounded-lg text-left flex flex-col items-start group">
+                <div class="w-12 h-12 rounded-lg bg-gradient-to-br from-rose-500 to-purple-600 text-white flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-all shadow-md shadow-rose-500/20">
+                    <i class="fas fa-shield-alt text-base"></i>
                 </div>
-                <h3 class="text-xl font-bold text-slate-800 dark:text-white mb-3 font-cute">Secure & Reliable</h3>
-                <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
-                    Enterprise-grade security with rate limiting and API key management to keep your data safe.
+                <h3 class="text-lg font-extrabold text-slate-900 dark:text-white mb-2 font-cute">Secure & Reliable</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed font-medium">
+                    Enterprise-grade security with rate limiting, IP whitelist management, and sub-second latency.
                 </p>
             </div>
 
             <!-- Card 3 -->
-            <div
-                class="glass-card p-8 rounded-[2rem] text-center flex flex-col items-center group">
-                <div
-                    class="w-14 h-14 rounded-2xl bg-violet-50 dark:bg-violet-900/40 text-violet-500 dark:text-violet-300 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 group-hover:bg-gradient-to-br group-hover:from-violet-500 group-hover:to-violet-700 group-hover:text-white transition-all duration-300 shadow-md shadow-violet-500/10">
-                    <i class="fas fa-sync"></i>
+            <div class="skeuo-card p-6 rounded-lg text-left flex flex-col items-start group">
+                <div class="w-12 h-12 rounded-lg bg-gradient-to-br from-purple-500 to-indigo-600 text-white flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-all shadow-md shadow-purple-500/20">
+                    <i class="fas fa-sync text-base"></i>
                 </div>
-                <h3 class="text-xl font-bold text-slate-800 dark:text-white mb-3 font-cute">Real-time Updates</h3>
-                <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
-                    Data is constantly updated to ensure you have the latest information for your applications.
+                <h3 class="text-lg font-extrabold text-slate-900 dark:text-white mb-2 font-cute">Real-time Updates</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed font-medium">
+                    Data is constantly refreshed to ensure your application gets the most up-to-date responses.
                 </p>
             </div>
         </div>
@@ -362,91 +336,82 @@ new class extends Component
     </section>
 
     <!-- Detailed Services Section -->
-    <section class="w-full max-w-7xl mx-auto px-4 md:px-6 mt-32 mb-20">
-        <div class="text-center mb-16">
-            <span
-                class="text-violet-600 dark:text-violet-400 font-bold uppercase tracking-wider text-xs">Our Services</span>
-            <h2 class="text-2xl md:text-3xl font-extrabold text-slate-800 dark:text-white mt-1">Amazing Services & Features</h2>
-            <p class="max-w-2xl mx-auto text-slate-500 dark:text-slate-400 text-sm leading-relaxed mt-4">
-                We provide extraordinary services for all your API needs. From modern utilities to secure endpoints, we've got you covered.
+    <section class="w-full max-w-7xl mx-auto px-4 md:px-6 mt-24 mb-16 relative z-10">
+        <div class="text-center mb-12">
+            <span class="px-3 py-1 rounded-md skeuo-card text-purple-500 dark:text-purple-400 font-extrabold uppercase tracking-widest text-[10px]">
+                Our Ecosystem
+            </span>
+            <h2 class="text-3xl md:text-4xl font-black text-slate-900 dark:text-white mt-3 font-cute tracking-tight">
+                High-Performance Features & Services
+            </h2>
+            <p class="max-w-2xl mx-auto text-slate-600 dark:text-slate-400 text-xs font-medium leading-relaxed mt-2">
+                Engineered for maximum reliability and ultra-low latency with Cloudflare CDN, Dockerized endpoints, and isolated Node backends.
             </p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-20">
-            <!-- Service 1: Purple -->
-            <div
-                class="bg-white dark:bg-slate-800 shadow-sm border border-slate-200 dark:border-slate-700 hover:border-violet-300 dark:hover:border-violet-500/50 transition-all duration-300 hover:shadow-lg p-6 rounded-3xl text-center flex flex-col items-center group ring-1 ring-transparent hover:ring-violet-100 dark:hover:ring-violet-900/30">
-                <div
-                    class="w-12 h-12 rounded-2xl bg-violet-50 dark:bg-violet-900/30 text-violet-600 dark:text-violet-300 flex items-center justify-center text-xl mb-4 group-hover:scale-110 group-hover:bg-violet-600 group-hover:text-white transition-all duration-300">
-                    <i class="fas fa-code"></i>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+            <!-- Service 1 -->
+            <div class="skeuo-card p-6 rounded-lg text-left flex flex-col items-start group">
+                <div class="w-12 h-12 rounded-lg bg-gradient-to-br from-pink-500 to-rose-600 text-white flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-all shadow-md shadow-pink-500/20">
+                    <i class="fas fa-code text-base"></i>
                 </div>
-                <h3 class="text-lg font-bold text-slate-800 dark:text-white mb-2">Developer Friendly</h3>
-                <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+                <h3 class="text-base font-extrabold text-slate-900 dark:text-white mb-2 font-cute">Developer Friendly</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed font-medium">
                     Easy integration design and simple schema tailored for your learning and testing workflow.
                 </p>
             </div>
 
-            <!-- Service 2: Pink -->
-            <div
-                class="bg-white dark:bg-slate-800 shadow-sm border border-slate-200 dark:border-slate-700 hover:border-violet-300 dark:hover:border-violet-500/50 transition-all duration-300 hover:shadow-lg p-6 rounded-3xl text-center flex flex-col items-center group ring-1 ring-transparent hover:ring-violet-100 dark:hover:ring-violet-900/30">
-                <div
-                    class="w-12 h-12 rounded-2xl bg-pink-50 dark:bg-pink-900/30 text-pink-600 dark:text-pink-300 flex items-center justify-center text-xl mb-4 group-hover:scale-110 group-hover:bg-pink-600 group-hover:text-white transition-all duration-300">
-                    <i class="fas fa-sync-alt"></i>
+            <!-- Service 2 -->
+            <div class="skeuo-card p-6 rounded-lg text-left flex flex-col items-start group">
+                <div class="w-12 h-12 rounded-lg bg-gradient-to-br from-rose-500 to-purple-600 text-white flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-all shadow-md shadow-rose-500/20">
+                    <i class="fas fa-sync-alt text-base"></i>
                 </div>
-                <h3 class="text-lg font-bold text-slate-800 dark:text-white mb-2">Fast Server & CDN</h3>
-                <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
-                    Our server use premium peering route & Cloudflare CDN for low latency.
+                <h3 class="text-base font-extrabold text-slate-900 dark:text-white mb-2 font-cute">Fast Server & CDN</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed font-medium">
+                    Our servers use premium peering routes & Cloudflare CDN for minimal latency.
                 </p>
             </div>
 
-            <!-- Service 3: Indigo -->
-            <div
-                class="bg-white dark:bg-slate-800 shadow-sm border border-slate-200 dark:border-slate-700 hover:border-violet-300 dark:hover:border-violet-500/50 transition-all duration-300 hover:shadow-lg p-6 rounded-3xl text-center flex flex-col items-center group ring-1 ring-transparent hover:ring-violet-100 dark:hover:ring-violet-900/30">
-                <div
-                    class="w-12 h-12 rounded-2xl bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-300 flex items-center justify-center text-xl mb-4 group-hover:scale-110 group-hover:bg-indigo-600 group-hover:text-white transition-all duration-300">
-                    <i class="fas fa-users"></i>
+            <!-- Service 3 -->
+            <div class="skeuo-card p-6 rounded-lg text-left flex flex-col items-start group">
+                <div class="w-12 h-12 rounded-lg bg-gradient-to-br from-purple-500 to-indigo-600 text-white flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-all shadow-md shadow-purple-500/20">
+                    <i class="fas fa-users text-base"></i>
                 </div>
-                <h3 class="text-lg font-bold text-slate-800 dark:text-white mb-2">Community Sandbox</h3>
-                <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+                <h3 class="text-base font-extrabold text-slate-900 dark:text-white mb-2 font-cute">Community Sandbox</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed font-medium">
                     Designed as an open sandbox for students, developers, and hobbyists to test out REST APIs.
                 </p>
             </div>
 
-            <!-- Service 4: Purple -->
-            <div
-                class="bg-white dark:bg-slate-800 shadow-sm border border-slate-200 dark:border-slate-700 hover:border-violet-300 dark:hover:border-violet-500/50 transition-all duration-300 hover:shadow-lg p-6 rounded-3xl text-center flex flex-col items-center group ring-1 ring-transparent hover:ring-violet-100 dark:hover:ring-violet-900/30">
-                <div
-                    class="w-12 h-12 rounded-2xl bg-violet-50 dark:bg-violet-900/30 text-violet-600 dark:text-violet-300 flex items-center justify-center text-xl mb-4 group-hover:scale-110 group-hover:bg-violet-600 group-hover:text-white transition-all duration-300">
-                    <i class="fas fa-bolt"></i>
+            <!-- Service 4 -->
+            <div class="skeuo-card p-6 rounded-lg text-left flex flex-col items-start group">
+                <div class="w-12 h-12 rounded-lg bg-gradient-to-br from-indigo-500 to-blue-600 text-white flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-all shadow-md shadow-indigo-500/20">
+                    <i class="fas fa-bolt text-base"></i>
                 </div>
-                <h3 class="text-lg font-bold text-slate-800 dark:text-white mb-2">Blazing Fast API</h3>
-                <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
-                    Super fast datacenter hosting for smooth user experience.
+                <h3 class="text-base font-extrabold text-slate-900 dark:text-white mb-2 font-cute">Blazing Fast API</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed font-medium">
+                    Super fast datacenter hosting with optimized memory caches for smooth execution.
                 </p>
             </div>
 
-            <!-- Service 5: Rose -->
-            <div
-                class="bg-white dark:bg-slate-800 shadow-sm border border-slate-200 dark:border-slate-700 hover:border-violet-300 dark:hover:border-violet-500/50 transition-all duration-300 hover:shadow-lg p-6 rounded-3xl text-center flex flex-col items-center group ring-1 ring-transparent hover:ring-violet-100 dark:hover:ring-violet-900/30">
-                <div
-                    class="w-12 h-12 rounded-2xl bg-rose-50 dark:bg-rose-900/30 text-rose-600 dark:text-rose-300 flex items-center justify-center text-xl mb-4 group-hover:scale-110 group-hover:bg-rose-600 group-hover:text-white transition-all duration-300">
-                    <i class="fab fa-js"></i>
+            <!-- Service 5 -->
+            <div class="skeuo-card p-6 rounded-lg text-left flex flex-col items-start group">
+                <div class="w-12 h-12 rounded-lg bg-gradient-to-br from-amber-500 to-rose-600 text-white flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-all shadow-md shadow-amber-500/20">
+                    <i class="fab fa-js text-base"></i>
                 </div>
-                <h3 class="text-lg font-bold text-slate-800 dark:text-white mb-2">Async JavaScript</h3>
-                <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
-                    We use JavaScript with asyncronous process for blazing fast speed.
+                <h3 class="text-base font-extrabold text-slate-900 dark:text-white mb-2 font-cute">Async JavaScript</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed font-medium">
+                    Built with modern asynchronous processing loops to handle non-blocking concurrent requests.
                 </p>
             </div>
 
-            <!-- Service 6: Indigo -->
-            <div
-                class="bg-white dark:bg-slate-800 shadow-sm border border-slate-200 dark:border-slate-700 hover:border-violet-300 dark:hover:border-violet-500/50 transition-all duration-300 hover:shadow-lg p-6 rounded-3xl text-center flex flex-col items-center group ring-1 ring-transparent hover:ring-violet-100 dark:hover:ring-violet-900/30">
-                <div
-                    class="w-12 h-12 rounded-2xl bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-300 flex items-center justify-center text-xl mb-4 group-hover:scale-110 group-hover:bg-indigo-600 group-hover:text-white transition-all duration-300">
-                    <i class="fas fa-globe"></i>
+            <!-- Service 6 -->
+            <div class="skeuo-card p-6 rounded-lg text-left flex flex-col items-start group">
+                <div class="w-12 h-12 rounded-lg bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-all shadow-md shadow-emerald-500/20">
+                    <i class="fas fa-globe text-base"></i>
                 </div>
-                <h3 class="text-lg font-bold text-slate-800 dark:text-white mb-2">Free API Access</h3>
-                <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+                <h3 class="text-base font-extrabold text-slate-900 dark:text-white mb-2 font-cute">Free API Access</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed font-medium">
                     Access a rich catalog of endpoints completely free to kickstart your next personal side project.
                 </p>
             </div>
@@ -454,10 +419,9 @@ new class extends Component
     </section>
 
     <!-- Tech Stack Logos -->
-    <div class="w-full max-w-7xl mx-auto px-4 md:px-6">
-        <div
-            class="w-full overflow-hidden marquee-wrapper mt-12 mb-8 select-none rounded-[2.5rem] bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700">
-            <div class="marquee-content flex items-center py-8">
+    <div class="w-full max-w-7xl mx-auto px-4 md:px-6 relative z-10 mb-16">
+        <div class="w-full overflow-hidden marquee-wrapper select-none skeuo-card p-4 rounded-lg">
+            <div class="marquee-content flex items-center py-4">
                 @php
                 $techItems = [
                     ['name' => 'PROXMOX', 'icon' => 'fas fa-server', 'hover' => 'hover:text-orange-500'],
@@ -473,7 +437,7 @@ new class extends Component
                         @for ($i = 0; $i < 3; $i++)
                             @foreach ($techItems as $item)
                                 <div
-                                    class="flex items-center gap-4 text-3xl md:text-3xl font-extrabold text-black dark:text-white {{ $item['hover'] }} transition-colors cursor-pointer whitespace-nowrap shrink-0">
+                                    class="flex items-center gap-3 text-xl md:text-2xl font-extrabold text-slate-800 dark:text-slate-200 {{ $item['hover'] }} transition-colors cursor-pointer whitespace-nowrap shrink-0">
                                     <i class="{{ $item['icon'] }}"></i> <span>{{ $item['name'] }}</span>
                                 </div>
                             @endforeach

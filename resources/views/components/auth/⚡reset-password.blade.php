@@ -89,12 +89,12 @@ new class extends Component
 };
 ?>
 
-<div class="relative min-h-screen flex items-center justify-center pt-32 pb-12">
-    <div class="w-full max-w-md mx-auto px-4">
-        <!-- Glass Card Form -->
-        <div class="glass-card-static p-8 md:p-10 rounded-[2.5rem] shadow-2xl relative overflow-hidden">
+<div class="relative min-h-[100dvh] flex flex-col items-center justify-center pt-24 pb-12">
+    <div class="w-full max-w-xl mx-auto px-4">
+        <!-- Skeuomorphic Card Form -->
+        <div class="skeuo-card p-8 sm:p-10 rounded-lg shadow-2xl relative overflow-hidden">
             <div class="text-center mb-8">
-                <h2 class="text-3xl font-extrabold text-violet-700 dark:text-violet-400 font-cute">Reset Password</h2>
+                <h2 class="text-3xl font-black text-slate-900 dark:text-white font-cute">Reset Password</h2>
                 <p class="text-xs text-slate-400 dark:text-slate-500 mt-2">Enter your new credentials below</p>
             </div>
 

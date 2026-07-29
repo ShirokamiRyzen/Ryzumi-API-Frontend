@@ -50,10 +50,8 @@
         <div class="absolute top-[-10%] right-[-10%] w-[50vw] h-[50vw] rounded-full bg-pink-200/20 dark:bg-pink-900/10 blur-[120px] pointer-events-none"></div>
         <div class="absolute bottom-[-10%] left-[-10%] w-[50vw] h-[50vw] rounded-full bg-rose-200/20 dark:bg-rose-900/10 blur-[120px] pointer-events-none"></div>
 
-        <!-- Graph Paper Grid (Modern Minimalist) -->
-        <div class="absolute inset-0 bg-[length:40px_40px] bg-[linear-gradient(to_right,_rgba(139,92,246,0.06)_1px,_transparent_1px),_linear-gradient(to_bottom,_rgba(139,92,246,0.06)_1px,_transparent_1px)] dark:bg-[linear-gradient(to_right,_rgba(255,255,255,0.03)_1px,_transparent_1px),_linear-gradient(to_bottom,_rgba(255,255,255,0.03)_1px,_transparent_1px)]"
-            style="mask-image: radial-gradient(ellipse 70% 70% at 50% 30%, black 20%, transparent 100%); -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 30%, black 20%, transparent 100%);">
-        </div>
+        <!-- Subtle, Clean Background Dot Pattern (Spacious & Slightly Clearer) -->
+        <div class="absolute inset-0 bg-[radial-gradient(#ec4899_1.2px,transparent_1.2px)] [background-size:32px_32px] opacity-15 dark:opacity-20 pointer-events-none"></div>
 
         <!-- Floating Decorations -->
         <div class="absolute inset-0 overflow-hidden pointer-events-none -z-20">

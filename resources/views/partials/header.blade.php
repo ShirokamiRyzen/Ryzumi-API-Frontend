@@ -8,7 +8,7 @@
 </script>
 <header class="fixed inset-x-0 top-0 z-50 transition-all duration-300" id="navbar">
     <div id="navbar-bg"
-        class="absolute inset-0 bg-white/80 dark:bg-slate-900/90 backdrop-blur-sm border-b border-gray-200 dark:border-slate-700 shadow-sm opacity-0 transition-opacity duration-300">
+        class="absolute inset-0 bg-white/90 dark:bg-[#11131e]/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 shadow-sm opacity-0 transition-opacity duration-300">
     </div>
     <div class="w-full max-w-7xl mx-auto px-4 md:px-6 py-4 relative">
         <nav class="flex justify-between items-center">
@@ -43,12 +43,12 @@
                     </a>
                     @auth
                         <a href="/dashboard" wire:navigate
-                            class="px-6 py-2.5 rounded-full bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white font-semibold shadow-md shadow-pink-500/20 hover:shadow-pink-500/40 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300">
+                            class="px-6 py-2.5 rounded-lg btn-skeuo-primary text-white font-bold shadow-md hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300">
                             Dashboard <i class="fas fa-chart-line ml-2 text-sm"></i>
                         </a>
                     @else
                         <a href="/login" wire:navigate
-                            class="px-6 py-2.5 rounded-full bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white font-semibold shadow-md shadow-pink-500/20 hover:shadow-pink-500/40 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300">
+                            class="px-6 py-2.5 rounded-lg btn-skeuo-primary text-white font-bold shadow-md hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300">
                             Login <i class="fas fa-sign-in-alt ml-2 text-sm"></i>
                         </a>
                     @endauth
@@ -56,11 +56,11 @@
 
                 <!-- Theme Toggle -->
                 <button id="themeToken" aria-label="Toggle Theme"
-                    class="group w-10 h-10 rounded-full bg-gray-100 dark:bg-slate-800 text-gray-600 dark:text-slate-100 hover:bg-pink-100 dark:hover:bg-slate-700 transition-all duration-300 relative overflow-hidden flex items-center justify-center shadow-sm">
+                    class="group w-10 h-10 rounded-lg skeuo-card hover:border-pink-500/40 transition-all duration-300 relative overflow-hidden flex items-center justify-center shadow-sm">
                     <i
-                        class="fas fa-sun absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 transition-all duration-500 opacity-0 rotate-90 scale-50 dark:opacity-100 dark:rotate-0 dark:scale-100"></i>
+                        class="fas fa-sun absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 transition-all duration-500 opacity-0 rotate-90 scale-50 dark:opacity-100 dark:rotate-0 dark:scale-100 text-slate-800 dark:text-slate-100 text-lg"></i>
                     <i
-                        class="fas fa-moon absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 transition-all duration-500 opacity-100 rotate-0 scale-100 dark:opacity-0 dark:-rotate-90 dark:scale-50"></i>
+                        class="fas fa-moon absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 transition-all duration-500 opacity-100 rotate-0 scale-100 dark:opacity-0 dark:-rotate-90 dark:scale-50 text-slate-700 dark:text-slate-200 text-lg"></i>
                 </button>
 
                 <!-- Mobile Menu Button (Animated Hamburger) -->
@@ -104,14 +104,14 @@
                     @auth
                         <div class="pt-4 border-t border-gray-100 dark:border-slate-800">
                             <a href="/dashboard" wire:navigate
-                                class="block w-full text-center px-6 py-3 rounded-full bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white font-bold transition-all duration-300">
+                                class="block w-full text-center px-6 py-3 rounded-lg btn-skeuo-primary text-white font-bold transition-all duration-300">
                                 Dashboard <i class="fas fa-chart-line ml-2 text-sm"></i>
                             </a>
                         </div>
                     @else
                         <div class="pt-4 border-t border-gray-100 dark:border-slate-800">
                             <a href="/login" wire:navigate
-                                class="block w-full text-center px-6 py-3 rounded-full bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white font-bold transition-all duration-300">
+                                class="block w-full text-center px-6 py-3 rounded-lg btn-skeuo-primary text-white font-bold transition-all duration-300">
                                 Login <i class="fas fa-sign-in-alt ml-2 text-sm"></i>
                             </a>
                         </div>

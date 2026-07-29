@@ -357,7 +357,7 @@ new class extends Component
 
                 const statusBadge = `<span class="px-3 py-1 bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 rounded-full text-xs font-bold ring-1 ring-green-600/20">${row.status}</span>`;
 
-                const actionBtn = `<button onclick="openTryModal(${row.id})" class="px-4 py-1.5 bg-pink-600 hover:bg-pink-700 text-white rounded-lg text-xs font-bold shadow-sm transition-all active:scale-95 cursor-pointer">Try</button>`;
+                const actionBtn = `<button onclick="openTryModal(${row.id})" title="Try Endpoint" class="w-8 h-8 rounded-lg bg-pink-500 hover:bg-pink-600 text-white shadow-sm transition-all inline-flex items-center justify-center cursor-pointer"><i class="fas fa-play text-xs"></i></button>`;
 
                 // Method Colors
                 let methodClass = "bg-gray-100 text-gray-600";

@@ -418,8 +418,8 @@ new class extends Component {
                                                     }
                                                 })"
                                                 title="Blacklist IP"
-                                                class="p-1.5 rounded-lg bg-orange-50 dark:bg-orange-950/20 text-orange-600 hover:bg-orange-100 border border-orange-100 dark:border-orange-900/30 transition-colors cursor-pointer">
-                                                <i class="fas fa-ban text-[10px]"></i>
+                                                class="w-8 h-8 rounded-lg bg-orange-500/10 hover:bg-orange-500 text-orange-500 hover:text-white border border-orange-500/30 transition-all cursor-pointer inline-flex items-center justify-center">
+                                                <i class="fas fa-ban text-xs"></i>
                                             </button>
                                         @else
                                             <button @click="Swal.fire({
@@ -438,8 +438,8 @@ new class extends Component {
                                                     }
                                                 })"
                                                 title="Remove from Blacklist"
-                                                class="p-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/20 text-emerald-600 hover:bg-emerald-100 border border-emerald-100 dark:border-emerald-900/30 transition-colors cursor-pointer">
-                                                <i class="fas fa-unlock text-[10px]"></i>
+                                                class="w-8 h-8 rounded-lg bg-emerald-500/10 hover:bg-emerald-500 text-emerald-500 hover:text-white border border-emerald-500/30 transition-all cursor-pointer inline-flex items-center justify-center">
+                                                <i class="fas fa-unlock text-xs"></i>
                                             </button>
                                         @endif
                                         <button @click="Swal.fire({
@@ -458,8 +458,8 @@ new class extends Component {
                                                 }
                                             })"
                                             title="Delete Whitelist"
-                                            class="p-1.5 rounded-lg bg-rose-50 dark:bg-rose-950/20 text-rose-600 hover:bg-rose-100 border border-rose-100 dark:border-rose-900/30 transition-colors cursor-pointer">
-                                            <i class="fas fa-trash text-[10px]"></i>
+                                            class="w-8 h-8 rounded-lg bg-rose-500/10 hover:bg-rose-500 text-rose-500 hover:text-white border border-rose-500/30 transition-all cursor-pointer inline-flex items-center justify-center">
+                                            <i class="fas fa-trash text-xs"></i>
                                         </button>
                                     </div>
                                 </td>
@@ -532,9 +532,9 @@ new class extends Component {
                                                 $wire.removeBlacklist('{{ $b->ip_address }}');
                                             }
                                         })"
-                                        title="Remove from Blacklist"
-                                        class="p-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/20 text-emerald-600 hover:bg-emerald-100 border border-emerald-100 dark:border-emerald-900/30 transition-colors cursor-pointer">
-                                        <i class="fas fa-unlock text-[10px] mr-1"></i> Unblacklist
+                                        title="Unblacklist IP"
+                                        class="w-8 h-8 rounded-lg bg-emerald-500/10 hover:bg-emerald-500 text-emerald-500 hover:text-white border border-emerald-500/30 transition-all cursor-pointer inline-flex items-center justify-center">
+                                        <i class="fas fa-unlock text-xs"></i>
                                     </button>
                                 </td>
                             </tr>

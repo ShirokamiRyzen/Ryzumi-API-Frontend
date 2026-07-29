@@ -388,8 +388,8 @@ new class extends Component {
                                                 }
                                             })"
                                             title="Remove Whitelist"
-                                            class="p-1.5 rounded-lg bg-rose-50 dark:bg-rose-950/20 text-rose-600 hover:bg-rose-100 border border-rose-100 dark:border-rose-900/30 transition-colors cursor-pointer">
-                                            <i class="fas fa-trash text-[10px]"></i>
+                                            class="w-8 h-8 rounded-lg bg-rose-500/10 hover:bg-rose-500 text-rose-500 hover:text-white border border-rose-500/30 transition-all cursor-pointer inline-flex items-center justify-center">
+                                            <i class="fas fa-trash text-xs"></i>
                                         </button>
                                     @endif
                                 </td>

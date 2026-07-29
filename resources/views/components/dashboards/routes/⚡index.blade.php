@@ -239,11 +239,10 @@ new class extends Component
                                             onclick="document.getElementById('main-content-scroll')?.scrollTo({ top: 0, behavior: 'smooth' })"
                                             wire:loading.attr="disabled"
                                             wire:target="selectCategory('{{ $tag }}')"
-                                            class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-pink-500 hover:text-white dark:hover:bg-pink-500 hover:border-pink-500 transition-all font-bold text-[10px] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center gap-1">
-                                            <span wire:loading.remove wire:target="selectCategory('{{ $tag }}')">Edit Access</span>
-                                            <span wire:loading wire:target="selectCategory('{{ $tag }}')" class="inline-flex items-center gap-1">
-                                                <i class="fas fa-spinner fa-spin"></i> Loading
-                                            </span>
+                                            title="Edit Access"
+                                            class="w-8 h-8 rounded-lg border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-pink-500 hover:text-white dark:hover:bg-pink-500 hover:border-pink-500 transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center justify-center">
+                                            <i wire:loading.remove wire:target="selectCategory('{{ $tag }}')" class="fas fa-edit text-xs"></i>
+                                            <i wire:loading wire:target="selectCategory('{{ $tag }}')" class="fas fa-spinner fa-spin text-xs"></i>
                                         </button>
                                     </td>
                                 </tr>

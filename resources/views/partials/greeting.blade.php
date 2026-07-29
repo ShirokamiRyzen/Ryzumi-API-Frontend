@@ -5,12 +5,12 @@
     </div>
 
     <!-- Modal Content -->
-    <div class="relative bg-white dark:bg-slate-800 rounded-3xl shadow-2xl p-6 md:p-10 max-w-md w-full mx-4 transform scale-95 opacity-0 transition-all duration-300"
+    <div class="relative skeuo-card p-6 md:p-10 max-w-md w-full mx-4 transform scale-95 opacity-0 transition-all duration-300"
         id="greeting-content">
-        <!-- Close Button -->
+        <!-- Close Button (Boxy 8px Rounded-lg 3D Button) -->
         <button onclick="closeGreetingPopup()" aria-label="Close"
-            class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 transition-colors">
-            <i class="fas fa-times text-xl"></i>
+            class="absolute top-4 left-4 w-9 h-9 rounded-lg skeuo-card flex items-center justify-center text-slate-400 hover:text-pink-500 dark:hover:text-pink-400 transition-all hover:scale-105 shadow-md">
+            <i class="fas fa-xmark text-lg"></i>
         </button>
 
         <!-- Header -->

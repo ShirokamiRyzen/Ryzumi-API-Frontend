@@ -401,10 +401,10 @@ new class extends Component
             <div class="lg:col-span-2 bg-white dark:bg-[#181a24] border border-slate-200 dark:border-[#202230] p-6 rounded-3xl shadow-sm overflow-hidden">
                 <h3 class="text-sm font-bold text-slate-700 dark:text-white uppercase tracking-wider mb-6 font-cute">Configured Plans</h3>
 
-                <div class="overflow-x-auto border border-slate-100 dark:border-[#202230]/50 rounded-2xl">
-                    <table class="w-full text-left border-collapse">
-                        <thead class="bg-slate-50 dark:bg-[#11131e] text-slate-500 dark:text-slate-400 border-b border-slate-100 dark:border-[#202230]/50">
-                            <tr class="text-[9px] font-bold uppercase tracking-widest">
+                <div class="overflow-x-auto border border-slate-200 dark:border-[#202230] rounded-lg custom-scrollbar">
+                    <table class="w-full text-left border-collapse min-w-[650px]">
+                        <thead class="bg-slate-100/80 dark:bg-[#11131e] text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-[#202230]">
+                            <tr class="text-[9px] font-bold uppercase tracking-widest whitespace-nowrap">
                                 <th class="py-3.5 px-4">Plan Details</th>
                                 <th class="py-3.5 px-4">Duration</th>
                                 <th class="py-3.5 px-4">Limits</th>
@@ -455,9 +455,10 @@ new class extends Component
                                                         $wire.setAsDefaultPlan({{ $plan->id }});
                                                     }
                                                 })"
-                                                class="text-[9px] font-bold text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center gap-1">
-                                                <span wire:loading.remove wire:target="setAsDefaultPlan({{ $plan->id }})">Set Default</span>
-                                                <span wire:loading wire:target="setAsDefaultPlan({{ $plan->id }})"><i class="fas fa-spinner fa-spin"></i></span>
+                                                title="Set Default Plan"
+                                                class="w-8 h-8 rounded-lg bg-pink-500/10 hover:bg-pink-500 text-pink-500 hover:text-white border border-pink-500/30 transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center justify-center">
+                                                <i wire:loading.remove wire:target="setAsDefaultPlan({{ $plan->id }})" class="fas fa-star text-xs"></i>
+                                                <i wire:loading wire:target="setAsDefaultPlan({{ $plan->id }})" class="fas fa-spinner fa-spin text-xs"></i>
                                             </button>
                                         @endif
                                     </td>
@@ -467,9 +468,9 @@ new class extends Component
                                                 onclick="document.getElementById('main-content-scroll')?.scrollTo({ top: 0, behavior: 'smooth' })"
                                                 wire:loading.attr="disabled"
                                                 wire:target="editPlan({{ $plan->id }})"
-                                                class="p-1.5 rounded-lg border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
-                                                <i wire:loading.remove wire:target="editPlan({{ $plan->id }})" class="fas fa-edit text-[10px]"></i>
-                                                <i wire:loading wire:target="editPlan({{ $plan->id }})" class="fas fa-spinner fa-spin text-[10px]"></i>
+                                                class="w-8 h-8 rounded-lg border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center justify-center">
+                                                <i wire:loading.remove wire:target="editPlan({{ $plan->id }})" class="fas fa-edit text-xs"></i>
+                                                <i wire:loading wire:target="editPlan({{ $plan->id }})" class="fas fa-spinner fa-spin text-xs"></i>
                                             </button>
                                             <button wire:loading.attr="disabled"
                                                 wire:target="deletePlan({{ $plan->id }})"
@@ -489,9 +490,9 @@ new class extends Component
                                                     }
                                                 })"
                                                 title="Delete Plan"
-                                                class="p-1.5 rounded-lg bg-rose-50 dark:bg-rose-950/20 text-rose-600 hover:bg-rose-100 border border-rose-100 dark:border-rose-900/30 transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
-                                                <i wire:loading.remove wire:target="deletePlan({{ $plan->id }})" class="fas fa-trash text-[10px]"></i>
-                                                <i wire:loading wire:target="deletePlan({{ $plan->id }})" class="fas fa-spinner fa-spin text-[10px]"></i>
+                                                class="w-8 h-8 rounded-lg bg-rose-500/10 hover:bg-rose-500 text-rose-500 hover:text-white border border-rose-500/30 transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center justify-center">
+                                                <i wire:loading.remove wire:target="deletePlan({{ $plan->id }})" class="fas fa-trash text-xs"></i>
+                                                <i wire:loading wire:target="deletePlan({{ $plan->id }})" class="fas fa-spinner fa-spin text-xs"></i>
                                             </button>
                                         </div>
                                     </td>
@@ -659,10 +660,10 @@ new class extends Component
                     </div>
                 </div>
 
-                <div class="overflow-x-auto border border-slate-100 dark:border-[#202230]/50 rounded-2xl">
-                    <table class="w-full text-left border-collapse">
-                        <thead class="bg-slate-50 dark:bg-[#11131e] text-slate-500 dark:text-slate-400 border-b border-slate-100 dark:border-[#202230]/50">
-                            <tr class="text-[9px] font-bold uppercase tracking-widest">
+                <div class="overflow-x-auto border border-slate-200 dark:border-[#202230] rounded-lg custom-scrollbar">
+                    <table class="w-full text-left border-collapse min-w-[700px]">
+                        <thead class="bg-slate-100/80 dark:bg-[#11131e] text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-[#202230]">
+                            <tr class="text-[9px] font-bold uppercase tracking-widest whitespace-nowrap">
                                 <th class="py-3.5 px-4">User Details</th>
                                 <th class="py-3.5 px-4">Active Plan</th>
                                 <th class="py-3.5 px-4">Limits Details</th>
@@ -737,11 +738,10 @@ new class extends Component
                                             onclick="document.getElementById('main-content-scroll')?.scrollTo({ top: 0, behavior: 'smooth' })"
                                             wire:loading.attr="disabled"
                                             wire:target="selectUserForPlan({{ $user->id }})"
-                                            class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-pink-500 hover:text-white dark:hover:bg-pink-500 hover:border-pink-500 transition-all font-bold text-[10px] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center gap-1">
-                                            <span wire:loading.remove wire:target="selectUserForPlan({{ $user->id }})">Modify Plan</span>
-                                            <span wire:loading wire:target="selectUserForPlan({{ $user->id }})" class="inline-flex items-center gap-1">
-                                                <i class="fas fa-spinner fa-spin"></i> Loading
-                                            </span>
+                                            title="Modify Plan"
+                                            class="w-8 h-8 rounded-lg border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-pink-500 hover:text-white dark:hover:bg-pink-500 hover:border-pink-500 transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center justify-center">
+                                            <i wire:loading.remove wire:target="selectUserForPlan({{ $user->id }})" class="fas fa-pen-to-square text-xs"></i>
+                                            <i wire:loading wire:target="selectUserForPlan({{ $user->id }})" class="fas fa-spinner fa-spin text-xs"></i>
                                         </button>
                                     </td>
                                 </tr>

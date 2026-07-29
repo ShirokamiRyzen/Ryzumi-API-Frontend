@@ -243,40 +243,40 @@ new class extends Component
                             </td>
                             <td class="py-4 px-4 text-slate-400">{{ $usr->created_at->format('d M Y') }}</td>
                             <td class="py-4 px-4 text-right">
-                                <div class="grid grid-cols-3 gap-1.5 w-[100px] justify-items-center items-center ml-auto">
-                                    <!-- Suspend / Unsuspend Action (Col 1) -->
+                                <div class="flex items-center justify-end gap-1.5">
+                                    <!-- Suspend / Unsuspend Action -->
                                     <div>
                                         @if ($usr->role == 2)
                                             @if ($usr->is_suspended)
                                                 <button wire:click="unsuspendUser({{ $usr->id }})" title="Unsuspend User"
-                                                    class="p-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/20 text-emerald-600 dark:text-emerald-400 border border-emerald-100 dark:border-emerald-900/30 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 transition-colors cursor-pointer inline-flex items-center justify-center">
-                                                    <i class="fas fa-user-check text-[10px]"></i>
+                                                    class="w-8 h-8 rounded-lg bg-emerald-500/10 hover:bg-emerald-500 text-emerald-500 hover:text-white border border-emerald-500/30 transition-all cursor-pointer inline-flex items-center justify-center">
+                                                    <i class="fas fa-user-check text-xs"></i>
                                                 </button>
                                             @else
                                                 <button wire:click="startSuspend({{ $usr->id }})" title="Suspend User"
-                                                    class="p-1.5 rounded-lg bg-amber-50 dark:bg-amber-950/20 text-amber-600 dark:text-amber-400 border border-amber-100 dark:border-amber-900/30 hover:bg-amber-100 dark:hover:bg-amber-900/50 transition-colors cursor-pointer inline-flex items-center justify-center">
-                                                    <i class="fas fa-user-slash text-[10px]"></i>
+                                                    class="w-8 h-8 rounded-lg bg-amber-500/10 hover:bg-amber-500 text-amber-500 hover:text-white border border-amber-500/30 transition-all cursor-pointer inline-flex items-center justify-center">
+                                                    <i class="fas fa-user-slash text-xs"></i>
                                                 </button>
                                             @endif
                                         @endif
                                     </div>
 
-                                    <!-- Edit / Protected Action (Col 2) -->
+                                    <!-- Edit / Protected Action -->
                                     <div>
                                         @if ($usr->role != 1 || $usr->id == auth()->id())
                                             <a href="/dashboard/users/edit/{{ $usr->id }}" wire:navigate title="Edit User"
-                                                class="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors text-slate-500 dark:text-slate-400 cursor-pointer inline-flex items-center justify-center">
-                                                <i class="fas fa-edit text-[10px]"></i>
+                                                class="w-8 h-8 rounded-lg border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all cursor-pointer inline-flex items-center justify-center">
+                                                <i class="fas fa-edit text-xs"></i>
                                             </a>
                                         @else
                                             <span title="Administrator Protected"
-                                                class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-500 border border-slate-200 dark:border-slate-700 select-none inline-flex items-center justify-center cursor-not-allowed">
-                                                <i class="fas fa-lock text-[10px]"></i>
+                                                class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-500 border border-slate-200 dark:border-slate-800 select-none inline-flex items-center justify-center cursor-not-allowed">
+                                                <i class="fas fa-lock text-xs"></i>
                                             </span>
                                         @endif
                                     </div>
 
-                                    <!-- Delete Action (Col 3) -->
+                                    <!-- Delete Action -->
                                     <div>
                                         @if ($usr->role == 2)
                                             <button wire:loading.attr="disabled"
@@ -297,9 +297,9 @@ new class extends Component
                                                     }
                                                 })"
                                                 title="Delete User"
-                                                class="p-1.5 rounded-lg bg-rose-50 dark:bg-rose-950/20 text-rose-600 dark:text-rose-400 border border-rose-100 dark:border-rose-900/30 hover:bg-rose-100 dark:hover:bg-rose-900/50 transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center justify-center">
-                                                <i wire:loading.remove wire:target="deleteUser({{ $usr->id }})" class="fas fa-trash text-[10px]"></i>
-                                                <i wire:loading wire:target="deleteUser({{ $usr->id }})" class="fas fa-spinner fa-spin text-[10px]"></i>
+                                                class="w-8 h-8 rounded-lg bg-rose-500/10 hover:bg-rose-500 text-rose-500 hover:text-white border border-rose-500/30 transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center justify-center">
+                                                <i wire:loading.remove wire:target="deleteUser({{ $usr->id }})" class="fas fa-trash text-xs"></i>
+                                                <i wire:loading wire:target="deleteUser({{ $usr->id }})" class="fas fa-spinner fa-spin text-xs"></i>
                                             </button>
                                         @endif
                                     </div>

@@ -62,7 +62,7 @@
                 }
             @endphp
             <!-- Plan Card -->
-            <div class="relative flex flex-col justify-between p-8 rounded-[2.5rem] bg-white/80 dark:bg-slate-800/80 backdrop-blur-md border {{ $plan->is_default ? 'border-slate-100 dark:border-slate-700/50 shadow-sm' : 'border-pink-200/50 dark:border-pink-500/20 shadow-xl shadow-pink-500/5' }} transition-all duration-300 hover:-translate-y-1.5 group">
+            <div class="relative flex flex-col justify-between p-8 rounded-lg skeuo-card transition-all duration-300 hover:-translate-y-1.5 group">
                 
                 <div>
                     <!-- Name & Icon -->
@@ -70,7 +70,7 @@
                         <div class="flex items-center gap-2">
                             <h3 class="text-lg font-bold text-slate-800 dark:text-white font-cute">{{ $plan->name }}</h3>
                             @if (!$plan->is_default)
-                                <span class="px-2 py-0.5 bg-gradient-to-r from-pink-500 to-rose-500 text-[8px] font-bold text-white uppercase tracking-widest rounded-md shadow-sm">
+                                <span class="px-2 py-0.5 skeuo-card border border-pink-500/30 text-[8px] font-bold text-pink-600 dark:text-pink-400 uppercase tracking-widest rounded-md shadow-sm">
                                     Premium
                                 </span>
                             @else
@@ -175,7 +175,7 @@
 
                     @if ($isUserPlan)
                         <button disabled
-                            class="w-full py-3 rounded-2xl bg-emerald-500/10 text-emerald-500 font-bold text-xs uppercase tracking-widest border border-emerald-500/20 flex items-center justify-center gap-2 select-none">
+                            class="w-full py-3 rounded-lg skeuo-card text-emerald-500 font-extrabold text-xs uppercase tracking-widest border border-emerald-500/30 flex items-center justify-center gap-2 select-none shadow-sm">
                             <i class="fas fa-check-circle"></i> Active Plan
                         </button>
                     @elseif ($isLowerOrEqual)
@@ -183,7 +183,7 @@
                     @else
                         @guest
                             <a href="/login"
-                                class="w-full py-3 rounded-2xl bg-gradient-to-r {{ $plan->is_default ? 'from-slate-700 to-slate-800 shadow-md' : 'from-pink-500 to-rose-500 shadow-lg shadow-pink-500/20' }} text-white font-bold text-xs uppercase tracking-widest text-center block transition-all hover:scale-[1.02] cursor-pointer">
+                                class="w-full py-3 rounded-lg {{ $plan->is_default ? 'btn-skeuo-secondary' : 'btn-skeuo-primary' }} font-bold text-xs uppercase tracking-widest text-center block transition-all hover:scale-[1.02] cursor-pointer shadow-md">
                                 Upgrade Plan
                             </a>
                         @else
@@ -197,12 +197,12 @@
                                     confirmButtonColor: '#ec4899',
                                     confirmButtonText: 'OK'
                                 })"
-                                    class="w-full py-3 rounded-2xl bg-gradient-to-r from-slate-400 to-slate-500 text-white font-bold text-xs uppercase tracking-widest text-center block transition-all hover:scale-[1.02] cursor-pointer opacity-70">
+                                    class="w-full py-3 rounded-lg btn-skeuo-secondary text-white font-bold text-xs uppercase tracking-widest text-center block transition-all hover:scale-[1.02] cursor-pointer opacity-70">
                                     Upgrade Plan
                                 </button>
                             @else
                                 <a href="/dashboard/pay/{{ $plan->id }}"
-                                    class="w-full py-3 rounded-2xl bg-gradient-to-r {{ $plan->is_default ? 'from-slate-700 to-slate-800 shadow-md' : 'from-pink-500 to-rose-500 shadow-lg shadow-pink-500/20' }} text-white font-bold text-xs uppercase tracking-widest text-center block transition-all hover:scale-[1.02] cursor-pointer">
+                                    class="w-full py-3 rounded-lg {{ $plan->is_default ? 'btn-skeuo-secondary' : 'btn-skeuo-primary' }} font-bold text-xs uppercase tracking-widest text-center block transition-all hover:scale-[1.02] cursor-pointer shadow-md">
                                     Upgrade Plan
                                 </a>
                             @endif

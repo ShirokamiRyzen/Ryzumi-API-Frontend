@@ -223,9 +223,9 @@ new class extends Component
                                 </td>
                                 <td class="py-3.5 px-3 text-right">
                                     <div class="flex items-center justify-end gap-1.5">
-                                        <button wire:click="edit({{ $node->id }})" title="Edit"
-                                            class="p-1.5 rounded-lg border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 transition-colors cursor-pointer">
-                                            <i class="fas fa-edit text-[10px]"></i>
+                                        <button wire:click="edit({{ $node->id }})" title="Edit Node"
+                                            class="w-8 h-8 rounded-lg border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all cursor-pointer inline-flex items-center justify-center">
+                                            <i class="fas fa-edit text-xs"></i>
                                         </button>
                                         <button @click="Swal.fire({
                                                 title: 'Delete Backend Node?',
@@ -242,9 +242,9 @@ new class extends Component
                                                     $wire.delete({{ $node->id }});
                                                 }
                                             })"
-                                            title="Delete"
-                                            class="p-1.5 rounded-lg bg-rose-50 dark:bg-rose-950/20 text-rose-600 hover:bg-rose-100 border border-rose-100 dark:border-rose-900/30 transition-colors cursor-pointer">
-                                            <i class="fas fa-trash text-[10px]"></i>
+                                            title="Delete Node"
+                                            class="w-8 h-8 rounded-lg bg-rose-500/10 hover:bg-rose-500 text-rose-500 hover:text-white border border-rose-500/30 transition-all cursor-pointer inline-flex items-center justify-center">
+                                            <i class="fas fa-trash text-xs"></i>
                                         </button>
                                     </div>
                                 </td>

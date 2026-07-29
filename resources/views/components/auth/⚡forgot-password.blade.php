@@ -61,25 +61,25 @@ new class extends Component
 };
 ?>
 
-<div class="relative min-h-screen flex items-center justify-center pt-32 pb-12">
-    <div class="w-full max-w-md mx-auto px-4">
+<div class="relative min-h-[100dvh] flex flex-col items-center justify-center pt-24 pb-12">
+    <div class="w-full max-w-xl mx-auto px-4">
         <!-- Back to Home -->
-        <div class="mb-6 text-center lg:text-left">
-            <a href="/" wire:navigate class="text-xs font-bold uppercase tracking-wider text-pink-500 dark:text-pink-400 hover:underline">
-                <i class="fas fa-arrow-left mr-1"></i> Back to Landing Page
+        <div class="mb-6 text-center sm:text-left">
+            <a href="/" wire:navigate class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-pink-500 dark:text-pink-400 hover:underline">
+                <i class="fas fa-arrow-left"></i> Back to Landing Page
             </a>
         </div>
 
-        <!-- Glass Card Form -->
-        <div class="glass-card-static p-8 md:p-10 rounded-[2.5rem] shadow-2xl relative overflow-hidden">
+        <!-- Skeuomorphic Card Form -->
+        <div class="skeuo-card p-8 sm:p-10 rounded-lg shadow-2xl relative overflow-hidden">
             <div class="text-center mb-8">
-                <h2 class="text-3xl font-extrabold text-violet-700 dark:text-violet-400 font-cute">Reset Password</h2>
-                <p class="text-xs text-slate-400 dark:text-slate-500 mt-2">Enter your email to receive a password reset link</p>
+                <h2 class="text-3xl font-black text-slate-900 dark:text-white font-cute">Reset Password</h2>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-2 font-medium">Enter your email to receive a password reset link</p>
             </div>
 
             <!-- Status Alert -->
             @if ($statusMessage)
-                <div class="p-4 mb-6 rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900/50 text-emerald-600 dark:text-emerald-300 text-xs font-semibold leading-relaxed">
+                <div class="p-4 mb-6 rounded-lg skeuo-card border border-emerald-500/30 text-emerald-600 dark:text-emerald-300 text-xs font-semibold leading-relaxed">
                     <i class="fas fa-check-circle mr-1"></i> {{ $statusMessage }}
                 </div>
             @endif
@@ -94,11 +94,11 @@ new class extends Component
                             <i class="fas fa-envelope"></i>
                         </span>
                         <input type="email" id="email" wire:model="email"
-                            class="w-full pl-11 pr-4 py-3 rounded-2xl bg-white/50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 focus:border-violet-500 focus:ring-1 focus:ring-violet-500 text-sm outline-none transition-all dark:text-white"
+                            class="w-full pl-11 pr-4 py-3 rounded-lg bg-white/60 dark:bg-slate-900/60 border border-slate-300 dark:border-slate-700/80 focus:border-pink-500 focus:ring-1 focus:ring-pink-500 text-sm outline-none transition-all dark:text-white"
                             placeholder="Enter email address" required>
                     </div>
                     @error('email')
-                        <span class="text-xs text-rose-500 mt-1 block">{{ $message }}</span>
+                        <span class="text-xs text-rose-500 mt-1 block font-semibold">{{ $message }}</span>
                     @enderror
                 </div>
 
@@ -106,27 +106,27 @@ new class extends Component
                 <div class="flex flex-col items-center justify-center py-2" wire:ignore id="turnstile-container">
                     <div id="cf-turnstile-widget"></div>
                     @error('turnstileResponse')
-                        <span class="text-xs text-rose-500 mt-1 block">{{ $message }}</span>
+                        <span class="text-xs text-rose-500 mt-1 block font-semibold">{{ $message }}</span>
                     @enderror
                 </div>
 
                 <!-- Submit Button -->
                 <div>
                     <button type="submit" wire:loading.attr="disabled"
-                        class="w-full py-3.5 rounded-full bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white font-bold shadow-lg shadow-pink-500/20 transition-all duration-300 transform hover:-translate-y-0.5 btn-cute cursor-pointer disabled:opacity-75 disabled:cursor-not-allowed">
+                        class="w-full py-3.5 rounded-lg btn-skeuo-primary text-white font-extrabold shadow-lg transition-all duration-300 cursor-pointer disabled:opacity-75 disabled:cursor-not-allowed uppercase tracking-wider text-xs">
                         <span wire:loading.remove wire:target="submit">
-                            Send Password Reset Link <i class="fas fa-paper-plane ml-2"></i>
+                            Send Reset Link <i class="fas fa-paper-plane ml-2"></i>
                         </span>
                         <span wire:loading wire:target="submit" class="flex items-center justify-center gap-2">
-                            <i class="fas fa-circle-notch fa-spin"></i> Processing...
+                            <i class="fas fa-circle-notch fa-spin"></i> Sending...
                         </span>
                     </button>
                 </div>
             </form>
 
-            <div class="mt-8 text-center border-t border-slate-100 dark:border-slate-800 pt-6">
-                <p class="text-xs text-slate-500 dark:text-slate-400">
-                    Remember your password? 
+            <div class="mt-8 text-center border-t border-slate-200/60 dark:border-slate-800 pt-6">
+                <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">
+                    Remembered your password?
                     <a href="/login" wire:navigate class="text-pink-500 dark:text-pink-400 font-bold hover:underline">Log in here</a>
                 </p>
             </div>

@@ -1,4 +1,4 @@
-@if(config('app.env') === 'production')
+@if(app()->environment('production') && !config('app.debug'))
 <script data-anti-debugger>
 (function () {
     'use strict';

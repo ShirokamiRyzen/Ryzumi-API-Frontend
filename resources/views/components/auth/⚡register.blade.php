@@ -75,20 +75,20 @@ new class extends Component
 };
 ?>
 
-<div class="relative min-h-screen flex items-center justify-center pt-32 pb-12">
-    <div class="w-full max-w-md mx-auto px-4">
+<div class="relative min-h-[100dvh] flex flex-col items-center justify-center pt-24 pb-12">
+    <div class="w-full max-w-xl mx-auto px-4">
         <!-- Back to Home -->
-        <div class="mb-6 text-center lg:text-left">
-            <a href="/" wire:navigate class="text-xs font-bold uppercase tracking-wider text-pink-500 dark:text-pink-400 hover:underline">
-                <i class="fas fa-arrow-left mr-1"></i> Back to Landing Page
+        <div class="mb-6 text-center sm:text-left">
+            <a href="/" wire:navigate class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-pink-500 dark:text-pink-400 hover:underline">
+                <i class="fas fa-arrow-left"></i> Back to Landing Page
             </a>
         </div>
 
-        <!-- Glass Card Form -->
-        <div class="glass-card-static p-8 md:p-10 rounded-[2.5rem] shadow-2xl relative overflow-hidden">
+        <!-- Skeuomorphic Card Form -->
+        <div class="skeuo-card p-8 sm:p-10 rounded-lg shadow-2xl relative overflow-hidden">
             <div class="text-center mb-8">
-                <h2 class="text-3xl font-extrabold text-violet-700 dark:text-violet-400 font-cute">Join Us!</h2>
-                <p class="text-xs text-slate-400 dark:text-slate-500 mt-2">Create your Ryzumi developer account</p>
+                <h2 class="text-3xl font-black text-slate-900 dark:text-white font-cute">Join Us!</h2>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-2 font-medium">Create your Ryzumi developer account</p>
             </div>
 
             <!-- Form -->
@@ -101,11 +101,11 @@ new class extends Component
                             <i class="fas fa-user"></i>
                         </span>
                         <input type="text" id="username" wire:model="username"
-                            class="w-full pl-11 pr-4 py-2.5 rounded-2xl bg-white/50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 focus:border-violet-500 focus:ring-1 focus:ring-violet-500 text-sm outline-none transition-all dark:text-white"
+                            class="w-full pl-11 pr-4 py-3 rounded-lg bg-white/60 dark:bg-slate-900/60 border border-slate-300 dark:border-slate-700/80 focus:border-pink-500 focus:ring-1 focus:ring-pink-500 text-sm outline-none transition-all dark:text-white"
                             placeholder="Enter username" required>
                     </div>
                     @error('username')
-                        <span class="text-xs text-rose-500 mt-1 block">{{ $message }}</span>
+                        <span class="text-xs text-rose-500 mt-1 block font-semibold">{{ $message }}</span>
                     @enderror
                 </div>
 
@@ -117,11 +117,11 @@ new class extends Component
                             <i class="fas fa-envelope"></i>
                         </span>
                         <input type="email" id="email" wire:model="email"
-                            class="w-full pl-11 pr-4 py-2.5 rounded-2xl bg-white/50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 focus:border-violet-500 focus:ring-1 focus:ring-violet-500 text-sm outline-none transition-all dark:text-white"
+                            class="w-full pl-11 pr-4 py-3 rounded-lg bg-white/60 dark:bg-slate-900/60 border border-slate-300 dark:border-slate-700/80 focus:border-pink-500 focus:ring-1 focus:ring-pink-500 text-sm outline-none transition-all dark:text-white"
                             placeholder="Enter email address" required>
                     </div>
                     @error('email')
-                        <span class="text-xs text-rose-500 mt-1 block">{{ $message }}</span>
+                        <span class="text-xs text-rose-500 mt-1 block font-semibold">{{ $message }}</span>
                     @enderror
                 </div>
 
@@ -133,11 +133,11 @@ new class extends Component
                             <i class="fab fa-whatsapp text-emerald-500"></i>
                         </span>
                         <input type="text" id="phone" wire:model="phone"
-                            class="w-full pl-11 pr-4 py-2.5 rounded-2xl bg-white/50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 focus:border-violet-500 focus:ring-1 focus:ring-violet-500 text-sm outline-none transition-all dark:text-white"
+                            class="w-full pl-11 pr-4 py-3 rounded-lg bg-white/60 dark:bg-slate-900/60 border border-slate-300 dark:border-slate-700/80 focus:border-pink-500 focus:ring-1 focus:ring-pink-500 text-sm outline-none transition-all dark:text-white"
                             placeholder="e.g. 08123456789" required>
                     </div>
                     @error('phone')
-                        <span class="text-xs text-rose-500 mt-1 block">{{ $message }}</span>
+                        <span class="text-xs text-rose-500 mt-1 block font-semibold">{{ $message }}</span>
                     @enderror
                 </div>
 
@@ -145,18 +145,20 @@ new class extends Component
                 <div>
                     <label for="password" class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">Password</label>
                     <div x-data="{ show: false }" class="relative">
-                        <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400">
+                        <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
                             <i class="fas fa-lock"></i>
-                        </span>
+                        </div>
                         <input :type="show ? 'text' : 'password'" id="password" wire:model="password"
-                            class="w-full pl-11 pr-12 py-2.5 rounded-2xl bg-white/50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 focus:border-violet-500 focus:ring-1 focus:ring-violet-500 text-sm outline-none transition-all dark:text-white"
+                            class="w-full pl-10 pr-10 py-3 rounded-lg bg-white/60 dark:bg-slate-900/60 border border-slate-300 dark:border-slate-700/80 focus:border-pink-500 focus:ring-1 focus:ring-pink-500 text-sm outline-none transition-all dark:text-white"
                             placeholder="••••••••" required>
-                        <button type="button" @click="show = !show" class="absolute inset-y-0 right-0 flex items-center pr-4 text-slate-400 hover:text-violet-500 focus:outline-none">
-                            <i class="fas" :class="show ? 'fa-eye-slash' : 'fa-eye'"></i>
-                        </button>
+                        <div class="absolute inset-y-0 right-0 pr-3.5 flex items-center">
+                            <button type="button" @click="show = !show" class="btn-pass-toggle text-slate-400 hover:text-pink-500 focus:outline-none p-1 cursor-pointer">
+                                <i class="fas" :class="show ? 'fa-eye-slash' : 'fa-eye'"></i>
+                            </button>
+                        </div>
                     </div>
                     @error('password')
-                        <span class="text-xs text-rose-500 mt-1 block">{{ $message }}</span>
+                        <span class="text-xs text-rose-500 mt-1 block font-semibold">{{ $message }}</span>
                     @enderror
                 </div>
 
@@ -164,15 +166,17 @@ new class extends Component
                 <div>
                     <label for="password_confirmation" class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">Confirm Password</label>
                     <div x-data="{ show: false }" class="relative">
-                        <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400">
+                        <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
                             <i class="fas fa-check-double"></i>
-                        </span>
+                        </div>
                         <input :type="show ? 'text' : 'password'" id="password_confirmation" wire:model="password_confirmation"
-                            class="w-full pl-11 pr-12 py-2.5 rounded-2xl bg-white/50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 focus:border-violet-500 focus:ring-1 focus:ring-violet-500 text-sm outline-none transition-all dark:text-white"
+                            class="w-full pl-10 pr-10 py-3 rounded-lg bg-white/60 dark:bg-slate-900/60 border border-slate-300 dark:border-slate-700/80 focus:border-pink-500 focus:ring-1 focus:ring-pink-500 text-sm outline-none transition-all dark:text-white"
                             placeholder="••••••••" required>
-                        <button type="button" @click="show = !show" class="absolute inset-y-0 right-0 flex items-center pr-4 text-slate-400 hover:text-violet-500 focus:outline-none">
-                            <i class="fas" :class="show ? 'fa-eye-slash' : 'fa-eye'"></i>
-                        </button>
+                        <div class="absolute inset-y-0 right-0 pr-3.5 flex items-center">
+                            <button type="button" @click="show = !show" class="btn-pass-toggle text-slate-400 hover:text-pink-500 focus:outline-none p-1 cursor-pointer">
+                                <i class="fas" :class="show ? 'fa-eye-slash' : 'fa-eye'"></i>
+                            </button>
+                        </div>
                     </div>
                 </div>
 
@@ -180,14 +184,14 @@ new class extends Component
                 <div class="flex flex-col items-center justify-center py-2" wire:ignore id="turnstile-container">
                     <div id="cf-turnstile-widget"></div>
                     @error('turnstileResponse')
-                        <span class="text-xs text-rose-500 mt-1 block">{{ $message }}</span>
+                        <span class="text-xs text-rose-500 mt-1 block font-semibold">{{ $message }}</span>
                     @enderror
                 </div>
 
                 <!-- Submit Button -->
                 <div class="pt-2">
                     <button type="submit" wire:loading.attr="disabled"
-                        class="w-full py-3.5 rounded-full bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white font-bold shadow-lg shadow-pink-500/20 transition-all duration-300 transform hover:-translate-y-0.5 btn-cute cursor-pointer disabled:opacity-75 disabled:cursor-not-allowed">
+                        class="w-full py-3.5 rounded-lg btn-skeuo-primary text-white font-extrabold shadow-lg transition-all duration-300 cursor-pointer disabled:opacity-75 disabled:cursor-not-allowed uppercase tracking-wider text-xs">
                         <span wire:loading.remove wire:target="submit">
                             Register Account <i class="fas fa-user-plus ml-2"></i>
                         </span>
@@ -198,8 +202,8 @@ new class extends Component
                 </div>
             </form>
 
-            <div class="mt-8 text-center border-t border-slate-100 dark:border-slate-800 pt-6">
-                <p class="text-xs text-slate-500 dark:text-slate-400">
+            <div class="mt-8 text-center border-t border-slate-200/60 dark:border-slate-800 pt-6">
+                <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">
                     Already have an account? 
                     <a href="/login" wire:navigate class="text-pink-500 dark:text-pink-400 font-bold hover:underline">Log in here</a>
                 </p>

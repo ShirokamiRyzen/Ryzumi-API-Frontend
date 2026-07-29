@@ -1,7 +1,7 @@
 <footer
-    class="relative mt-20 border-t border-pink-100 dark:border-slate-800 bg-white/70 dark:bg-slate-900/80 backdrop-blur-sm">
+    class="relative mt-20 border-t border-slate-200/80 dark:border-slate-800 bg-white/80 dark:bg-[#11131e]/90 backdrop-blur-md">
     <div
-        class="absolute inset-0 bg-gradient-to-t from-pink-50/30 to-transparent dark:from-slate-800/50 pointer-events-none">
+        class="absolute inset-0 bg-gradient-to-t from-pink-50/20 to-transparent dark:from-purple-950/20 pointer-events-none">
     </div>
 
     <div class="w-full max-w-7xl mx-auto px-4 md:px-6 py-8 relative z-10">
