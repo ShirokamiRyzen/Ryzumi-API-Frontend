@@ -188,26 +188,27 @@ new class extends Component
     <!-- Overlay -->
     <div class="absolute inset-0 bg-black/60 backdrop-blur-sm transition-opacity" onclick="closeTryModal()"></div>
 
-    <!-- Modal Content -->
-    <div class="absolute w-full md:w-[800px] bg-white dark:bg-slate-900 md:rounded-2xl rounded-t-2xl shadow-2xl flex flex-col md:max-h-[85vh] max-h-[90vh] transition-transform duration-300 transform translate-y-full md:translate-y-0 md:scale-95 opacity-0 m-0 md:m-auto z-50" id="modalPanel">
+    <!-- Modal Content (3D Skeuomorphic Boxy Card) -->
+    <div class="absolute w-full md:w-[800px] skeuo-card rounded-lg shadow-2xl flex flex-col md:max-h-[85vh] max-h-[90vh] transition-transform duration-300 transform translate-y-full md:translate-y-0 md:scale-95 opacity-0 m-0 md:m-auto z-50" id="modalPanel">
         <!-- Header -->
-        <div class="p-5 border-b border-slate-200 dark:border-[#202230] flex justify-between items-center bg-white dark:bg-slate-900 md:rounded-t-2xl rounded-t-2xl z-20">
+        <div class="p-5 border-b border-slate-200 dark:border-[#202230] flex justify-between items-center bg-white/40 dark:bg-[#1e2436]/40 rounded-t-lg z-20">
             <div class="flex items-center gap-3 overflow-hidden">
-                <span id="modalMethod" class="px-2 py-1 bg-gray-100 dark:bg-gray-800 rounded text-xs font-bold uppercase shrink-0">GET</span>
-                <h3 id="modalTitle" class="text-lg font-bold text-slate-800 dark:text-white truncate">Feature Name</h3>
+                <span id="modalMethod" class="px-3 py-1 rounded-lg skeuo-card text-xs font-bold uppercase shrink-0">GET</span>
+                <h3 id="modalTitle" class="text-lg font-bold text-slate-800 dark:text-white truncate font-cute">Feature Name</h3>
             </div>
-            <button onclick="closeTryModal()" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center justify-center transition-colors shrink-0 cursor-pointer">
-                <i class="fas fa-times"></i>
+            <!-- Close Button (Boxy 8px 3D Skeuomorphic, Static) -->
+            <button onclick="closeTryModal()" aria-label="Close" class="w-9 h-9 rounded-lg skeuo-card flex items-center justify-center text-slate-400 hover:text-pink-500 shrink-0 cursor-pointer shadow-md">
+                <i class="fas fa-xmark text-lg"></i>
             </button>
         </div>
 
         <!-- Body -->
         <div class="flex-1 overflow-y-auto p-6 scroll-smooth">
-            <p id="modalDesc" class="text-slate-600 dark:text-slate-400 mb-6 text-sm whitespace-pre-line leading-relaxed"></p>
+            <p id="modalDesc" class="text-slate-600 dark:text-slate-300 mb-6 text-sm whitespace-pre-line leading-relaxed font-medium"></p>
 
             <!-- Parameters -->
             <div class="mb-6">
-                <h4 class="text-sm font-bold text-slate-800 dark:text-gray-200 mb-4 flex items-center gap-2 font-cute">
+                <h4 class="text-sm font-bold text-slate-800 dark:text-white mb-4 flex items-center gap-2 font-cute">
                     <i class="fas fa-sliders-h text-pink-500"></i> Parameters
                 </h4>
                 <form id="modalParams" class="space-y-4" onsubmit="event.preventDefault(); executeEndpoint();">
@@ -218,35 +219,35 @@ new class extends Component
 
             <!-- Response -->
             <div id="responseContainer" class="hidden">
-                <div id="requestUrlContainer" class="hidden mb-4 p-3 bg-slate-50 dark:bg-slate-800/50 rounded-lg border border-slate-100 dark:border-slate-800">
-                    <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Request URL</label>
+                <div id="requestUrlContainer" class="hidden mb-4 p-3 skeuo-card rounded-lg">
+                    <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">Request URL</label>
                     <div class="flex items-center gap-2">
-                        <code id="requestUrl" class="text-xs font-mono text-slate-700 dark:text-slate-300 break-all select-all"></code>
+                        <code id="requestUrl" class="text-xs font-mono text-pink-400 break-all select-all"></code>
                         <button onclick="copyRequestUrl()" class="p-1.5 text-slate-400 hover:text-pink-500 transition-colors cursor-pointer" title="Copy Link">
                             <i class="fas fa-link"></i>
                         </button>
                     </div>
                 </div>
 
-                <h4 class="text-sm font-bold text-slate-800 dark:text-gray-200 mb-2 flex items-center gap-2 font-cute">
+                <h4 class="text-sm font-bold text-slate-800 dark:text-white mb-2 flex items-center gap-2 font-cute">
                     <i class="fas fa-code text-blue-500"></i> Response
-                    <span id="responseStatus" class="ml-auto text-xs font-normal px-2 py-0.5 rounded bg-gray-100 dark:bg-gray-800 font-mono"></span>
+                    <span id="responseStatus" class="ml-auto text-xs font-normal px-2.5 py-0.5 rounded-lg skeuo-card font-mono"></span>
                 </h4>
                 <div class="relative group">
                     <div class="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity z-10">
-                        <button onclick="copyResponse()" class="p-1.5 bg-slate-700 text-white rounded text-xs hover:bg-slate-600 shadow transition-all cursor-pointer">Copy</button>
+                        <button onclick="copyResponse()" class="px-3 py-1 btn-skeuo-secondary text-xs rounded-lg shadow-md transition-all cursor-pointer">Copy</button>
                     </div>
-                    <pre id="modalResponse" class="bg-slate-950 text-gray-300 p-4 rounded-xl text-xs font-mono overflow-auto max-h-60 custom-scrollbar border border-slate-800 select-all"></pre>
+                    <pre id="modalResponse" class="bg-slate-950 text-gray-300 p-4 rounded-lg text-xs font-mono overflow-auto max-h-60 custom-scrollbar border border-slate-800 select-all"></pre>
                 </div>
             </div>
         </div>
 
         <!-- Footer -->
-        <div class="p-5 border-t border-slate-200 dark:border-[#202230] flex justify-end gap-3 bg-slate-50/50 dark:bg-slate-800/50 md:rounded-b-2xl">
-            <button onclick="closeTryModal()" class="px-5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors cursor-pointer">
+        <div class="p-5 border-t border-slate-200 dark:border-[#202230] flex justify-end gap-3 bg-white/40 dark:bg-slate-900/40 rounded-b-lg">
+            <button onclick="closeTryModal()" class="px-6 py-2.5 rounded-lg btn-skeuo-secondary text-sm font-bold shadow-md cursor-pointer">
                 Cancel
             </button>
-            <button onclick="executeEndpoint()" id="executeBtn" class="px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 shadow-sm shadow-pink-500/20 transition-all flex items-center gap-2 cursor-pointer">
+            <button onclick="executeEndpoint()" id="executeBtn" class="px-6 py-2.5 rounded-lg btn-skeuo-primary text-sm font-bold text-white shadow-lg flex items-center gap-2 cursor-pointer">
                 <i class="fas fa-play"></i> Execute
             </button>
         </div>

@@ -400,8 +400,8 @@
     "semantic_hash": ""
   },
   "resources/views/components/dashboards/services/\u26a1index.blade.php": {
-    "mtime": 1785303671.44574,
-    "ast_hash": "41a323f13f50e02be26e29fb12ae615f",
+    "mtime": 1785307912.668142,
+    "ast_hash": "cc5fd00fbf69237a11fd1f61bd175665",
     "semantic_hash": ""
   },
   "resources/views/components/dashboards/users/\u26a1add.blade.php": {
