@@ -35,11 +35,8 @@
         }
     }, true);
 
-    // 2. Disable Right-Click Context Menu
-    document.addEventListener('contextmenu', function (e) {
-        e.preventDefault();
-        return false;
-    }, true);
+    // 2. Disable Right-Click Context Menu (Removed to allow copy-paste & mobile context menu)
+
 
     // 3. Neutralize Console outputs in production
     (function () {

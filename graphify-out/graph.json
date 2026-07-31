@@ -4825,7 +4825,7 @@
       "label": ".test_anti_debugger_is_disabled_for_api_routes_in_production()",
       "file_type": "code",
       "source_file": "tests/Unit/AntiDebuggerMiddlewareTest.php",
-      "source_location": "L40",
+      "source_location": "L41",
       "_origin": "ast",
       "id": "tests_unit_antidebuggermiddlewaretest_antidebuggermiddlewaretest_test_anti_debugger_is_disabled_for_api_routes_in_production",
       "community": 5,
@@ -11166,7 +11166,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "tests/Unit/AntiDebuggerMiddlewareTest.php",
-      "source_location": "L40",
+      "source_location": "L41",
       "weight": 1.0,
       "_origin": "ast",
       "source": "tests_unit_antidebuggermiddlewaretest_antidebuggermiddlewaretest",
@@ -11428,5 +11428,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "38c850cd1bd59df6265f326419ef1dd1145b1151"
+  "built_at_commit": "800029d6a7b4c8b1af53c3dc81e8ed89b0a9012d"
 }

@@ -1,7 +1,7 @@
-# Graph Report - Ryzumi-API-Frontend  (2026-07-29)
+# Graph Report - Ryzumi-API-Frontend  (2026-07-31)
 
 ## Corpus Check
-- 138 files · ~107,889 words
+- 138 files · ~108,271 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
@@ -10,7 +10,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `38c850cd`
+- Built from commit: `800029d6`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 

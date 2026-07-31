@@ -25,7 +25,8 @@ class AntiDebuggerMiddlewareTest extends TestCase
 
     public function test_anti_debugger_is_enabled_when_in_production_for_web_routes(): void
     {
-        config(['app.env' => 'production']);
+        config(['app.env' => 'production', 'app.debug' => false]);
+        $this->app->detectEnvironment(fn() => 'production');
 
         $middleware = new AntiDebuggerMiddleware();
         $request = Request::create('/', 'GET');
