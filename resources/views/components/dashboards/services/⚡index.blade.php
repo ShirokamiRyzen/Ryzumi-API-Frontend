@@ -129,15 +129,13 @@ new class extends Component
     <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 shrink-0">
         <div>
             <h2 class="text-2xl font-extrabold text-slate-800 dark:text-white font-cute">{{ $tag }} Services</h2>
-            <div class="flex items-center gap-2 mt-1">
-                <span class="text-xs text-slate-400">Base URL:</span>
-                <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 text-xs font-mono text-pink-500 font-bold select-all group">
-                    <span id="baseUrlText">{{ url('/') }}</span>
-                    <button onclick="copyBaseUrl()" class="p-1 text-slate-400 hover:text-pink-500 transition-colors cursor-pointer" title="Copy Base URL">
-                        <i id="baseUrlCopyIcon" class="fas fa-copy text-xs"></i>
-                    </button>
-                </div>
-            </div>
+            <p class="text-xs text-slate-400 mt-1 flex items-center gap-1.5">
+                <span>Base URL:</span>
+                <strong id="baseUrlText" class="text-pink-500 font-mono select-all">{{ url('/') }}</strong>
+                <button onclick="copyBaseUrl()" class="p-0.5 text-slate-400 hover:text-pink-500 transition-colors cursor-pointer" title="Copy Base URL">
+                    <i id="baseUrlCopyIcon" class="fas fa-copy text-xs"></i>
+                </button>
+            </p>
         </div>
     </div>
 
