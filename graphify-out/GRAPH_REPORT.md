@@ -1,26 +1,26 @@
 # Graph Report - Ryzumi-API-Frontend  (2026-08-01)
 
 ## Corpus Check
-- 139 files · ~109,365 words
+- 140 files · ~110,106 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 502 nodes · 554 edges · 116 communities (84 shown, 32 thin omitted)
+- 513 nodes · 564 edges · 116 communities (84 shown, 32 thin omitted)
 - Extraction: 95% EXTRACTED · 5% INFERRED · 0% AMBIGUOUS · INFERRED: 28 edges (avg confidence: 0.77)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `a6bef116`
+- Built from commit: `c61e62fe`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - composer.json
-- Illuminate\Database\Eloquent\Model
+- BackendConfig
 - User
 - scripts
-- BackendConfig
 - Illuminate\Http\Request
+- 2. Standard Workflow for Adding New Features
 - devDependencies
 - Ryzumi API Gateway & Subscription Frontend
 - seasonal-overlay.js
@@ -84,10 +84,10 @@
 10. `require` - 7 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `PaymentController` --inherits--> `Controller`  [EXTRACTED]
-  app/Http/Controllers/Api/PaymentController.php → app/Http/Controllers/Controller.php
 - `ProxyController` --inherits--> `Controller`  [EXTRACTED]
   app/Http/Controllers/Api/ProxyController.php → app/Http/Controllers/Controller.php
+- `PaymentController` --inherits--> `Controller`  [EXTRACTED]
+  app/Http/Controllers/Api/PaymentController.php → app/Http/Controllers/Controller.php
 - `HomeController` --inherits--> `Controller`  [EXTRACTED]
   app/Http/Controllers/HomeController.php → app/Http/Controllers/Controller.php
 - `AntiDebuggerMiddlewareTest` --inherits--> `TestCase`  [EXTRACTED]
@@ -102,9 +102,9 @@
 Cohesion: 0.04
 Nodes (44): pestphp/pest-plugin, php-http/discovery, autoload, autoload-dev, psr-4, psr-4, config, allow-plugins (+36 more)
 
-### Community 1 - "Illuminate\Database\Eloquent\Model"
-Cohesion: 0.14
-Nodes (9): Controller, HomeController, BlacklistedIp, CategoryPlan, Statistic, UserIp, TestPresentationSeeder, Illuminate\Database\Eloquent\Model (+1 more)
+### Community 1 - "BackendConfig"
+Cohesion: 0.10
+Nodes (14): PaymentController, Controller, HomeController, BackendConfig, BlacklistedIp, CategoryPlan, Plan, S3Config (+6 more)
 
 ### Community 2 - "User"
 Cohesion: 0.08
@@ -114,13 +114,13 @@ Nodes (11): User, UserFactory, DatabaseSeeder, Illuminate\Contracts\Auth\MustVer
 Cohesion: 0.08
 Nodes (26): scripts, dev, post-autoload-dump, post-create-project-cmd, post-root-package-install, post-update-cmd, pre-package-uninstall, setup (+18 more)
 
-### Community 4 - "BackendConfig"
-Cohesion: 0.23
-Nodes (5): ProxyController, BackendConfig, S3Config, Illuminate\Http\JsonResponse, Illuminate\Http\Response
-
-### Community 5 - "Illuminate\Http\Request"
+### Community 4 - "Illuminate\Http\Request"
 Cohesion: 0.19
-Nodes (9): PaymentController, AntiDebuggerMiddleware, ForcePasswordChange, RedirectIfSuspended, Plan, Closure, Illuminate\Database\Eloquent\Relations\HasMany, Illuminate\Http\Request (+1 more)
+Nodes (9): ProxyController, AntiDebuggerMiddleware, ForcePasswordChange, RedirectIfSuspended, Closure, Illuminate\Http\JsonResponse, Illuminate\Http\Request, Illuminate\Http\Response (+1 more)
+
+### Community 5 - "2. Standard Workflow for Adding New Features"
+Cohesion: 0.18
+Nodes (10): 1. Directory Structure & Layer Responsibilities, 2. Standard Workflow for Adding New Features, 3. Maintenance & Refactoring Guidelines, 4. Maintenance Checklist for AI Agents, Project Architecture & Maintainability Conventions, Step 1: Define Named Route in `routes/web.php`, Step 2: Create View File under `resources/views/`, Step 3: Modularize View Components (+2 more)
 
 ### Community 6 - "devDependencies"
 Cohesion: 0.10
@@ -191,7 +191,7 @@ Cohesion: 0.22
 Nodes (3): Illuminate\Foundation\Testing\TestCase, TestCase, AntiDebuggerMiddlewareTest
 
 ## Knowledge Gaps
-- **161 isolated node(s):** `$schema`, `name`, `type`, `description`, `laravel` (+156 more)
+- **169 isolated node(s):** `$schema`, `name`, `type`, `description`, `laravel` (+164 more)
   These have ≤1 connection - possible missing edges or undocumented components.
 - **32 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
@@ -200,15 +200,15 @@ _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `scripts` connect `scripts` to `composer.json`?**
   _High betweenness centrality (0.011) - this node is a cross-community bridge._
-- **Why does `User` connect `User` to `Illuminate\Database\Eloquent\Model`, `Illuminate\Http\Request`?**
+- **Why does `User` connect `User` to `BackendConfig`?**
   _High betweenness centrality (0.010) - this node is a cross-community bridge._
-- **Why does `BackendConfig` connect `BackendConfig` to `Illuminate\Database\Eloquent\Model`, `User`?**
-  _High betweenness centrality (0.009) - this node is a cross-community bridge._
+- **Why does `BackendConfig` connect `BackendConfig` to `User`, `Illuminate\Http\Request`?**
+  _High betweenness centrality (0.008) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `User` (e.g. with `.handleCallback()` and `.run()`) actually correct?**
   _`User` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `$schema`, `name`, `type` to the rest of the system?**
-  _161 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _169 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `composer.json` be split into smaller, more focused modules?**
   _Cohesion score 0.044444444444444446 - nodes in this community are weakly interconnected._
-- **Should `Illuminate\Database\Eloquent\Model` be split into smaller, more focused modules?**
-  _Cohesion score 0.14285714285714285 - nodes in this community are weakly interconnected._
+- **Should `BackendConfig` be split into smaller, more focused modules?**
+  _Cohesion score 0.09745293466223699 - nodes in this community are weakly interconnected._

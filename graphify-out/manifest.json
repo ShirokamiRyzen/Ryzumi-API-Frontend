@@ -758,5 +758,10 @@
     "mtime": 1785591673.8181999,
     "ast_hash": "3b3599c28664a4f5db76b4dea7c9f277",
     "semantic_hash": ""
+  },
+  ".agents/skills/project-architecture-conventions/SKILL.md": {
+    "mtime": 1785592042.7425146,
+    "ast_hash": "5b52b5c5ceef98b5bbb45ef119d84186",
+    "semantic_hash": ""
   }
 }

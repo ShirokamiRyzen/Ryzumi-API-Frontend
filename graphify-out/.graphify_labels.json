@@ -1,10 +1,10 @@
 {
   "0": "composer.json",
-  "1": "Illuminate\\Database\\Eloquent\\Model",
+  "1": "BackendConfig",
   "2": "User",
   "3": "scripts",
-  "4": "BackendConfig",
-  "5": "Illuminate\\Http\\Request",
+  "4": "Illuminate\\Http\\Request",
+  "5": "2. Standard Workflow for Adding New Features",
   "6": "devDependencies",
   "7": "Ryzumi API Gateway & Subscription Frontend",
   "8": "seasonal-overlay.js",

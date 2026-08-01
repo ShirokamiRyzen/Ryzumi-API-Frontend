@@ -99,7 +99,7 @@
       "_origin": "ast",
       "id": "app_http_controllers_api_paymentcontroller",
       "community": 1,
-      "community_name": "Illuminate\\Database\\Eloquent\\Model",
+      "community_name": "BackendConfig",
       "norm_label": "paymentcontroller.php"
     },
     {
@@ -109,8 +109,8 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "app_http_controllers_api_paymentcontroller_paymentcontroller",
-      "community": 5,
-      "community_name": "Illuminate\\Http\\Request",
+      "community": 1,
+      "community_name": "BackendConfig",
       "norm_label": "paymentcontroller"
     },
     {
@@ -120,8 +120,8 @@
       "source_location": "L19",
       "_origin": "ast",
       "id": "app_http_controllers_api_paymentcontroller_paymentcontroller_checkout",
-      "community": 5,
-      "community_name": "Illuminate\\Http\\Request",
+      "community": 1,
+      "community_name": "BackendConfig",
       "norm_label": ".checkout()"
     },
     {
@@ -131,8 +131,8 @@
       "source_location": "L45",
       "_origin": "ast",
       "id": "app_http_controllers_api_paymentcontroller_paymentcontroller_processpayment",
-      "community": 5,
-      "community_name": "Illuminate\\Http\\Request",
+      "community": 1,
+      "community_name": "BackendConfig",
       "norm_label": ".processpayment()"
     },
     {
@@ -142,8 +142,8 @@
       "source_location": "L127",
       "_origin": "ast",
       "id": "app_http_controllers_api_paymentcontroller_paymentcontroller_handlecallback",
-      "community": 5,
-      "community_name": "Illuminate\\Http\\Request",
+      "community": 1,
+      "community_name": "BackendConfig",
       "norm_label": ".handlecallback()"
     },
     {
@@ -154,7 +154,7 @@
       "_origin": "ast",
       "id": "app_http_controllers_api_proxycontroller",
       "community": 1,
-      "community_name": "Illuminate\\Database\\Eloquent\\Model",
+      "community_name": "BackendConfig",
       "norm_label": "proxycontroller.php"
     },
     {
@@ -165,7 +165,7 @@
       "_origin": "ast",
       "id": "app_http_controllers_api_proxycontroller_proxycontroller",
       "community": 4,
-      "community_name": "BackendConfig",
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": "proxycontroller"
     },
     {
@@ -176,7 +176,7 @@
       "_origin": "ast",
       "id": "app_http_controllers_api_proxycontroller_proxycontroller_proxy",
       "community": 4,
-      "community_name": "BackendConfig",
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": ".proxy()"
     },
     {
@@ -187,7 +187,7 @@
       "_origin": "ast",
       "id": "app_http_controllers_api_proxycontroller_proxycontroller_authorizeclient",
       "community": 4,
-      "community_name": "BackendConfig",
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": ".authorizeclient()"
     },
     {
@@ -198,7 +198,7 @@
       "_origin": "ast",
       "id": "app_http_controllers_api_proxycontroller_proxycontroller_resolveuserdata",
       "community": 4,
-      "community_name": "BackendConfig",
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": ".resolveuserdata()"
     },
     {
@@ -209,7 +209,7 @@
       "_origin": "ast",
       "id": "app_http_controllers_api_proxycontroller_proxycontroller_checkcategorypermission",
       "community": 4,
-      "community_name": "BackendConfig",
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": ".checkcategorypermission()"
     },
     {
@@ -220,7 +220,7 @@
       "_origin": "ast",
       "id": "app_http_controllers_api_proxycontroller_proxycontroller_checkratelimits",
       "community": 4,
-      "community_name": "BackendConfig",
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": ".checkratelimits()"
     },
     {
@@ -231,7 +231,7 @@
       "_origin": "ast",
       "id": "app_http_controllers_api_proxycontroller_proxycontroller_forwardrequest",
       "community": 4,
-      "community_name": "BackendConfig",
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": ".forwardrequest()"
     },
     {
@@ -242,7 +242,7 @@
       "_origin": "ast",
       "id": "app_http_controllers_api_proxycontroller_proxycontroller_sendbackendrequest",
       "community": 4,
-      "community_name": "BackendConfig",
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": ".sendbackendrequest()"
     },
     {
@@ -253,7 +253,7 @@
       "_origin": "ast",
       "id": "app_http_controllers_api_proxycontroller_proxycontroller_logapiaccess",
       "community": 4,
-      "community_name": "BackendConfig",
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": ".logapiaccess()"
     },
     {
@@ -264,7 +264,7 @@
       "_origin": "ast",
       "id": "app_http_controllers_api_proxycontroller_proxycontroller_incrementstats",
       "community": 4,
-      "community_name": "BackendConfig",
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": ".incrementstats()"
     },
     {
@@ -275,7 +275,7 @@
       "_origin": "ast",
       "id": "app_http_controllers_api_proxycontroller_proxycontroller_buildclientresponse",
       "community": 4,
-      "community_name": "BackendConfig",
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": ".buildclientresponse()"
     },
     {
@@ -286,7 +286,7 @@
       "_origin": "ast",
       "id": "app_http_controllers_api_proxycontroller_proxycontroller_getcategoryforpath",
       "community": 4,
-      "community_name": "BackendConfig",
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": ".getcategoryforpath()"
     },
     {
@@ -297,7 +297,7 @@
       "_origin": "ast",
       "id": "app_http_controllers_api_proxycontroller_proxycontroller_handledirects3upload",
       "community": 4,
-      "community_name": "BackendConfig",
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": ".handledirects3upload()"
     },
     {
@@ -308,7 +308,7 @@
       "_origin": "ast",
       "id": "app_http_controllers_controller",
       "community": 1,
-      "community_name": "Illuminate\\Database\\Eloquent\\Model",
+      "community_name": "BackendConfig",
       "norm_label": "controller.php"
     },
     {
@@ -319,7 +319,7 @@
       "_origin": "ast",
       "id": "app_http_controllers_controller_controller",
       "community": 1,
-      "community_name": "Illuminate\\Database\\Eloquent\\Model",
+      "community_name": "BackendConfig",
       "norm_label": "controller"
     },
     {
@@ -330,7 +330,7 @@
       "_origin": "ast",
       "id": "app_http_controllers_homecontroller",
       "community": 1,
-      "community_name": "Illuminate\\Database\\Eloquent\\Model",
+      "community_name": "BackendConfig",
       "norm_label": "homecontroller.php"
     },
     {
@@ -341,7 +341,7 @@
       "_origin": "ast",
       "id": "app_http_controllers_homecontroller_homecontroller",
       "community": 1,
-      "community_name": "Illuminate\\Database\\Eloquent\\Model",
+      "community_name": "BackendConfig",
       "norm_label": "homecontroller"
     },
     {
@@ -352,7 +352,7 @@
       "_origin": "ast",
       "id": "app_http_controllers_homecontroller_homecontroller_index",
       "community": 1,
-      "community_name": "Illuminate\\Database\\Eloquent\\Model",
+      "community_name": "BackendConfig",
       "norm_label": ".index()"
     },
     {
@@ -362,7 +362,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_http_middleware_antidebuggermiddleware",
-      "community": 5,
+      "community": 4,
       "community_name": "Illuminate\\Http\\Request",
       "norm_label": "antidebuggermiddleware.php"
     },
@@ -373,7 +373,7 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "app_http_middleware_antidebuggermiddleware_antidebuggermiddleware",
-      "community": 5,
+      "community": 4,
       "community_name": "Illuminate\\Http\\Request",
       "norm_label": "antidebuggermiddleware"
     },
@@ -384,7 +384,7 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "app_http_middleware_antidebuggermiddleware_antidebuggermiddleware_handle",
-      "community": 5,
+      "community": 4,
       "community_name": "Illuminate\\Http\\Request",
       "norm_label": ".handle()"
     },
@@ -395,7 +395,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_http_middleware_forcepasswordchange",
-      "community": 5,
+      "community": 4,
       "community_name": "Illuminate\\Http\\Request",
       "norm_label": "forcepasswordchange.php"
     },
@@ -406,7 +406,7 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "app_http_middleware_forcepasswordchange_forcepasswordchange",
-      "community": 5,
+      "community": 4,
       "community_name": "Illuminate\\Http\\Request",
       "norm_label": "forcepasswordchange"
     },
@@ -417,7 +417,7 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "app_http_middleware_forcepasswordchange_forcepasswordchange_handle",
-      "community": 5,
+      "community": 4,
       "community_name": "Illuminate\\Http\\Request",
       "norm_label": ".handle()"
     },
@@ -428,7 +428,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_http_middleware_redirectifsuspended",
-      "community": 5,
+      "community": 4,
       "community_name": "Illuminate\\Http\\Request",
       "norm_label": "redirectifsuspended.php"
     },
@@ -439,7 +439,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "app_http_middleware_redirectifsuspended_redirectifsuspended",
-      "community": 5,
+      "community": 4,
       "community_name": "Illuminate\\Http\\Request",
       "norm_label": "redirectifsuspended"
     },
@@ -450,7 +450,7 @@
       "source_location": "L17",
       "_origin": "ast",
       "id": "app_http_middleware_redirectifsuspended_redirectifsuspended_handle",
-      "community": 5,
+      "community": 4,
       "community_name": "Illuminate\\Http\\Request",
       "norm_label": ".handle()"
     },
@@ -462,7 +462,7 @@
       "_origin": "ast",
       "id": "app_models_backendconfig",
       "community": 1,
-      "community_name": "Illuminate\\Database\\Eloquent\\Model",
+      "community_name": "BackendConfig",
       "norm_label": "backendconfig.php"
     },
     {
@@ -472,7 +472,7 @@
       "source_location": "L11",
       "_origin": "ast",
       "id": "app_models_backendconfig_backendconfig",
-      "community": 4,
+      "community": 1,
       "community_name": "BackendConfig",
       "norm_label": "backendconfig"
     },
@@ -494,7 +494,7 @@
       "source_location": "L45",
       "_origin": "ast",
       "id": "app_models_backendconfig_backendconfig_clearswaggercache",
-      "community": 4,
+      "community": 1,
       "community_name": "BackendConfig",
       "norm_label": ".clearswaggercache()"
     },
@@ -505,7 +505,7 @@
       "source_location": "L69",
       "_origin": "ast",
       "id": "app_models_backendconfig_backendconfig_getswaggerdata",
-      "community": 4,
+      "community": 1,
       "community_name": "BackendConfig",
       "norm_label": ".getswaggerdata()"
     },
@@ -516,7 +516,7 @@
       "source_location": "L205",
       "_origin": "ast",
       "id": "app_models_backendconfig_backendconfig_getswaggertags",
-      "community": 4,
+      "community": 1,
       "community_name": "BackendConfig",
       "norm_label": ".getswaggertags()"
     },
@@ -528,7 +528,7 @@
       "_origin": "ast",
       "id": "app_models_blacklistedip",
       "community": 1,
-      "community_name": "Illuminate\\Database\\Eloquent\\Model",
+      "community_name": "BackendConfig",
       "norm_label": "blacklistedip.php"
     },
     {
@@ -539,7 +539,7 @@
       "_origin": "ast",
       "id": "app_models_blacklistedip_blacklistedip",
       "community": 1,
-      "community_name": "Illuminate\\Database\\Eloquent\\Model",
+      "community_name": "BackendConfig",
       "norm_label": "blacklistedip"
     },
     {
@@ -561,7 +561,7 @@
       "_origin": "ast",
       "id": "app_models_categoryplan",
       "community": 1,
-      "community_name": "Illuminate\\Database\\Eloquent\\Model",
+      "community_name": "BackendConfig",
       "norm_label": "categoryplan.php"
     },
     {
@@ -572,7 +572,7 @@
       "_origin": "ast",
       "id": "app_models_categoryplan_categoryplan",
       "community": 1,
-      "community_name": "Illuminate\\Database\\Eloquent\\Model",
+      "community_name": "BackendConfig",
       "norm_label": "categoryplan"
     },
     {
@@ -594,7 +594,7 @@
       "_origin": "ast",
       "id": "app_models_categoryplan_categoryplan_plan",
       "community": 1,
-      "community_name": "Illuminate\\Database\\Eloquent\\Model",
+      "community_name": "BackendConfig",
       "norm_label": ".plan()"
     },
     {
@@ -605,7 +605,7 @@
       "_origin": "ast",
       "id": "app_models_plan",
       "community": 1,
-      "community_name": "Illuminate\\Database\\Eloquent\\Model",
+      "community_name": "BackendConfig",
       "norm_label": "plan.php"
     },
     {
@@ -615,8 +615,8 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "app_models_plan_plan",
-      "community": 5,
-      "community_name": "Illuminate\\Http\\Request",
+      "community": 1,
+      "community_name": "BackendConfig",
       "norm_label": "plan"
     },
     {
@@ -626,8 +626,8 @@
       "source_location": "L32",
       "_origin": "ast",
       "id": "app_models_plan_plan_users",
-      "community": 5,
-      "community_name": "Illuminate\\Http\\Request",
+      "community": 1,
+      "community_name": "BackendConfig",
       "norm_label": ".users()"
     },
     {
@@ -637,8 +637,8 @@
       "source_location": "L40",
       "_origin": "ast",
       "id": "app_models_plan_plan_categoryplans",
-      "community": 5,
-      "community_name": "Illuminate\\Http\\Request",
+      "community": 1,
+      "community_name": "BackendConfig",
       "norm_label": ".categoryplans()"
     },
     {
@@ -649,7 +649,7 @@
       "_origin": "ast",
       "id": "app_models_s3config",
       "community": 1,
-      "community_name": "Illuminate\\Database\\Eloquent\\Model",
+      "community_name": "BackendConfig",
       "norm_label": "s3config.php"
     },
     {
@@ -659,7 +659,7 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "app_models_s3config_s3config",
-      "community": 4,
+      "community": 1,
       "community_name": "BackendConfig",
       "norm_label": "s3config"
     },
@@ -670,7 +670,7 @@
       "source_location": "L31",
       "_origin": "ast",
       "id": "app_models_s3config_s3config_booted",
-      "community": 4,
+      "community": 1,
       "community_name": "BackendConfig",
       "norm_label": ".booted()"
     },
@@ -682,7 +682,7 @@
       "_origin": "ast",
       "id": "app_models_statistic",
       "community": 1,
-      "community_name": "Illuminate\\Database\\Eloquent\\Model",
+      "community_name": "BackendConfig",
       "norm_label": "statistic.php"
     },
     {
@@ -693,7 +693,7 @@
       "_origin": "ast",
       "id": "app_models_statistic_statistic",
       "community": 1,
-      "community_name": "Illuminate\\Database\\Eloquent\\Model",
+      "community_name": "BackendConfig",
       "norm_label": "statistic"
     },
     {
@@ -825,7 +825,7 @@
       "_origin": "ast",
       "id": "app_models_userip",
       "community": 1,
-      "community_name": "Illuminate\\Database\\Eloquent\\Model",
+      "community_name": "BackendConfig",
       "norm_label": "userip.php"
     },
     {
@@ -836,7 +836,7 @@
       "_origin": "ast",
       "id": "app_models_userip_userip",
       "community": 1,
-      "community_name": "Illuminate\\Database\\Eloquent\\Model",
+      "community_name": "BackendConfig",
       "norm_label": "userip"
     },
     {
@@ -858,7 +858,7 @@
       "_origin": "ast",
       "id": "app_models_userip_userip_user",
       "community": 1,
-      "community_name": "Illuminate\\Database\\Eloquent\\Model",
+      "community_name": "BackendConfig",
       "norm_label": ".user()"
     },
     {
@@ -913,7 +913,7 @@
       "_origin": "ast",
       "id": "artisan",
       "community": 1,
-      "community_name": "Illuminate\\Database\\Eloquent\\Model",
+      "community_name": "BackendConfig",
       "norm_label": "artisan"
     },
     {
@@ -1749,7 +1749,7 @@
       "_origin": "ast",
       "id": "config_cache",
       "community": 1,
-      "community_name": "Illuminate\\Database\\Eloquent\\Model",
+      "community_name": "BackendConfig",
       "norm_label": "cache.php"
     },
     {
@@ -2596,7 +2596,7 @@
       "_origin": "ast",
       "id": "database_seeders_testpresentationseeder",
       "community": 1,
-      "community_name": "Illuminate\\Database\\Eloquent\\Model",
+      "community_name": "BackendConfig",
       "norm_label": "testpresentationseeder.php"
     },
     {
@@ -2607,7 +2607,7 @@
       "_origin": "ast",
       "id": "database_seeders_testpresentationseeder_testpresentationseeder",
       "community": 1,
-      "community_name": "Illuminate\\Database\\Eloquent\\Model",
+      "community_name": "BackendConfig",
       "norm_label": "testpresentationseeder"
     },
     {
@@ -2618,7 +2618,7 @@
       "_origin": "ast",
       "id": "database_seeders_testpresentationseeder_testpresentationseeder_run",
       "community": 1,
-      "community_name": "Illuminate\\Database\\Eloquent\\Model",
+      "community_name": "BackendConfig",
       "norm_label": ".run()"
     },
     {
@@ -4697,7 +4697,7 @@
       "_origin": "ast",
       "id": "routes_api",
       "community": 1,
-      "community_name": "Illuminate\\Database\\Eloquent\\Model",
+      "community_name": "BackendConfig",
       "norm_label": "api.php"
     },
     {
@@ -4708,7 +4708,7 @@
       "_origin": "ast",
       "id": "routes_console",
       "community": 1,
-      "community_name": "Illuminate\\Database\\Eloquent\\Model",
+      "community_name": "BackendConfig",
       "norm_label": "console.php"
     },
     {
@@ -4877,7 +4877,128 @@
       "norm_label": "graphify"
     },
     {
-      "label": "SKILL.md",
+      "label": "project-architecture-conventions/SKILL.md",
+      "file_type": "document",
+      "source_file": ".agents/skills/project-architecture-conventions/SKILL.md",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "agents_skills_project_architecture_conventions_skill",
+      "community": 5,
+      "community_name": "2. Standard Workflow for Adding New Features",
+      "norm_label": "project-architecture-conventions/skill.md"
+    },
+    {
+      "label": "Project Architecture & Maintainability Conventions",
+      "file_type": "document",
+      "source_file": ".agents/skills/project-architecture-conventions/SKILL.md",
+      "source_location": "L6",
+      "_origin": "ast",
+      "id": "agents_skills_project_architecture_conventions_skill_project_architecture_maintainability_conventions",
+      "community": 5,
+      "community_name": "2. Standard Workflow for Adding New Features",
+      "norm_label": "project architecture & maintainability conventions"
+    },
+    {
+      "label": "1. Directory Structure & Layer Responsibilities",
+      "file_type": "document",
+      "source_file": ".agents/skills/project-architecture-conventions/SKILL.md",
+      "source_location": "L12",
+      "_origin": "ast",
+      "id": "agents_skills_project_architecture_conventions_skill_1_directory_structure_layer_responsibilities",
+      "community": 5,
+      "community_name": "2. Standard Workflow for Adding New Features",
+      "norm_label": "1. directory structure & layer responsibilities"
+    },
+    {
+      "label": "2. Standard Workflow for Adding New Features",
+      "file_type": "document",
+      "source_file": ".agents/skills/project-architecture-conventions/SKILL.md",
+      "source_location": "L45",
+      "_origin": "ast",
+      "id": "agents_skills_project_architecture_conventions_skill_2_standard_workflow_for_adding_new_features",
+      "community": 5,
+      "community_name": "2. Standard Workflow for Adding New Features",
+      "norm_label": "2. standard workflow for adding new features"
+    },
+    {
+      "label": "Step 1: Define Named Route in `routes/web.php`",
+      "file_type": "document",
+      "source_file": ".agents/skills/project-architecture-conventions/SKILL.md",
+      "source_location": "L49",
+      "_origin": "ast",
+      "id": "agents_skills_project_architecture_conventions_skill_step_1_define_named_route_in_routes_web_php",
+      "community": 5,
+      "community_name": "2. Standard Workflow for Adding New Features",
+      "norm_label": "step 1: define named route in `routes/web.php`"
+    },
+    {
+      "label": "Step 2: Create View File under `resources/views/`",
+      "file_type": "document",
+      "source_file": ".agents/skills/project-architecture-conventions/SKILL.md",
+      "source_location": "L70",
+      "_origin": "ast",
+      "id": "agents_skills_project_architecture_conventions_skill_step_2_create_view_file_under_resources_views",
+      "community": 5,
+      "community_name": "2. Standard Workflow for Adding New Features",
+      "norm_label": "step 2: create view file under `resources/views/`"
+    },
+    {
+      "label": "Step 3: Modularize View Components",
+      "file_type": "document",
+      "source_file": ".agents/skills/project-architecture-conventions/SKILL.md",
+      "source_location": "L88",
+      "_origin": "ast",
+      "id": "agents_skills_project_architecture_conventions_skill_step_3_modularize_view_components",
+      "community": 5,
+      "community_name": "2. Standard Workflow for Adding New Features",
+      "norm_label": "step 3: modularize view components"
+    },
+    {
+      "label": "Step 4: Handle Data & API Interactivity",
+      "file_type": "document",
+      "source_file": ".agents/skills/project-architecture-conventions/SKILL.md",
+      "source_location": "L93",
+      "_origin": "ast",
+      "id": "agents_skills_project_architecture_conventions_skill_step_4_handle_data_api_interactivity",
+      "community": 5,
+      "community_name": "2. Standard Workflow for Adding New Features",
+      "norm_label": "step 4: handle data & api interactivity"
+    },
+    {
+      "label": "Step 5: Keep Knowledge Graph Updated",
+      "file_type": "document",
+      "source_file": ".agents/skills/project-architecture-conventions/SKILL.md",
+      "source_location": "L105",
+      "_origin": "ast",
+      "id": "agents_skills_project_architecture_conventions_skill_step_5_keep_knowledge_graph_updated",
+      "community": 5,
+      "community_name": "2. Standard Workflow for Adding New Features",
+      "norm_label": "step 5: keep knowledge graph updated"
+    },
+    {
+      "label": "3. Maintenance & Refactoring Guidelines",
+      "file_type": "document",
+      "source_file": ".agents/skills/project-architecture-conventions/SKILL.md",
+      "source_location": "L110",
+      "_origin": "ast",
+      "id": "agents_skills_project_architecture_conventions_skill_3_maintenance_refactoring_guidelines",
+      "community": 5,
+      "community_name": "2. Standard Workflow for Adding New Features",
+      "norm_label": "3. maintenance & refactoring guidelines"
+    },
+    {
+      "label": "4. Maintenance Checklist for AI Agents",
+      "file_type": "document",
+      "source_file": ".agents/skills/project-architecture-conventions/SKILL.md",
+      "source_location": "L125",
+      "_origin": "ast",
+      "id": "agents_skills_project_architecture_conventions_skill_4_maintenance_checklist_for_ai_agents",
+      "community": 5,
+      "community_name": "2. Standard Workflow for Adding New Features",
+      "norm_label": "4. maintenance checklist for ai agents"
+    },
+    {
+      "label": "website-design-theme/SKILL.md",
       "file_type": "document",
       "source_file": ".agents/skills/website-design-theme/SKILL.md",
       "source_location": "L1",
@@ -4885,7 +5006,7 @@
       "id": "agents_skills_website_design_theme_skill",
       "community": 114,
       "community_name": "Website Design System & Theme Conventions",
-      "norm_label": "skill.md"
+      "norm_label": "website-design-theme/skill.md"
     },
     {
       "label": "Website Design System & Theme Conventions",
@@ -5345,7 +5466,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "illuminate_http_request",
-      "community": 5,
+      "community": 4,
       "community_name": "Illuminate\\Http\\Request",
       "norm_label": "illuminate\\http\\request"
     },
@@ -5357,7 +5478,7 @@
       "_origin": "ast",
       "id": "illuminate_http_jsonresponse",
       "community": 4,
-      "community_name": "BackendConfig",
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": "illuminate\\http\\jsonresponse"
     },
     {
@@ -5368,7 +5489,7 @@
       "_origin": "ast",
       "id": "illuminate_http_response",
       "community": 4,
-      "community_name": "BackendConfig",
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": "illuminate\\http\\response"
     },
     {
@@ -5378,7 +5499,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "closure",
-      "community": 5,
+      "community": 4,
       "community_name": "Illuminate\\Http\\Request",
       "norm_label": "closure"
     },
@@ -5389,7 +5510,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "symfony_component_httpfoundation_response",
-      "community": 5,
+      "community": 4,
       "community_name": "Illuminate\\Http\\Request",
       "norm_label": "symfony\\component\\httpfoundation\\response"
     },
@@ -5401,7 +5522,7 @@
       "_origin": "ast",
       "id": "illuminate_database_eloquent_model",
       "community": 1,
-      "community_name": "Illuminate\\Database\\Eloquent\\Model",
+      "community_name": "BackendConfig",
       "norm_label": "illuminate\\database\\eloquent\\model"
     },
     {
@@ -5412,7 +5533,7 @@
       "_origin": "ast",
       "id": "illuminate_database_eloquent_relations_belongsto",
       "community": 1,
-      "community_name": "Illuminate\\Database\\Eloquent\\Model",
+      "community_name": "BackendConfig",
       "norm_label": "illuminate\\database\\eloquent\\relations\\belongsto"
     },
     {
@@ -5422,8 +5543,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "illuminate_database_eloquent_relations_hasmany",
-      "community": 5,
-      "community_name": "Illuminate\\Http\\Request",
+      "community": 1,
+      "community_name": "BackendConfig",
       "norm_label": "illuminate\\database\\eloquent\\relations\\hasmany"
     },
     {
@@ -11418,6 +11539,116 @@
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
+      "source_file": ".agents/skills/project-architecture-conventions/SKILL.md",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "agents_skills_project_architecture_conventions_skill",
+      "target": "agents_skills_project_architecture_conventions_skill_project_architecture_maintainability_conventions",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".agents/skills/project-architecture-conventions/SKILL.md",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "agents_skills_project_architecture_conventions_skill_project_architecture_maintainability_conventions",
+      "target": "agents_skills_project_architecture_conventions_skill_1_directory_structure_layer_responsibilities",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".agents/skills/project-architecture-conventions/SKILL.md",
+      "source_location": "L45",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "agents_skills_project_architecture_conventions_skill_project_architecture_maintainability_conventions",
+      "target": "agents_skills_project_architecture_conventions_skill_2_standard_workflow_for_adding_new_features",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".agents/skills/project-architecture-conventions/SKILL.md",
+      "source_location": "L110",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "agents_skills_project_architecture_conventions_skill_project_architecture_maintainability_conventions",
+      "target": "agents_skills_project_architecture_conventions_skill_3_maintenance_refactoring_guidelines",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".agents/skills/project-architecture-conventions/SKILL.md",
+      "source_location": "L125",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "agents_skills_project_architecture_conventions_skill_project_architecture_maintainability_conventions",
+      "target": "agents_skills_project_architecture_conventions_skill_4_maintenance_checklist_for_ai_agents",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".agents/skills/project-architecture-conventions/SKILL.md",
+      "source_location": "L49",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "agents_skills_project_architecture_conventions_skill_2_standard_workflow_for_adding_new_features",
+      "target": "agents_skills_project_architecture_conventions_skill_step_1_define_named_route_in_routes_web_php",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".agents/skills/project-architecture-conventions/SKILL.md",
+      "source_location": "L70",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "agents_skills_project_architecture_conventions_skill_2_standard_workflow_for_adding_new_features",
+      "target": "agents_skills_project_architecture_conventions_skill_step_2_create_view_file_under_resources_views",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".agents/skills/project-architecture-conventions/SKILL.md",
+      "source_location": "L88",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "agents_skills_project_architecture_conventions_skill_2_standard_workflow_for_adding_new_features",
+      "target": "agents_skills_project_architecture_conventions_skill_step_3_modularize_view_components",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".agents/skills/project-architecture-conventions/SKILL.md",
+      "source_location": "L93",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "agents_skills_project_architecture_conventions_skill_2_standard_workflow_for_adding_new_features",
+      "target": "agents_skills_project_architecture_conventions_skill_step_4_handle_data_api_interactivity",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".agents/skills/project-architecture-conventions/SKILL.md",
+      "source_location": "L105",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "agents_skills_project_architecture_conventions_skill_2_standard_workflow_for_adding_new_features",
+      "target": "agents_skills_project_architecture_conventions_skill_step_5_keep_knowledge_graph_updated",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
       "source_file": ".agents/skills/website-design-theme/SKILL.md",
       "source_location": "L6",
       "weight": 1.0,
@@ -11835,5 +12066,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "a6bef11695e4393418882627b1bdbcd95dfdadc2"
+  "built_at_commit": "c61e62fee56295eb23440e4e932c1386795f33e8"
 }
