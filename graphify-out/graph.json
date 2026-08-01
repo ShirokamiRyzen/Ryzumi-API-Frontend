@@ -109,8 +109,8 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "app_http_controllers_api_paymentcontroller_paymentcontroller",
-      "community": 1,
-      "community_name": "Illuminate\\Database\\Eloquent\\Model",
+      "community": 5,
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": "paymentcontroller"
     },
     {
@@ -120,8 +120,8 @@
       "source_location": "L19",
       "_origin": "ast",
       "id": "app_http_controllers_api_paymentcontroller_paymentcontroller_checkout",
-      "community": 1,
-      "community_name": "Illuminate\\Database\\Eloquent\\Model",
+      "community": 5,
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": ".checkout()"
     },
     {
@@ -131,8 +131,8 @@
       "source_location": "L45",
       "_origin": "ast",
       "id": "app_http_controllers_api_paymentcontroller_paymentcontroller_processpayment",
-      "community": 1,
-      "community_name": "Illuminate\\Database\\Eloquent\\Model",
+      "community": 5,
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": ".processpayment()"
     },
     {
@@ -142,8 +142,8 @@
       "source_location": "L127",
       "_origin": "ast",
       "id": "app_http_controllers_api_paymentcontroller_paymentcontroller_handlecallback",
-      "community": 1,
-      "community_name": "Illuminate\\Database\\Eloquent\\Model",
+      "community": 5,
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": ".handlecallback()"
     },
     {
@@ -165,7 +165,7 @@
       "_origin": "ast",
       "id": "app_http_controllers_api_proxycontroller_proxycontroller",
       "community": 4,
-      "community_name": "Illuminate\\Http\\Request",
+      "community_name": "BackendConfig",
       "norm_label": "proxycontroller"
     },
     {
@@ -176,7 +176,7 @@
       "_origin": "ast",
       "id": "app_http_controllers_api_proxycontroller_proxycontroller_proxy",
       "community": 4,
-      "community_name": "Illuminate\\Http\\Request",
+      "community_name": "BackendConfig",
       "norm_label": ".proxy()"
     },
     {
@@ -187,7 +187,7 @@
       "_origin": "ast",
       "id": "app_http_controllers_api_proxycontroller_proxycontroller_authorizeclient",
       "community": 4,
-      "community_name": "Illuminate\\Http\\Request",
+      "community_name": "BackendConfig",
       "norm_label": ".authorizeclient()"
     },
     {
@@ -198,7 +198,7 @@
       "_origin": "ast",
       "id": "app_http_controllers_api_proxycontroller_proxycontroller_resolveuserdata",
       "community": 4,
-      "community_name": "Illuminate\\Http\\Request",
+      "community_name": "BackendConfig",
       "norm_label": ".resolveuserdata()"
     },
     {
@@ -209,7 +209,7 @@
       "_origin": "ast",
       "id": "app_http_controllers_api_proxycontroller_proxycontroller_checkcategorypermission",
       "community": 4,
-      "community_name": "Illuminate\\Http\\Request",
+      "community_name": "BackendConfig",
       "norm_label": ".checkcategorypermission()"
     },
     {
@@ -220,7 +220,7 @@
       "_origin": "ast",
       "id": "app_http_controllers_api_proxycontroller_proxycontroller_checkratelimits",
       "community": 4,
-      "community_name": "Illuminate\\Http\\Request",
+      "community_name": "BackendConfig",
       "norm_label": ".checkratelimits()"
     },
     {
@@ -231,7 +231,7 @@
       "_origin": "ast",
       "id": "app_http_controllers_api_proxycontroller_proxycontroller_forwardrequest",
       "community": 4,
-      "community_name": "Illuminate\\Http\\Request",
+      "community_name": "BackendConfig",
       "norm_label": ".forwardrequest()"
     },
     {
@@ -242,7 +242,7 @@
       "_origin": "ast",
       "id": "app_http_controllers_api_proxycontroller_proxycontroller_sendbackendrequest",
       "community": 4,
-      "community_name": "Illuminate\\Http\\Request",
+      "community_name": "BackendConfig",
       "norm_label": ".sendbackendrequest()"
     },
     {
@@ -253,7 +253,7 @@
       "_origin": "ast",
       "id": "app_http_controllers_api_proxycontroller_proxycontroller_logapiaccess",
       "community": 4,
-      "community_name": "Illuminate\\Http\\Request",
+      "community_name": "BackendConfig",
       "norm_label": ".logapiaccess()"
     },
     {
@@ -264,7 +264,7 @@
       "_origin": "ast",
       "id": "app_http_controllers_api_proxycontroller_proxycontroller_incrementstats",
       "community": 4,
-      "community_name": "Illuminate\\Http\\Request",
+      "community_name": "BackendConfig",
       "norm_label": ".incrementstats()"
     },
     {
@@ -275,7 +275,7 @@
       "_origin": "ast",
       "id": "app_http_controllers_api_proxycontroller_proxycontroller_buildclientresponse",
       "community": 4,
-      "community_name": "Illuminate\\Http\\Request",
+      "community_name": "BackendConfig",
       "norm_label": ".buildclientresponse()"
     },
     {
@@ -286,7 +286,7 @@
       "_origin": "ast",
       "id": "app_http_controllers_api_proxycontroller_proxycontroller_getcategoryforpath",
       "community": 4,
-      "community_name": "Illuminate\\Http\\Request",
+      "community_name": "BackendConfig",
       "norm_label": ".getcategoryforpath()"
     },
     {
@@ -297,7 +297,7 @@
       "_origin": "ast",
       "id": "app_http_controllers_api_proxycontroller_proxycontroller_handledirects3upload",
       "community": 4,
-      "community_name": "Illuminate\\Http\\Request",
+      "community_name": "BackendConfig",
       "norm_label": ".handledirects3upload()"
     },
     {
@@ -363,7 +363,7 @@
       "_origin": "ast",
       "id": "app_http_middleware_antidebuggermiddleware",
       "community": 5,
-      "community_name": "Closure",
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": "antidebuggermiddleware.php"
     },
     {
@@ -374,7 +374,7 @@
       "_origin": "ast",
       "id": "app_http_middleware_antidebuggermiddleware_antidebuggermiddleware",
       "community": 5,
-      "community_name": "Closure",
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": "antidebuggermiddleware"
     },
     {
@@ -385,7 +385,7 @@
       "_origin": "ast",
       "id": "app_http_middleware_antidebuggermiddleware_antidebuggermiddleware_handle",
       "community": 5,
-      "community_name": "Closure",
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": ".handle()"
     },
     {
@@ -396,7 +396,7 @@
       "_origin": "ast",
       "id": "app_http_middleware_forcepasswordchange",
       "community": 5,
-      "community_name": "Closure",
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": "forcepasswordchange.php"
     },
     {
@@ -407,7 +407,7 @@
       "_origin": "ast",
       "id": "app_http_middleware_forcepasswordchange_forcepasswordchange",
       "community": 5,
-      "community_name": "Closure",
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": "forcepasswordchange"
     },
     {
@@ -418,7 +418,7 @@
       "_origin": "ast",
       "id": "app_http_middleware_forcepasswordchange_forcepasswordchange_handle",
       "community": 5,
-      "community_name": "Closure",
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": ".handle()"
     },
     {
@@ -429,7 +429,7 @@
       "_origin": "ast",
       "id": "app_http_middleware_redirectifsuspended",
       "community": 5,
-      "community_name": "Closure",
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": "redirectifsuspended.php"
     },
     {
@@ -440,7 +440,7 @@
       "_origin": "ast",
       "id": "app_http_middleware_redirectifsuspended_redirectifsuspended",
       "community": 5,
-      "community_name": "Closure",
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": "redirectifsuspended"
     },
     {
@@ -451,7 +451,7 @@
       "_origin": "ast",
       "id": "app_http_middleware_redirectifsuspended_redirectifsuspended_handle",
       "community": 5,
-      "community_name": "Closure",
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": ".handle()"
     },
     {
@@ -473,7 +473,7 @@
       "_origin": "ast",
       "id": "app_models_backendconfig_backendconfig",
       "community": 4,
-      "community_name": "Illuminate\\Http\\Request",
+      "community_name": "BackendConfig",
       "norm_label": "backendconfig"
     },
     {
@@ -495,7 +495,7 @@
       "_origin": "ast",
       "id": "app_models_backendconfig_backendconfig_clearswaggercache",
       "community": 4,
-      "community_name": "Illuminate\\Http\\Request",
+      "community_name": "BackendConfig",
       "norm_label": ".clearswaggercache()"
     },
     {
@@ -506,7 +506,7 @@
       "_origin": "ast",
       "id": "app_models_backendconfig_backendconfig_getswaggerdata",
       "community": 4,
-      "community_name": "Illuminate\\Http\\Request",
+      "community_name": "BackendConfig",
       "norm_label": ".getswaggerdata()"
     },
     {
@@ -517,7 +517,7 @@
       "_origin": "ast",
       "id": "app_models_backendconfig_backendconfig_getswaggertags",
       "community": 4,
-      "community_name": "Illuminate\\Http\\Request",
+      "community_name": "BackendConfig",
       "norm_label": ".getswaggertags()"
     },
     {
@@ -549,8 +549,8 @@
       "source_location": "L12",
       "_origin": "ast",
       "id": "app_models_blacklistedip_blacklistedip_booted",
-      "community": 1,
-      "community_name": "Illuminate\\Database\\Eloquent\\Model",
+      "community": 2,
+      "community_name": "User",
       "norm_label": ".booted()"
     },
     {
@@ -615,8 +615,8 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "app_models_plan_plan",
-      "community": 1,
-      "community_name": "Illuminate\\Database\\Eloquent\\Model",
+      "community": 5,
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": "plan"
     },
     {
@@ -626,8 +626,8 @@
       "source_location": "L32",
       "_origin": "ast",
       "id": "app_models_plan_plan_users",
-      "community": 1,
-      "community_name": "Illuminate\\Database\\Eloquent\\Model",
+      "community": 5,
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": ".users()"
     },
     {
@@ -637,8 +637,8 @@
       "source_location": "L40",
       "_origin": "ast",
       "id": "app_models_plan_plan_categoryplans",
-      "community": 1,
-      "community_name": "Illuminate\\Database\\Eloquent\\Model",
+      "community": 5,
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": ".categoryplans()"
     },
     {
@@ -660,7 +660,7 @@
       "_origin": "ast",
       "id": "app_models_s3config_s3config",
       "community": 4,
-      "community_name": "Illuminate\\Http\\Request",
+      "community_name": "BackendConfig",
       "norm_label": "s3config"
     },
     {
@@ -671,7 +671,7 @@
       "_origin": "ast",
       "id": "app_models_s3config_s3config_booted",
       "community": 4,
-      "community_name": "Illuminate\\Http\\Request",
+      "community_name": "BackendConfig",
       "norm_label": ".booted()"
     },
     {
@@ -1737,8 +1737,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "config_auth",
-      "community": 5,
-      "community_name": "Closure",
+      "community": 2,
+      "community_name": "User",
       "norm_label": "auth.php"
     },
     {
@@ -4718,8 +4718,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "routes_web",
-      "community": 1,
-      "community_name": "Illuminate\\Database\\Eloquent\\Model",
+      "community": 2,
+      "community_name": "User",
       "norm_label": "web.php"
     },
     {
@@ -4740,8 +4740,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "tests_pest",
-      "community": 5,
-      "community_name": "Closure",
+      "community": 115,
+      "community_name": "TestCase",
       "norm_label": "pest.php"
     },
     {
@@ -4751,8 +4751,8 @@
       "source_location": "L47",
       "_origin": "ast",
       "id": "tests_pest_something",
-      "community": 5,
-      "community_name": "Closure",
+      "community": 115,
+      "community_name": "TestCase",
       "norm_label": "something()"
     },
     {
@@ -4762,8 +4762,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "tests_testcase",
-      "community": 5,
-      "community_name": "Closure",
+      "community": 115,
+      "community_name": "TestCase",
       "norm_label": "testcase.php"
     },
     {
@@ -4773,8 +4773,8 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "tests_testcase_testcase",
-      "community": 5,
-      "community_name": "Closure",
+      "community": 115,
+      "community_name": "TestCase",
       "norm_label": "testcase"
     },
     {
@@ -4784,8 +4784,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "tests_unit_antidebuggermiddlewaretest",
-      "community": 5,
-      "community_name": "Closure",
+      "community": 115,
+      "community_name": "TestCase",
       "norm_label": "antidebuggermiddlewaretest.php"
     },
     {
@@ -4795,8 +4795,8 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "tests_unit_antidebuggermiddlewaretest_antidebuggermiddlewaretest",
-      "community": 5,
-      "community_name": "Closure",
+      "community": 115,
+      "community_name": "TestCase",
       "norm_label": "antidebuggermiddlewaretest"
     },
     {
@@ -4806,8 +4806,8 @@
       "source_location": "L12",
       "_origin": "ast",
       "id": "tests_unit_antidebuggermiddlewaretest_antidebuggermiddlewaretest_test_anti_debugger_is_disabled_when_not_in_production",
-      "community": 5,
-      "community_name": "Closure",
+      "community": 115,
+      "community_name": "TestCase",
       "norm_label": ".test_anti_debugger_is_disabled_when_not_in_production()"
     },
     {
@@ -4817,8 +4817,8 @@
       "source_location": "L26",
       "_origin": "ast",
       "id": "tests_unit_antidebuggermiddlewaretest_antidebuggermiddlewaretest_test_anti_debugger_is_enabled_when_in_production_for_web_routes",
-      "community": 5,
-      "community_name": "Closure",
+      "community": 115,
+      "community_name": "TestCase",
       "norm_label": ".test_anti_debugger_is_enabled_when_in_production_for_web_routes()"
     },
     {
@@ -4828,8 +4828,8 @@
       "source_location": "L41",
       "_origin": "ast",
       "id": "tests_unit_antidebuggermiddlewaretest_antidebuggermiddlewaretest_test_anti_debugger_is_disabled_for_api_routes_in_production",
-      "community": 5,
-      "community_name": "Closure",
+      "community": 115,
+      "community_name": "TestCase",
       "norm_label": ".test_anti_debugger_is_disabled_for_api_routes_in_production()"
     },
     {
@@ -4875,6 +4875,215 @@
       "community": 45,
       "community_name": "rules/graphify.md",
       "norm_label": "graphify"
+    },
+    {
+      "label": "SKILL.md",
+      "file_type": "document",
+      "source_file": ".agents/skills/website-design-theme/SKILL.md",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "agents_skills_website_design_theme_skill",
+      "community": 114,
+      "community_name": "Website Design System & Theme Conventions",
+      "norm_label": "skill.md"
+    },
+    {
+      "label": "Website Design System & Theme Conventions",
+      "file_type": "document",
+      "source_file": ".agents/skills/website-design-theme/SKILL.md",
+      "source_location": "L6",
+      "_origin": "ast",
+      "id": "agents_skills_website_design_theme_skill_website_design_system_theme_conventions",
+      "community": 114,
+      "community_name": "Website Design System & Theme Conventions",
+      "norm_label": "website design system & theme conventions"
+    },
+    {
+      "label": "1. Design Identity & Core Aesthetic",
+      "file_type": "document",
+      "source_file": ".agents/skills/website-design-theme/SKILL.md",
+      "source_location": "L12",
+      "_origin": "ast",
+      "id": "agents_skills_website_design_theme_skill_1_design_identity_core_aesthetic",
+      "community": 114,
+      "community_name": "Website Design System & Theme Conventions",
+      "norm_label": "1. design identity & core aesthetic"
+    },
+    {
+      "label": "Core Visual Principles",
+      "file_type": "document",
+      "source_file": ".agents/skills/website-design-theme/SKILL.md",
+      "source_location": "L16",
+      "_origin": "ast",
+      "id": "agents_skills_website_design_theme_skill_core_visual_principles",
+      "community": 114,
+      "community_name": "Website Design System & Theme Conventions",
+      "norm_label": "core visual principles"
+    },
+    {
+      "label": "2. Typography & Fonts",
+      "file_type": "document",
+      "source_file": ".agents/skills/website-design-theme/SKILL.md",
+      "source_location": "L24",
+      "_origin": "ast",
+      "id": "agents_skills_website_design_theme_skill_2_typography_fonts",
+      "community": 114,
+      "community_name": "Website Design System & Theme Conventions",
+      "norm_label": "2. typography & fonts"
+    },
+    {
+      "label": "3. Color Palette & Dark Mode System",
+      "file_type": "document",
+      "source_file": ".agents/skills/website-design-theme/SKILL.md",
+      "source_location": "L41",
+      "_origin": "ast",
+      "id": "agents_skills_website_design_theme_skill_3_color_palette_dark_mode_system",
+      "community": 114,
+      "community_name": "Website Design System & Theme Conventions",
+      "norm_label": "3. color palette & dark mode system"
+    },
+    {
+      "label": "Primary Accent Colors (Signature Theme)",
+      "file_type": "document",
+      "source_file": ".agents/skills/website-design-theme/SKILL.md",
+      "source_location": "L43",
+      "_origin": "ast",
+      "id": "agents_skills_website_design_theme_skill_primary_accent_colors_signature_theme",
+      "community": 114,
+      "community_name": "Website Design System & Theme Conventions",
+      "norm_label": "primary accent colors (signature theme)"
+    },
+    {
+      "label": "Background Gradients & Surfaces",
+      "file_type": "document",
+      "source_file": ".agents/skills/website-design-theme/SKILL.md",
+      "source_location": "L48",
+      "_origin": "ast",
+      "id": "agents_skills_website_design_theme_skill_background_gradients_surfaces",
+      "community": 114,
+      "community_name": "Website Design System & Theme Conventions",
+      "norm_label": "background gradients & surfaces"
+    },
+    {
+      "label": "Semantic Status Colors",
+      "file_type": "document",
+      "source_file": ".agents/skills/website-design-theme/SKILL.md",
+      "source_location": "L57",
+      "_origin": "ast",
+      "id": "agents_skills_website_design_theme_skill_semantic_status_colors",
+      "community": 114,
+      "community_name": "Website Design System & Theme Conventions",
+      "norm_label": "semantic status colors"
+    },
+    {
+      "label": "4. Component Design Patterns & Classes",
+      "file_type": "document",
+      "source_file": ".agents/skills/website-design-theme/SKILL.md",
+      "source_location": "L65",
+      "_origin": "ast",
+      "id": "agents_skills_website_design_theme_skill_4_component_design_patterns_classes",
+      "community": 114,
+      "community_name": "Website Design System & Theme Conventions",
+      "norm_label": "4. component design patterns & classes"
+    },
+    {
+      "label": "1. Skeuomorphic Cards & Containers",
+      "file_type": "document",
+      "source_file": ".agents/skills/website-design-theme/SKILL.md",
+      "source_location": "L67",
+      "_origin": "ast",
+      "id": "agents_skills_website_design_theme_skill_1_skeuomorphic_cards_containers",
+      "community": 114,
+      "community_name": "Website Design System & Theme Conventions",
+      "norm_label": "1. skeuomorphic cards & containers"
+    },
+    {
+      "label": "2. Buttons & Tactile Controls",
+      "file_type": "document",
+      "source_file": ".agents/skills/website-design-theme/SKILL.md",
+      "source_location": "L73",
+      "_origin": "ast",
+      "id": "agents_skills_website_design_theme_skill_2_buttons_tactile_controls",
+      "community": 114,
+      "community_name": "Website Design System & Theme Conventions",
+      "norm_label": "2. buttons & tactile controls"
+    },
+    {
+      "label": "3. Modals & SweetAlert2 (SWAL) Integrations",
+      "file_type": "document",
+      "source_file": ".agents/skills/website-design-theme/SKILL.md",
+      "source_location": "L92",
+      "_origin": "ast",
+      "id": "agents_skills_website_design_theme_skill_3_modals_sweetalert2_swal_integrations",
+      "community": 114,
+      "community_name": "Website Design System & Theme Conventions",
+      "norm_label": "3. modals & sweetalert2 (swal) integrations"
+    },
+    {
+      "label": "4. Inputs & Form Controls",
+      "file_type": "document",
+      "source_file": ".agents/skills/website-design-theme/SKILL.md",
+      "source_location": "L99",
+      "_origin": "ast",
+      "id": "agents_skills_website_design_theme_skill_4_inputs_form_controls",
+      "community": 114,
+      "community_name": "Website Design System & Theme Conventions",
+      "norm_label": "4. inputs & form controls"
+    },
+    {
+      "label": "5. Tables & Data Tables",
+      "file_type": "document",
+      "source_file": ".agents/skills/website-design-theme/SKILL.md",
+      "source_location": "L103",
+      "_origin": "ast",
+      "id": "agents_skills_website_design_theme_skill_5_tables_data_tables",
+      "community": 114,
+      "community_name": "Website Design System & Theme Conventions",
+      "norm_label": "5. tables & data tables"
+    },
+    {
+      "label": "5. Micro-Animations & Dynamic FX",
+      "file_type": "document",
+      "source_file": ".agents/skills/website-design-theme/SKILL.md",
+      "source_location": "L111",
+      "_origin": "ast",
+      "id": "agents_skills_website_design_theme_skill_5_micro_animations_dynamic_fx",
+      "community": 114,
+      "community_name": "Website Design System & Theme Conventions",
+      "norm_label": "5. micro-animations & dynamic fx"
+    },
+    {
+      "label": "6. Layout & Responsive Best Practices",
+      "file_type": "document",
+      "source_file": ".agents/skills/website-design-theme/SKILL.md",
+      "source_location": "L126",
+      "_origin": "ast",
+      "id": "agents_skills_website_design_theme_skill_6_layout_responsive_best_practices",
+      "community": 114,
+      "community_name": "Website Design System & Theme Conventions",
+      "norm_label": "6. layout & responsive best practices"
+    },
+    {
+      "label": "7. Blade Component & Asset Guidelines",
+      "file_type": "document",
+      "source_file": ".agents/skills/website-design-theme/SKILL.md",
+      "source_location": "L137",
+      "_origin": "ast",
+      "id": "agents_skills_website_design_theme_skill_7_blade_component_asset_guidelines",
+      "community": 114,
+      "community_name": "Website Design System & Theme Conventions",
+      "norm_label": "7. blade component & asset guidelines"
+    },
+    {
+      "label": "8. Best Practices Checklist for AI Agents",
+      "file_type": "document",
+      "source_file": ".agents/skills/website-design-theme/SKILL.md",
+      "source_location": "L149",
+      "_origin": "ast",
+      "id": "agents_skills_website_design_theme_skill_8_best_practices_checklist_for_ai_agents",
+      "community": 114,
+      "community_name": "Website Design System & Theme Conventions",
+      "norm_label": "8. best practices checklist for ai agents"
     },
     {
       "label": "workflows/graphify.md",
@@ -5136,7 +5345,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "illuminate_http_request",
-      "community": 4,
+      "community": 5,
       "community_name": "Illuminate\\Http\\Request",
       "norm_label": "illuminate\\http\\request"
     },
@@ -5148,7 +5357,7 @@
       "_origin": "ast",
       "id": "illuminate_http_jsonresponse",
       "community": 4,
-      "community_name": "Illuminate\\Http\\Request",
+      "community_name": "BackendConfig",
       "norm_label": "illuminate\\http\\jsonresponse"
     },
     {
@@ -5159,7 +5368,7 @@
       "_origin": "ast",
       "id": "illuminate_http_response",
       "community": 4,
-      "community_name": "Illuminate\\Http\\Request",
+      "community_name": "BackendConfig",
       "norm_label": "illuminate\\http\\response"
     },
     {
@@ -5170,7 +5379,7 @@
       "_origin": "ast",
       "id": "closure",
       "community": 5,
-      "community_name": "Closure",
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": "closure"
     },
     {
@@ -5181,7 +5390,7 @@
       "_origin": "ast",
       "id": "symfony_component_httpfoundation_response",
       "community": 5,
-      "community_name": "Closure",
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": "symfony\\component\\httpfoundation\\response"
     },
     {
@@ -5213,8 +5422,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "illuminate_database_eloquent_relations_hasmany",
-      "community": 1,
-      "community_name": "Illuminate\\Database\\Eloquent\\Model",
+      "community": 5,
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": "illuminate\\database\\eloquent\\relations\\hasmany"
     },
     {
@@ -5312,8 +5521,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "illuminate_foundation_testing_testcase",
-      "community": 5,
-      "community_name": "Closure",
+      "community": 115,
+      "community_name": "TestCase",
       "norm_label": "illuminate\\foundation\\testing\\testcase"
     }
   ],
@@ -11209,6 +11418,204 @@
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
+      "source_file": ".agents/skills/website-design-theme/SKILL.md",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "agents_skills_website_design_theme_skill",
+      "target": "agents_skills_website_design_theme_skill_website_design_system_theme_conventions",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".agents/skills/website-design-theme/SKILL.md",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "agents_skills_website_design_theme_skill_website_design_system_theme_conventions",
+      "target": "agents_skills_website_design_theme_skill_1_design_identity_core_aesthetic",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".agents/skills/website-design-theme/SKILL.md",
+      "source_location": "L24",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "agents_skills_website_design_theme_skill_website_design_system_theme_conventions",
+      "target": "agents_skills_website_design_theme_skill_2_typography_fonts",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".agents/skills/website-design-theme/SKILL.md",
+      "source_location": "L41",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "agents_skills_website_design_theme_skill_website_design_system_theme_conventions",
+      "target": "agents_skills_website_design_theme_skill_3_color_palette_dark_mode_system",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".agents/skills/website-design-theme/SKILL.md",
+      "source_location": "L65",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "agents_skills_website_design_theme_skill_website_design_system_theme_conventions",
+      "target": "agents_skills_website_design_theme_skill_4_component_design_patterns_classes",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".agents/skills/website-design-theme/SKILL.md",
+      "source_location": "L111",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "agents_skills_website_design_theme_skill_website_design_system_theme_conventions",
+      "target": "agents_skills_website_design_theme_skill_5_micro_animations_dynamic_fx",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".agents/skills/website-design-theme/SKILL.md",
+      "source_location": "L126",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "agents_skills_website_design_theme_skill_website_design_system_theme_conventions",
+      "target": "agents_skills_website_design_theme_skill_6_layout_responsive_best_practices",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".agents/skills/website-design-theme/SKILL.md",
+      "source_location": "L137",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "agents_skills_website_design_theme_skill_website_design_system_theme_conventions",
+      "target": "agents_skills_website_design_theme_skill_7_blade_component_asset_guidelines",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".agents/skills/website-design-theme/SKILL.md",
+      "source_location": "L149",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "agents_skills_website_design_theme_skill_website_design_system_theme_conventions",
+      "target": "agents_skills_website_design_theme_skill_8_best_practices_checklist_for_ai_agents",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".agents/skills/website-design-theme/SKILL.md",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "agents_skills_website_design_theme_skill_1_design_identity_core_aesthetic",
+      "target": "agents_skills_website_design_theme_skill_core_visual_principles",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".agents/skills/website-design-theme/SKILL.md",
+      "source_location": "L48",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "agents_skills_website_design_theme_skill_3_color_palette_dark_mode_system",
+      "target": "agents_skills_website_design_theme_skill_background_gradients_surfaces",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".agents/skills/website-design-theme/SKILL.md",
+      "source_location": "L43",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "agents_skills_website_design_theme_skill_3_color_palette_dark_mode_system",
+      "target": "agents_skills_website_design_theme_skill_primary_accent_colors_signature_theme",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".agents/skills/website-design-theme/SKILL.md",
+      "source_location": "L57",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "agents_skills_website_design_theme_skill_3_color_palette_dark_mode_system",
+      "target": "agents_skills_website_design_theme_skill_semantic_status_colors",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".agents/skills/website-design-theme/SKILL.md",
+      "source_location": "L67",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "agents_skills_website_design_theme_skill_4_component_design_patterns_classes",
+      "target": "agents_skills_website_design_theme_skill_1_skeuomorphic_cards_containers",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".agents/skills/website-design-theme/SKILL.md",
+      "source_location": "L73",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "agents_skills_website_design_theme_skill_4_component_design_patterns_classes",
+      "target": "agents_skills_website_design_theme_skill_2_buttons_tactile_controls",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".agents/skills/website-design-theme/SKILL.md",
+      "source_location": "L92",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "agents_skills_website_design_theme_skill_4_component_design_patterns_classes",
+      "target": "agents_skills_website_design_theme_skill_3_modals_sweetalert2_swal_integrations",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".agents/skills/website-design-theme/SKILL.md",
+      "source_location": "L99",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "agents_skills_website_design_theme_skill_4_component_design_patterns_classes",
+      "target": "agents_skills_website_design_theme_skill_4_inputs_form_controls",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".agents/skills/website-design-theme/SKILL.md",
+      "source_location": "L103",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "agents_skills_website_design_theme_skill_4_component_design_patterns_classes",
+      "target": "agents_skills_website_design_theme_skill_5_tables_data_tables",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
       "source_file": ".agents/workflows/graphify.md",
       "source_location": "L6",
       "weight": 1.0,
@@ -11428,5 +11835,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "800029d6a7b4c8b1af53c3dc81e8ed89b0a9012d"
+  "built_at_commit": "a6bef11695e4393418882627b1bdbcd95dfdadc2"
 }

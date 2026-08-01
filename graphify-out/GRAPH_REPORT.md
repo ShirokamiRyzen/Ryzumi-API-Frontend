@@ -1,16 +1,16 @@
-# Graph Report - Ryzumi-API-Frontend  (2026-07-31)
+# Graph Report - Ryzumi-API-Frontend  (2026-08-01)
 
 ## Corpus Check
-- 138 files · ~108,271 words
+- 139 files · ~109,365 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 483 nodes · 536 edges · 114 communities (82 shown, 32 thin omitted)
+- 502 nodes · 554 edges · 116 communities (84 shown, 32 thin omitted)
 - Extraction: 95% EXTRACTED · 5% INFERRED · 0% AMBIGUOUS · INFERRED: 28 edges (avg confidence: 0.77)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `800029d6`
+- Built from commit: `a6bef116`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -19,8 +19,8 @@
 - Illuminate\Database\Eloquent\Model
 - User
 - scripts
+- BackendConfig
 - Illuminate\Http\Request
-- Closure
 - devDependencies
 - Ryzumi API Gateway & Subscription Frontend
 - seasonal-overlay.js
@@ -68,6 +68,8 @@
 - ip-check/index.blade.php
 - docs.blade.php
 - ip-check.blade.php
+- Website Design System & Theme Conventions
+- TestCase
 
 ## God Nodes (most connected - your core abstractions)
 1. `BackendConfig` - 16 edges
@@ -75,17 +77,17 @@
 3. `ProxyController` - 14 edges
 4. `require-dev` - 9 edges
 5. `scripts` - 9 edges
-6. `Plan` - 8 edges
-7. `Ryzumi API Gateway & Subscription Frontend` - 8 edges
-8. `UserIp` - 7 edges
-9. `require` - 7 edges
-10. `setup` - 7 edges
+6. `Website Design System & Theme Conventions` - 9 edges
+7. `Plan` - 8 edges
+8. `Ryzumi API Gateway & Subscription Frontend` - 8 edges
+9. `UserIp` - 7 edges
+10. `require` - 7 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `ProxyController` --inherits--> `Controller`  [EXTRACTED]
-  app/Http/Controllers/Api/ProxyController.php → app/Http/Controllers/Controller.php
 - `PaymentController` --inherits--> `Controller`  [EXTRACTED]
   app/Http/Controllers/Api/PaymentController.php → app/Http/Controllers/Controller.php
+- `ProxyController` --inherits--> `Controller`  [EXTRACTED]
+  app/Http/Controllers/Api/ProxyController.php → app/Http/Controllers/Controller.php
 - `HomeController` --inherits--> `Controller`  [EXTRACTED]
   app/Http/Controllers/HomeController.php → app/Http/Controllers/Controller.php
 - `AntiDebuggerMiddlewareTest` --inherits--> `TestCase`  [EXTRACTED]
@@ -94,31 +96,31 @@
 ## Import Cycles
 - None detected.
 
-## Communities (114 total, 32 thin omitted)
+## Communities (116 total, 32 thin omitted)
 
 ### Community 0 - "composer.json"
 Cohesion: 0.04
 Nodes (44): pestphp/pest-plugin, php-http/discovery, autoload, autoload-dev, psr-4, psr-4, config, allow-plugins (+36 more)
 
 ### Community 1 - "Illuminate\Database\Eloquent\Model"
-Cohesion: 0.11
-Nodes (12): PaymentController, Controller, HomeController, BlacklistedIp, CategoryPlan, Plan, Statistic, UserIp (+4 more)
+Cohesion: 0.14
+Nodes (9): Controller, HomeController, BlacklistedIp, CategoryPlan, Statistic, UserIp, TestPresentationSeeder, Illuminate\Database\Eloquent\Model (+1 more)
 
 ### Community 2 - "User"
-Cohesion: 0.09
+Cohesion: 0.08
 Nodes (11): User, UserFactory, DatabaseSeeder, Illuminate\Contracts\Auth\MustVerifyEmail, Illuminate\Database\Console\Seeds\WithoutModelEvents, Illuminate\Database\Eloquent\Factories\Factory, Illuminate\Database\Eloquent\Factories\HasFactory, Illuminate\Database\Seeder (+3 more)
 
 ### Community 3 - "scripts"
 Cohesion: 0.08
 Nodes (26): scripts, dev, post-autoload-dump, post-create-project-cmd, post-root-package-install, post-update-cmd, pre-package-uninstall, setup (+18 more)
 
-### Community 4 - "Illuminate\Http\Request"
+### Community 4 - "BackendConfig"
 Cohesion: 0.23
-Nodes (6): ProxyController, BackendConfig, S3Config, Illuminate\Http\JsonResponse, Illuminate\Http\Request, Illuminate\Http\Response
+Nodes (5): ProxyController, BackendConfig, S3Config, Illuminate\Http\JsonResponse, Illuminate\Http\Response
 
-### Community 5 - "Closure"
-Cohesion: 0.13
-Nodes (8): AntiDebuggerMiddleware, ForcePasswordChange, RedirectIfSuspended, Closure, Illuminate\Foundation\Testing\TestCase, Symfony\Component\HttpFoundation\Response, TestCase, AntiDebuggerMiddlewareTest
+### Community 5 - "Illuminate\Http\Request"
+Cohesion: 0.19
+Nodes (9): PaymentController, AntiDebuggerMiddleware, ForcePasswordChange, RedirectIfSuspended, Plan, Closure, Illuminate\Database\Eloquent\Relations\HasMany, Illuminate\Http\Request (+1 more)
 
 ### Community 6 - "devDependencies"
 Cohesion: 0.10
@@ -180,8 +182,16 @@ Nodes (3): nextPage(, previousPage(, setPage(
 Cohesion: 0.50
 Nodes (3): nextPage(, previousPage(, setPage(
 
+### Community 114 - "Website Design System & Theme Conventions"
+Cohesion: 0.11
+Nodes (18): 1. Design Identity & Core Aesthetic, 1. Skeuomorphic Cards & Containers, 2. Buttons & Tactile Controls, 2. Typography & Fonts, 3. Color Palette & Dark Mode System, 3. Modals & SweetAlert2 (SWAL) Integrations, 4. Component Design Patterns & Classes, 4. Inputs & Form Controls (+10 more)
+
+### Community 115 - "TestCase"
+Cohesion: 0.22
+Nodes (3): Illuminate\Foundation\Testing\TestCase, TestCase, AntiDebuggerMiddlewareTest
+
 ## Knowledge Gaps
-- **147 isolated node(s):** `$schema`, `name`, `type`, `description`, `laravel` (+142 more)
+- **161 isolated node(s):** `$schema`, `name`, `type`, `description`, `laravel` (+156 more)
   These have ≤1 connection - possible missing edges or undocumented components.
 - **32 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
@@ -189,16 +199,16 @@ Nodes (3): nextPage(, previousPage(, setPage(
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `scripts` connect `scripts` to `composer.json`?**
-  _High betweenness centrality (0.012) - this node is a cross-community bridge._
-- **Why does `User` connect `User` to `Illuminate\Database\Eloquent\Model`?**
   _High betweenness centrality (0.011) - this node is a cross-community bridge._
-- **Why does `BackendConfig` connect `Illuminate\Http\Request` to `Illuminate\Database\Eloquent\Model`, `User`?**
+- **Why does `User` connect `User` to `Illuminate\Database\Eloquent\Model`, `Illuminate\Http\Request`?**
+  _High betweenness centrality (0.010) - this node is a cross-community bridge._
+- **Why does `BackendConfig` connect `BackendConfig` to `Illuminate\Database\Eloquent\Model`, `User`?**
   _High betweenness centrality (0.009) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `User` (e.g. with `.handleCallback()` and `.run()`) actually correct?**
   _`User` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `$schema`, `name`, `type` to the rest of the system?**
-  _147 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _161 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `composer.json` be split into smaller, more focused modules?**
   _Cohesion score 0.044444444444444446 - nodes in this community are weakly interconnected._
 - **Should `Illuminate\Database\Eloquent\Model` be split into smaller, more focused modules?**
-  _Cohesion score 0.10526315789473684 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.14285714285714285 - nodes in this community are weakly interconnected._
