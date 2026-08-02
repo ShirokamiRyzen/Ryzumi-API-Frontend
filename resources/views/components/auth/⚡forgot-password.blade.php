@@ -66,21 +66,21 @@ new class extends Component
         <!-- Back to Home -->
         <div class="mb-6 text-center sm:text-left">
             <a href="/" wire:navigate class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-pink-500 dark:text-pink-400 hover:underline">
-                <i class="fas fa-arrow-left"></i> Back to Landing Page
+                <i class="fas fa-arrow-left"></i> {{ __('Back to Landing Page') }}
             </a>
         </div>
 
         <!-- Skeuomorphic Card Form -->
         <div class="skeuo-card p-8 sm:p-10 rounded-lg shadow-2xl relative overflow-hidden">
             <div class="text-center mb-8">
-                <h2 class="text-3xl font-black text-slate-900 dark:text-white font-cute">Reset Password</h2>
-                <p class="text-xs text-slate-500 dark:text-slate-400 mt-2 font-medium">Enter your email to receive a password reset link</p>
+                <h2 class="text-3xl font-black text-slate-900 dark:text-white font-cute">{{ __('Reset Password') }}</h2>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-2 font-medium">{{ __('Enter your email to receive a password reset link') }}</p>
             </div>
 
             <!-- Status Alert -->
             @if ($statusMessage)
                 <div class="p-4 mb-6 rounded-lg skeuo-card border border-emerald-500/30 text-emerald-600 dark:text-emerald-300 text-xs font-semibold leading-relaxed">
-                    <i class="fas fa-check-circle mr-1"></i> {{ $statusMessage }}
+                    <i class="fas fa-check-circle mr-1"></i> {{ __($statusMessage) }}
                 </div>
             @endif
 
@@ -88,14 +88,14 @@ new class extends Component
             <form wire:submit="submit" class="space-y-6">
                 <!-- Email Address -->
                 <div>
-                    <label for="email" class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">Email Address</label>
+                    <label for="email" class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">{{ __('Email Address') }}</label>
                     <div class="relative">
                         <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400">
                             <i class="fas fa-envelope"></i>
                         </span>
                         <input type="email" id="email" wire:model="email"
                             class="w-full pl-11 pr-4 py-3 rounded-lg bg-white/60 dark:bg-slate-900/60 border border-slate-300 dark:border-slate-700/80 focus:border-pink-500 focus:ring-1 focus:ring-pink-500 text-sm outline-none transition-all dark:text-white"
-                            placeholder="Enter email address" required>
+                            placeholder="{{ __('Enter email address') }}" required>
                     </div>
                     @error('email')
                         <span class="text-xs text-rose-500 mt-1 block font-semibold">{{ $message }}</span>
@@ -115,10 +115,10 @@ new class extends Component
                     <button type="submit" wire:loading.attr="disabled"
                         class="w-full py-3.5 rounded-lg btn-skeuo-primary text-white font-extrabold shadow-lg transition-all duration-300 cursor-pointer disabled:opacity-75 disabled:cursor-not-allowed uppercase tracking-wider text-xs">
                         <span wire:loading.remove wire:target="submit">
-                            Send Reset Link <i class="fas fa-paper-plane ml-2"></i>
+                            {{ __('Send Reset Link') }} <i class="fas fa-paper-plane ml-2"></i>
                         </span>
                         <span wire:loading wire:target="submit" class="flex items-center justify-center gap-2">
-                            <i class="fas fa-circle-notch fa-spin"></i> Sending...
+                            <i class="fas fa-circle-notch fa-spin"></i> {{ __('Sending...') }}
                         </span>
                     </button>
                 </div>
@@ -126,8 +126,8 @@ new class extends Component
 
             <div class="mt-8 text-center border-t border-slate-200/60 dark:border-slate-800 pt-6">
                 <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">
-                    Remembered your password?
-                    <a href="/login" wire:navigate class="text-pink-500 dark:text-pink-400 font-bold hover:underline">Log in here</a>
+                    {{ __('Remembered your password?') }}
+                    <a href="/login" wire:navigate class="text-pink-500 dark:text-pink-400 font-bold hover:underline">{{ __('Log in here') }}</a>
                 </p>
             </div>
         </div>

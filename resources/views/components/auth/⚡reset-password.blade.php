@@ -94,8 +94,8 @@ new class extends Component
         <!-- Skeuomorphic Card Form -->
         <div class="skeuo-card p-8 sm:p-10 rounded-lg shadow-2xl relative overflow-hidden">
             <div class="text-center mb-8">
-                <h2 class="text-3xl font-black text-slate-900 dark:text-white font-cute">Reset Password</h2>
-                <p class="text-xs text-slate-400 dark:text-slate-500 mt-2">Enter your new credentials below</p>
+                <h2 class="text-3xl font-black text-slate-900 dark:text-white font-cute">{{ __('Reset Password') }}</h2>
+                <p class="text-xs text-slate-400 dark:text-slate-500 mt-2">{{ __('Enter your new credentials below') }}</p>
             </div>
 
             <!-- Form -->
@@ -105,14 +105,14 @@ new class extends Component
 
                 <!-- Email Address -->
                 <div>
-                    <label for="email" class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">Email Address</label>
+                    <label for="email" class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">{{ __('Email Address') }}</label>
                     <div class="relative">
                         <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400">
                             <i class="fas fa-envelope"></i>
                         </span>
                         <input type="email" id="email" wire:model="email"
                             class="w-full pl-11 pr-4 py-2.5 rounded-2xl bg-white/50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 focus:border-violet-500 focus:ring-1 focus:ring-violet-500 text-sm outline-none transition-all dark:text-white"
-                            placeholder="Enter email address" required readonly>
+                            placeholder="{{ __('Enter email address') }}" required readonly>
                     </div>
                     @error('email')
                         <span class="text-xs text-rose-500 mt-1 block">{{ $message }}</span>
@@ -121,7 +121,7 @@ new class extends Component
 
                 <!-- Password -->
                 <div>
-                    <label for="password" class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">New Password</label>
+                    <label for="password" class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">{{ __('New Password') }}</label>
                     <div class="relative">
                         <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400">
                             <i class="fas fa-lock"></i>
@@ -137,7 +137,7 @@ new class extends Component
 
                 <!-- Confirm Password -->
                 <div>
-                    <label for="password_confirmation" class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">Confirm Password</label>
+                    <label for="password_confirmation" class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">{{ __('Confirm Password') }}</label>
                     <div class="relative">
                         <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400">
                             <i class="fas fa-check-double"></i>
@@ -161,10 +161,10 @@ new class extends Component
                     <button type="submit" wire:loading.attr="disabled"
                         class="w-full py-3.5 rounded-full bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white font-bold shadow-lg shadow-pink-500/20 transition-all duration-300 transform hover:-translate-y-0.5 btn-cute cursor-pointer disabled:opacity-75 disabled:cursor-not-allowed">
                         <span wire:loading.remove wire:target="submit">
-                            Update Password <i class="fas fa-key ml-2"></i>
+                            {{ __('Update Password') }} <i class="fas fa-key ml-2"></i>
                         </span>
                         <span wire:loading wire:target="submit" class="flex items-center justify-center gap-2">
-                            <i class="fas fa-circle-notch fa-spin"></i> Processing...
+                            <i class="fas fa-circle-notch fa-spin"></i> {{ __('Processing...') }}
                         </span>
                     </button>
                 </div>

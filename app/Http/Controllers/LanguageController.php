@@ -26,13 +26,15 @@ class LanguageController extends Controller
             App::setLocale($locale);
         }
 
+        $cookie = cookie()->forever('locale', $locale);
+
         if ($request->wantsJson() || $request->ajax()) {
             return response()->json([
                 'status' => true,
                 'locale' => $locale,
-            ]);
+            ])->withCookie($cookie);
         }
 
-        return redirect()->back();
+        return redirect()->back()->withCookie($cookie);
     }
 }

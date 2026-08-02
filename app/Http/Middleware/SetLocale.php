@@ -17,12 +17,13 @@ class SetLocale
      */
     public function handle(Request $request, Closure $next): Response
     {
-        $locale = Session::get('locale', config('app.locale', 'en'));
+        $locale = $request->cookie('locale', Session::get('locale', config('app.locale', 'en')));
 
         if (! in_array($locale, ['en', 'id'], true)) {
             $locale = 'en';
         }
 
+        Session::put('locale', $locale);
         App::setLocale($locale);
 
         return $next($request);

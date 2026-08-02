@@ -330,8 +330,8 @@
     "semantic_hash": ""
   },
   "resources/views/components/auth/\u26a1forgot-password.blade.php": {
-    "mtime": 1785305540.635901,
-    "ast_hash": "e04991e1c0c7b2d87dfdbc46c5c61929",
+    "mtime": 1785648752.5387967,
+    "ast_hash": "dadef1856ff774f2e7b8aaed1b5d99db",
     "semantic_hash": ""
   },
   "resources/views/components/auth/\u26a1login.blade.php": {
@@ -345,8 +345,8 @@
     "semantic_hash": ""
   },
   "resources/views/components/auth/\u26a1reset-password.blade.php": {
-    "mtime": 1785305548.206296,
-    "ast_hash": "7540360964b910fd6190f44a89550b49",
+    "mtime": 1785648759.076998,
+    "ast_hash": "c13c32dede790fc64a13ef3229110dc4",
     "semantic_hash": ""
   },
   "resources/views/components/dashboards/configs/\u26a1index.blade.php": {
@@ -765,28 +765,28 @@
     "semantic_hash": ""
   },
   "lang/en.json": {
-    "mtime": 1785648487.7388415,
-    "ast_hash": "9e428bdea5c5132e0d25806fd3546d50",
+    "mtime": 1785648769.5518405,
+    "ast_hash": "5708c3eb721bb4fc1c583601a805cf55",
     "semantic_hash": ""
   },
   "app/Http/Controllers/LanguageController.php": {
-    "mtime": 1785647145.0433478,
-    "ast_hash": "613d5b8e3035d047beb312764426685b",
+    "mtime": 1785648692.2085211,
+    "ast_hash": "532b75959e7c59430dbf61daf458870d",
     "semantic_hash": ""
   },
   "app/Http/Middleware/SetLocale.php": {
-    "mtime": 1785647015.1967664,
-    "ast_hash": "dfa45571d5f45e77e7e9a32a258b87d8",
+    "mtime": 1785648680.2692418,
+    "ast_hash": "1ccda1f3b79e8592e76eac1ca737b67a",
     "semantic_hash": ""
   },
   "lang/id.json": {
-    "mtime": 1785648481.0164635,
-    "ast_hash": "79cf56d685d65a4fedf908798de72fc4",
+    "mtime": 1785648765.070752,
+    "ast_hash": "7dd63dea5a90e9045ac714eafaf52471",
     "semantic_hash": ""
   },
   "resources/views/components/language-switcher.blade.php": {
-    "mtime": 1785647262.7042916,
-    "ast_hash": "4eba339a24946d84f5b66706b0730612",
+    "mtime": 1785648704.1061106,
+    "ast_hash": "fe7be8df25c013f5975e0776f945c609",
     "semantic_hash": ""
   }
 }

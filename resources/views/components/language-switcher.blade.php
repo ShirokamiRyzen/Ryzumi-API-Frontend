@@ -19,11 +19,22 @@
     x-data="{ 
         open: false, 
         currentLocale: '{{ $currentLocale }}',
-        async switchLang(code) {
-            if (this.currentLocale === code) {
-                this.open = false;
-                return;
+        init() {
+            const saved = localStorage.getItem('locale');
+            if (saved && ['en', 'id'].includes(saved)) {
+                document.cookie = 'locale=' + saved + ';path=/;max-age=31536000;SameSite=Lax';
+                if (saved !== this.currentLocale) {
+                    this.switchLang(saved, false);
+                }
+            } else {
+                localStorage.setItem('locale', this.currentLocale);
+                document.cookie = 'locale=' + this.currentLocale + ';path=/;max-age=31536000;SameSite=Lax';
             }
+        },
+        async switchLang(code, manual = true) {
+            localStorage.setItem('locale', code);
+            document.cookie = 'locale=' + code + ';path=/;max-age=31536000;SameSite=Lax';
+            if (this.currentLocale === code && !manual) return;
             try {
                 const res = await fetch('/lang/' + code, {
                     headers: {
