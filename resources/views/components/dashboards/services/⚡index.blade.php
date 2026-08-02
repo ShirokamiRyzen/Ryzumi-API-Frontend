@@ -371,7 +371,7 @@ new class extends Component
 
                 tr.innerHTML = `
                     <td class="py-2.5 px-4 text-sm font-medium text-slate-600 dark:text-slate-300 align-middle whitespace-nowrap">${row.id}</td>
-                    <td class="py-2.5 px-4 text-sm font-bold text-slate-700 dark:text-white align-middle">${row.feature}</td>
+                    <td class="py-2.5 px-4 text-sm font-bold text-slate-700 dark:text-white align-middle whitespace-nowrap">${row.feature}</td>
                     <td class="py-2.5 px-4 text-center align-middle"><span class="px-2 py-1 rounded text-xs font-bold uppercase ${methodClass}">${row.method}</span></td>
                     <td class="py-2.5 px-4 text-sm text-slate-500 dark:text-slate-400 align-middle leading-relaxed max-w-[200px] md:max-w-[300px] lg:max-w-[400px] truncate" title="${row.description}">${row.description}</td>
                     <td class="py-2.5 px-4 text-sm text-slate-500 font-mono text-xs dark:text-slate-400 align-middle">
