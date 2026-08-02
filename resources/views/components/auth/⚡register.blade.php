@@ -80,29 +80,29 @@ new class extends Component
         <!-- Back to Home -->
         <div class="mb-6 text-center sm:text-left">
             <a href="/" wire:navigate class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-pink-500 dark:text-pink-400 hover:underline">
-                <i class="fas fa-arrow-left"></i> Back to Landing Page
+                <i class="fas fa-arrow-left"></i> {{ __('Back to Landing Page') }}
             </a>
         </div>
 
         <!-- Skeuomorphic Card Form -->
         <div class="skeuo-card p-8 sm:p-10 rounded-lg shadow-2xl relative overflow-hidden">
             <div class="text-center mb-8">
-                <h2 class="text-3xl font-black text-slate-900 dark:text-white font-cute">Join Us!</h2>
-                <p class="text-xs text-slate-500 dark:text-slate-400 mt-2 font-medium">Create your Ryzumi developer account</p>
+                <h2 class="text-3xl font-black text-slate-900 dark:text-white font-cute">{{ __('Join Us!') }}</h2>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-2 font-medium">{{ __('Create your Ryzumi developer account') }}</p>
             </div>
 
             <!-- Form -->
             <form wire:submit="submit" class="space-y-5">
                 <!-- Username -->
                 <div>
-                    <label for="username" class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">Username</label>
+                    <label for="username" class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">{{ __('Username') }}</label>
                     <div class="relative">
                         <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400">
                             <i class="fas fa-user"></i>
                         </span>
                         <input type="text" id="username" wire:model="username"
                             class="w-full pl-11 pr-4 py-3 rounded-lg bg-white/60 dark:bg-slate-900/60 border border-slate-300 dark:border-slate-700/80 focus:border-pink-500 focus:ring-1 focus:ring-pink-500 text-sm outline-none transition-all dark:text-white"
-                            placeholder="Enter username" required>
+                            placeholder="{{ __('Enter username') }}" required>
                     </div>
                     @error('username')
                         <span class="text-xs text-rose-500 mt-1 block font-semibold">{{ $message }}</span>
@@ -111,14 +111,14 @@ new class extends Component
 
                 <!-- Email -->
                 <div>
-                    <label for="email" class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">Email Address</label>
+                    <label for="email" class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">{{ __('Email Address') }}</label>
                     <div class="relative">
                         <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400">
                             <i class="fas fa-envelope"></i>
                         </span>
                         <input type="email" id="email" wire:model="email"
                             class="w-full pl-11 pr-4 py-3 rounded-lg bg-white/60 dark:bg-slate-900/60 border border-slate-300 dark:border-slate-700/80 focus:border-pink-500 focus:ring-1 focus:ring-pink-500 text-sm outline-none transition-all dark:text-white"
-                            placeholder="Enter email address" required>
+                            placeholder="{{ __('Enter email address') }}" required>
                     </div>
                     @error('email')
                         <span class="text-xs text-rose-500 mt-1 block font-semibold">{{ $message }}</span>
@@ -127,7 +127,7 @@ new class extends Component
 
                 <!-- Phone -->
                 <div>
-                    <label for="phone" class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">WhatsApp Phone Number</label>
+                    <label for="phone" class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">{{ __('WhatsApp Phone Number') }}</label>
                     <div class="relative">
                         <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400">
                             <i class="fab fa-whatsapp text-emerald-500"></i>
@@ -143,7 +143,7 @@ new class extends Component
 
                 <!-- Password -->
                 <div>
-                    <label for="password" class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">Password</label>
+                    <label for="password" class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">{{ __('Password') }}</label>
                     <div x-data="{ show: false }" class="relative">
                         <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
                             <i class="fas fa-lock"></i>
@@ -164,7 +164,7 @@ new class extends Component
 
                 <!-- Confirm Password -->
                 <div>
-                    <label for="password_confirmation" class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">Confirm Password</label>
+                    <label for="password_confirmation" class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">{{ __('Confirm Password') }}</label>
                     <div x-data="{ show: false }" class="relative">
                         <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
                             <i class="fas fa-check-double"></i>
@@ -193,10 +193,10 @@ new class extends Component
                     <button type="submit" wire:loading.attr="disabled"
                         class="w-full py-3.5 rounded-lg btn-skeuo-primary text-white font-extrabold shadow-lg transition-all duration-300 cursor-pointer disabled:opacity-75 disabled:cursor-not-allowed uppercase tracking-wider text-xs">
                         <span wire:loading.remove wire:target="submit">
-                            Register Account <i class="fas fa-user-plus ml-2"></i>
+                            {{ __('Register Account') }} <i class="fas fa-user-plus ml-2"></i>
                         </span>
                         <span wire:loading wire:target="submit" class="flex items-center justify-center gap-2">
-                            <i class="fas fa-circle-notch fa-spin"></i> Processing...
+                            <i class="fas fa-circle-notch fa-spin"></i> {{ __('Processing...') }}
                         </span>
                     </button>
                 </div>
@@ -204,8 +204,8 @@ new class extends Component
 
             <div class="mt-8 text-center border-t border-slate-200/60 dark:border-slate-800 pt-6">
                 <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">
-                    Already have an account? 
-                    <a href="/login" wire:navigate class="text-pink-500 dark:text-pink-400 font-bold hover:underline">Log in here</a>
+                    {{ __('Already have an account?') }} 
+                    <a href="/login" wire:navigate class="text-pink-500 dark:text-pink-400 font-bold hover:underline">{{ __('Log in here') }}</a>
                 </p>
             </div>
         </div>

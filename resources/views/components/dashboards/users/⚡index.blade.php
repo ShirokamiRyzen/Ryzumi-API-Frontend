@@ -117,12 +117,12 @@ new class extends Component
     <div class="bg-white dark:bg-[#181a24] p-6 md:p-8 rounded-3xl shadow-sm border border-slate-200 dark:border-[#202230] overflow-hidden">
         <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
             <div>
-                <h3 class="text-lg font-extrabold text-slate-800 dark:text-white font-cute">User Management</h3>
-                <p class="text-xs text-slate-400 mt-1">View, adjust roles, and remove users from the platform database</p>
+                <h3 class="text-lg font-extrabold text-slate-800 dark:text-white font-cute">{{ __('User Management') }}</h3>
+                <p class="text-xs text-slate-400 mt-1">{{ __('View, adjust roles, and remove users from the platform database') }}</p>
             </div>
             <a href="/dashboard/users/add" wire:navigate
                 class="px-4 py-2 rounded-xl bg-pink-500 hover:bg-pink-600 text-white font-bold transition-all text-xs flex items-center gap-2 cursor-pointer shadow-md shadow-pink-500/10 hover:shadow-pink-500/20">
-                <i class="fas fa-plus"></i> Add New User
+                <i class="fas fa-plus"></i> {{ __('Add New User') }}
             </a>
         </div>
 
@@ -134,18 +134,18 @@ new class extends Component
                 </span>
                 <input type="text" wire:model.live="searchQuery"
                     class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold"
-                    placeholder="Search by username, email, phone, or User ID...">
+                    placeholder="{{ __('Search by username, email, phone, or User ID...') }}">
             </div>
             <div class="flex items-center gap-2 shrink-0">
-                <span class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Filter:</span>
+                <span class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">{{ __('FILTER:') }}</span>
                 <select wire:model.live="filter"
                     class="px-3.5 py-2.5 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold cursor-pointer">
-                    <option value="all">All Users</option>
-                    <option value="unverified">Unverified Email</option>
-                    <option value="verified">Verified Email</option>
-                    <option value="suspended">Suspended Only</option>
-                    <option value="admin">Admins Only</option>
-                    <option value="user">Users Only</option>
+                    <option value="all">{{ __('All Users') }}</option>
+                    <option value="unverified">{{ __('Unverified Email') }}</option>
+                    <option value="verified">{{ __('Verified Email') }}</option>
+                    <option value="suspended">{{ __('Suspended Users') }}</option>
+                    <option value="admin">{{ __('Admins Only') }}</option>
+                    <option value="user">{{ __('Regular Users') }}</option>
                 </select>
             </div>
         </div>
@@ -167,12 +167,12 @@ new class extends Component
             <table class="w-full text-left border-collapse">
                 <thead class="bg-slate-50 dark:bg-[#11131e] text-slate-500 dark:text-slate-400 border-b border-slate-100 dark:border-[#202230]/50">
                     <tr class="text-[10px] font-bold uppercase tracking-widest">
-                        <th class="py-3.5 px-4">User</th>
-                        <th class="py-3.5 px-4">Email</th>
-                        <th class="py-3.5 px-4">Phone</th>
-                        <th class="py-3.5 px-4">Role</th>
-                        <th class="py-3.5 px-4">Joined Date</th>
-                        <th class="py-3.5 px-4 text-right">Actions</th>
+                        <th class="py-3.5 px-4">{{ __('USER') }}</th>
+                        <th class="py-3.5 px-4">{{ __('EMAIL') }}</th>
+                        <th class="py-3.5 px-4">{{ __('PHONE') }}</th>
+                        <th class="py-3.5 px-4">{{ __('ROLE') }}</th>
+                        <th class="py-3.5 px-4">{{ __('JOINED DATE') }}</th>
+                        <th class="py-3.5 px-4 text-right">{{ __('ACTIONS') }}</th>
                     </tr>
                 </thead>
                 <tbody wire:key="users-tbody-page-{{ $this->getPage('page') }}" class="divide-y divide-slate-100 dark:divide-[#202230] text-xs page-transition">
@@ -213,12 +213,12 @@ new class extends Component
                                     <div class="flex items-center gap-1.5">
                                         <span>{{ $usr->username }}</span>
                                         @if ($usr->is_suspended)
-                                            <span class="px-1.5 py-0.5 rounded text-[8px] font-bold bg-rose-100 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-500/30 uppercase tracking-wider animate-pulse">SUSPENDED</span>
+                                            <span class="px-1.5 py-0.5 rounded text-[8px] font-bold bg-rose-100 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-500/30 uppercase tracking-wider animate-pulse">{{ __('SUSPENDED') }}</span>
                                         @endif
                                     </div>
                                     @if ($usr->is_suspended && $usr->suspended_note)
                                         <span class="text-[9px] text-rose-500/70 font-normal italic mt-0.5 max-w-xs truncate" title="{{ $usr->suspended_note }}">
-                                            Note: {{ $usr->suspended_note }}
+                                            {{ __('Note:') }} {{ $usr->suspended_note }}
                                         </span>
                                     @endif
                                 </div>
@@ -236,9 +236,9 @@ new class extends Component
                             <td class="py-4 px-4 text-slate-500 dark:text-slate-400 font-semibold">{{ $usr->phone ?? '-' }}</td>
                             <td class="py-4 px-4">
                                 @if ($usr->role == 1)
-                                    <span class="px-2 py-0.5 rounded-md text-[9px] font-bold bg-pink-100 dark:bg-pink-500/10 text-pink-600 dark:text-pink-400 border border-pink-200 dark:border-pink-500/30">ADMIN</span>
+                                    <span class="px-2 py-0.5 rounded-md text-[9px] font-bold bg-pink-100 dark:bg-pink-500/10 text-pink-600 dark:text-pink-400 border border-pink-200 dark:border-pink-500/30">{{ __('ADMIN') }}</span>
                                 @else
-                                    <span class="px-2 py-0.5 rounded-md text-[9px] font-bold bg-indigo-100 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-500/30">USER</span>
+                                    <span class="px-2 py-0.5 rounded-md text-[9px] font-bold bg-indigo-100 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-500/30">{{ __('USER') }}</span>
                                 @endif
                             </td>
                             <td class="py-4 px-4 text-slate-400">{{ $usr->created_at->format('d M Y') }}</td>

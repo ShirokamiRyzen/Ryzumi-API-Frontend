@@ -24,32 +24,36 @@
 
             <div class="flex items-center gap-4">
                 <!-- Desktop Menu -->
-                <div class="hidden md:flex items-center gap-8">
+                <div class="hidden md:flex items-center gap-6">
                     <a href="/docs" wire:navigate
                         class="text-gray-600 dark:text-gray-300 hover:text-pink-500 dark:hover:text-pink-400 font-medium transition-colors">
-                        <i class="fas fa-book mr-1"></i> Docs
+                        <i class="fas fa-book mr-1"></i> {{ __('Docs') }}
                     </a>
                     <a href="https://chat.whatsapp.com/GP0MGWd8HRD8WkCuqlnEB6" target="_blank"
                         class="text-gray-600 dark:text-gray-300 hover:text-emerald-600 dark:hover:text-emerald-400 font-medium transition-colors">
-                        <i class="fab fa-whatsapp mr-1"></i> Join
+                        <i class="fab fa-whatsapp mr-1"></i> {{ __('Join') }}
                     </a>
                     <a href="/pricing" wire:navigate
                         class="text-gray-600 dark:text-gray-300 hover:text-pink-500 dark:hover:text-pink-400 font-medium transition-colors">
-                        <i class="fas fa-tags mr-1"></i> Pricing
+                        <i class="fas fa-tags mr-1"></i> {{ __('Pricing') }}
                     </a>
                     <a href="/whitelist-ip-checker" wire:navigate
                         class="text-gray-600 dark:text-gray-300 hover:text-pink-500 dark:hover:text-pink-400 font-medium transition-colors">
-                        <i class="fas fa-shield-alt mr-1"></i> IP Check
+                        <i class="fas fa-shield-alt mr-1"></i> {{ __('IP Check') }}
                     </a>
+
+                    <!-- Language Switcher (Left of Dashboard/Login Button) -->
+                    <x-language-switcher />
+
                     @auth
                         <a href="/dashboard" wire:navigate
                             class="h-10 px-5 inline-flex items-center justify-center rounded-lg btn-skeuo-primary text-white font-bold text-sm shadow-md transition-all duration-300">
-                            Dashboard <i class="fas fa-chart-line ml-2 text-sm"></i>
+                            {{ __('Dashboard') }} <i class="fas fa-chart-line ml-2 text-sm"></i>
                         </a>
                     @else
                         <a href="/login" wire:navigate
                             class="h-10 px-5 inline-flex items-center justify-center rounded-lg btn-skeuo-primary text-white font-bold text-sm shadow-md transition-all duration-300">
-                            Login <i class="fas fa-sign-in-alt ml-2 text-sm"></i>
+                            {{ __('Login') }} <i class="fas fa-sign-in-alt ml-2 text-sm"></i>
                         </a>
                     @endauth
                 </div>
@@ -87,32 +91,32 @@
                 <div class="flex flex-col space-y-4">
                     <a href="/docs" wire:navigate
                         class="block text-gray-600 dark:text-gray-300 hover:text-pink-500 dark:hover:text-pink-400 font-medium text-lg transition-colors">
-                        <i class="fas fa-book mr-2 w-5 text-center"></i> Docs
+                        <i class="fas fa-book mr-2 w-5 text-center"></i> {{ __('Docs') }}
                     </a>
                     <a href="https://chat.whatsapp.com/GP0MGWd8HRD8WkCuqlnEB6" target="_blank"
                         class="block text-gray-600 dark:text-gray-300 hover:text-emerald-600 dark:hover:text-emerald-400 font-medium text-lg transition-colors">
-                        <i class="fab fa-whatsapp mr-2 w-5 text-center"></i> Join
+                        <i class="fab fa-whatsapp mr-2 w-5 text-center"></i> {{ __('Join') }}
                     </a>
                     <a href="/pricing" wire:navigate
                         class="block text-gray-600 dark:text-gray-300 hover:text-pink-500 dark:hover:text-pink-400 font-medium text-lg transition-colors">
-                        <i class="fas fa-tags mr-2 w-5 text-center"></i> Pricing
+                        <i class="fas fa-tags mr-2 w-5 text-center"></i> {{ __('Pricing') }}
                     </a>
                     <a href="/whitelist-ip-checker" wire:navigate
                         class="block text-gray-600 dark:text-gray-300 hover:text-pink-500 dark:hover:text-pink-400 font-medium text-lg transition-colors">
-                        <i class="fas fa-shield-alt mr-2 w-5 text-center"></i> IP Check
+                        <i class="fas fa-shield-alt mr-2 w-5 text-center"></i> {{ __('IP Check') }}
                     </a>
                     @auth
                         <div class="pt-4 border-t border-gray-100 dark:border-slate-800">
                             <a href="/dashboard" wire:navigate
                                 class="block w-full text-center px-6 py-3 rounded-lg btn-skeuo-primary text-white font-bold transition-all duration-300">
-                                Dashboard <i class="fas fa-chart-line ml-2 text-sm"></i>
+                                {{ __('Dashboard') }} <i class="fas fa-chart-line ml-2 text-sm"></i>
                             </a>
                         </div>
                     @else
                         <div class="pt-4 border-t border-gray-100 dark:border-slate-800">
                             <a href="/login" wire:navigate
                                 class="block w-full text-center px-6 py-3 rounded-lg btn-skeuo-primary text-white font-bold transition-all duration-300">
-                                Login <i class="fas fa-sign-in-alt ml-2 text-sm"></i>
+                                {{ __('Login') }} <i class="fas fa-sign-in-alt ml-2 text-sm"></i>
                             </a>
                         </div>
                     @endauth

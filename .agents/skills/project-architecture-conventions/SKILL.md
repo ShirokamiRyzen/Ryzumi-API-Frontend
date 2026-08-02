@@ -102,7 +102,12 @@ Route::middleware('auth')->group(function () {
   ```
 - Display notifications using SweetAlert2 with project-standard skeuomorphic styling instead of raw `alert()`.
 
-### Step 5: Keep Knowledge Graph Updated
+### Step 5: Enforce Internationalization (i18n) & Multilingual Standards
+- All user-facing text strings in Blade views and components MUST be wrapped with the `__('...')` helper (e.g. `{{ __('Dashboard') }}`).
+- Synchronize all new text keys across both `lang/en.json` and `lang/id.json`.
+- Maintain the language switcher component `<x-language-switcher />` in layout headers.
+
+### Step 6: Keep Knowledge Graph Updated
 - After adding or modifying files, run `graphify update .` in terminal to refresh the codebase graph without API costs.
 
 ---
@@ -113,11 +118,16 @@ Route::middleware('auth')->group(function () {
    - Use dot notation: `pages.<name>` for public pages, `dashboard.<feature>.<action>` for dashboard features.
 2. **Role & Permission Guarding**:
    - Consolidate admin checks (`auth()->user()->role == 1`) cleanly or use dedicated middleware to prevent permission leakage across dashboard endpoints.
-3. **No Inline Styling Hacks**:
+3. **i18n & Multilingual Support**:
+   - Never hardcode raw user-facing text without `__('...')`. Always update both `lang/en.json` (English default) and `lang/id.json` (Indonesian).
+4. **Clean PHP Code & Import Standards**:
+   - Always import classes at the top of PHP files (`use ...;`).
+   - Avoid fully-qualified class names (FQCNs like `\Illuminate\Http\Request`) inside code body or PHPDoc comments when they can be imported.
+5. **No Inline Styling Hacks**:
    - All theme overrides, 3D skeuomorphic gradients, and custom animations MUST be added to `resources/css/app.css` under documented utility classes.
-4. **Vite & Asset Pipeline**:
+6. **Vite & Asset Pipeline**:
    - Verify assets compile without errors after adding new styles or JS plugins using `npm run build` or running the Vite dev server `npm run dev`.
-5. **Clean Code & Cleanup**:
+7. **Clean Code & Cleanup**:
    - Remove unused temporary routes, orphaned Blade partials, and test endpoints before pushing updates.
 
 ---
@@ -127,6 +137,8 @@ Route::middleware('auth')->group(function () {
 Before declaring a feature update complete:
 - [ ] Route is named and placed in the correct middleware group in `routes/web.php`.
 - [ ] View extends `layouts.app` or `layouts.dashboard` and is placed in proper directory.
+- [ ] UI text strings are wrapped in `__('...')` and present in `lang/en.json` & `lang/id.json`.
+- [ ] PHP imports are clean with simplified PHPDoc type hints (no unimported FQCNs).
 - [ ] UI components follow the `website-design-theme` skeuomorphic & boxy design rules.
 - [ ] Admin permissions (Role `1`) are checked for sensitive endpoints.
 - [ ] Knowledge graph updated via `graphify update .`.

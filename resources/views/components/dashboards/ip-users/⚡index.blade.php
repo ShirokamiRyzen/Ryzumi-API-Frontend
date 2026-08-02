@@ -160,9 +160,8 @@ new class extends Component {
     <!-- Header -->
     <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-            <h2 class="text-2xl font-extrabold text-slate-800 dark:text-white font-cute">IP User Manager</h2>
-            <p class="text-xs text-slate-400 mt-1">Manage all whitelisted client IPs and control system blacklists
-                globally.</p>
+            <h2 class="text-2xl font-extrabold text-slate-800 dark:text-white font-cute">{{ __('IP User Manager') }}</h2>
+            <p class="text-xs text-slate-400 mt-1">{{ __('Manage all whitelisted client IPs and control system blacklists globally.') }}</p>
         </div>
     </div>
 
@@ -171,7 +170,7 @@ new class extends Component {
         <!-- Assign IP Form -->
         <div class="bg-white dark:bg-[#181a24] border border-slate-200 dark:border-[#202230] p-6 rounded-3xl shadow-sm space-y-4">
             <h3 class="text-sm font-bold text-slate-700 dark:text-white uppercase tracking-wider mb-2 font-cute">
-                Assign IP to User Account
+                {{ __('ASSIGN IP TO USER ACCOUNT') }}
             </h3>
 
             @if (session()->has('assign_success'))
@@ -185,8 +184,7 @@ new class extends Component {
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                     <div class="space-y-1">
                         <label
-                            class="text-[9px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest block">IP
-                            Address</label>
+                            class="text-[9px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest block">{{ __('IP ADDRESS') }}</label>
                         <input type="text" wire:model.defer="assignIp"
                             class="w-full px-3 py-2 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold"
                             placeholder="e.g. 192.168.1.1">
@@ -195,7 +193,7 @@ new class extends Component {
                     </div>
                     <div class="space-y-1">
                         <label
-                            class="text-[9px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest block">Label</label>
+                            class="text-[9px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest block">{{ __('LABEL') }}</label>
                         <input type="text" wire:model.defer="assignLabel"
                             class="w-full px-3 py-2 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold"
                             placeholder="e.g. Office VPS">
@@ -206,12 +204,11 @@ new class extends Component {
 
                 <div class="space-y-1 relative">
                     <label
-                        class="text-[9px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest block">Assign
-                        User Account</label>
+                        class="text-[9px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest block">{{ __('ASSIGN USER ACCOUNT') }}</label>
                     <div class="relative">
                         <input type="text" wire:model.live="userSearchQuery"
                             class="w-full px-3 py-2 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold"
-                            placeholder="Type Username, Email, or User ID..." autocomplete="off">
+                            placeholder="{{ __('Type Username, Email, or User ID...') }}" autocomplete="off">
                         @if ($assignUserId)
                             <span class="absolute inset-y-0 right-0 flex items-center pr-3 text-emerald-500">
                                 <i class="fas fa-check-circle text-sm"></i>
@@ -255,7 +252,7 @@ new class extends Component {
 
                 <button type="submit"
                     class="px-4 py-2 rounded-xl bg-pink-500 hover:bg-pink-600 text-white font-bold text-xs shadow-md shadow-pink-500/10 transition-all cursor-pointer">
-                    Assign and Whitelist
+                    {{ __('Assign and Whitelist') }}
                 </button>
             </form>
         </div>
@@ -263,7 +260,7 @@ new class extends Component {
         <!-- Direct Blacklist Form -->
         <div class="bg-white dark:bg-[#181a24] border border-slate-200 dark:border-[#202230] p-6 rounded-3xl shadow-sm space-y-4">
             <h3 class="text-sm font-bold text-slate-700 dark:text-white uppercase tracking-wider mb-2 font-cute">
-                Directly Blacklist IP Address
+                {{ __('DIRECTLY BLACKLIST IP ADDRESS') }}
             </h3>
 
             @if (session()->has('blacklist_success'))
@@ -276,8 +273,7 @@ new class extends Component {
             <form wire:submit.prevent="addBlacklist" class="space-y-3">
                 <div class="space-y-1">
                     <label
-                        class="text-[9px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest block">IP
-                        Address</label>
+                        class="text-[9px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest block">{{ __('IP ADDRESS') }}</label>
                     <input type="text" wire:model.defer="blacklistIp"
                         class="w-full px-3 py-2 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold"
                         placeholder="e.g. 182.253.11.12">
@@ -287,8 +283,7 @@ new class extends Component {
 
                 <div class="space-y-1">
                     <label
-                        class="text-[9px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest block">Reason
-                        for Blacklist</label>
+                        class="text-[9px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest block">{{ __('REASON FOR BLACKLIST') }}</label>
                     <input type="text" wire:model.defer="blacklistReason"
                         class="w-full px-3 py-2 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold"
                         placeholder="e.g. Spamming AI endpoints, NSFW generator loops">
@@ -298,7 +293,7 @@ new class extends Component {
 
                 <button type="submit"
                     class="px-4 py-2 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-bold text-xs shadow-md shadow-rose-500/10 transition-all cursor-pointer">
-                    Blacklist IP Address
+                    {{ __('Blacklist IP Address') }}
                 </button>
             </form>
         </div>
@@ -318,11 +313,11 @@ new class extends Component {
             <div class="flex gap-2">
                 <button wire:click="setTab('whitelist')"
                     class="px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer {{ $activeTab === 'whitelist' ? 'bg-pink-500 text-white shadow-md shadow-pink-500/10' : 'text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200' }}">
-                    <i class="fas fa-shield-halved mr-1.5"></i> Whitelists
+                    <i class="fas fa-shield-halved mr-1.5"></i> {{ __('Whitelists') }}
                 </button>
                 <button wire:click="setTab('blacklist')"
                     class="px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer {{ $activeTab === 'blacklist' ? 'bg-rose-500 text-white shadow-md shadow-rose-500/10' : 'text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200' }}">
-                    <i class="fas fa-ban mr-1.5"></i> Blacklists
+                    <i class="fas fa-ban mr-1.5"></i> {{ __('Blacklists') }}
                 </button>
             </div>
 
@@ -333,7 +328,7 @@ new class extends Component {
                 </span>
                 <input type="text" wire:model.live="searchQuery"
                     class="w-full pl-9 pr-4 py-1.5 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold"
-                    placeholder="Search IP, label, user...">
+                    placeholder="{{ __('Search IP, label, user...') }}">
             </div>
         </div>
 
@@ -344,11 +339,11 @@ new class extends Component {
                 <table class="w-full text-left border-collapse">
                     <thead class="bg-slate-50 dark:bg-[#11131e] text-slate-500 dark:text-slate-400 border-b border-slate-100 dark:border-[#202230]/50">
                         <tr class="text-[9px] font-bold uppercase tracking-widest">
-                            <th class="py-3.5 px-4">IP Address</th>
-                            <th class="py-3.5 px-4">Label</th>
-                            <th class="py-3.5 px-4">Assigned User</th>
-                            <th class="py-3.5 px-4">Whitelisted At</th>
-                            <th class="py-3.5 px-4 text-right">Actions</th>
+                            <th class="py-3.5 px-4">{{ __('IP ADDRESS') }}</th>
+                            <th class="py-3.5 px-4">{{ __('LABEL') }}</th>
+                            <th class="py-3.5 px-4">{{ __('ASSIGNED USER') }}</th>
+                            <th class="py-3.5 px-4">{{ __('WHITELISTED AT') }}</th>
+                            <th class="py-3.5 px-4 text-right">{{ __('ACTIONS') }}</th>
                         </tr>
                     </thead>
                     <tbody wire:key="whitelist-tbody-page-{{ $this->getPage('whitelistPage') }}" class="divide-y divide-slate-100 dark:divide-[#202230] text-xs page-transition">

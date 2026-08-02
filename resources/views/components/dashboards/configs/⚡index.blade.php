@@ -101,8 +101,8 @@ new class extends Component
 
 <div class="space-y-6">
     <div class="mb-4">
-        <h2 class="text-xl font-extrabold text-slate-800 dark:text-white font-cute">Backend configurations</h2>
-        <p class="text-xs text-slate-400 mt-1">Configure backend nodes to generate dynamic menus and interactive swagger documentation</p>
+        <h2 class="text-xl font-extrabold text-slate-800 dark:text-white font-cute">{{ __('Manage API Backend Nodes') }}</h2>
+        <p class="text-xs text-slate-400 mt-1">{{ __('Configure connection settings for API backend nodes.') }}</p>
     </div>
 
     <!-- Alert Notifications -->
@@ -114,13 +114,13 @@ new class extends Component
         <!-- Form Panel -->
         <div class="bg-white dark:bg-[#181a24] border border-slate-200 dark:border-[#202230] p-6 rounded-3xl shadow-sm space-y-4">
             <h3 class="text-sm font-bold text-slate-700 dark:text-white uppercase tracking-wider mb-2 font-cute">
-                {{ $editingId ? 'Edit Node Config' : 'Add Backend Node' }}
+                {{ $editingId ? __('Edit Node Config') : __('Add Node') }}
             </h3>
 
             <form wire:submit.prevent="save" class="space-y-4">
                 <!-- Node Name -->
                 <div class="space-y-1">
-                    <label class="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">Node Name</label>
+                    <label class="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">{{ __('NODE NAME') }}</label>
                     <input type="text" wire:model.defer="name"
                         class="w-full px-4 py-2.5 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold"
                         placeholder="e.g. Ryzumi API Node 1">
@@ -129,7 +129,7 @@ new class extends Component
 
                 <!-- Region -->
                 <div class="space-y-1">
-                    <label class="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">Region</label>
+                    <label class="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">{{ __('S3 REGION') }}</label>
                     <input type="text" wire:model.defer="region"
                         class="w-full px-4 py-2.5 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold"
                         placeholder="e.g. SG-01 or DEV">
@@ -138,7 +138,7 @@ new class extends Component
 
                 <!-- API URL -->
                 <div class="space-y-1">
-                    <label class="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">API Endpoint URL</label>
+                    <label class="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">{{ __('API URL') }}</label>
                     <input type="text" wire:model.defer="api_url"
                         class="w-full px-4 py-2.5 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold"
                         placeholder="e.g. http://localhost:3010">
@@ -147,7 +147,7 @@ new class extends Component
 
                 <!-- API Authorization Key -->
                 <div class="space-y-1">
-                    <label class="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">API Authorization Key</label>
+                    <label class="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">{{ __('ACCESS KEY') }}</label>
                     <input type="password" wire:model.defer="api_key"
                         class="w-full px-4 py-2.5 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold"
                         placeholder="Enter backend authorization key">
@@ -158,18 +158,18 @@ new class extends Component
                 <div class="flex items-center gap-3 pt-2">
                     <input type="checkbox" id="is_active" wire:model="is_active"
                         class="w-4 h-4 rounded text-pink-500 focus:ring-pink-500/20 border-slate-300 dark:border-slate-800 bg-slate-50 dark:bg-[#11131e]">
-                    <label for="is_active" class="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider select-none cursor-pointer">Set as Active Node</label>
+                    <label for="is_active" class="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider select-none cursor-pointer">{{ __('Active') }}</label>
                 </div>
 
                 <div class="flex gap-2 pt-2">
                     <button type="submit"
                         class="flex-1 py-2.5 rounded-xl bg-pink-500 hover:bg-pink-600 text-white font-bold text-xs shadow-md shadow-pink-500/10 transition-all cursor-pointer">
-                        {{ $editingId ? 'Update Node' : 'Add Node' }}
+                        {{ $editingId ? __('Save Changes') : __('Add Node') }}
                     </button>
                     @if ($editingId)
                         <button type="button" wire:click="resetFields"
                             class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 font-bold text-xs transition-all cursor-pointer">
-                            Cancel
+                            {{ __('Cancel') }}
                         </button>
                     @endif
                 </div>
@@ -178,17 +178,17 @@ new class extends Component
 
         <!-- Table Panel -->
         <div class="lg:col-span-2 bg-white dark:bg-[#181a24] border border-slate-200 dark:border-[#202230] p-6 rounded-3xl shadow-sm overflow-hidden">
-            <h3 class="text-sm font-bold text-slate-700 dark:text-white uppercase tracking-wider mb-6 font-cute">Configured Nodes</h3>
+            <h3 class="text-sm font-bold text-slate-700 dark:text-white uppercase tracking-wider mb-6 font-cute">{{ __('Backend Nodes') }}</h3>
 
             <div class="overflow-x-auto border border-slate-100 dark:border-[#202230]/50 rounded-2xl">
                 <table class="w-full text-left border-collapse">
                     <thead class="bg-slate-50 dark:bg-[#11131e] text-slate-500 dark:text-slate-400 border-b border-slate-100 dark:border-[#202230]/50">
                         <tr class="text-[9px] font-bold uppercase tracking-widest">
-                            <th class="py-3.5 px-4">Node Details</th>
-                            <th class="py-3.5 px-4">Region</th>
-                            <th class="py-3.5 px-4">API URL & Auth</th>
-                            <th class="py-3.5 px-4">Status</th>
-                            <th class="py-3.5 px-4 text-right">Actions</th>
+                            <th class="py-3.5 px-4">{{ __('NODE NAME') }}</th>
+                            <th class="py-3.5 px-4">{{ __('S3 REGION') }}</th>
+                            <th class="py-3.5 px-4">{{ __('API URL') }}</th>
+                            <th class="py-3.5 px-4">{{ __('STATUS') }}</th>
+                            <th class="py-3.5 px-4 text-right">{{ __('ACTIONS') }}</th>
                         </tr>
                     </thead>
                     <tbody wire:key="nodes-tbody-page-{{ $this->getPage('page') }}" class="divide-y divide-slate-100 dark:divide-[#202230] text-xs page-transition">

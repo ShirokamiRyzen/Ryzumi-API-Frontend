@@ -20,6 +20,7 @@ return Application::configure(basePath: dirname(__DIR__))
             \App\Http\Middleware\RedirectIfSuspended::class,
             \App\Http\Middleware\ForcePasswordChange::class,
             \App\Http\Middleware\AntiDebuggerMiddleware::class,
+            \App\Http\Middleware\SetLocale::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

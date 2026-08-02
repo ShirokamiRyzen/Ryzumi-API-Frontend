@@ -83,7 +83,7 @@ new class extends Component {
         <div class="mb-6 text-center sm:text-left">
             <a href="/" wire:navigate
                 class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-pink-500 dark:text-pink-400 hover:underline">
-                <i class="fas fa-arrow-left"></i> Back to Landing Page
+                <i class="fas fa-arrow-left"></i> {{ __('Back to Landing Page') }}
             </a>
         </div>
 
@@ -97,7 +97,7 @@ new class extends Component {
                         <i class="fas fa-circle-exclamation text-sm"></i>
                     </div>
                     <div class="space-y-0.5 text-left">
-                        <span class="font-bold block uppercase tracking-wider text-[9px] text-rose-500">Access Restricted</span>
+                        <span class="font-bold block uppercase tracking-wider text-[9px] text-rose-500">{{ __('Access Restricted') }}</span>
                         <span class="text-slate-700 dark:text-slate-300 leading-relaxed text-[11px] block">{{ $message }}</span>
                     </div>
                 </div>
@@ -107,8 +107,8 @@ new class extends Component {
         <!-- Skeuomorphic Card Form -->
         <div class="skeuo-card p-8 sm:p-10 rounded-lg shadow-2xl relative overflow-hidden">
             <div class="text-center mb-8">
-                <h2 class="text-3xl font-black text-slate-900 dark:text-white font-cute">Welcome Back!</h2>
-                <p class="text-xs text-slate-500 dark:text-slate-400 mt-2 font-medium">Log in to access your developer dashboard</p>
+                <h2 class="text-3xl font-black text-slate-900 dark:text-white font-cute">{{ __('Welcome Back!') }}</h2>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-2 font-medium">{{ __('Log in to access your developer dashboard') }}</p>
             </div>
 
             <!-- Form -->
@@ -116,15 +116,14 @@ new class extends Component {
                 <!-- Username / Email / Phone Field -->
                 <div>
                     <label for="login"
-                        class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">Username,
-                        Email, or Phone Number</label>
+                        class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">{{ __('Username, Email, or Phone Number') }}</label>
                     <div class="relative">
                         <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400">
                             <i class="fas fa-user"></i>
                         </span>
                         <input type="text" id="login" wire:model="login"
                             class="w-full pl-11 pr-4 py-3 rounded-lg bg-white/60 dark:bg-slate-900/60 border border-slate-300 dark:border-slate-700/80 focus:border-pink-500 focus:ring-1 focus:ring-pink-500 text-sm outline-none transition-all dark:text-white"
-                            placeholder="Enter username, email, or phone number" required>
+                            placeholder="{{ __('Enter username, email, or phone number') }}" required>
                     </div>
                     @error('login')
                         @if(!str_contains($message, 'suspended'))
@@ -137,10 +136,9 @@ new class extends Component {
                 <div>
                     <div class="flex justify-between items-center mb-2">
                         <label for="password"
-                            class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Password</label>
+                            class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">{{ __('Password') }}</label>
                         <a href="/forgot-password" wire:navigate
-                            class="text-xs text-pink-500 dark:text-pink-400 hover:underline font-bold">Forgot
-                            Password?</a>
+                            class="text-xs text-pink-500 dark:text-pink-400 hover:underline font-bold">{{ __('Forgot Password?') }}</a>
                     </div>
                     <div x-data="{ show: false }" class="relative">
                         <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
@@ -172,7 +170,7 @@ new class extends Component {
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
                             </svg>
                         </div>
-                        Remember me
+                        {{ __('Remember Me') }}
                     </label>
                 </div>
 
@@ -189,10 +187,10 @@ new class extends Component {
                     <button type="submit" wire:loading.attr="disabled"
                         class="w-full py-3.5 rounded-lg btn-skeuo-primary text-white font-extrabold shadow-lg transition-all duration-300 cursor-pointer disabled:opacity-75 disabled:cursor-not-allowed uppercase tracking-wider text-xs">
                         <span wire:loading.remove wire:target="submit">
-                            Log In <i class="fas fa-sign-in-alt ml-2"></i>
+                            {{ __('Log In') }} <i class="fas fa-sign-in-alt ml-2"></i>
                         </span>
                         <span wire:loading wire:target="submit" class="flex items-center justify-center gap-2">
-                            <i class="fas fa-circle-notch fa-spin"></i> Processing...
+                            <i class="fas fa-circle-notch fa-spin"></i> {{ __('Processing...') }}
                         </span>
                     </button>
                 </div>
@@ -201,9 +199,9 @@ new class extends Component {
             <!-- Bottom Link -->
             <div class="mt-8 text-center border-t border-slate-200/60 dark:border-slate-800 pt-6">
                 <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">
-                    Don't have an account?
+                    {{ __('Don\'t have an account?') }}
                     <a href="/register" wire:navigate
-                        class="text-pink-500 dark:text-pink-400 font-bold hover:underline">Register here</a>
+                        class="text-pink-500 dark:text-pink-400 font-bold hover:underline">{{ __('Register here') }}</a>
                 </p>
             </div>
         </div>

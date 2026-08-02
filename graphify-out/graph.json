@@ -356,6 +356,39 @@
       "norm_label": ".index()"
     },
     {
+      "label": "LanguageController.php",
+      "file_type": "code",
+      "source_file": "app/Http/Controllers/LanguageController.php",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "app_http_controllers_languagecontroller",
+      "community": 4,
+      "community_name": "Illuminate\\Http\\Request",
+      "norm_label": "languagecontroller.php"
+    },
+    {
+      "label": "LanguageController",
+      "file_type": "code",
+      "source_file": "app/Http/Controllers/LanguageController.php",
+      "source_location": "L11",
+      "_origin": "ast",
+      "id": "app_http_controllers_languagecontroller_languagecontroller",
+      "community": 4,
+      "community_name": "Illuminate\\Http\\Request",
+      "norm_label": "languagecontroller"
+    },
+    {
+      "label": ".switch()",
+      "file_type": "code",
+      "source_file": "app/Http/Controllers/LanguageController.php",
+      "source_location": "L20",
+      "_origin": "ast",
+      "id": "app_http_controllers_languagecontroller_languagecontroller_switch",
+      "community": 4,
+      "community_name": "Illuminate\\Http\\Request",
+      "norm_label": ".switch()"
+    },
+    {
       "label": "AntiDebuggerMiddleware.php",
       "file_type": "code",
       "source_file": "app/Http/Middleware/AntiDebuggerMiddleware.php",
@@ -450,6 +483,39 @@
       "source_location": "L17",
       "_origin": "ast",
       "id": "app_http_middleware_redirectifsuspended_redirectifsuspended_handle",
+      "community": 4,
+      "community_name": "Illuminate\\Http\\Request",
+      "norm_label": ".handle()"
+    },
+    {
+      "label": "SetLocale.php",
+      "file_type": "code",
+      "source_file": "app/Http/Middleware/SetLocale.php",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "app_http_middleware_setlocale",
+      "community": 4,
+      "community_name": "Illuminate\\Http\\Request",
+      "norm_label": "setlocale.php"
+    },
+    {
+      "label": "SetLocale",
+      "file_type": "code",
+      "source_file": "app/Http/Middleware/SetLocale.php",
+      "source_location": "L11",
+      "_origin": "ast",
+      "id": "app_http_middleware_setlocale_setlocale",
+      "community": 4,
+      "community_name": "Illuminate\\Http\\Request",
+      "norm_label": "setlocale"
+    },
+    {
+      "label": ".handle()",
+      "file_type": "code",
+      "source_file": "app/Http/Middleware/SetLocale.php",
+      "source_location": "L18",
+      "_origin": "ast",
+      "id": "app_http_middleware_setlocale_setlocale_handle",
       "community": 4,
       "community_name": "Illuminate\\Http\\Request",
       "norm_label": ".handle()"
@@ -1836,8 +1902,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "config_session",
-      "community": 82,
-      "community_name": "session.php",
+      "community": 4,
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": "session.php"
     },
     {
@@ -2620,17 +2686,6 @@
       "community": 1,
       "community_name": "BackendConfig",
       "norm_label": ".run()"
-    },
-    {
-      "label": "pagination.php",
-      "file_type": "code",
-      "source_file": "lang/en/pagination.php",
-      "source_location": "L1",
-      "_origin": "ast",
-      "id": "lang_en_pagination",
-      "community": 116,
-      "community_name": "pagination.php",
-      "norm_label": "pagination.php"
     },
     {
       "label": "package.json",
@@ -3810,6 +3865,17 @@
       "norm_label": "\u26a1profile.blade.php"
     },
     {
+      "label": "language-switcher.blade.php",
+      "file_type": "code",
+      "source_file": "resources/views/components/language-switcher.blade.php",
+      "source_location": null,
+      "_origin": "ast",
+      "id": "resources_views_components_language_switcher_blade",
+      "community": 82,
+      "community_name": "language-switcher.blade.php",
+      "norm_label": "language-switcher.blade.php"
+    },
+    {
       "label": "\u26a1home.blade.php",
       "file_type": "code",
       "source_file": "resources/views/components/\u26a1home.blade.php",
@@ -4976,21 +5042,32 @@
       "norm_label": "step 4: handle data & api interactivity"
     },
     {
-      "label": "Step 5: Keep Knowledge Graph Updated",
+      "label": "Step 5: Enforce Internationalization (i18n) & Multilingual Standards",
       "file_type": "document",
       "source_file": ".agents/skills/project-architecture-conventions/SKILL.md",
       "source_location": "L105",
       "_origin": "ast",
-      "id": "agents_skills_project_architecture_conventions_skill_step_5_keep_knowledge_graph_updated",
+      "id": "agents_skills_project_architecture_conventions_skill_step_5_enforce_internationalization_i18n_multilingual_standards",
       "community": 5,
       "community_name": "2. Standard Workflow for Adding New Features",
-      "norm_label": "step 5: keep knowledge graph updated"
+      "norm_label": "step 5: enforce internationalization (i18n) & multilingual standards"
+    },
+    {
+      "label": "Step 6: Keep Knowledge Graph Updated",
+      "file_type": "document",
+      "source_file": ".agents/skills/project-architecture-conventions/SKILL.md",
+      "source_location": "L110",
+      "_origin": "ast",
+      "id": "agents_skills_project_architecture_conventions_skill_step_6_keep_knowledge_graph_updated",
+      "community": 5,
+      "community_name": "2. Standard Workflow for Adding New Features",
+      "norm_label": "step 6: keep knowledge graph updated"
     },
     {
       "label": "3. Maintenance & Refactoring Guidelines",
       "file_type": "document",
       "source_file": ".agents/skills/project-architecture-conventions/SKILL.md",
-      "source_location": "L110",
+      "source_location": "L115",
       "_origin": "ast",
       "id": "agents_skills_project_architecture_conventions_skill_3_maintenance_refactoring_guidelines",
       "community": 5,
@@ -5001,7 +5078,7 @@
       "label": "4. Maintenance Checklist for AI Agents",
       "file_type": "document",
       "source_file": ".agents/skills/project-architecture-conventions/SKILL.md",
-      "source_location": "L125",
+      "source_location": "L135",
       "_origin": "ast",
       "id": "agents_skills_project_architecture_conventions_skill_4_maintenance_checklist_for_ai_agents",
       "community": 5,
@@ -5504,6 +5581,17 @@
       "norm_label": "illuminate\\http\\response"
     },
     {
+      "label": "Illuminate\\Http\\RedirectResponse",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast",
+      "id": "illuminate_http_redirectresponse",
+      "community": 4,
+      "community_name": "Illuminate\\Http\\Request",
+      "norm_label": "illuminate\\http\\redirectresponse"
+    },
+    {
       "label": "Closure",
       "file_type": "code",
       "source_file": "",
@@ -5907,7 +5995,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "routes/web.php",
-      "source_location": "L6",
+      "source_location": "L7",
       "weight": 1.0,
       "_origin": "ast",
       "source": "routes_web",
@@ -6855,6 +6943,17 @@
       "confidence_score": 1.0
     },
     {
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "app/Http/Controllers/LanguageController.php",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_http_controllers_languagecontroller_languagecontroller",
+      "target": "app_http_controllers_controller_controller",
+      "confidence_score": 1.0
+    },
+    {
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "app/Http/Controllers/HomeController.php",
@@ -6911,6 +7010,124 @@
       "_origin": "ast",
       "source": "app_http_controllers_homecontroller_homecontroller_index",
       "target": "app_models_statistic_statistic"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/Http/Controllers/LanguageController.php",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_http_controllers_languagecontroller",
+      "target": "app_http_controllers_languagecontroller_languagecontroller",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/Http/Controllers/LanguageController.php",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_http_controllers_languagecontroller",
+      "target": "illuminate_http_jsonresponse",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/Http/Controllers/LanguageController.php",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_http_controllers_languagecontroller",
+      "target": "illuminate_http_redirectresponse",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/Http/Controllers/LanguageController.php",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_http_controllers_languagecontroller",
+      "target": "illuminate_http_request",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/Http/Controllers/LanguageController.php",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_http_controllers_languagecontroller",
+      "target": "config_session",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "routes/web.php",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "routes_web",
+      "target": "app_http_controllers_languagecontroller",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "app/Http/Controllers/LanguageController.php",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_http_controllers_languagecontroller_languagecontroller",
+      "target": "app_http_controllers_languagecontroller_languagecontroller_switch",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "app/Http/Controllers/LanguageController.php",
+      "source_location": "L20",
+      "weight": 1.0,
+      "context": "return_type",
+      "_origin": "ast",
+      "source": "app_http_controllers_languagecontroller_languagecontroller_switch",
+      "target": "illuminate_http_jsonresponse",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "app/Http/Controllers/LanguageController.php",
+      "source_location": "L20",
+      "weight": 1.0,
+      "context": "return_type",
+      "_origin": "ast",
+      "source": "app_http_controllers_languagecontroller_languagecontroller_switch",
+      "target": "illuminate_http_redirectresponse",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "app/Http/Controllers/LanguageController.php",
+      "source_location": "L20",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast",
+      "source": "app_http_controllers_languagecontroller_languagecontroller_switch",
+      "target": "illuminate_http_request",
+      "confidence_score": 1.0
     },
     {
       "relation": "contains",
@@ -7215,6 +7432,112 @@
       "context": "return_type",
       "_origin": "ast",
       "source": "app_http_middleware_redirectifsuspended_redirectifsuspended_handle",
+      "target": "symfony_component_httpfoundation_response",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/Http/Middleware/SetLocale.php",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_http_middleware_setlocale",
+      "target": "app_http_middleware_setlocale_setlocale",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/Http/Middleware/SetLocale.php",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_http_middleware_setlocale",
+      "target": "closure",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/Http/Middleware/SetLocale.php",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_http_middleware_setlocale",
+      "target": "illuminate_http_request",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/Http/Middleware/SetLocale.php",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_http_middleware_setlocale",
+      "target": "config_session",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/Http/Middleware/SetLocale.php",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_http_middleware_setlocale",
+      "target": "symfony_component_httpfoundation_response",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "app/Http/Middleware/SetLocale.php",
+      "source_location": "L18",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_http_middleware_setlocale_setlocale",
+      "target": "app_http_middleware_setlocale_setlocale_handle",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "app/Http/Middleware/SetLocale.php",
+      "source_location": "L18",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast",
+      "source": "app_http_middleware_setlocale_setlocale_handle",
+      "target": "closure",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "app/Http/Middleware/SetLocale.php",
+      "source_location": "L18",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast",
+      "source": "app_http_middleware_setlocale_setlocale_handle",
+      "target": "illuminate_http_request",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "app/Http/Middleware/SetLocale.php",
+      "source_location": "L18",
+      "weight": 1.0,
+      "context": "return_type",
+      "_origin": "ast",
+      "source": "app_http_middleware_setlocale_setlocale_handle",
       "target": "symfony_component_httpfoundation_response",
       "confidence_score": 1.0
     },
@@ -7956,7 +8279,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "routes/web.php",
-      "source_location": "L7",
+      "source_location": "L8",
       "weight": 1.0,
       "_origin": "ast",
       "source": "routes_web",
@@ -9144,7 +9467,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "routes/web.php",
-      "source_location": "L5",
+      "source_location": "L6",
       "weight": 1.0,
       "_origin": "ast",
       "source": "routes_web",
@@ -11584,7 +11907,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": ".agents/skills/project-architecture-conventions/SKILL.md",
-      "source_location": "L110",
+      "source_location": "L115",
       "weight": 1.0,
       "_origin": "ast",
       "source": "agents_skills_project_architecture_conventions_skill_project_architecture_maintainability_conventions",
@@ -11595,7 +11918,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": ".agents/skills/project-architecture-conventions/SKILL.md",
-      "source_location": "L125",
+      "source_location": "L135",
       "weight": 1.0,
       "_origin": "ast",
       "source": "agents_skills_project_architecture_conventions_skill_project_architecture_maintainability_conventions",
@@ -11654,7 +11977,18 @@
       "weight": 1.0,
       "_origin": "ast",
       "source": "agents_skills_project_architecture_conventions_skill_2_standard_workflow_for_adding_new_features",
-      "target": "agents_skills_project_architecture_conventions_skill_step_5_keep_knowledge_graph_updated",
+      "target": "agents_skills_project_architecture_conventions_skill_step_5_enforce_internationalization_i18n_multilingual_standards",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".agents/skills/project-architecture-conventions/SKILL.md",
+      "source_location": "L110",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "agents_skills_project_architecture_conventions_skill_2_standard_workflow_for_adding_new_features",
+      "target": "agents_skills_project_architecture_conventions_skill_step_6_keep_knowledge_graph_updated",
       "confidence_score": 1.0
     },
     {
@@ -12077,5 +12411,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "5015b1af905f4b5f809b2ca532c6a16840898815"
+  "built_at_commit": "a1a365c0dbc902b249137edf9ad4e20f0e34f454"
 }

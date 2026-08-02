@@ -51,8 +51,8 @@ new class extends Component
 <div class="space-y-8">
     <!-- Header -->
     <div class="mb-4">
-        <h2 class="text-xl font-extrabold text-slate-800 dark:text-white font-cute">My Profile Settings</h2>
-        <p class="text-xs text-slate-400 mt-1">Manage your account information, update details, and change credentials.</p>
+        <h2 class="text-xl font-extrabold text-slate-800 dark:text-white font-cute">{{ __('Manage Profile') }}</h2>
+        <p class="text-xs text-slate-400 mt-1">{{ __('Update your personal information and contact details.') }}</p>
     </div>
 
     @if (session()->has('profile_success'))
@@ -92,34 +92,34 @@ new class extends Component
                 <div>
                     <h3 class="text-lg font-extrabold text-slate-800 dark:text-white font-cute">{{ auth()->user()->username }}</h3>
                     <span class="px-2.5 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider {{ auth()->user()->role == 1 ? 'bg-pink-100 dark:bg-pink-500/10 text-pink-600 dark:text-pink-400 border border-pink-200 dark:border-pink-500/30' : 'bg-indigo-100 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-500/30' }}">
-                        {{ auth()->user()->role == 1 ? 'Administrator' : 'Developer' }}
+                        {{ auth()->user()->role == 1 ? __('Administrator') : __('Developer') }}
                     </span>
                 </div>
             </div>
 
             <div class="border-t border-slate-100 dark:border-[#202230] pt-6 space-y-4 text-xs">
                 <div class="flex justify-between items-center">
-                    <span class="text-slate-400 font-medium">Email Status</span>
+                    <span class="text-slate-400 font-medium">{{ __('Email Status') }}</span>
                     @if (auth()->user()->email_verified_at)
                         <span class="inline-flex items-center gap-1 text-emerald-500 font-bold">
-                            <i class="fas fa-check-circle"></i> Verified
+                            <i class="fas fa-check-circle"></i> {{ __('Verified') }}
                         </span>
                     @else
                         <span class="inline-flex items-center gap-1 text-amber-500 font-bold">
-                            <i class="fas fa-exclamation-circle"></i> Unverified
+                            <i class="fas fa-exclamation-circle"></i> {{ __('Unverified') }}
                         </span>
                     @endif
                 </div>
 
                 <div class="flex justify-between items-center">
-                    <span class="text-slate-400 font-medium">Joined Date</span>
+                    <span class="text-slate-400 font-medium">{{ __('JOINED DATE') }}</span>
                     <span class="text-slate-700 dark:text-slate-200 font-bold">{{ auth()->user()->created_at->format('d F Y') }}</span>
                 </div>
 
                 <div class="flex justify-between items-center">
-                    <span class="text-slate-400 font-medium">Active Plan</span>
+                    <span class="text-slate-400 font-medium">{{ __('Current Active Plan') }}</span>
                     <span class="text-pink-500 dark:text-pink-400 font-bold uppercase tracking-wide">
-                        {{ auth()->user()->plan ? auth()->user()->plan->name : 'No Active Plan' }}
+                        {{ auth()->user()->plan ? auth()->user()->plan->name : __('No Active Plan') }}
                     </span>
                 </div>
             </div>
@@ -129,13 +129,13 @@ new class extends Component
         <div class="lg:col-span-2 space-y-8">
             <!-- Profile Info Form -->
             <div class="bg-white dark:bg-[#181a24] p-6 md:p-8 rounded-[2.5rem] shadow-sm border border-slate-200 dark:border-[#202230]">
-                <h3 class="text-sm font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-6 font-cute">Profile Information</h3>
+                <h3 class="text-sm font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-6 font-cute">{{ __('Manage Profile') }}</h3>
                 
                 <div class="space-y-5">
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                         <!-- Username -->
                         <div class="space-y-2">
-                            <label for="username" class="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Username</label>
+                            <label for="username" class="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">{{ __('Username') }}</label>
                             <input type="text" id="username" wire:model="username"
                                 class="w-full px-4 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 text-xs outline-none font-semibold cursor-not-allowed"
                                 readonly disabled>
@@ -143,7 +143,7 @@ new class extends Component
 
                         <!-- Phone -->
                         <div class="space-y-2">
-                            <label for="phone" class="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Phone Number</label>
+                            <label for="phone" class="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">{{ __('PHONE') }}</label>
                             <input type="text" id="phone" wire:model="phone"
                                 class="w-full px-4 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 text-xs outline-none font-semibold cursor-not-allowed"
                                 placeholder="Enter phone number" readonly disabled>
@@ -152,7 +152,7 @@ new class extends Component
 
                     <!-- Email Address -->
                     <div class="space-y-2">
-                        <label for="email" class="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Email Address</label>
+                        <label for="email" class="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">{{ __('EMAIL') }}</label>
                         <input type="email" id="email" wire:model="email"
                             class="w-full px-4 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 text-xs outline-none font-semibold cursor-not-allowed"
                             readonly disabled>
@@ -170,12 +170,12 @@ new class extends Component
 
             <!-- Password Form -->
             <div class="bg-white dark:bg-[#181a24] p-6 md:p-8 rounded-[2.5rem] shadow-sm border border-slate-200 dark:border-[#202230]">
-                <h3 class="text-sm font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-6 font-cute">Change Password</h3>
+                <h3 class="text-sm font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-6 font-cute">{{ __('Change Account Password') }}</h3>
                 
                 <form wire:submit.prevent="updatePassword" class="space-y-5">
                     <!-- Current Password -->
                     <div class="space-y-2">
-                        <label for="current_password" class="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Current Password</label>
+                        <label for="current_password" class="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">{{ __('CURRENT PASSWORD') }}</label>
                         <input type="password" id="current_password" wire:model="current_password"
                             class="w-full px-4 py-2.5 rounded-2xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold"
                             placeholder="Enter current password" required>
@@ -185,7 +185,7 @@ new class extends Component
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                         <!-- New Password -->
                         <div class="space-y-2">
-                            <label for="new_password" class="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">New Password</label>
+                            <label for="new_password" class="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">{{ __('NEW PASSWORD') }}</label>
                             <input type="password" id="new_password" wire:model="new_password"
                                 class="w-full px-4 py-2.5 rounded-2xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold"
                                 placeholder="Min 8 characters" required>
@@ -194,7 +194,7 @@ new class extends Component
 
                         <!-- Confirm New Password -->
                         <div class="space-y-2">
-                            <label for="new_password_confirmation" class="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Confirm New Password</label>
+                            <label for="new_password_confirmation" class="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">{{ __('CONFIRM NEW PASSWORD') }}</label>
                             <input type="password" id="new_password_confirmation" wire:model="new_password_confirmation"
                                 class="w-full px-4 py-2.5 rounded-2xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold"
                                 placeholder="Confirm new password" required>
@@ -205,7 +205,7 @@ new class extends Component
                     <div class="flex justify-end pt-2">
                         <button type="submit"
                             class="px-6 py-3 rounded-full bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white font-bold text-xs shadow-md shadow-pink-500/10 hover:shadow-pink-500/30 transition-all duration-300 transform active:scale-95 cursor-pointer">
-                            Update Password <i class="fas fa-key ml-2"></i>
+                            {{ __('Update Password') }} <i class="fas fa-key ml-2"></i>
                         </button>
                     </div>
                 </form>

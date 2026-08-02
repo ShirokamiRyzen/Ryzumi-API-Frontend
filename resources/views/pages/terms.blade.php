@@ -5,12 +5,12 @@
     <div class="bg-white/80 dark:bg-slate-800/80 backdrop-blur-md rounded-[2.5rem] p-8 md:p-12 shadow-xl border border-pink-100/50 dark:border-slate-700/50">
         <!-- Back Link -->
         <a href="/" class="inline-flex items-center gap-2 text-xs font-bold text-pink-600 dark:text-pink-400 hover:text-pink-700 dark:hover:text-pink-300 mb-8 transition-colors">
-            <i class="fas fa-arrow-left"></i> Back to Home
+            <i class="fas fa-arrow-left"></i> {{ __('Back to Home') }}
         </a>
 
         <!-- Title -->
-        <h1 class="text-3xl md:text-4xl font-extrabold text-slate-800 dark:text-white font-cute mb-2">Terms of Service</h1>
-        <p class="text-xs text-slate-400 mb-8">Last Updated: 22 August 2025</p>
+        <h1 class="text-3xl md:text-4xl font-extrabold text-slate-800 dark:text-white font-cute mb-2">{{ __('Terms of Service') }}</h1>
+        <p class="text-xs text-slate-400 mb-8">{{ __('Last Updated:') }} 22 August 2025</p>
 
         <!-- Content -->
         <div class="prose dark:prose-invert max-w-none text-slate-600 dark:text-slate-300 text-sm leading-relaxed space-y-6">
@@ -23,7 +23,7 @@
             <div class="space-y-4">
                 <h2 class="text-lg font-bold text-slate-800 dark:text-white flex items-center gap-2 font-cute">
                     <span class="flex items-center justify-center w-6 h-6 rounded-lg bg-pink-100 dark:bg-pink-900/30 text-pink-600 dark:text-pink-400 text-xs font-bold">1</span>
-                    Generative AI Usage Policy
+                    {{ __('Generative AI Usage Policy') }}
                 </h2>
                 <p>
                     All AI endpoints and Generative AI features of Ryzumi Network are subject to the following rules:

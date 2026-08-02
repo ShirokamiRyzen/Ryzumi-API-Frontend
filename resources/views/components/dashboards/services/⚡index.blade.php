@@ -107,20 +107,20 @@ new class extends Component
                     <i class="fas fa-lock text-base"></i>
                 </div>
                 <div class="space-y-0.5 text-left">
-                    <span class="font-bold block uppercase tracking-wider text-[10px] text-amber-600 dark:text-amber-500">Access Restricted</span>
+                    <span class="font-bold block uppercase tracking-wider text-[10px] text-amber-600 dark:text-amber-500">{{ __('Access Restricted') }}</span>
                     <span class="text-slate-600 dark:text-slate-300 leading-relaxed text-[11px] block">
                         @if (empty($user->plan_id))
-                            Please purchase or activate a subscription plan to access and use these API endpoints.
+                            {{ __('Please purchase or activate a subscription plan to access and use these API endpoints.') }}
                         @elseif ($user->isPlanExpired())
-                            Your subscription plan has expired. Please upgrade or renew your plan to restore access.
+                            {{ __('Your subscription plan has expired. Please upgrade or renew your plan to restore access.') }}
                         @else
-                            Your current subscription plan does not support this service category.
+                            {{ __('Your current subscription plan does not support this service category.') }}
                         @endif
                     </span>
                 </div>
             </div>
             <a href="/dashboard/my-plan" wire:navigate class="px-4 py-2 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-[11px] uppercase tracking-wider shadow-md shadow-amber-500/20 transition-all duration-300 transform hover:-translate-y-0.5 shrink-0 self-stretch sm:self-auto text-center">
-                Manage Plan <i class="fas fa-gem ml-1"></i>
+                {{ __('Manage Plan') }} <i class="fas fa-gem ml-1"></i>
             </a>
         </div>
     @endif
@@ -128,9 +128,9 @@ new class extends Component
     <!-- Header -->
     <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 shrink-0">
         <div>
-            <h2 class="text-2xl font-extrabold text-slate-800 dark:text-white font-cute">{{ $tag }} Services</h2>
+            <h2 class="text-2xl font-extrabold text-slate-800 dark:text-white font-cute">{{ $tag === 'All Feature' ? __('All Feature') : $tag }}</h2>
             <p class="text-xs text-slate-400 mt-1 flex items-center gap-1.5">
-                <span>Base URL:</span>
+                <span>{{ __('Base URL:') }}</span>
                 <strong id="baseUrlText" class="text-pink-500 font-mono select-all">{{ url('/') }}</strong>
                 <button onclick="copyBaseUrl()" class="p-0.5 text-slate-400 hover:text-pink-500 transition-colors cursor-pointer" title="Copy Base URL">
                     <i id="baseUrlCopyIcon" class="fas fa-copy text-xs"></i>
@@ -147,7 +147,7 @@ new class extends Component
                 <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
                     <i class="fas fa-search"></i>
                 </span>
-                <input type="text" id="searchInput" placeholder="Search features..." onkeyup="handleSearch(this)"
+                <input type="text" id="searchInput" placeholder="{{ __('Search features...') }}" onkeyup="handleSearch(this)"
                     class="w-full pl-10 pr-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-gray-300 focus:outline-none focus:border-pink-500 transition-colors">
             </div>
         </div>
@@ -158,22 +158,22 @@ new class extends Component
                 <thead class="bg-slate-50 dark:bg-[#11131e] text-slate-600 dark:text-slate-400 border-b border-slate-200 dark:border-[#202230] sticky top-0 z-10">
                     <tr>
                         <th class="py-3.5 px-4 font-semibold text-xs uppercase tracking-wide cursor-pointer select-none group w-16 whitespace-nowrap" onclick="sortTable(0)">
-                            No <i class="fas fa-sort ml-1 opacity-50 group-hover:opacity-100"></i>
+                            {{ __('NO') }} <i class="fas fa-sort ml-1 opacity-50 group-hover:opacity-100"></i>
                         </th>
                         <th class="py-3.5 px-4 font-semibold text-xs uppercase tracking-wide cursor-pointer select-none group w-1/4 whitespace-nowrap" onclick="sortTable(1)">
-                            Feature <i class="fas fa-sort ml-1 opacity-50 group-hover:opacity-100"></i>
+                            {{ __('FEATURE') }} <i class="fas fa-sort ml-1 opacity-50 group-hover:opacity-100"></i>
                         </th>
-                        <th class="py-3.5 px-4 font-semibold text-xs uppercase tracking-wide text-center w-24">Method</th>
-                        <th class="py-3.5 px-4 font-semibold text-xs uppercase tracking-wide min-w-[300px]">Description</th>
-                        <th class="py-3.5 px-4 font-semibold text-xs uppercase tracking-wide w-1/5">Parameter</th>
-                        <th class="py-3.5 px-4 font-semibold text-xs uppercase tracking-wide text-center w-24">Status</th>
-                        <th class="py-3.5 px-4 font-semibold text-xs uppercase tracking-wide text-center w-24">Action</th>
+                        <th class="py-3.5 px-4 font-semibold text-xs uppercase tracking-wide text-center w-24">{{ __('METHOD') }}</th>
+                        <th class="py-3.5 px-4 font-semibold text-xs uppercase tracking-wide min-w-[300px]">{{ __('DESCRIPTION') }}</th>
+                        <th class="py-3.5 px-4 font-semibold text-xs uppercase tracking-wide w-1/5">{{ __('PARAMETER') }}</th>
+                        <th class="py-3.5 px-4 font-semibold text-xs uppercase tracking-wide text-center w-24">{{ __('STATUS') }}</th>
+                        <th class="py-3.5 px-4 font-semibold text-xs uppercase tracking-wide text-center w-24">{{ __('ACTION') }}</th>
                     </tr>
                 </thead>
                 <tbody id="tableBody" class="divide-y divide-slate-100 dark:divide-slate-700 page-transition">
                     <tr id="loadingRow">
                         <td colspan="7" class="p-8 text-center text-slate-500 dark:text-slate-400">
-                            <i class="fas fa-spinner fa-spin mr-2"></i> Loading data...
+                            <i class="fas fa-spinner fa-spin mr-2"></i> {{ __('Loading...') }}
                         </td>
                     </tr>
                 </tbody>
@@ -239,7 +239,7 @@ new class extends Component
                 </h4>
                 <div class="relative group">
                     <div class="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity z-10">
-                        <button onclick="copyResponse()" class="px-3 py-1 btn-skeuo-secondary text-xs rounded-lg shadow-md transition-all cursor-pointer">Copy</button>
+                        <button onclick="copyResponse()" class="px-3 py-1 btn-skeuo-secondary text-xs rounded-lg shadow-md transition-all cursor-pointer">{{ __('Copy') }}</button>
                     </div>
                     <pre id="modalResponse" class="bg-slate-950 text-gray-300 p-4 rounded-lg text-xs font-mono overflow-auto max-h-60 custom-scrollbar border border-slate-800 select-all"></pre>
                 </div>
@@ -249,7 +249,7 @@ new class extends Component
         <!-- Footer -->
         <div class="p-5 border-t border-slate-200 dark:border-[#202230] flex justify-end gap-3 bg-white/40 dark:bg-slate-900/40 rounded-b-lg">
             <button onclick="closeTryModal()" class="px-6 py-2.5 rounded-lg btn-skeuo-secondary text-sm font-bold shadow-md cursor-pointer">
-                Cancel
+                {{ __('Cancel') }}
             </button>
             <button onclick="executeEndpoint()" id="executeBtn" class="px-6 py-2.5 rounded-lg btn-skeuo-primary text-sm font-bold text-white shadow-lg flex items-center gap-2 cursor-pointer">
                 <i class="fas fa-play"></i> Execute

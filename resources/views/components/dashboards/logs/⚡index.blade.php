@@ -29,8 +29,8 @@ new class extends Component
 <div class="space-y-6" @if($autoRefresh) wire:poll.3s @endif>
     <div class="mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-            <h2 class="text-xl font-extrabold text-slate-800 dark:text-white font-cute">System Logs</h2>
-            <p class="text-xs text-slate-400 mt-1">Monitor live API request traffic and response timings (Morgan style).</p>
+            <h2 class="text-xl font-extrabold text-slate-800 dark:text-white font-cute">{{ __('System Logs') }}</h2>
+            <p class="text-xs text-slate-400 mt-1">{{ __('Monitor system events, API errors, and audit logs in real-time.') }}</p>
         </div>
 
         <div class="flex flex-wrap items-center gap-3">
@@ -40,9 +40,9 @@ new class extends Component
                 wire:target="toggleAutoRefresh"
                 class="px-4 py-2 text-xs font-bold rounded-xl transition-all cursor-pointer inline-flex items-center gap-1.5 {{ $autoRefresh ? 'bg-emerald-500 text-white shadow-md shadow-emerald-500/10' : 'bg-slate-100 dark:bg-[#11131e] border border-slate-200 dark:border-[#202230] text-slate-500 dark:text-slate-400' }} disabled:opacity-50 disabled:cursor-not-allowed">
                 @if($autoRefresh)
-                    <i class="fas fa-sync fa-spin"></i> Live Active
+                    <i class="fas fa-sync fa-spin"></i> {{ __('Live Active') }}
                 @else
-                    <i class="fas fa-play"></i> Resume Live
+                    <i class="fas fa-play"></i> {{ __('Resume Live') }}
                 @endif
             </button>
 
@@ -65,9 +65,9 @@ new class extends Component
                 wire:loading.attr="disabled"
                 wire:target="clearLogs"
                 class="px-4 py-2 text-xs font-bold rounded-xl bg-rose-50 dark:bg-rose-950/20 text-rose-600 dark:text-rose-400 border border-rose-100 dark:border-rose-900/30 hover:bg-rose-100 dark:hover:bg-rose-950/45 transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center gap-1.5">
-                <span wire:loading.remove wire:target="clearLogs"><i class="fas fa-trash-can"></i> Clear Logs</span>
+                <span wire:loading.remove wire:target="clearLogs"><i class="fas fa-trash-can"></i> {{ __('Clear Logs') }}</span>
                 <span wire:loading wire:target="clearLogs" class="inline-flex items-center gap-1">
-                    <i class="fas fa-spinner fa-spin"></i> Clearing...
+                    <i class="fas fa-spinner fa-spin"></i> {{ __('Clearing...') }}
                 </span>
             </button>
         </div>
@@ -86,7 +86,7 @@ new class extends Component
                 <i class="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-[10px] text-slate-400"></i>
                 <input type="text" wire:model.live="search"
                     class="w-full pl-9 pr-4 py-2 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold"
-                    placeholder="Search logs (e.g. POST, ytmp3, 200, 127.0.0.1)...">
+                    placeholder="{{ __('Search') }} (e.g. POST, ytmp3, 200, 127.0.0.1)...">
             </div>
 
             <!-- Limit selector -->

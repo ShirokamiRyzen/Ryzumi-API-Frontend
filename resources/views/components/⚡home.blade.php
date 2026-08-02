@@ -62,31 +62,29 @@ new class extends Component {
                         class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg skeuo-card-static text-pink-600 dark:text-pink-300 text-[11px] font-bold mb-4 tracking-wide uppercase border border-pink-500/20 shadow-sm">
                         <span class="flex h-2 w-2 rounded-full bg-pink-500 animate-ping"></span>
                         <span class="flex h-2 w-2 rounded-full bg-pink-500 -ml-4"></span>
-                        Blazing Fast & Reliable REST API Engine
+                        {{ __('Blazing Fast & Reliable REST API Engine') }}
                     </div>
 
                     <h1
                         class="text-3xl sm:text-4xl lg:text-5xl font-black mb-4 leading-[1.15] tracking-tight text-slate-900 dark:text-white font-cute">
-                        Power Up Your <br>
+                        {{ __('Power Up Your') }} <br>
                         <span
-                            class="bg-gradient-to-r from-pink-500 via-rose-500 to-purple-600 bg-clip-text text-transparent">Next-Gen
-                            Applications</span>
+                            class="bg-gradient-to-r from-pink-500 via-rose-500 to-purple-600 bg-clip-text text-transparent">{{ __('Next-Gen Applications') }}</span>
                     </h1>
 
                     <p
                         class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mb-6 leading-relaxed max-w-xl mx-auto lg:mx-0 font-medium">
-                        Access a powerful suite of RESTful tools, utilities, and integrations with a high-performance 3D
-                        architecture engineered for modern development.
+                        {{ __('Access a powerful suite of RESTful tools, utilities, and integrations with a high-performance 3D architecture engineered for modern development.') }}
                     </p>
 
                     <div class="flex flex-wrap justify-center lg:justify-start gap-3 mb-8">
                         <a href="/docs" onclick="openGreetingPopup(event)"
                             class="h-10 px-6 rounded-lg btn-skeuo-primary font-bold shadow-md flex items-center gap-2.5 text-sm tracking-wide">
-                            <i class="fas fa-book text-sm"></i> Documentation
+                            <i class="fas fa-book text-sm"></i> {{ __('Documentation') }}
                         </a>
                         <a href="/dashboard" onclick="openGreetingPopup(event)"
                             class="h-10 px-6 rounded-lg btn-skeuo-secondary font-bold shadow-md flex items-center gap-2.5 text-sm tracking-wide">
-                            <i class="fas fa-gauge-high text-sm"></i> Dashboard
+                            <i class="fas fa-gauge-high text-sm"></i> {{ __('Dashboard') }}
                         </a>
                     </div>
 
@@ -100,7 +98,7 @@ new class extends Component {
                             </h4>
                             <p
                                 class="text-[10px] sm:text-xs text-slate-700 dark:text-slate-200 font-bold uppercase tracking-wider mt-1 flex items-center justify-center gap-1">
-                                <i class="fas fa-chart-line text-pink-500"></i> Requests
+                                <i class="fas fa-chart-line text-pink-500"></i> {{ __('Requests') }}
                             </p>
                         </div>
 
@@ -111,7 +109,7 @@ new class extends Component {
                             </h4>
                             <p
                                 class="text-[10px] sm:text-xs text-slate-700 dark:text-slate-200 font-bold uppercase tracking-wider mt-1 flex items-center justify-center gap-1">
-                                <i class="fas fa-bolt text-rose-500"></i> Daily
+                                <i class="fas fa-bolt text-rose-500"></i> {{ __('Daily') }}
                             </p>
                         </div>
 
@@ -122,7 +120,7 @@ new class extends Component {
                             </h4>
                             <p
                                 class="text-[10px] sm:text-xs text-slate-700 dark:text-slate-200 font-bold uppercase tracking-wider mt-1 flex items-center justify-center gap-1">
-                                <i class="fas fa-cubes text-purple-500"></i> Endpoints
+                                <i class="fas fa-cubes text-purple-500"></i> {{ __('Endpoints') }}
                             </p>
                         </div>
                     </div>
@@ -136,8 +134,7 @@ new class extends Component {
                         <div
                             class="absolute -top-10 left-0 right-0 mx-auto w-[90%] max-w-[300px] lg:-top-4 lg:left-4 lg:right-auto lg:mx-0 bg-white dark:bg-[#1a1e2e] text-slate-800 dark:text-pink-200 border border-slate-200 dark:border-slate-800 px-4 py-2.5 rounded-lg shadow-xl font-cute text-xs md:text-sm flex items-center gap-2.5 z-30 justify-center lg:justify-start hero-float-card float-updown-1">
                             <i class="fas fa-sparkles text-pink-500 shrink-0 text-base"></i>
-                            <span class="text-center lg:text-left font-bold">Welcome back, Senpai! Ready to
-                                build?</span>
+                            <span class="text-center lg:text-left font-bold">{{ __('Welcome back, Senpai! Ready to build?') }}</span>
                         </div>
 
                         <!-- 3D Overlapping Floating Squares Cluster Backdrop (Broad & Balanced Composition) -->

@@ -31,18 +31,18 @@ new class extends Component
         <!-- Glass Card Form -->
         <div class="glass-card-static p-8 md:p-10 rounded-[2.5rem] shadow-2xl relative overflow-hidden">
             <div class="text-center mb-8">
-                <h2 class="text-3xl font-extrabold text-violet-700 dark:text-violet-400 font-cute">Set New Password</h2>
-                <p class="text-xs text-slate-400 dark:text-slate-500 mt-2">First Login Security Setup</p>
+                <h2 class="text-3xl font-extrabold text-violet-700 dark:text-violet-400 font-cute">{{ __('Change Account Password') }}</h2>
+                <p class="text-xs text-slate-400 dark:text-slate-500 mt-2">{{ __('First Login Security Setup') }}</p>
             </div>
 
             <div class="p-4 mb-6 rounded-2xl bg-pink-50 dark:bg-pink-950/20 border border-pink-200 dark:border-pink-900/50 text-[11px] leading-relaxed text-pink-600 dark:text-pink-400">
-                <i class="fas fa-exclamation-triangle mr-1"></i> <strong>Pemberitahuan:</strong> Akun Anda dibuat oleh Administrator. Anda wajib membuat password baru yang aman sebelum dapat mengakses dashboard.
+                <i class="fas fa-exclamation-triangle mr-1"></i> <strong>{{ __('Notice:') }}</strong> {{ __('Your account was created by an Administrator. Please set a new password before accessing the dashboard.') }}
             </div>
 
             <form wire:submit.prevent="save" class="space-y-6">
                 <!-- New Password -->
                 <div class="space-y-2">
-                    <label for="new_password" class="text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">New Password</label>
+                    <label for="new_password" class="text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">{{ __('NEW PASSWORD') }}</label>
                     <div class="relative">
                         <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400 dark:text-slate-600">
                             <i class="fas fa-lock"></i>
@@ -56,7 +56,7 @@ new class extends Component
 
                 <!-- Confirm Password -->
                 <div class="space-y-2">
-                    <label for="new_password_confirmation" class="text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">Confirm New Password</label>
+                    <label for="new_password_confirmation" class="text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">{{ __('CONFIRM NEW PASSWORD') }}</label>
                     <div class="relative">
                         <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400 dark:text-slate-600">
                             <i class="fas fa-check-double"></i>
@@ -71,7 +71,7 @@ new class extends Component
                 <div class="pt-2">
                     <button type="submit"
                         class="w-full py-4 rounded-2xl bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white font-bold text-xs shadow-md shadow-pink-500/10 hover:shadow-pink-500/30 transition-all duration-300 transform active:scale-95 cursor-pointer flex items-center justify-center gap-2">
-                        Update Password & Enter <i class="fas fa-arrow-right"></i>
+                        {{ __('Update Password') }} <i class="fas fa-arrow-right"></i>
                     </button>
                 </div>
             </form>
@@ -79,7 +79,7 @@ new class extends Component
             <form method="POST" action="{{ route('logout') }}" class="mt-6 text-center">
                 @csrf
                 <button type="submit" class="text-xs text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 underline cursor-pointer">
-                    Logout instead
+                    {{ __('Logout') }}
                 </button>
             </form>
         </div>

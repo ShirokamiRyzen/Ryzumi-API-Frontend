@@ -10,14 +10,17 @@
         </button>
         <h1 class="text-xl md:text-2xl font-bold text-slate-800 dark:text-white font-cute">
             @if ($role == 1)
-                Admin Dashboard
+                {{ __('Admin Dashboard') }}
             @else
-                User Dashboard
+                {{ __('User Dashboard') }}
             @endif
         </h1>
     </div>
 
     <div class="flex items-center gap-4">
+        <!-- Language Switcher -->
+        <x-language-switcher />
+
         <!-- Theme Toggle -->
         <button id="themeToken" aria-label="Toggle Theme"
             class="group w-10 h-10 rounded-lg skeuo-card hover:border-pink-500/40 transition-all duration-300 relative overflow-hidden flex items-center justify-center shadow-sm cursor-pointer">
@@ -26,7 +29,7 @@
         </button>
         <div class="hidden sm:flex flex-col text-right">
             <span class="text-sm font-bold text-slate-700 dark:text-slate-200 leading-none">{{ auth()->user()->username }}</span>
-            <span class="text-[10px] font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-widest mt-1">{{ $role == 1 ? 'Administrator' : 'Developer' }}</span>
+            <span class="text-[10px] font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-widest mt-1">{{ $role == 1 ? __('Administrator') : __('Developer') }}</span>
         </div>
         <div class="relative" x-data="{ open: false }" @click.outside="open = false">
             <!-- Dropdown Trigger (Avatar Button) -->
@@ -50,7 +53,7 @@
                 
                 <!-- Email (Header) -->
                 <div class="px-4 py-2 border-b border-slate-100 dark:border-[#202230] mb-1">
-                    <span class="text-[10px] text-slate-400 uppercase tracking-widest font-bold block">Account</span>
+                    <span class="text-[10px] text-slate-400 uppercase tracking-widest font-bold block">{{ __('Account') }}</span>
                     <span class="text-slate-600 dark:text-slate-300 font-semibold truncate block max-w-full mt-0.5" title="{{ auth()->user()->email }}">
                         {{ auth()->user()->email }}
                     </span>
@@ -60,7 +63,7 @@
                 <a href="/dashboard/profile" wire:navigate @click="open = false" 
                     class="flex items-center gap-2.5 px-4 py-2.5 text-slate-600 dark:text-slate-300 hover:bg-pink-500/5 hover:text-pink-500 dark:hover:bg-pink-500/10 dark:hover:text-pink-400 font-semibold transition-colors">
                     <i class="fas fa-user-cog fa-fw text-sm text-slate-400 dark:text-slate-500"></i>
-                    <span>Profile Settings</span>
+                    <span>{{ __('Profile Settings') }}</span>
                 </a>
 
                 <!-- Logout Link -->
@@ -69,7 +72,7 @@
                     <button type="submit" 
                         class="w-full flex items-center gap-2.5 px-4 py-2.5 text-rose-600 dark:text-rose-400 hover:bg-rose-500/5 dark:hover:bg-rose-500/10 font-semibold transition-colors cursor-pointer text-left">
                         <i class="fas fa-sign-out-alt fa-fw text-sm text-rose-400 dark:text-rose-500"></i>
-                        <span>Log Out</span>
+                        <span>{{ __('Log Out') }}</span>
                     </button>
                 </form>
             </div>

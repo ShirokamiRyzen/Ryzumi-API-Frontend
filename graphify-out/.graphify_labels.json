@@ -81,7 +81,7 @@
   "79": "queue.php",
   "80": "sanctum.php",
   "81": "services.php",
-  "82": "session.php",
+  "82": "language-switcher.blade.php",
   "83": "user-ip.js",
   "84": "index.php",
   "85": "app.js",
@@ -114,6 +114,5 @@
   "112": "Unit/ExampleTest.php",
   "113": "vite.config.js",
   "114": "Website Design System & Theme Conventions",
-  "115": "TestCase",
-  "116": "pagination.php"
+  "115": "TestCase"
 }

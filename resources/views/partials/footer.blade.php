@@ -20,7 +20,7 @@
                     </a>
                 </div>
                 <p class="text-gray-600 dark:text-gray-400 leading-relaxed mb-6 max-w-sm">
-                    The most reliable and powerful REST API for your needs. Built with love for developers.
+                    {{ __('The most reliable and powerful REST API for your needs. Built with love for developers.') }}
                 </p>
                 <div class="flex gap-4">
                     <a href="https://t.me/ShirokamiRyzen" aria-label="Telegram"
@@ -46,25 +46,25 @@
             <div>
                 <h4 class="font-bold text-gray-800 dark:text-gray-100 mb-6 flex items-center gap-2">
                     <span class="w-1.5 h-6 rounded-full bg-pink-500"></span>
-                    Resources
+                    {{ __('Resources') }}
                 </h4>
                 <ul class="space-y-3">
                     <li><a href="/docs"
                             class="text-gray-600 dark:text-gray-400 hover:text-pink-600 dark:hover:text-pink-400 transition-colors flex items-center gap-2 group"><i
                                 class="fas fa-chevron-right text-xs text-pink-300 group-hover:text-pink-600 transition-colors"></i>
-                            Documentation</a></li>
+                            {{ __('Documentation') }}</a></li>
                     <li><a href="https://status.ryzumi.net" target="_blank"
                             class="text-gray-600 dark:text-gray-400 hover:text-pink-600 dark:hover:text-pink-400 transition-colors flex items-center gap-2 group"><i
                                 class="fas fa-chevron-right text-xs text-pink-300 group-hover:text-pink-600 transition-colors"></i>
-                            System Status</a></li>
+                            {{ __('System Status') }}</a></li>
                     <li><a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank"
                             class="text-gray-600 dark:text-gray-400 hover:text-pink-600 dark:hover:text-pink-400 transition-colors flex items-center gap-2 group"><i
                                 class="fas fa-chevron-right text-xs text-pink-300 group-hover:text-pink-600 transition-colors"></i>
-                            Changelog</a></li>
+                            {{ __('Changelog') }}</a></li>
                     <li><a href="https://chat.whatsapp.com/GP0MGWd8HRD8WkCuqlnEB6" target="_blank"
                             class="text-gray-600 dark:text-gray-400 hover:text-pink-600 dark:hover:text-pink-400 transition-colors flex items-center gap-2 group"><i
                                 class="fas fa-chevron-right text-xs text-pink-300 group-hover:text-pink-600 transition-colors"></i>
-                            WhatsApp Group</a></li>
+                            {{ __('WhatsApp Group') }}</a></li>
                 </ul>
             </div>
 
@@ -72,17 +72,17 @@
             <div>
                 <h4 class="font-bold text-gray-800 dark:text-gray-100 mb-6 flex items-center gap-2">
                     <span class="w-1.5 h-6 rounded-full bg-rose-500"></span>
-                    Legal
+                    {{ __('Legal') }}
                 </h4>
                 <ul class="space-y-3">
                     <li><a href="/terms"
                             class="text-gray-600 dark:text-gray-400 hover:text-pink-600 dark:hover:text-pink-400 transition-colors flex items-center gap-2 group"><i
                                 class="fas fa-chevron-right text-xs text-pink-300 group-hover:text-pink-600 transition-colors"></i>
-                            Terms of Service</a></li>
+                            {{ __('Terms of Service') }}</a></li>
                     <li><a href="/privacy"
                             class="text-gray-600 dark:text-gray-400 hover:text-pink-600 dark:hover:text-pink-400 transition-colors flex items-center gap-2 group"><i
                                 class="fas fa-chevron-right text-xs text-pink-300 group-hover:text-pink-600 transition-colors"></i>
-                            Privacy Policy</a></li>
+                            {{ __('Privacy Policy') }}</a></li>
                 </ul>
             </div>
         </div>
@@ -90,7 +90,7 @@
         <!-- Copyright -->
         <div
             class="border-t border-pink-100 dark:border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-500 dark:text-gray-400">
-            <p>&copy; {{ date('Y') }} Ryzumi API. All rights reserved.</p>
+            <p>&copy; {{ date('Y') }} Ryzumi API. {{ __('All Rights Reserved') }}.</p>
             <p class="flex items-center gap-1">
                 Made with <i class="fas fa-heart text-rose-500 animate-pulse"></i> by
                 <span class="font-semibold text-pink-600 dark:text-pink-400">

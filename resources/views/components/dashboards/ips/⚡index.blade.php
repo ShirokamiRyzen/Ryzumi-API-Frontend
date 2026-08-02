@@ -164,11 +164,29 @@ new class extends Component {
         $ipsList = $query->paginate(10, ['*'], 'page', $this->getPage('page'));
     @endphp
 
+<div class="space-y-6">
+    @php
+        $user = auth()->user();
+        $maxLimit = $user->getEffectiveMaxWhitelistIps();
+        $currentCount = $user->ips()->count();
+        $clientIp = request()->ip();
+
+        // Query for Whitelisted IPs with Search and Pagination
+        $query = $user->ips();
+        if ($searchQuery) {
+            $q = $searchQuery;
+            $query->where(function($sub) use ($q) {
+                $sub->where('ip_address', 'like', '%' . $q . '%')
+                    ->orWhere('label', 'like', '%' . $q . '%');
+            });
+        }
+        $ipsList = $query->paginate(10, ['*'], 'page', $this->getPage('page'));
+    @endphp
+
     <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
-            <h2 class="text-xl font-extrabold text-slate-800 dark:text-white font-cute">IP Whitelist Manager</h2>
-            <p class="text-xs text-slate-400 mt-1">Manage IP addresses allowed to send API calls on your active
-                subscription plan.</p>
+            <h2 class="text-xl font-extrabold text-slate-800 dark:text-white font-cute">{{ __('IP Whitelist Manager') }}</h2>
+            <p class="text-xs text-slate-400 mt-1">{{ __('Manage your authorized client IP addresses for API access.') }}</p>
         </div>
 
         <!-- IP Limits Indicator Card -->
@@ -176,8 +194,7 @@ new class extends Component {
             class="px-5 py-3 rounded-2xl bg-pink-500/5 dark:bg-[#181a27] border border-pink-500/10 dark:border-[#202230] flex items-center gap-4">
             <div>
                 <span
-                    class="text-[9px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest block">Whitelist
-                    Limit</span>
+                    class="text-[9px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest block">{{ __('MAX WHITELIST IP') }}</span>
                 <span class="text-lg font-black text-slate-800 dark:text-white font-cute">
                     {{ $currentCount }} <span class="text-xs text-slate-400 font-medium">/ {{ $maxLimit }} IP(s)</span>
                 </span>
@@ -205,20 +222,18 @@ new class extends Component {
             <!-- Whitelist Form -->
             <div class="bg-white dark:bg-[#181a24] border border-slate-200 dark:border-[#202230] p-6 rounded-3xl shadow-sm space-y-4">
                 <h3 class="text-sm font-bold text-slate-700 dark:text-white uppercase tracking-wider mb-2 font-cute">
-                    Whitelist New IP</h3>
+                    {{ __('Add IP Address') }}</h3>
 
                 @if ($currentCount >= $maxLimit)
                     <div
                         class="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/15 border border-amber-200 dark:border-amber-900/30 text-amber-700 dark:text-amber-400 text-xs leading-relaxed">
-                        <i class="fas fa-info-circle mr-1"></i> You have reached your Whitelist IP limit. Delete an existing
-                        IP or upgrade your plan to add more.
+                        <i class="fas fa-info-circle mr-1"></i> {{ __('IP Whitelist limit reached. You can only whitelist up to') }} {{ $maxLimit }} {{ __('IP address(es) on your current plan.') }}
                     </div>
                 @else
                     <form wire:submit.prevent="addIp" class="space-y-4">
                         <div class="space-y-1">
                             <label
-                                class="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest block">IP
-                                Address</label>
+                                class="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest block">{{ __('IP ADDRESS') }}</label>
                             <div class="relative">
                                 <input type="text" wire:model.defer="newIpAddress"
                                     class="w-full px-3 py-2.5 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold"
@@ -230,8 +245,7 @@ new class extends Component {
 
                         <div class="space-y-1">
                             <label
-                                class="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest block">Label
-                                / Name</label>
+                                class="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest block">{{ __('LABEL') }}</label>
                             <input type="text" wire:model.defer="newIpLabel"
                                 class="w-full px-3 py-2.5 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold"
                                 placeholder="e.g. Production VPS, Home Network">
@@ -244,21 +258,20 @@ new class extends Component {
                             class="p-3 bg-slate-50 dark:bg-slate-800/10 rounded-2xl flex justify-between items-center text-xs gap-3">
                             <div class="space-y-0.5">
                                 <span
-                                    class="text-[9px] text-slate-400 dark:text-slate-500 uppercase font-bold tracking-wider block">Your
-                                    Device IP</span>
+                                    class="text-[9px] text-slate-400 dark:text-slate-500 uppercase font-bold tracking-wider block">{{ __('IP ADDRESS') }}</span>
                                 <code class="font-mono font-bold text-slate-700 dark:text-slate-300">{{ $clientIp }}</code>
                             </div>
                             @if ($clientIp && $clientIp !== '127.0.0.1' && $clientIp !== '::1')
                                 <button type="button" wire:click="useCurrentIp"
                                     class="px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-[10px] font-bold text-slate-600 dark:text-slate-300 transition-all cursor-pointer">
-                                    Use This
+                                    {{ __('Detect My IP') }}
                                 </button>
                             @endif
                         </div>
 
                         <button type="submit"
                             class="w-full py-2.5 rounded-xl bg-pink-500 hover:bg-pink-600 text-white font-bold text-xs shadow-md shadow-pink-500/10 transition-all cursor-pointer">
-                            Add to Whitelist
+                            {{ __('Add IP Address') }}
                         </button>
                     </form>
                 @endif
@@ -298,7 +311,7 @@ new class extends Component {
         <div class="lg:col-span-2 bg-white dark:bg-[#181a24] border border-slate-200 dark:border-[#202230] p-6 rounded-3xl shadow-sm overflow-hidden">
             <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6 pb-4 border-b border-slate-100 dark:border-[#202230]">
                 <h3 class="text-sm font-bold text-slate-700 dark:text-white uppercase tracking-wider font-cute">
-                    Whitelisted IP Addresses</h3>
+                    {{ __('Whitelisted IP Addresses') }}</h3>
                 
                 <!-- Search Input -->
                 <div class="relative w-full sm:w-64">
@@ -307,7 +320,7 @@ new class extends Component {
                     </span>
                     <input type="text" wire:model.live="searchQuery"
                         class="w-full pl-9 pr-4 py-1.5 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold"
-                        placeholder="Search IP, label...">
+                        placeholder="{{ __('Search') }} IP, label...">
                 </div>
             </div>
 
@@ -315,10 +328,10 @@ new class extends Component {
                 <table class="w-full text-left border-collapse">
                     <thead class="bg-slate-50 dark:bg-[#11131e] text-slate-500 dark:text-slate-400 border-b border-slate-100 dark:border-[#202230]/50">
                         <tr class="text-[9px] font-bold uppercase tracking-widest">
-                            <th class="py-3.5 px-4">IP Address</th>
-                            <th class="py-3.5 px-4">Label</th>
-                            <th class="py-3.5 px-4">Whitelisted At</th>
-                            <th class="py-3.5 px-4 text-right">Actions</th>
+                            <th class="py-3.5 px-4">{{ __('IP ADDRESS') }}</th>
+                            <th class="py-3.5 px-4">{{ __('LABEL') }}</th>
+                            <th class="py-3.5 px-4">{{ __('WHITELISTED AT') }}</th>
+                            <th class="py-3.5 px-4 text-right">{{ __('ACTIONS') }}</th>
                         </tr>
                     </thead>
                     <tbody wire:key="ips-tbody-page-{{ $this->getPage('page') }}" class="divide-y divide-slate-100 dark:divide-[#202230] text-xs page-transition">

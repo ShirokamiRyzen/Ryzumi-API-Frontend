@@ -57,15 +57,15 @@ new class extends Component
 <div class="max-w-4xl mx-auto space-y-6">
     <!-- Header -->
     <div>
-        <h2 class="text-2xl font-extrabold text-slate-800 dark:text-white font-cute">IP Checker</h2>
-        <p class="text-xs text-slate-400 mt-1">Check if any client IP address is Whitelisted, Blacklisted, or Unregistered in our network.</p>
+        <h2 class="text-2xl font-extrabold text-slate-800 dark:text-white font-cute">{{ __('IP Checker') }}</h2>
+        <p class="text-xs text-slate-400 mt-1">{{ __('Check if any client IP address is Whitelisted, Blacklisted, or Unregistered in our network.') }}</p>
     </div>
 
     <!-- Main Card -->
     <div class="glass-card-static p-6 md:p-8 rounded-[2rem] shadow-sm space-y-6">
         <form wire:submit.prevent="checkIp" class="space-y-4 max-w-2xl">
             <div class="space-y-1">
-                <label class="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest block mb-1.5">Enter IP Address</label>
+                <label class="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest block mb-1.5">{{ __('Enter IP Address') }}</label>
                 <div class="flex gap-2">
                     <div class="relative flex-1">
                         <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
@@ -77,7 +77,7 @@ new class extends Component
                     </div>
                     <button type="button" wire:click="useCurrentIp"
                         class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-[#1c1e2d] text-slate-600 dark:text-slate-300 font-bold text-xs transition-colors cursor-pointer whitespace-nowrap">
-                        Detect My IP
+                        {{ __('Detect My IP') }}
                     </button>
                 </div>
                 @error('searchIp') <span class="text-rose-500 text-[10px] font-semibold block mt-1"><i class="fas fa-circle-exclamation mr-1"></i>{{ $message }}</span> @enderror
@@ -88,7 +88,7 @@ new class extends Component
                 <span wire:loading wire:target="checkIp" class="flex items-center justify-center">
                     <i class="fas fa-circle-notch fa-spin"></i>
                 </span>
-                <span>Check IP Status</span>
+                <span>{{ __('Check IP Status') }}</span>
             </button>
         </form>
 
@@ -103,7 +103,7 @@ new class extends Component
         <!-- Check Result Banners -->
         @if ($isChecked)
             <div class="pt-6 border-t border-slate-100 dark:border-[#202230]">
-                <h3 class="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-4">Inspection Result</h3>
+                <h3 class="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-4">{{ __('Inspection Result') }}</h3>
                 
                 @if ($isBlacklisted)
                     <!-- BLACKLISTED -->
@@ -112,9 +112,9 @@ new class extends Component
                             <i class="fas fa-ban text-xl"></i>
                         </div>
                         <div class="space-y-1 text-center md:text-left">
-                            <h4 class="text-base font-extrabold text-rose-600 dark:text-rose-400 font-cute">IP is Blacklisted</h4>
+                            <h4 class="text-base font-extrabold text-rose-600 dark:text-rose-400 font-cute">{{ __('IP is Blacklisted') }}</h4>
                             <p class="text-xs text-rose-500 dark:text-rose-400/80 leading-relaxed">
-                                The IP address <strong class="underline select-all">{{ $checkedIp }}</strong> is currently <strong>Blacklisted</strong> on our platform. This IP is blocked from initiating any API requests or accessing any endpoint.
+                                {{ __('The IP address') }} <strong class="underline select-all">{{ $checkedIp }}</strong> {{ __('is currently') }} <strong>{{ __('Blacklisted') }}</strong> {{ __('on our platform. This IP is blocked from initiating any API requests or accessing any endpoint.') }}
                             </p>
                         </div>
                     </div>
@@ -125,9 +125,9 @@ new class extends Component
                             <i class="fas fa-check-circle text-xl"></i>
                         </div>
                         <div class="space-y-1 text-center md:text-left">
-                            <h4 class="text-base font-extrabold text-emerald-600 dark:text-emerald-400 font-cute">IP is Whitelisted</h4>
+                            <h4 class="text-base font-extrabold text-emerald-600 dark:text-emerald-400 font-cute">{{ __('IP is Whitelisted') }}</h4>
                             <p class="text-xs text-emerald-500 dark:text-emerald-400/80 leading-relaxed">
-                                The IP address <strong class="underline select-all">{{ $checkedIp }}</strong> is successfully <strong>Whitelisted</strong> on our network. It is fully authorized to perform requests subject to its associated user subscription limits.
+                                {{ __('The IP address') }} <strong class="underline select-all">{{ $checkedIp }}</strong> {{ __('is successfully') }} <strong>{{ __('Whitelisted') }}</strong> {{ __('on our network. It is fully authorized to perform requests subject to its associated user subscription limits.') }}
                             </p>
                         </div>
                     </div>
@@ -138,9 +138,9 @@ new class extends Component
                             <i class="fas fa-circle-exclamation text-xl"></i>
                         </div>
                         <div class="space-y-1 text-center md:text-left">
-                            <h4 class="text-base font-extrabold text-amber-600 dark:text-amber-400 font-cute">IP is Unregistered</h4>
+                            <h4 class="text-base font-extrabold text-amber-600 dark:text-amber-400 font-cute">{{ __('IP is Unregistered') }}</h4>
                             <p class="text-xs text-amber-500 dark:text-amber-400/80 leading-relaxed">
-                                The IP address <strong class="underline select-all">{{ $checkedIp }}</strong> is <strong>Neither Whitelisted nor Blacklisted</strong>. To use the API from this IP, you must whitelist it under your dashboard's <strong>IP Manager</strong> first.
+                                {{ __('The IP address') }} <strong class="underline select-all">{{ $checkedIp }}</strong> {{ __('is') }} <strong>{{ __('Neither Whitelisted nor Blacklisted') }}</strong>. {{ __('To use the API from this IP, you must whitelist it under your dashboard\'s') }} <strong>{{ __('IP Manager') }}</strong> {{ __('first.') }}
                             </p>
                         </div>
                     </div>

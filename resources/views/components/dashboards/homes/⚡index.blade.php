@@ -138,10 +138,10 @@ new class extends Component
                 <i class="fas fa-triangle-exclamation"></i>
             </div>
             <div class="text-center md:text-left flex-1">
-                <span class="text-[10px] font-bold bg-rose-100 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 px-3 py-1 rounded-full uppercase tracking-wider">Verification Required</span>
-                <h2 class="text-xl md:text-2xl font-extrabold text-rose-600 dark:text-rose-400 font-cute mt-2">Email Activation Required!</h2>
+                <span class="text-[10px] font-bold bg-rose-100 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 px-3 py-1 rounded-full uppercase tracking-wider">{{ __('Verification Required') }}</span>
+                <h2 class="text-xl md:text-2xl font-extrabold text-rose-600 dark:text-rose-400 font-cute mt-2">{{ __('Email Activation Required!') }}</h2>
                 <p class="text-xs md:text-sm text-slate-500 dark:text-slate-400 mt-1 leading-relaxed max-w-xl">
-                    Your email address (<strong>{{ auth()->user()->email }}</strong>) is not activated yet. Please check your inbox for the activation link. If you didn't receive it, click the button below to resend.
+                    {{ __('Your email address') }} (<strong>{{ auth()->user()->email }}</strong>) {{ __('is not activated yet. Please check your inbox for the activation link. If you didn\'t receive it, click the button below to resend.') }}
                 </p>
                 <div class="mt-4" x-data="{ 
                     cooldown: @entangle('cooldown'),
@@ -162,10 +162,10 @@ new class extends Component
                         :class="cooldown > 0 ? 'bg-slate-300 dark:bg-slate-700 text-slate-500 dark:text-slate-400 cursor-not-allowed' : 'bg-pink-500 hover:bg-pink-600 text-white cursor-pointer'"
                         class="px-5 py-2.5 rounded-xl font-bold text-xs shadow-md shadow-pink-500/10 transition-all select-none disabled:opacity-75 disabled:cursor-not-allowed">
                         <span wire:loading wire:target="resendVerification" class="flex items-center gap-1.5 justify-center">
-                            <i class="fas fa-circle-notch fa-spin"></i> Sending...
+                            <i class="fas fa-circle-notch fa-spin"></i> {{ __('Sending...') }}
                         </span>
                         <span wire:loading.remove wire:target="resendVerification">
-                            <span x-show="cooldown <= 0">Resend Activation Link</span>
+                            <span x-show="cooldown <= 0">{{ __('Resend Activation Link') }}</span>
                             <span x-show="cooldown > 0">Wait <span x-text="cooldown"></span>s...</span>
                         </span>
                     </button>
@@ -173,7 +173,7 @@ new class extends Component
                 
                 @if (session('verification-sent'))
                     <p class="text-emerald-500 dark:text-emerald-400 font-semibold text-xs mt-2">
-                        <i class="fas fa-check-circle mr-1"></i> A new activation link has been sent to your email address!
+                        <i class="fas fa-check-circle mr-1"></i> {{ __('A new activation link has been sent to your email address!') }}
                     </p>
                 @endif
             </div>
@@ -190,7 +190,7 @@ new class extends Component
             <!-- Project Overview Header -->
             <div class="space-y-6">
                 <div class="mb-4">
-                    <h2 class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider font-sans">Project Overview</h2>
+                    <h2 class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider font-sans">{{ __('Project Overview') }}</h2>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -199,7 +199,7 @@ new class extends Component
                         <div class="absolute right-[-10px] bottom-[-20px] w-32 h-32 text-white opacity-20 transform rotate-6">
                             <i class="fas fa-clock text-7xl"></i>
                         </div>
-                        <span class="text-[10px] font-bold uppercase tracking-wider text-white/80 block mb-2">Client Time</span>
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-white/80 block mb-2">{{ __('Client Time') }}</span>
                         <h3 class="text-3xl font-bold" id="client-time">--:--:--</h3>
                     </div>
 
@@ -208,7 +208,7 @@ new class extends Component
                         <div class="absolute right-[-10px] bottom-[-20px] w-32 h-32 text-white opacity-20 transform rotate-6">
                             <i class="fas fa-chart-line text-7xl"></i>
                         </div>
-                        <span class="text-[10px] font-bold uppercase tracking-wider text-white/80 block mb-2">Daily Requests</span>
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-white/80 block mb-2">{{ __('Daily Requests') }}</span>
                         <h3 class="text-3xl font-bold stats-daily-val" id="stats-daily">{{ number_format($daily_requests) }}</h3>
                     </div>
 
@@ -217,7 +217,7 @@ new class extends Component
                         <div class="absolute right-[-10px] bottom-[-20px] w-32 h-32 text-white opacity-20 transform -rotate-12">
                             <i class="fas fa-server text-7xl"></i>
                         </div>
-                        <span class="text-[10px] font-bold uppercase tracking-wider text-white/80 block mb-2">Total Requests</span>
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-white/80 block mb-2">{{ __('Total Requests') }}</span>
                         <h3 class="text-3xl font-bold stats-total-val" id="stats-total">{{ number_format($total_requests) }}</h3>
                     </div>
 
@@ -226,14 +226,14 @@ new class extends Component
                         <div class="absolute right-[-10px] bottom-[-20px] w-32 h-32 text-white opacity-20 transform rotate-6">
                             <i class="fas fa-users text-7xl"></i>
                         </div>
-                        <span class="text-[10px] font-bold uppercase tracking-wider text-white/80 block mb-2">Total Users</span>
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-white/80 block mb-2">{{ __('Total Users') }}</span>
                         <h3 class="text-3xl font-bold" id="stats-users">{{ number_format($total_users) }}</h3>
                     </div>
                 </div>
 
                 <!-- API Infrastructure Stats Header -->
                 <div class="mb-4 pt-4">
-                    <h2 class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider font-sans">API Infrastructure Overview</h2>
+                    <h2 class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider font-sans">{{ __('API Infrastructure Overview') }}</h2>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
@@ -244,7 +244,7 @@ new class extends Component
                         </div>
                         <div>
                             <h4 class="text-lg font-bold text-slate-800 dark:text-white leading-tight font-cute">{{ $total_nodes }}</h4>
-                            <span class="text-[9px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest block mt-0.5">Active API Nodes</span>
+                            <span class="text-[9px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest block mt-0.5">{{ __('Active API Nodes') }}</span>
                         </div>
                     </div>
 
@@ -255,7 +255,7 @@ new class extends Component
                         </div>
                         <div>
                             <h4 class="text-lg font-bold text-slate-800 dark:text-white leading-tight font-cute">{{ $total_plans }}</h4>
-                            <span class="text-[9px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest block mt-0.5">Plan Templates</span>
+                            <span class="text-[9px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest block mt-0.5">{{ __('Plan Templates') }}</span>
                         </div>
                     </div>
 
@@ -266,7 +266,7 @@ new class extends Component
                         </div>
                         <div>
                             <h4 class="text-lg font-bold text-slate-800 dark:text-white leading-tight font-cute">{{ $total_ips }}</h4>
-                            <span class="text-[9px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest block mt-0.5">Whitelisted IPs</span>
+                            <span class="text-[9px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest block mt-0.5">{{ __('Whitelisted IPs') }}</span>
                         </div>
                     </div>
 
@@ -277,7 +277,7 @@ new class extends Component
                         </div>
                         <div>
                             <h4 class="text-lg font-bold text-slate-800 dark:text-white leading-tight font-cute">{{ $total_restrictions }}</h4>
-                            <span class="text-[9px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest block mt-0.5">Restricted Tags</span>
+                            <span class="text-[9px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest block mt-0.5">{{ __('Restricted Tags') }}</span>
                         </div>
                     </div>
 
@@ -288,7 +288,7 @@ new class extends Component
                         </div>
                         <div>
                             <h4 class="text-lg font-bold text-slate-800 dark:text-white leading-tight font-cute stats-endpoints-val">{{ $total_endpoints }}</h4>
-                            <span class="text-[9px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest block mt-0.5">Total Endpoints</span>
+                            <span class="text-[9px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest block mt-0.5">{{ __('Total Endpoints') }}</span>
                         </div>
                     </div>
                 </div>
@@ -298,17 +298,17 @@ new class extends Component
                     <!-- Left: Recent Users (2 cols) -->
                     <div class="lg:col-span-2 glass-card-static p-6 md:p-8 rounded-[2rem] shadow-sm">
                         <div class="flex items-center justify-between mb-5">
-                            <h3 class="text-sm font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">Recent Users</h3>
-                            <a href="/dashboard/users" wire:navigate class="text-[10px] font-bold text-pink-500 hover:underline uppercase tracking-wider">View All <i class="fas fa-arrow-right ml-0.5"></i></a>
+                            <h3 class="text-sm font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">{{ __('Recent Users') }}</h3>
+                            <a href="/dashboard/users" wire:navigate class="text-[10px] font-bold text-pink-500 hover:underline uppercase tracking-wider">{{ __('View All') }} <i class="fas fa-arrow-right ml-0.5"></i></a>
                         </div>
                         <div class="overflow-x-auto">
                             <table class="w-full text-left border-collapse">
                                 <thead>
                                     <tr class="border-b border-slate-100 dark:border-[#202230] text-slate-400 text-[9px] font-bold uppercase tracking-widest">
-                                        <th class="py-3 px-3">User</th>
-                                        <th class="py-3 px-3">Email</th>
-                                        <th class="py-3 px-3">Plan</th>
-                                        <th class="py-3 px-3">Joined</th>
+                                        <th class="py-3 px-3">{{ __('User') }}</th>
+                                        <th class="py-3 px-3">{{ __('Email') }}</th>
+                                        <th class="py-3 px-3">{{ __('Plan') }}</th>
+                                        <th class="py-3 px-3">{{ __('Joined') }}</th>
                                     </tr>
                                 </thead>
                                 <tbody class="divide-y divide-slate-100 dark:divide-[#202230] text-xs">
@@ -334,7 +334,7 @@ new class extends Component
                                             </td>
                                             <td class="py-3 px-3">
                                                 <span class="px-2 py-0.5 rounded-md text-[8px] font-bold {{ $recentUser->plan && !$recentUser->plan->is_default ? 'bg-pink-100 dark:bg-pink-500/10 text-pink-600 dark:text-pink-400 border border-pink-200 dark:border-pink-500/30' : 'bg-slate-100 dark:bg-slate-700/50 text-slate-500 dark:text-slate-400' }}">
-                                                    {{ $recentUser->plan ? $recentUser->plan->name : 'None' }}
+                                                    {{ $recentUser->plan ? $recentUser->plan->name : __('None') }}
                                                 </span>
                                             </td>
                                             <td class="py-3 px-3 text-slate-400 text-[11px]">{{ $recentUser->created_at->diffForHumans() }}</td>
@@ -349,34 +349,34 @@ new class extends Component
                     <div class="space-y-6">
                         <!-- Quick Actions -->
                         <div class="glass-card-static p-6 rounded-[2rem] shadow-sm">
-                            <h3 class="text-sm font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-4">Quick Actions</h3>
+                            <h3 class="text-sm font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-4">{{ __('Quick Actions') }}</h3>
                             <div class="space-y-2">
                                 <a href="/dashboard/users" wire:navigate class="flex items-center gap-3 p-3 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-100 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all cursor-pointer group">
                                     <div class="w-8 h-8 rounded-lg bg-pink-100 dark:bg-pink-500/10 text-pink-500 flex items-center justify-center shrink-0"><i class="fas fa-users text-xs"></i></div>
                                     <div>
-                                        <span class="text-xs font-bold text-slate-700 dark:text-slate-200 block">User Management</span>
-                                        <span class="text-[10px] text-slate-400">Add, edit, or remove users</span>
+                                        <span class="text-xs font-bold text-slate-700 dark:text-slate-200 block">{{ __('User Management') }}</span>
+                                        <span class="text-[10px] text-slate-400">{{ __('Add, edit, or remove users') }}</span>
                                     </div>
                                 </a>
                                 <a href="/dashboard/plans" wire:navigate class="flex items-center gap-3 p-3 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-100 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all cursor-pointer group">
                                     <div class="w-8 h-8 rounded-lg bg-violet-100 dark:bg-violet-500/10 text-violet-500 flex items-center justify-center shrink-0"><i class="fas fa-gem text-xs"></i></div>
                                     <div>
-                                        <span class="text-xs font-bold text-slate-700 dark:text-slate-200 block">Plan Templates</span>
-                                        <span class="text-[10px] text-slate-400">Manage subscription plans</span>
+                                        <span class="text-xs font-bold text-slate-700 dark:text-slate-200 block">{{ __('Plan Templates') }}</span>
+                                        <span class="text-[10px] text-slate-400">{{ __('Manage subscription plans') }}</span>
                                     </div>
                                 </a>
                                 <a href="/dashboard/configs" wire:navigate class="flex items-center gap-3 p-3 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-100 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all cursor-pointer group">
                                     <div class="w-8 h-8 rounded-lg bg-emerald-100 dark:bg-emerald-500/10 text-emerald-500 flex items-center justify-center shrink-0"><i class="fas fa-server text-xs"></i></div>
                                     <div>
-                                        <span class="text-xs font-bold text-slate-700 dark:text-slate-200 block">Backend Nodes</span>
-                                        <span class="text-[10px] text-slate-400">Configure API backend nodes</span>
+                                        <span class="text-xs font-bold text-slate-700 dark:text-slate-200 block">{{ __('Backend Nodes') }}</span>
+                                        <span class="text-[10px] text-slate-400">{{ __('Configure API backend nodes') }}</span>
                                     </div>
                                 </a>
                                 <a href="/dashboard/ip-users" wire:navigate class="flex items-center gap-3 p-3 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-100 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all cursor-pointer group">
                                     <div class="w-8 h-8 rounded-lg bg-amber-100 dark:bg-amber-500/10 text-amber-500 flex items-center justify-center shrink-0"><i class="fas fa-network-wired text-xs"></i></div>
                                     <div>
-                                        <span class="text-xs font-bold text-slate-700 dark:text-slate-200 block">IP User Manager</span>
-                                        <span class="text-[10px] text-slate-400">Assign IP whitelist to users</span>
+                                        <span class="text-xs font-bold text-slate-700 dark:text-slate-200 block">{{ __('IP User Manager') }}</span>
+                                        <span class="text-[10px] text-slate-400">{{ __('Assign IP whitelist to users') }}</span>
                                     </div>
                                 </a>
                             </div>
@@ -387,7 +387,7 @@ new class extends Component
                             $activeNode = BackendConfig::where('is_active', true)->first();
                         @endphp
                         <div class="glass-card-static p-6 rounded-[2rem] shadow-sm">
-                            <h3 class="text-sm font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-4">Active Backend Node</h3>
+                            <h3 class="text-sm font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-4">{{ __('Active Backend Node') }}</h3>
                             @if ($activeNode)
                                 <div class="flex items-center gap-3 mb-3">
                                     <div class="w-3 h-3 rounded-full bg-emerald-500 animate-pulse shadow-md shadow-emerald-500/30"></div>
@@ -399,14 +399,14 @@ new class extends Component
                                         <span class="text-slate-700 dark:text-slate-300 truncate max-w-[150px]" title="{{ $activeNode->api_url }}">{{ $activeNode->api_url }}</span>
                                     </div>
                                     <div class="flex justify-between">
-                                        <span>Endpoints:</span>
+                                        <span>{{ __('Endpoints:') }}</span>
                                         <span class="text-slate-700 dark:text-slate-300 stats-endpoints-val">{{ $total_endpoints }}</span>
                                     </div>
                                 </div>
                             @else
                                 <div class="flex items-center gap-3">
                                     <div class="w-3 h-3 rounded-full bg-red-500 animate-pulse shadow-md shadow-red-500/30"></div>
-                                    <span class="text-xs font-bold text-red-500">No active node configured</span>
+                                    <span class="text-xs font-bold text-red-500">{{ __('No active node configured') }}</span>
                                 </div>
                             @endif
                         </div>
@@ -422,7 +422,7 @@ new class extends Component
             <!-- Project Overview Header -->
             <div class="space-y-6">
                 <div class="mb-4">
-                    <h2 class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider font-sans">Project Overview</h2>
+                    <h2 class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider font-sans">{{ __('Project Overview') }}</h2>
                 </div>
 
                 <!-- Stats & Clock Grid -->
@@ -432,7 +432,7 @@ new class extends Component
                         <div class="absolute right-[-10px] bottom-[-20px] w-32 h-32 text-white opacity-20 transform rotate-6">
                             <i class="fas fa-clock text-7xl"></i>
                         </div>
-                        <span class="text-[10px] font-bold uppercase tracking-wider text-white/80 block mb-2">Local Time</span>
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-white/80 block mb-2">{{ __('Client Time') }}</span>
                         <h3 class="text-3xl font-bold" id="client-time">--:--:--</h3>
                     </div>
 
@@ -441,7 +441,7 @@ new class extends Component
                         <div class="absolute right-[-10px] bottom-[-20px] w-32 h-32 text-white opacity-20 transform rotate-6">
                             <i class="fas fa-chart-line text-7xl"></i>
                         </div>
-                        <span class="text-[10px] font-bold uppercase tracking-wider text-white/80 block mb-2">Daily Requests</span>
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-white/80 block mb-2">{{ __('Daily Requests') }}</span>
                         <h3 class="text-3xl font-bold stats-daily-val" id="stats-daily">{{ number_format($daily_requests) }}</h3>
                     </div>
 
@@ -450,7 +450,7 @@ new class extends Component
                         <div class="absolute right-[-10px] bottom-[-20px] w-32 h-32 text-white opacity-20 transform -rotate-12">
                             <i class="fas fa-server text-7xl"></i>
                         </div>
-                        <span class="text-[10px] font-bold uppercase tracking-wider text-white/80 block mb-2">Total Requests</span>
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-white/80 block mb-2">{{ __('Total Requests') }}</span>
                         <h3 class="text-3xl font-bold stats-total-val" id="stats-total">{{ number_format($total_requests) }}</h3>
                     </div>
 
@@ -470,7 +470,7 @@ new class extends Component
                 <!-- Left: Account Profile -->
                 <div class="lg:col-span-2 glass-card-static p-6 md:p-8 rounded-[2rem] shadow-sm flex flex-col justify-between h-full">
                     <div>
-                        <h3 class="text-sm font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-6">Account Profile</h3>
+                        <h3 class="text-sm font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-6">{{ __('Account Profile') }}</h3>
 
                         <div class="flex items-center gap-5 mb-6">
                             <div x-data="{ imageFailed: false }" class="relative w-14 h-14 shrink-0">
@@ -499,8 +499,8 @@ new class extends Component
 
                         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
                             <div class="bg-white/60 dark:bg-slate-900/40 border border-slate-100 dark:border-slate-800 rounded-xl p-3 text-center">
-                                <span class="text-lg font-extrabold text-pink-500 font-cute block">{{ $user_plan_name }}</span>
-                                <span class="text-[9px] font-bold text-slate-400 uppercase tracking-widest">Active Plan</span>
+                                <span class="text-lg font-extrabold text-pink-500 font-cute block">{{ __($user_plan_name) }}</span>
+                                <span class="text-[9px] font-bold text-slate-400 uppercase tracking-widest">{{ __('Active Plan') }}</span>
                             </div>
                             <div class="bg-white/60 dark:bg-slate-900/40 border border-slate-100 dark:border-slate-800 rounded-xl p-3 text-center">
                                 <span class="text-lg font-extrabold text-violet-500 font-cute block">{{ $user_ip_count }}/{{ $user_max_ips }}</span>
@@ -519,19 +519,19 @@ new class extends Component
 
                     <!-- Quick Actions -->
                     <div class="mt-6 pt-5 border-t border-slate-100 dark:border-slate-800">
-                        <span class="text-[9px] font-bold text-slate-400 uppercase tracking-widest block mb-3">Quick Actions</span>
+                        <span class="text-[9px] font-bold text-slate-400 uppercase tracking-widest block mb-3">{{ __('Quick Actions') }}</span>
                         <div class="flex flex-wrap gap-2">
                             <a href="/dashboard/ips" wire:navigate class="px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-[#11131e] border border-slate-200 dark:border-slate-800 text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all cursor-pointer">
-                                <i class="fas fa-network-wired mr-1.5 text-emerald-500"></i> Manage IPs
+                                <i class="fas fa-network-wired mr-1.5 text-emerald-500"></i> {{ __('Manage IPs') }}
                             </a>
                             <a href="/dashboard/my-plan" wire:navigate class="px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-[#11131e] border border-slate-200 dark:border-slate-800 text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all cursor-pointer">
-                                <i class="fas fa-gem mr-1.5 text-pink-500"></i> My Plan
+                                <i class="fas fa-gem mr-1.5 text-pink-500"></i> {{ __('My Plan') }}
                             </a>
                             <a href="/pricing" wire:navigate class="px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-[#11131e] border border-slate-200 dark:border-slate-800 text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all cursor-pointer">
-                                <i class="fas fa-arrow-up-right-from-square mr-1.5 text-violet-500"></i> Upgrade Plan
+                                <i class="fas fa-arrow-up-right-from-square mr-1.5 text-violet-500"></i> {{ __('Upgrade Plan') }}
                             </a>
                             <a href="/docs" wire:navigate class="px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-[#11131e] border border-slate-200 dark:border-slate-800 text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all cursor-pointer">
-                                <i class="fas fa-book mr-1.5 text-blue-500"></i> API Docs
+                                <i class="fas fa-book mr-1.5 text-blue-500"></i> {{ __('API Docs') }}
                             </a>
                         </div>
                     </div>
@@ -540,36 +540,36 @@ new class extends Component
                 <!-- Right: Subscription & Quotas -->
                 <div class="glass-card-static p-6 md:p-8 rounded-[2rem] shadow-sm flex flex-col justify-between h-full">
                     <div>
-                        <h3 class="text-sm font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-6">Subscription & Quotas</h3>
+                        <h3 class="text-sm font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-6">{{ __('Subscription & Quotas') }}</h3>
                         
                         <div class="space-y-4">
                             <div class="flex justify-between items-center text-xs pb-3 border-b border-slate-100 dark:border-[#202230]">
                                 <span class="text-slate-500 dark:text-slate-400 flex items-center font-semibold">
-                                    <i class="fas fa-gem mr-2 text-pink-500 text-xs"></i> Active Plan
+                                    <i class="fas fa-gem mr-2 text-pink-500 text-xs"></i> {{ __('Active Plan') }}
                                 </span>
-                                <span class="px-2.5 py-0.5 rounded-lg text-[9px] font-bold bg-pink-100 dark:bg-pink-500/10 text-pink-600 dark:text-pink-400 border border-pink-200 dark:border-pink-500/30 uppercase tracking-wider">{{ $user_plan_name }}</span>
+                                <span class="px-2.5 py-0.5 rounded-lg text-[9px] font-bold bg-pink-100 dark:bg-pink-500/10 text-pink-600 dark:text-pink-400 border border-pink-200 dark:border-pink-500/30 uppercase tracking-wider">{{ __($user_plan_name) }}</span>
                             </div>
                             <div class="flex justify-between items-center text-xs pb-3 border-b border-slate-100 dark:border-[#202230]">
                                 <span class="text-slate-500 dark:text-slate-400 flex items-center font-semibold">
-                                    <i class="far fa-clock mr-2 text-violet-500 text-xs"></i> Status / Duration
+                                    <i class="far fa-clock mr-2 text-violet-500 text-xs"></i> Status / {{ __('Duration') }}
                                 </span>
-                                <span class="font-bold text-slate-700 dark:text-slate-200">{{ $user_expired_str }}</span>
+                                <span class="font-bold text-slate-700 dark:text-slate-200">{{ __($user_expired_str) }}</span>
                             </div>
                             <div class="flex justify-between items-center text-xs pb-3 border-b border-slate-100 dark:border-[#202230]">
                                 <span class="text-slate-500 dark:text-slate-400 flex items-center font-semibold">
-                                    <i class="fas fa-network-wired mr-2 text-emerald-500 text-xs"></i> IP Whitelist Usage
+                                    <i class="fas fa-network-wired mr-2 text-emerald-500 text-xs"></i> {{ __('IP Whitelist Usage') }}
                                 </span>
                                 <span class="font-bold text-slate-700 dark:text-slate-200">{{ $user_ip_count }} / {{ $user_max_ips }} IP(s)</span>
                             </div>
                             <div class="flex justify-between items-center text-xs pb-3 border-b border-slate-100 dark:border-[#202230]">
                                 <span class="text-slate-500 dark:text-slate-400 flex items-center font-semibold">
-                                    <i class="fas fa-bolt mr-2 text-amber-500 text-xs"></i> Rate Limit
+                                    <i class="fas fa-bolt mr-2 text-amber-500 text-xs"></i> {{ __('Rate Limit') }}
                                 </span>
                                 <span class="font-bold text-slate-700 dark:text-slate-200">{{ number_format($user_req_min) }} reqs/m</span>
                             </div>
                             <div class="flex justify-between items-center text-xs">
                                 <span class="text-slate-500 dark:text-slate-400 flex items-center font-semibold">
-                                    <i class="fas fa-chart-bar mr-2 text-blue-500 text-xs"></i> Daily Request Quota
+                                    <i class="fas fa-chart-bar mr-2 text-blue-500 text-xs"></i> {{ __('Daily Request Quota') }}
                                 </span>
                                 <span class="font-bold text-slate-700 dark:text-slate-200">{{ number_format($user_req_day) }} reqs/d</span>
                             </div>
