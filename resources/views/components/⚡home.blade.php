@@ -180,9 +180,9 @@ new class extends Component {
                                     <i class="fas fa-heart text-[10px] sm:text-xs"></i>
                                 </div>
                                 <div class="text-left">
-                                    <p class="text-[8px] sm:text-[9px] text-slate-400 font-bold uppercase tracking-wider">Status</p>
+                                    <p class="text-[8px] sm:text-[9px] text-slate-400 font-bold uppercase tracking-wider">{{ __('Status') }}</p>
                                     <p class="text-[11px] sm:text-xs font-black text-slate-800 dark:text-slate-100 font-cute">
-                                        Operational</p>
+                                        {{ __('Operational') }}</p>
                                 </div>
                             </div>
                         </div>
@@ -196,9 +196,8 @@ new class extends Component {
                                     <i class="fas fa-bolt text-[10px] sm:text-xs"></i>
                                 </div>
                                 <div class="text-left">
-                                    <p class="text-[8px] sm:text-[9px] text-slate-400 font-bold uppercase tracking-wider">Speed</p>
-                                    <p class="text-[11px] sm:text-xs font-black text-slate-800 dark:text-slate-100 font-cute">Lightning
-                                        Fast</p>
+                                    <p class="text-[8px] sm:text-[9px] text-slate-400 font-bold uppercase tracking-wider">{{ __('Speed') }}</p>
+                                    <p class="text-[11px] sm:text-xs font-black text-slate-800 dark:text-slate-100 font-cute">{{ __('Lightning Fast') }}</p>
                                 </div>
                             </div>
                         </div>
@@ -214,10 +213,10 @@ new class extends Component {
         <div class="text-center mb-12">
             <span
                 class="px-3 py-1 rounded-md skeuo-card text-pink-500 dark:text-pink-400 font-extrabold uppercase tracking-widest text-[10px]">
-                Why Choose Us
+                {{ __('Why Choose Us') }}
             </span>
             <h2 class="text-3xl md:text-4xl font-black text-slate-900 dark:text-white mt-3 font-cute tracking-tight">
-                Everything You Need To Build Faster
+                {{ __('Everything You Need To Build Faster') }}
             </h2>
         </div>
 
@@ -228,10 +227,9 @@ new class extends Component {
                     class="w-12 h-12 rounded-lg bg-gradient-to-br from-pink-500 to-rose-600 text-white flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-all shadow-md shadow-pink-500/20">
                     <i class="fas fa-magic text-base"></i>
                 </div>
-                <h3 class="text-lg font-extrabold text-slate-900 dark:text-white mb-2 font-cute">Easy Integration</h3>
+                <h3 class="text-lg font-extrabold text-slate-900 dark:text-white mb-2 font-cute">{{ __('Easy Integration') }}</h3>
                 <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed font-medium">
-                    Simple RESTful endpoints that work with any language. Drop into your codebase and start building in
-                    minutes.
+                    {{ __('Simple RESTful endpoints that work with any language. Drop into your codebase and start building in minutes.') }}
                 </p>
             </div>
 
@@ -241,9 +239,9 @@ new class extends Component {
                     class="w-12 h-12 rounded-lg bg-gradient-to-br from-rose-500 to-purple-600 text-white flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-all shadow-md shadow-rose-500/20">
                     <i class="fas fa-shield-alt text-base"></i>
                 </div>
-                <h3 class="text-lg font-extrabold text-slate-900 dark:text-white mb-2 font-cute">Secure & Reliable</h3>
+                <h3 class="text-lg font-extrabold text-slate-900 dark:text-white mb-2 font-cute">{{ __('Secure & Reliable') }}</h3>
                 <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed font-medium">
-                    Enterprise-grade security with rate limiting, IP whitelist management, and sub-second latency.
+                    {{ __('Enterprise-grade security with rate limiting, IP whitelist management, and sub-second latency.') }}
                 </p>
             </div>
 
@@ -253,9 +251,9 @@ new class extends Component {
                     class="w-12 h-12 rounded-lg bg-gradient-to-br from-purple-500 to-indigo-600 text-white flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-all shadow-md shadow-purple-500/20">
                     <i class="fas fa-sync text-base"></i>
                 </div>
-                <h3 class="text-lg font-extrabold text-slate-900 dark:text-white mb-2 font-cute">Real-time Updates</h3>
+                <h3 class="text-lg font-extrabold text-slate-900 dark:text-white mb-2 font-cute">{{ __('Real-time Updates') }}</h3>
                 <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed font-medium">
-                    Data is constantly refreshed to ensure your application gets the most up-to-date responses.
+                    {{ __('Data is constantly refreshed to ensure your application gets the most up-to-date responses.') }}
                 </p>
             </div>
         </div>
@@ -266,15 +264,13 @@ new class extends Component {
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
             <!-- Left: Content -->
             <div>
-                <span class="text-violet-600 dark:text-violet-400 font-bold uppercase tracking-wider text-xs">Developer
-                    Experience</span>
+                <span class="text-violet-600 dark:text-violet-400 font-bold uppercase tracking-wider text-xs">{{ __('Developer Experience') }}</span>
                 <h2 class="text-2xl md:text-3xl font-extrabold text-slate-800 dark:text-white leading-tight mt-2">
-                    Powerful Endpoints. <br>
-                    <span class="text-violet-600 dark:text-violet-400">Simple Integration.</span>
+                    {{ __('Powerful Endpoints.') }} <br>
+                    <span class="text-violet-600 dark:text-violet-400">{{ __('Simple Integration.') }}</span>
                 </h2>
                 <p class="text-slate-600 dark:text-slate-400 mt-6 text-lg leading-relaxed font-light">
-                    RyzumiAPI follows standard REST conventions. Our API is predictable, resource-oriented,
-                    and uses HTTP response codes to indicate API errors.
+                    {{ __('RyzumiAPI follows standard REST conventions. Our API is predictable, resource-oriented, and uses HTTP response codes to indicate API errors.') }}
                 </p>
 
                 <div class="mt-10 space-y-4">
@@ -285,9 +281,9 @@ new class extends Component {
                             class="w-12 h-12 rounded-lg skeuo-card-static text-pink-600 dark:text-pink-300 border border-pink-500/40 font-black text-xl flex items-center justify-center shrink-0 shadow-md">
                             01</div>
                         <div>
-                            <h4 class="text-slate-900 dark:text-white font-extrabold text-lg font-cute">Public API</h4>
+                            <h4 class="text-slate-900 dark:text-white font-extrabold text-lg font-cute">{{ __('Public API') }}</h4>
                             <p class="text-slate-600 dark:text-slate-300 text-sm mt-1 leading-relaxed font-medium">
-                                No Authentication required. Free for everyone.</p>
+                                {{ __('No Authentication required. Free for everyone.') }}</p>
                         </div>
                     </div>
                     <!-- Step 2 -->
@@ -297,9 +293,8 @@ new class extends Component {
                             class="w-12 h-12 rounded-lg skeuo-card-static text-purple-600 dark:text-purple-300 border border-purple-500/40 font-black text-xl flex items-center justify-center shrink-0 shadow-md">
                             02</div>
                         <div>
-                            <h4 class="text-slate-900 dark:text-white font-extrabold text-lg font-cute">Data Retrieval</h4>
-                            <p class="text-slate-600 dark:text-slate-300 text-sm mt-1 leading-relaxed font-medium">Rich
-                                filtering, sorting, and pagination options.</p>
+                            <h4 class="text-slate-900 dark:text-white font-extrabold text-lg font-cute">{{ __('Data Retrieval') }}</h4>
+                            <p class="text-slate-600 dark:text-slate-300 text-sm mt-1 leading-relaxed font-medium">{{ __('Rich filtering, sorting, and pagination options.') }}</p>
                         </div>
                     </div>
                     <!-- Step 3 -->
@@ -309,9 +304,8 @@ new class extends Component {
                             class="w-12 h-12 rounded-lg skeuo-card-static text-indigo-600 dark:text-indigo-300 border border-indigo-500/40 font-black text-xl flex items-center justify-center shrink-0 shadow-md">
                             03</div>
                         <div>
-                            <h4 class="text-slate-900 dark:text-white font-extrabold text-lg font-cute">Real-time Information</h4>
-                            <p class="text-slate-600 dark:text-slate-300 text-sm mt-1 leading-relaxed font-medium">Get
-                                notified instantly when data events occur.</p>
+                            <h4 class="text-slate-900 dark:text-white font-extrabold text-lg font-cute">{{ __('Real-time Information') }}</h4>
+                            <p class="text-slate-600 dark:text-slate-300 text-sm mt-1 leading-relaxed font-medium">{{ __('Get notified instantly when data events occur.') }}</p>
                         </div>
                     </div>
                 </div>
@@ -374,14 +368,13 @@ new class extends Component {
         <div class="text-center mb-12">
             <span
                 class="px-3 py-1 rounded-md skeuo-card text-purple-500 dark:text-purple-400 font-extrabold uppercase tracking-widest text-[10px]">
-                Our Ecosystem
+                {{ __('Our Ecosystem') }}
             </span>
             <h2 class="text-3xl md:text-4xl font-black text-slate-900 dark:text-white mt-3 font-cute tracking-tight">
-                High-Performance Features & Services
+                {{ __('High-Performance Features & Services') }}
             </h2>
             <p class="max-w-2xl mx-auto text-slate-600 dark:text-slate-400 text-xs font-medium leading-relaxed mt-2">
-                Engineered for maximum reliability and ultra-low latency with Cloudflare CDN, Dockerized endpoints, and
-                isolated Node backends.
+                {{ __('Engineered for maximum reliability and ultra-low latency with Cloudflare CDN, Dockerized endpoints, and isolated Node backends.') }}
             </p>
         </div>
 
@@ -392,10 +385,10 @@ new class extends Component {
                     class="w-12 h-12 rounded-lg bg-gradient-to-br from-pink-500 to-rose-600 text-white flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-all shadow-md shadow-pink-500/20">
                     <i class="fas fa-code text-base"></i>
                 </div>
-                <h3 class="text-base font-extrabold text-slate-900 dark:text-white mb-2 font-cute">Developer Friendly
+                <h3 class="text-base font-extrabold text-slate-900 dark:text-white mb-2 font-cute">{{ __('Developer Friendly') }}
                 </h3>
                 <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed font-medium">
-                    Easy integration design and simple schema tailored for your learning and testing workflow.
+                    {{ __('Easy integration design and simple schema tailored for your learning and testing workflow.') }}
                 </p>
             </div>
 
@@ -405,10 +398,10 @@ new class extends Component {
                     class="w-12 h-12 rounded-lg bg-gradient-to-br from-rose-500 to-purple-600 text-white flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-all shadow-md shadow-rose-500/20">
                     <i class="fas fa-sync-alt text-base"></i>
                 </div>
-                <h3 class="text-base font-extrabold text-slate-900 dark:text-white mb-2 font-cute">Fast Server & CDN
+                <h3 class="text-base font-extrabold text-slate-900 dark:text-white mb-2 font-cute">{{ __('Fast Server & CDN') }}
                 </h3>
                 <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed font-medium">
-                    Our servers use premium peering routes & Cloudflare CDN for minimal latency.
+                    {{ __('Our servers use premium peering routes & Cloudflare CDN for minimal latency.') }}
                 </p>
             </div>
 
@@ -418,10 +411,10 @@ new class extends Component {
                     class="w-12 h-12 rounded-lg bg-gradient-to-br from-purple-500 to-indigo-600 text-white flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-all shadow-md shadow-purple-500/20">
                     <i class="fas fa-users text-base"></i>
                 </div>
-                <h3 class="text-base font-extrabold text-slate-900 dark:text-white mb-2 font-cute">Community Sandbox
+                <h3 class="text-base font-extrabold text-slate-900 dark:text-white mb-2 font-cute">{{ __('Community Sandbox') }}
                 </h3>
                 <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed font-medium">
-                    Designed as an open sandbox for students, developers, and hobbyists to test out REST APIs.
+                    {{ __('Designed as an open sandbox for students, developers, and hobbyists to test out REST APIs.') }}
                 </p>
             </div>
 
@@ -431,9 +424,9 @@ new class extends Component {
                     class="w-12 h-12 rounded-lg bg-gradient-to-br from-indigo-500 to-blue-600 text-white flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-all shadow-md shadow-indigo-500/20">
                     <i class="fas fa-bolt text-base"></i>
                 </div>
-                <h3 class="text-base font-extrabold text-slate-900 dark:text-white mb-2 font-cute">Blazing Fast API</h3>
+                <h3 class="text-base font-extrabold text-slate-900 dark:text-white mb-2 font-cute">{{ __('Blazing Fast API') }}</h3>
                 <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed font-medium">
-                    Super fast datacenter hosting with optimized memory caches for smooth execution.
+                    {{ __('Super fast datacenter hosting with optimized memory caches for smooth execution.') }}
                 </p>
             </div>
 
@@ -443,9 +436,9 @@ new class extends Component {
                     class="w-12 h-12 rounded-lg bg-gradient-to-br from-amber-500 to-rose-600 text-white flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-all shadow-md shadow-amber-500/20">
                     <i class="fab fa-js text-base"></i>
                 </div>
-                <h3 class="text-base font-extrabold text-slate-900 dark:text-white mb-2 font-cute">Async JavaScript</h3>
+                <h3 class="text-base font-extrabold text-slate-900 dark:text-white mb-2 font-cute">{{ __('Async JavaScript') }}</h3>
                 <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed font-medium">
-                    Built with modern asynchronous processing loops to handle non-blocking concurrent requests.
+                    {{ __('Built with modern asynchronous processing loops to handle non-blocking concurrent requests.') }}
                 </p>
             </div>
 
@@ -455,9 +448,9 @@ new class extends Component {
                     class="w-12 h-12 rounded-lg bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-all shadow-md shadow-emerald-500/20">
                     <i class="fas fa-globe text-base"></i>
                 </div>
-                <h3 class="text-base font-extrabold text-slate-900 dark:text-white mb-2 font-cute">Free API Access</h3>
+                <h3 class="text-base font-extrabold text-slate-900 dark:text-white mb-2 font-cute">{{ __('Free API Access') }}</h3>
                 <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed font-medium">
-                    Access a rich catalog of endpoints completely free to kickstart your next personal side project.
+                    {{ __('Access a rich catalog of endpoints completely free to kickstart your next personal side project.') }}
                 </p>
             </div>
         </div>

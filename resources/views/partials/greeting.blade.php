@@ -14,7 +14,7 @@
         </button>
 
         <!-- Header -->
-        <h2 class="text-2xl md:text-3xl font-bold text-center text-slate-800 dark:text-white mb-6 md:mb-8">Dear Users!
+        <h2 class="text-2xl md:text-3xl font-bold text-center text-slate-800 dark:text-white mb-6 md:mb-8">{{ __('Dear Users!') }}
         </h2>
 
         <!-- Image -->
@@ -26,35 +26,35 @@
         <!-- Body Text -->
         <div class="text-center space-y-4 md:space-y-6 mb-6 md:mb-10">
             <p class="text-slate-600 dark:text-slate-300 text-base md:text-lg font-medium">
-                This REST API will always have a <span class="font-bold text-pink-600 dark:text-pink-400">Free plan!</span>
+                {{ __('This REST API will always have a') }} <span class="font-bold text-pink-600 dark:text-pink-400">{{ __('Free plan!') }}</span>
             </p>
             <p class="text-slate-500 dark:text-slate-400 text-xs md:text-sm leading-relaxed">
-                Enjoy high-performance API access with rate limits and request quotas tailored to your subscription plan.
+                {{ __('Enjoy high-performance API access with rate limits and request quotas tailored to your subscription plan.') }}
             </p>
             <p class="text-slate-500 dark:text-slate-400 text-xs md:text-sm leading-relaxed">
-                Make sure to whitelist your client IP addresses in the <span
-                    class="font-bold text-slate-700 dark:text-slate-200">IP Manager</span> menu to authorize your API requests securely.
+                {{ __('Make sure to whitelist your client IP addresses in the') }} <span
+                    class="font-bold text-slate-700 dark:text-slate-200">{{ __('IP Manager') }}</span> {{ __('menu to authorize your API requests securely.') }}
             </p>
             <p class="text-sm md:text-base font-semibold text-slate-700 dark:text-slate-200">
-                Thank you!
+                {{ __('Thank you!') }}
             </p>
         </div>
 
         <!-- Buttons -->
         <div class="flex justify-center gap-4 mb-2 md:mb-6">
             <button onclick="handleGreetingAction('ok')"
-                class="px-6 py-2 rounded-lg bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white font-semibold shadow-md shadow-pink-500/20 transition-all text-sm md:text-base">
-                Ok
+                class="px-6 py-2 rounded-lg bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white font-semibold shadow-md shadow-pink-500/20 transition-all text-sm md:text-base cursor-pointer">
+                {{ __('Ok') }}
             </button>
             <a href="/dashboard/my-plan" onclick="handleGreetingAction('my-plan')"
                 class="px-6 py-2 rounded-lg bg-slate-500 hover:bg-slate-600 text-white font-semibold shadow-lg shadow-slate-500/30 transition-all text-sm md:text-base">
-                My Plan
+                {{ __('My Plan') }}
             </a>
         </div>
 
         <!-- Footer -->
         <div class="text-center text-xs text-slate-400">
-            Made with <i class="fas fa-heart text-sm text-red-500 mx-0.5"></i> by Shirokami Ryzen
+            {{ __('Made with') }} <i class="fas fa-heart text-sm text-red-500 mx-0.5"></i> {{ __('by') }} Shirokami Ryzen
         </div>
     </div>
 </div>

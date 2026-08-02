@@ -22,7 +22,7 @@
                 </span>
             </a>
 
-            <div class="flex items-center gap-4">
+            <div class="flex items-center gap-2 sm:gap-4">
                 <!-- Desktop Menu -->
                 <div class="hidden md:flex items-center gap-6">
                     <a href="/docs" wire:navigate
@@ -42,9 +42,6 @@
                         <i class="fas fa-shield-alt mr-1"></i> {{ __('IP Check') }}
                     </a>
 
-                    <!-- Language Switcher (Left of Dashboard/Login Button) -->
-                    <x-language-switcher />
-
                     @auth
                         <a href="/dashboard" wire:navigate
                             class="h-10 px-5 inline-flex items-center justify-center rounded-lg btn-skeuo-primary text-white font-bold text-sm shadow-md transition-all duration-300">
@@ -57,6 +54,9 @@
                         </a>
                     @endauth
                 </div>
+
+                <!-- Language Switcher (Visible on Mobile & Desktop Header) -->
+                <x-language-switcher />
 
                 <!-- Theme Toggle -->
                 <button id="themeToken" aria-label="Toggle Theme"
