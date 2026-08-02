@@ -1,16 +1,16 @@
-# Graph Report - Ryzumi-API-Frontend  (2026-08-01)
+# Graph Report - Ryzumi-API-Frontend  (2026-08-02)
 
 ## Corpus Check
-- 140 files · ~110,106 words
+- 142 files · ~110,254 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 513 nodes · 564 edges · 116 communities (84 shown, 32 thin omitted)
+- 514 nodes · 564 edges · 117 communities (85 shown, 32 thin omitted)
 - Extraction: 95% EXTRACTED · 5% INFERRED · 0% AMBIGUOUS · INFERRED: 28 edges (avg confidence: 0.77)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `c61e62fe`
+- Built from commit: `5015b1af`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -96,7 +96,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (116 total, 32 thin omitted)
+## Communities (117 total, 32 thin omitted)
 
 ### Community 0 - "composer.json"
 Cohesion: 0.04

@@ -620,8 +620,8 @@
     "semantic_hash": ""
   },
   "resources/views/vendor/livewire/tailwind.blade.php": {
-    "mtime": 1784274191.2628605,
-    "ast_hash": "b1a17e3379f1c30b0697c3e553ecff86",
+    "mtime": 1785646393.3099127,
+    "ast_hash": "73e63c3463527cc6fbcc5d28181ba65e",
     "semantic_hash": ""
   },
   "resources/views/welcome.blade.php": {
@@ -762,6 +762,16 @@
   ".agents/skills/project-architecture-conventions/SKILL.md": {
     "mtime": 1785592042.7425146,
     "ast_hash": "5b52b5c5ceef98b5bbb45ef119d84186",
+    "semantic_hash": ""
+  },
+  "lang/en.json": {
+    "mtime": 1785646357.4551928,
+    "ast_hash": "842094ac7e9520f791f789e0b2dc6ac8",
+    "semantic_hash": ""
+  },
+  "lang/en/pagination.php": {
+    "mtime": 1785646354.0839274,
+    "ast_hash": "8c490ce6e34beb29a18e0a2f85383aa0",
     "semantic_hash": ""
   }
 }
