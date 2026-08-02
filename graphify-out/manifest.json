@@ -385,8 +385,8 @@
     "semantic_hash": ""
   },
   "resources/views/components/dashboards/plans/\u26a1my-plan.blade.php": {
-    "mtime": 1784678481.9927177,
-    "ast_hash": "872130be6b23f424aef592942ad1a1f3",
+    "mtime": 1785659123.2688904,
+    "ast_hash": "836b0cb1bb18d097c61d5c0958e1be9b",
     "semantic_hash": ""
   },
   "resources/views/components/dashboards/routes/\u26a1index.blade.php": {
@@ -765,8 +765,8 @@
     "semantic_hash": ""
   },
   "lang/en.json": {
-    "mtime": 1785658918.405691,
-    "ast_hash": "9ba7a183042cf08c50acbe68e0e54482",
+    "mtime": 1785659144.6159542,
+    "ast_hash": "cd1507ebebba71906b3e8fb32812eba5",
     "semantic_hash": ""
   },
   "app/Http/Controllers/LanguageController.php": {
@@ -780,8 +780,8 @@
     "semantic_hash": ""
   },
   "lang/id.json": {
-    "mtime": 1785658918.4126332,
-    "ast_hash": "86765197843e179f00c136365b0ffac4",
+    "mtime": 1785659144.618471,
+    "ast_hash": "9b722ea5b4a6c98a97075eb1b54f14a4",
     "semantic_hash": ""
   },
   "resources/views/components/language-switcher.blade.php": {

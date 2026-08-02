@@ -21,31 +21,31 @@ new class extends Component
         
         @if ($isPremium)
             <div x-data x-init="Swal.fire({
-                title: 'Payment Successful!',
-                text: 'Thank you! Your subscription plan has been successfully upgraded to {{ $tempUser->plan->name }}.',
+                title: '{{ __('Payment Successful!') }}',
+                text: '{{ __('Thank you! Your subscription plan has been successfully upgraded to :plan.', ['plan' => $tempUser->plan->name]) }}',
                 icon: 'success',
                 background: document.documentElement.classList.contains('dark') ? '#1e293b' : '#ffffff',
                 color: document.documentElement.classList.contains('dark') ? '#f8fafc' : '#0f172a',
                 confirmButtonColor: '#10b981',
-                confirmButtonText: 'Awesome!'
+                confirmButtonText: '{{ __('Awesome!') }}'
             })"></div>
         @else
             <div x-data x-init="Swal.fire({
-                title: 'Payment Processing...',
-                text: 'Your transaction is currently being processed by the gateway. If your plan does not upgrade in a few seconds, please try refreshing this page.',
+                title: '{{ __('Payment Processing...') }}',
+                text: '{{ __('Your transaction is currently being processed by the gateway. If your plan does not upgrade in a few seconds, please try refreshing this page.') }}',
                 icon: 'info',
                 background: document.documentElement.classList.contains('dark') ? '#1e293b' : '#ffffff',
                 color: document.documentElement.classList.contains('dark') ? '#f8fafc' : '#0f172a',
                 confirmButtonColor: '#ec4899',
-                confirmButtonText: 'OK'
+                confirmButtonText: '{{ __('OK') }}'
             })"></div>
         @endif
     @endif
 
     <!-- Header -->
     <div class="mb-4">
-        <h2 class="text-xl font-extrabold text-slate-800 dark:text-white font-cute">My Subscription Plan</h2>
-        <p class="text-xs text-slate-400 mt-1">Check your API subscription details, current limits, quotas, and expiration status.</p>
+        <h2 class="text-xl font-extrabold text-slate-800 dark:text-white font-cute">{{ __('My Subscription Plan') }}</h2>
+        <p class="text-xs text-slate-400 mt-1">{{ __('Check your API subscription details, current limits, quotas, and expiration status.') }}</p>
     </div>
 
     @php
@@ -61,43 +61,43 @@ new class extends Component
             </div>
             
             <div>
-                <span class="text-[10px] font-bold uppercase tracking-wider text-white/80 bg-white/20 px-3 py-1 rounded-full">Active Plan</span>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-white/80 bg-white/20 px-3 py-1 rounded-full">{{ __('Active Plan') }}</span>
                 <h3 class="text-4xl font-extrabold font-cute mt-6 tracking-tight">
-                    {{ $plan ? $plan->name : 'No Active Plan' }}
+                    {{ $plan ? $plan->name : __('No Active Plan') }}
                 </h3>
                 <p class="text-xs text-white/80 mt-2 leading-relaxed">
                     @if (!$plan)
                         @if (!$user->email_verified_at)
-                            Please verify your email address first to activate the default Free Plan.
+                            {{ __('Please verify your email address first to activate the default Free Plan.') }}
                         @else
-                            Your account does not have an active plan. Please purchase or upgrade a plan.
+                            {{ __('Your account does not have an active plan. Please purchase or upgrade a plan.') }}
                         @endif
                     @elseif ($plan->is_default)
-                        Standard default registration tier.
+                        {{ __('Standard default registration tier.') }}
                     @else
-                        Premium subscription tier.
+                        {{ __('Premium subscription tier.') }}
                     @endif
                 </p>
             </div>
 
             <div class="mt-12 pt-6 border-t border-white/20">
-                <span class="text-[10px] font-bold uppercase tracking-widest text-white/70 block">Expiration Status</span>
+                <span class="text-[10px] font-bold uppercase tracking-widest text-white/70 block">{{ __('Expiration Status') }}</span>
                 <div class="mt-2 flex items-center gap-3">
                     @if($user->isPlanExpired())
                         <div class="w-2.5 h-2.5 rounded-full bg-rose-400 animate-ping"></div>
-                        <span class="text-lg font-bold text-rose-200">EXPIRED</span>
+                        <span class="text-lg font-bold text-rose-200">{{ __('EXPIRED') }}</span>
                     @elseif($user->plan_expired_at)
                         <div class="w-2.5 h-2.5 rounded-full bg-emerald-300 animate-pulse"></div>
-                        <span class="text-lg font-bold">{{ now()->diffInDays($user->plan_expired_at) }} Days Left</span>
+                        <span class="text-lg font-bold">{{ now()->diffInDays($user->plan_expired_at) }} {{ __('Days Left') }}</span>
                     @else
                         <div class="w-2.5 h-2.5 rounded-full bg-emerald-300 animate-pulse"></div>
-                        <span class="text-lg font-bold">LIFETIME</span>
+                        <span class="text-lg font-bold">{{ __('LIFETIME') }}</span>
                     @endif
                 </div>
                 @if($user->plan_expired_at)
-                    <span class="text-[10px] text-white/75 mt-1 block">Expires on {{ $user->plan_expired_at->format('d M Y, H:i') }}</span>
+                    <span class="text-[10px] text-white/75 mt-1 block">{{ __('Expires on') }} {{ $user->plan_expired_at->format('d M Y, H:i') }}</span>
                 @else
-                    <span class="text-[10px] text-white/75 mt-1 block">Your access token does not expire.</span>
+                    <span class="text-[10px] text-white/75 mt-1 block">{{ __('Your access token does not expire.') }}</span>
                 @endif
             </div>
 
@@ -109,7 +109,7 @@ new class extends Component
                 <div class="mt-6 pt-6 border-t border-white/20">
                     <a href="/pricing"
                         class="w-full py-2.5 rounded-2xl bg-white text-pink-600 font-extrabold text-xs uppercase tracking-widest text-center block transition-all hover:scale-[1.02] shadow-md shadow-pink-600/10 cursor-pointer">
-                        Upgrade Plan
+                        {{ __('Upgrade Plan') }}
                     </a>
                 </div>
             @endif
@@ -118,7 +118,7 @@ new class extends Component
         <!-- Limits & Quotas Details -->
         <div class="lg:col-span-2 glass-card-static p-8 rounded-[2.5rem] shadow-sm flex flex-col justify-between border border-slate-200 dark:border-transparent">
             <div>
-                <h3 class="text-sm font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-6">API Resource Quotas & Limits</h3>
+                <h3 class="text-sm font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-6">{{ __('API Resource Quotas & Limits') }}</h3>
                 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                     <!-- Whitelist IP Limit -->
@@ -127,16 +127,16 @@ new class extends Component
                             <i class="fas fa-shield-halved text-lg"></i>
                         </div>
                         <div>
-                            <span class="text-[9px] font-bold text-slate-400 uppercase tracking-wider block">Max Whitelist IP</span>
+                            <span class="text-[9px] font-bold text-slate-400 uppercase tracking-wider block">{{ __('Max Whitelist IP') }}</span>
                             <div class="flex items-baseline gap-1 mt-1">
                                 <span class="text-2xl font-extrabold text-slate-800 dark:text-white font-cute">{{ $user->getEffectiveMaxWhitelistIps() }}</span>
-                                <span class="text-slate-400 text-xs font-semibold">IP Address</span>
+                                <span class="text-slate-400 text-xs font-semibold">{{ __('IP Address') }}</span>
                             </div>
                         </div>
                         @if(!is_null($user->max_whitelist_ips))
-                            <span class="inline-block text-[8px] font-bold bg-amber-50 dark:bg-amber-950/20 text-amber-600 dark:text-amber-400 px-2 py-0.5 rounded-full border border-amber-200/50">Custom Override</span>
+                            <span class="inline-block text-[8px] font-bold bg-amber-50 dark:bg-amber-950/20 text-amber-600 dark:text-amber-400 px-2 py-0.5 rounded-full border border-amber-200/50">{{ __('Custom Override') }}</span>
                         @else
-                            <span class="inline-block text-[8px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-400 px-2 py-0.5 rounded-full">Plan Default</span>
+                            <span class="inline-block text-[8px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-400 px-2 py-0.5 rounded-full">{{ __('Plan Default') }}</span>
                         @endif
                     </div>
 
@@ -146,16 +146,16 @@ new class extends Component
                             <i class="fas fa-bolt text-lg"></i>
                         </div>
                         <div>
-                            <span class="text-[9px] font-bold text-slate-400 uppercase tracking-wider block">Speed Limit</span>
+                            <span class="text-[9px] font-bold text-slate-400 uppercase tracking-wider block">{{ __('Speed Limit') }}</span>
                             <div class="flex items-baseline gap-1 mt-1">
                                 <span class="text-2xl font-extrabold text-slate-800 dark:text-white font-cute">{{ number_format($user->getEffectiveLimitPerMinute()) }}</span>
-                                <span class="text-slate-400 text-xs font-semibold">req/min</span>
+                                <span class="text-slate-400 text-xs font-semibold">{{ __('req/min') }}</span>
                             </div>
                         </div>
                         @if(!is_null($user->limit_per_minute))
-                            <span class="inline-block text-[8px] font-bold bg-amber-50 dark:bg-amber-950/20 text-amber-600 dark:text-amber-400 px-2 py-0.5 rounded-full border border-amber-200/50">Custom Override</span>
+                            <span class="inline-block text-[8px] font-bold bg-amber-50 dark:bg-amber-950/20 text-amber-600 dark:text-amber-400 px-2 py-0.5 rounded-full border border-amber-200/50">{{ __('Custom Override') }}</span>
                         @else
-                            <span class="inline-block text-[8px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-400 px-2 py-0.5 rounded-full">Plan Default</span>
+                            <span class="inline-block text-[8px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-400 px-2 py-0.5 rounded-full">{{ __('Plan Default') }}</span>
                         @endif
                     </div>
 
@@ -165,16 +165,16 @@ new class extends Component
                             <i class="fas fa-chart-bar text-lg"></i>
                         </div>
                         <div>
-                            <span class="text-[9px] font-bold text-slate-400 uppercase tracking-wider block">Daily Quota</span>
+                            <span class="text-[9px] font-bold text-slate-400 uppercase tracking-wider block">{{ __('Daily Quota') }}</span>
                             <div class="flex items-baseline gap-1 mt-1">
                                 <span class="text-2xl font-extrabold text-slate-800 dark:text-white font-cute">{{ number_format($user->getEffectiveLimitPerDay()) }}</span>
-                                <span class="text-slate-400 text-xs font-semibold">req/day</span>
+                                <span class="text-slate-400 text-xs font-semibold">{{ __('req/day') }}</span>
                             </div>
                         </div>
                         @if(!is_null($user->limit_per_day))
-                            <span class="inline-block text-[8px] font-bold bg-amber-50 dark:bg-amber-950/20 text-amber-600 dark:text-amber-400 px-2 py-0.5 rounded-full border border-amber-200/50">Custom Override</span>
+                            <span class="inline-block text-[8px] font-bold bg-amber-50 dark:bg-amber-950/20 text-amber-600 dark:text-amber-400 px-2 py-0.5 rounded-full border border-amber-200/50">{{ __('Custom Override') }}</span>
                         @else
-                            <span class="inline-block text-[8px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-400 px-2 py-0.5 rounded-full">Plan Default</span>
+                            <span class="inline-block text-[8px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-400 px-2 py-0.5 rounded-full">{{ __('Plan Default') }}</span>
                         @endif
                     </div>
                 </div>
@@ -184,7 +184,7 @@ new class extends Component
             <div class="mt-6 p-4 rounded-2xl bg-pink-50 dark:bg-pink-950/10 border border-pink-100 dark:border-pink-900/30 text-[11px] leading-relaxed text-pink-600 dark:text-pink-400 flex items-center gap-3">
                 <i class="fas fa-info-circle text-lg shrink-0"></i>
                 <div>
-                    <strong>Need higher limits or custom features?</strong> Contact the administrator to upgrade your plan, whitelists, or daily call thresholds.
+                    <strong>{{ __('Need higher limits or custom features?') }}</strong> {{ __('Contact the administrator to upgrade your plan, whitelists, or daily call thresholds.') }}
                 </div>
             </div>
         </div>
@@ -192,7 +192,7 @@ new class extends Component
 
     <!-- Category Permissions Card -->
     <div class="glass-card-static p-8 rounded-[2.5rem] shadow-sm border border-slate-200 dark:border-transparent mt-8">
-        <h3 class="text-sm font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-6 font-cute">Service Category Access Permissions</h3>
+        <h3 class="text-sm font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-6 font-cute">{{ __('Service Category Access Permissions') }}</h3>
         
         @php
             $activeNode = \App\Models\BackendConfig::where('is_active', true)->first();
@@ -206,7 +206,7 @@ new class extends Component
         @endphp
 
         @if (empty($tagsList))
-            <p class="text-xs text-slate-400 italic">No services are loaded yet. Please contact the administrator.</p>
+            <p class="text-xs text-slate-400 italic">{{ __('No services are loaded yet. Please contact the administrator.') }}</p>
         @else
             <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
                 @foreach ($tagsList as $tag)
@@ -234,7 +234,7 @@ new class extends Component
                             <span class="text-xs font-bold text-slate-700 dark:text-slate-200">{{ $tag }}</span>
                         </div>
                         <span class="text-[9px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full {{ $hasAccess ? 'bg-emerald-100 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/30' : 'bg-slate-100 dark:bg-[#202230] text-slate-400 dark:text-slate-500 border border-slate-200 dark:border-transparent' }}">
-                            {{ $hasAccess ? 'Access' : 'Locked' }}
+                            {{ $hasAccess ? __('Access') : __('Locked') }}
                         </span>
                     </div>
                 @endforeach
