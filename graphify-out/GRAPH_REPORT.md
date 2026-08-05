@@ -1,16 +1,16 @@
-# Graph Report - Ryzumi-API-Frontend  (2026-08-02)
+# Graph Report - Ryzumi-API-Frontend  (2026-08-05)
 
 ## Corpus Check
-- 145 files · ~111,957 words
+- 147 files · ~124,254 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 522 nodes · 585 edges · 116 communities (84 shown, 32 thin omitted)
-- Extraction: 95% EXTRACTED · 5% INFERRED · 0% AMBIGUOUS · INFERRED: 28 edges (avg confidence: 0.77)
+- 523 nodes · 588 edges · 116 communities (84 shown, 32 thin omitted)
+- Extraction: 95% EXTRACTED · 5% INFERRED · 0% AMBIGUOUS · INFERRED: 29 edges (avg confidence: 0.77)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `a1a365c0`
+- Built from commit: `f62b1640`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -86,12 +86,12 @@
 ## Surprising Connections (you probably didn't know these)
 - `ProxyController` --inherits--> `Controller`  [EXTRACTED]
   app/Http/Controllers/Api/ProxyController.php → app/Http/Controllers/Controller.php
-- `LanguageController` --inherits--> `Controller`  [EXTRACTED]
-  app/Http/Controllers/LanguageController.php → app/Http/Controllers/Controller.php
-- `PaymentController` --inherits--> `Controller`  [EXTRACTED]
-  app/Http/Controllers/Api/PaymentController.php → app/Http/Controllers/Controller.php
 - `HomeController` --inherits--> `Controller`  [EXTRACTED]
   app/Http/Controllers/HomeController.php → app/Http/Controllers/Controller.php
+- `PaymentController` --inherits--> `Controller`  [EXTRACTED]
+  app/Http/Controllers/Api/PaymentController.php → app/Http/Controllers/Controller.php
+- `LanguageController` --inherits--> `Controller`  [EXTRACTED]
+  app/Http/Controllers/LanguageController.php → app/Http/Controllers/Controller.php
 - `AntiDebuggerMiddlewareTest` --inherits--> `TestCase`  [EXTRACTED]
   tests/Unit/AntiDebuggerMiddlewareTest.php → tests/TestCase.php
 
@@ -105,20 +105,20 @@ Cohesion: 0.04
 Nodes (44): pestphp/pest-plugin, php-http/discovery, autoload, autoload-dev, psr-4, psr-4, config, allow-plugins (+36 more)
 
 ### Community 1 - "BackendConfig"
-Cohesion: 0.10
-Nodes (14): PaymentController, Controller, HomeController, BackendConfig, BlacklistedIp, CategoryPlan, Plan, S3Config (+6 more)
+Cohesion: 0.09
+Nodes (16): ProxyController, HomeController, BackendConfig, BlacklistedIp, CategoryPlan, S3Config, Statistic, UserIp (+8 more)
 
 ### Community 2 - "User"
-Cohesion: 0.08
-Nodes (11): User, UserFactory, DatabaseSeeder, Illuminate\Contracts\Auth\MustVerifyEmail, Illuminate\Database\Console\Seeds\WithoutModelEvents, Illuminate\Database\Eloquent\Factories\Factory, Illuminate\Database\Eloquent\Factories\HasFactory, Illuminate\Database\Seeder (+3 more)
+Cohesion: 0.10
+Nodes (8): User, UserFactory, Illuminate\Contracts\Auth\MustVerifyEmail, Illuminate\Database\Eloquent\Factories\Factory, Illuminate\Database\Eloquent\Factories\HasFactory, Illuminate\Foundation\Auth\User, Illuminate\Notifications\Notifiable, static
 
 ### Community 3 - "scripts"
 Cohesion: 0.08
 Nodes (26): scripts, dev, post-autoload-dump, post-create-project-cmd, post-root-package-install, post-update-cmd, pre-package-uninstall, setup (+18 more)
 
 ### Community 4 - "Illuminate\Http\Request"
-Cohesion: 0.14
-Nodes (12): ProxyController, LanguageController, AntiDebuggerMiddleware, ForcePasswordChange, RedirectIfSuspended, SetLocale, Closure, Illuminate\Http\JsonResponse (+4 more)
+Cohesion: 0.12
+Nodes (13): PaymentController, Controller, LanguageController, AntiDebuggerMiddleware, ForcePasswordChange, RedirectIfSuspended, SetLocale, Plan (+5 more)
 
 ### Community 5 - "2. Standard Workflow for Adding New Features"
 Cohesion: 0.17
@@ -200,11 +200,11 @@ Nodes (3): Illuminate\Foundation\Testing\TestCase, TestCase, AntiDebuggerMiddlew
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `User` connect `User` to `BackendConfig`?**
+- **Why does `User` connect `User` to `BackendConfig`, `Illuminate\Http\Request`?**
   _High betweenness centrality (0.010) - this node is a cross-community bridge._
 - **Why does `scripts` connect `scripts` to `composer.json`?**
   _High betweenness centrality (0.010) - this node is a cross-community bridge._
-- **Why does `BackendConfig` connect `BackendConfig` to `User`, `Illuminate\Http\Request`?**
+- **Why does `BackendConfig` connect `BackendConfig` to `User`?**
   _High betweenness centrality (0.009) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `User` (e.g. with `.handleCallback()` and `.run()`) actually correct?**
   _`User` has 2 INFERRED edges - model-reasoned connections that need verification._
@@ -213,4 +213,4 @@ _Questions this graph is uniquely positioned to answer:_
 - **Should `composer.json` be split into smaller, more focused modules?**
   _Cohesion score 0.044444444444444446 - nodes in this community are weakly interconnected._
 - **Should `BackendConfig` be split into smaller, more focused modules?**
-  _Cohesion score 0.09745293466223699 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.08974358974358974 - nodes in this community are weakly interconnected._

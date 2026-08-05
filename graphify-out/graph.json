@@ -98,8 +98,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_http_controllers_api_paymentcontroller",
-      "community": 1,
-      "community_name": "BackendConfig",
+      "community": 4,
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": "paymentcontroller.php"
     },
     {
@@ -109,8 +109,8 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "app_http_controllers_api_paymentcontroller_paymentcontroller",
-      "community": 1,
-      "community_name": "BackendConfig",
+      "community": 4,
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": "paymentcontroller"
     },
     {
@@ -120,8 +120,8 @@
       "source_location": "L19",
       "_origin": "ast",
       "id": "app_http_controllers_api_paymentcontroller_paymentcontroller_checkout",
-      "community": 1,
-      "community_name": "BackendConfig",
+      "community": 4,
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": ".checkout()"
     },
     {
@@ -131,8 +131,8 @@
       "source_location": "L45",
       "_origin": "ast",
       "id": "app_http_controllers_api_paymentcontroller_paymentcontroller_processpayment",
-      "community": 1,
-      "community_name": "BackendConfig",
+      "community": 4,
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": ".processpayment()"
     },
     {
@@ -142,8 +142,8 @@
       "source_location": "L127",
       "_origin": "ast",
       "id": "app_http_controllers_api_paymentcontroller_paymentcontroller_handlecallback",
-      "community": 1,
-      "community_name": "BackendConfig",
+      "community": 4,
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": ".handlecallback()"
     },
     {
@@ -164,8 +164,8 @@
       "source_location": "L22",
       "_origin": "ast",
       "id": "app_http_controllers_api_proxycontroller_proxycontroller",
-      "community": 4,
-      "community_name": "Illuminate\\Http\\Request",
+      "community": 1,
+      "community_name": "BackendConfig",
       "norm_label": "proxycontroller"
     },
     {
@@ -175,8 +175,8 @@
       "source_location": "L27",
       "_origin": "ast",
       "id": "app_http_controllers_api_proxycontroller_proxycontroller_proxy",
-      "community": 4,
-      "community_name": "Illuminate\\Http\\Request",
+      "community": 1,
+      "community_name": "BackendConfig",
       "norm_label": ".proxy()"
     },
     {
@@ -186,8 +186,8 @@
       "source_location": "L106",
       "_origin": "ast",
       "id": "app_http_controllers_api_proxycontroller_proxycontroller_authorizeclient",
-      "community": 4,
-      "community_name": "Illuminate\\Http\\Request",
+      "community": 1,
+      "community_name": "BackendConfig",
       "norm_label": ".authorizeclient()"
     },
     {
@@ -197,8 +197,8 @@
       "source_location": "L189",
       "_origin": "ast",
       "id": "app_http_controllers_api_proxycontroller_proxycontroller_resolveuserdata",
-      "community": 4,
-      "community_name": "Illuminate\\Http\\Request",
+      "community": 1,
+      "community_name": "BackendConfig",
       "norm_label": ".resolveuserdata()"
     },
     {
@@ -208,8 +208,8 @@
       "source_location": "L236",
       "_origin": "ast",
       "id": "app_http_controllers_api_proxycontroller_proxycontroller_checkcategorypermission",
-      "community": 4,
-      "community_name": "Illuminate\\Http\\Request",
+      "community": 1,
+      "community_name": "BackendConfig",
       "norm_label": ".checkcategorypermission()"
     },
     {
@@ -219,8 +219,8 @@
       "source_location": "L260",
       "_origin": "ast",
       "id": "app_http_controllers_api_proxycontroller_proxycontroller_checkratelimits",
-      "community": 4,
-      "community_name": "Illuminate\\Http\\Request",
+      "community": 1,
+      "community_name": "BackendConfig",
       "norm_label": ".checkratelimits()"
     },
     {
@@ -230,8 +230,8 @@
       "source_location": "L316",
       "_origin": "ast",
       "id": "app_http_controllers_api_proxycontroller_proxycontroller_forwardrequest",
-      "community": 4,
-      "community_name": "Illuminate\\Http\\Request",
+      "community": 1,
+      "community_name": "BackendConfig",
       "norm_label": ".forwardrequest()"
     },
     {
@@ -241,8 +241,8 @@
       "source_location": "L372",
       "_origin": "ast",
       "id": "app_http_controllers_api_proxycontroller_proxycontroller_sendbackendrequest",
-      "community": 4,
-      "community_name": "Illuminate\\Http\\Request",
+      "community": 1,
+      "community_name": "BackendConfig",
       "norm_label": ".sendbackendrequest()"
     },
     {
@@ -252,8 +252,8 @@
       "source_location": "L434",
       "_origin": "ast",
       "id": "app_http_controllers_api_proxycontroller_proxycontroller_logapiaccess",
-      "community": 4,
-      "community_name": "Illuminate\\Http\\Request",
+      "community": 1,
+      "community_name": "BackendConfig",
       "norm_label": ".logapiaccess()"
     },
     {
@@ -263,8 +263,8 @@
       "source_location": "L461",
       "_origin": "ast",
       "id": "app_http_controllers_api_proxycontroller_proxycontroller_incrementstats",
-      "community": 4,
-      "community_name": "Illuminate\\Http\\Request",
+      "community": 1,
+      "community_name": "BackendConfig",
       "norm_label": ".incrementstats()"
     },
     {
@@ -274,8 +274,8 @@
       "source_location": "L496",
       "_origin": "ast",
       "id": "app_http_controllers_api_proxycontroller_proxycontroller_buildclientresponse",
-      "community": 4,
-      "community_name": "Illuminate\\Http\\Request",
+      "community": 1,
+      "community_name": "BackendConfig",
       "norm_label": ".buildclientresponse()"
     },
     {
@@ -285,8 +285,8 @@
       "source_location": "L524",
       "_origin": "ast",
       "id": "app_http_controllers_api_proxycontroller_proxycontroller_getcategoryforpath",
-      "community": 4,
-      "community_name": "Illuminate\\Http\\Request",
+      "community": 1,
+      "community_name": "BackendConfig",
       "norm_label": ".getcategoryforpath()"
     },
     {
@@ -296,8 +296,8 @@
       "source_location": "L565",
       "_origin": "ast",
       "id": "app_http_controllers_api_proxycontroller_proxycontroller_handledirects3upload",
-      "community": 4,
-      "community_name": "Illuminate\\Http\\Request",
+      "community": 1,
+      "community_name": "BackendConfig",
       "norm_label": ".handledirects3upload()"
     },
     {
@@ -307,8 +307,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_http_controllers_controller",
-      "community": 1,
-      "community_name": "BackendConfig",
+      "community": 4,
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": "controller.php"
     },
     {
@@ -318,8 +318,8 @@
       "source_location": "L5",
       "_origin": "ast",
       "id": "app_http_controllers_controller_controller",
-      "community": 1,
-      "community_name": "BackendConfig",
+      "community": 4,
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": "controller"
     },
     {
@@ -378,10 +378,21 @@
       "norm_label": "languagecontroller"
     },
     {
+      "label": ".getAllowedLocales()",
+      "file_type": "code",
+      "source_file": "app/Http/Controllers/LanguageController.php",
+      "source_location": "L18",
+      "_origin": "ast",
+      "id": "app_http_controllers_languagecontroller_languagecontroller_getallowedlocales",
+      "community": 4,
+      "community_name": "Illuminate\\Http\\Request",
+      "norm_label": ".getallowedlocales()"
+    },
+    {
       "label": ".switch()",
       "file_type": "code",
       "source_file": "app/Http/Controllers/LanguageController.php",
-      "source_location": "L20",
+      "source_location": "L45",
       "_origin": "ast",
       "id": "app_http_controllers_languagecontroller_languagecontroller_switch",
       "community": 4,
@@ -502,7 +513,7 @@
       "label": "SetLocale",
       "file_type": "code",
       "source_file": "app/Http/Middleware/SetLocale.php",
-      "source_location": "L11",
+      "source_location": "L12",
       "_origin": "ast",
       "id": "app_http_middleware_setlocale_setlocale",
       "community": 4,
@@ -513,7 +524,7 @@
       "label": ".handle()",
       "file_type": "code",
       "source_file": "app/Http/Middleware/SetLocale.php",
-      "source_location": "L18",
+      "source_location": "L19",
       "_origin": "ast",
       "id": "app_http_middleware_setlocale_setlocale_handle",
       "community": 4,
@@ -670,8 +681,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_models_plan",
-      "community": 1,
-      "community_name": "BackendConfig",
+      "community": 4,
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": "plan.php"
     },
     {
@@ -681,8 +692,8 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "app_models_plan_plan",
-      "community": 1,
-      "community_name": "BackendConfig",
+      "community": 4,
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": "plan"
     },
     {
@@ -692,8 +703,8 @@
       "source_location": "L32",
       "_origin": "ast",
       "id": "app_models_plan_plan_users",
-      "community": 1,
-      "community_name": "BackendConfig",
+      "community": 4,
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": ".users()"
     },
     {
@@ -703,8 +714,8 @@
       "source_location": "L40",
       "_origin": "ast",
       "id": "app_models_plan_plan_categoryplans",
-      "community": 1,
-      "community_name": "BackendConfig",
+      "community": 4,
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": ".categoryplans()"
     },
     {
@@ -912,8 +923,8 @@
       "source_location": "L19",
       "_origin": "ast",
       "id": "app_models_userip_userip_booted",
-      "community": 2,
-      "community_name": "User",
+      "community": 1,
+      "community_name": "BackendConfig",
       "norm_label": ".booted()"
     },
     {
@@ -2628,8 +2639,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "database_seeders_databaseseeder",
-      "community": 2,
-      "community_name": "User",
+      "community": 1,
+      "community_name": "BackendConfig",
       "norm_label": "databaseseeder.php"
     },
     {
@@ -2639,8 +2650,8 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "database_seeders_databaseseeder_databaseseeder",
-      "community": 2,
-      "community_name": "User",
+      "community": 1,
+      "community_name": "BackendConfig",
       "norm_label": "databaseseeder"
     },
     {
@@ -2650,8 +2661,8 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "database_seeders_databaseseeder_databaseseeder_run",
-      "community": 2,
-      "community_name": "User",
+      "community": 1,
+      "community_name": "BackendConfig",
       "norm_label": ".run()"
     },
     {
@@ -5565,8 +5576,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "illuminate_http_jsonresponse",
-      "community": 4,
-      "community_name": "Illuminate\\Http\\Request",
+      "community": 1,
+      "community_name": "BackendConfig",
       "norm_label": "illuminate\\http\\jsonresponse"
     },
     {
@@ -5576,8 +5587,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "illuminate_http_response",
-      "community": 4,
-      "community_name": "Illuminate\\Http\\Request",
+      "community": 1,
+      "community_name": "BackendConfig",
       "norm_label": "illuminate\\http\\response"
     },
     {
@@ -5642,8 +5653,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "illuminate_database_eloquent_relations_hasmany",
-      "community": 1,
-      "community_name": "BackendConfig",
+      "community": 4,
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": "illuminate\\database\\eloquent\\relations\\hasmany"
     },
     {
@@ -5719,8 +5730,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "illuminate_database_console_seeds_withoutmodelevents",
-      "community": 2,
-      "community_name": "User",
+      "community": 1,
+      "community_name": "BackendConfig",
       "norm_label": "illuminate\\database\\console\\seeds\\withoutmodelevents"
     },
     {
@@ -5730,8 +5741,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "illuminate_database_seeder",
-      "community": 2,
-      "community_name": "User",
+      "community": 1,
+      "community_name": "BackendConfig",
       "norm_label": "illuminate\\database\\seeder"
     },
     {
@@ -7074,6 +7085,18 @@
       "relation": "imports",
       "context": "import",
       "confidence": "EXTRACTED",
+      "source_file": "app/Http/Middleware/SetLocale.php",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_http_middleware_setlocale",
+      "target": "app_http_controllers_languagecontroller",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
       "source_file": "routes/web.php",
       "source_location": "L4",
       "weight": 1.0,
@@ -7086,7 +7109,18 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "app/Http/Controllers/LanguageController.php",
-      "source_location": "L20",
+      "source_location": "L18",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_http_controllers_languagecontroller_languagecontroller",
+      "target": "app_http_controllers_languagecontroller_languagecontroller_getallowedlocales",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "app/Http/Controllers/LanguageController.php",
+      "source_location": "L45",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_http_controllers_languagecontroller_languagecontroller",
@@ -7094,10 +7128,22 @@
       "confidence_score": 1.0
     },
     {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "app/Http/Middleware/SetLocale.php",
+      "source_location": "L23",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_http_middleware_setlocale_setlocale_handle",
+      "target": "app_http_controllers_languagecontroller_languagecontroller"
+    },
+    {
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "app/Http/Controllers/LanguageController.php",
-      "source_location": "L20",
+      "source_location": "L45",
       "weight": 1.0,
       "context": "return_type",
       "_origin": "ast",
@@ -7109,7 +7155,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "app/Http/Controllers/LanguageController.php",
-      "source_location": "L20",
+      "source_location": "L45",
       "weight": 1.0,
       "context": "return_type",
       "_origin": "ast",
@@ -7121,7 +7167,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "app/Http/Controllers/LanguageController.php",
-      "source_location": "L20",
+      "source_location": "L45",
       "weight": 1.0,
       "context": "parameter_type",
       "_origin": "ast",
@@ -7439,7 +7485,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "app/Http/Middleware/SetLocale.php",
-      "source_location": "L11",
+      "source_location": "L12",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_http_middleware_setlocale",
@@ -7451,7 +7497,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/Http/Middleware/SetLocale.php",
-      "source_location": "L5",
+      "source_location": "L6",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_http_middleware_setlocale",
@@ -7463,23 +7509,11 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/Http/Middleware/SetLocale.php",
-      "source_location": "L6",
+      "source_location": "L7",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_http_middleware_setlocale",
       "target": "illuminate_http_request",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "app/Http/Middleware/SetLocale.php",
-      "source_location": "L8",
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "app_http_middleware_setlocale",
-      "target": "config_session",
       "confidence_score": 1.0
     },
     {
@@ -7491,6 +7525,18 @@
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_http_middleware_setlocale",
+      "target": "config_session",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/Http/Middleware/SetLocale.php",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_http_middleware_setlocale",
       "target": "symfony_component_httpfoundation_response",
       "confidence_score": 1.0
     },
@@ -7498,7 +7544,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "app/Http/Middleware/SetLocale.php",
-      "source_location": "L18",
+      "source_location": "L19",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_http_middleware_setlocale_setlocale",
@@ -7509,7 +7555,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "app/Http/Middleware/SetLocale.php",
-      "source_location": "L18",
+      "source_location": "L19",
       "weight": 1.0,
       "context": "parameter_type",
       "_origin": "ast",
@@ -7521,7 +7567,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "app/Http/Middleware/SetLocale.php",
-      "source_location": "L18",
+      "source_location": "L19",
       "weight": 1.0,
       "context": "parameter_type",
       "_origin": "ast",
@@ -7533,7 +7579,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "app/Http/Middleware/SetLocale.php",
-      "source_location": "L18",
+      "source_location": "L19",
       "weight": 1.0,
       "context": "return_type",
       "_origin": "ast",
@@ -12411,5 +12457,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "a1a365c0dbc902b249137edf9ad4e20f0e34f454"
+  "built_at_commit": "f62b16402f5b8c593a7d4d16124bf4150068e1db"
 }

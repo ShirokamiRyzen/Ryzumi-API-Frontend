@@ -770,13 +770,13 @@
     "semantic_hash": ""
   },
   "app/Http/Controllers/LanguageController.php": {
-    "mtime": 1785648692.2085211,
-    "ast_hash": "532b75959e7c59430dbf61daf458870d",
+    "mtime": 1785934759.8997657,
+    "ast_hash": "ba0ef186e3090f9f8e47462b9e54cede",
     "semantic_hash": ""
   },
   "app/Http/Middleware/SetLocale.php": {
-    "mtime": 1785648680.2692418,
-    "ast_hash": "1ccda1f3b79e8592e76eac1ca737b67a",
+    "mtime": 1785934767.7956362,
+    "ast_hash": "1d4d444d427ebda83dd78d63588d46a8",
     "semantic_hash": ""
   },
   "lang/id.json": {
@@ -785,8 +785,18 @@
     "semantic_hash": ""
   },
   "resources/views/components/language-switcher.blade.php": {
-    "mtime": 1785648704.1061106,
-    "ast_hash": "fe7be8df25c013f5975e0776f945c609",
+    "mtime": 1785934777.967376,
+    "ast_hash": "45098ca0c7cce806a5419da80c17fc68",
+    "semantic_hash": ""
+  },
+  "lang/jv.json": {
+    "mtime": 1785934705.9923797,
+    "ast_hash": "bcd276b94499336ad642b12684bbe3c0",
+    "semantic_hash": ""
+  },
+  "lang/su.json": {
+    "mtime": 1785934713.7702868,
+    "ast_hash": "0e23d64f72cc03be67c434d72136d346",
     "semantic_hash": ""
   }
 }

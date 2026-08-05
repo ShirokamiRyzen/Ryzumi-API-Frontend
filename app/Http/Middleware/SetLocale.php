@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Http\Controllers\LanguageController;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\App;
@@ -19,7 +20,8 @@ class SetLocale
     {
         $locale = $request->cookie('locale', Session::get('locale', config('app.locale', 'en')));
 
-        if (! in_array($locale, ['en', 'id'], true)) {
+        $allowedLocales = LanguageController::getAllowedLocales();
+        if (! in_array($locale, $allowedLocales, true)) {
             $locale = 'en';
         }
 

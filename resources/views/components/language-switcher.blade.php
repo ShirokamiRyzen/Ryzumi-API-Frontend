@@ -1,6 +1,7 @@
 @php
     $currentLocale = app()->getLocale();
-    $locales = [
+    $allowedCodes = \App\Http\Controllers\LanguageController::getAllowedLocales();
+    $presetMetadata = [
         'en' => [
             'name' => 'English',
             'short' => 'EN',
@@ -10,9 +11,32 @@
             'name' => 'Indonesia',
             'short' => 'ID',
             'flag_svg' => '<svg class="w-4 h-3 rounded-[2px] object-cover shrink-0 shadow-xs border border-slate-200/50 dark:border-slate-700/50" viewBox="0 0 640 480"><path fill="#e70011" d="M0 0h640v240H0z"/><path fill="#fff" d="M0 240h640v240H0z"/></svg>'
+        ],
+        'jv' => [
+            'name' => 'Jawa',
+            'short' => 'JV',
+            'flag_svg' => '<svg class="w-4 h-3 rounded-[2px] object-cover shrink-0 shadow-xs border border-slate-200/50 dark:border-slate-700/50" viewBox="0 0 640 480"><path fill="#e70011" d="M0 0h640v240H0z"/><path fill="#fff" d="M0 240h640v240H0z"/><circle cx="320" cy="240" r="100" fill="#f59e0b"/><text x="320" y="275" font-size="110" font-weight="bold" fill="#ffffff" text-anchor="middle" font-family="sans-serif">JV</text></svg>'
+        ],
+        'su' => [
+            'name' => 'Sunda',
+            'short' => 'SU',
+            'flag_svg' => '<svg class="w-4 h-3 rounded-[2px] object-cover shrink-0 shadow-xs border border-slate-200/50 dark:border-slate-700/50" viewBox="0 0 640 480"><path fill="#e70011" d="M0 0h640v240H0z"/><path fill="#fff" d="M0 240h640v240H0z"/><circle cx="320" cy="240" r="100" fill="#10b981"/><text x="320" y="275" font-size="110" font-weight="bold" fill="#ffffff" text-anchor="middle" font-family="sans-serif">SU</text></svg>'
         ]
     ];
-    $current = $locales[$currentLocale] ?? $locales['en'];
+    $locales = [];
+    foreach ($allowedCodes as $code) {
+        if (isset($presetMetadata[$code])) {
+            $locales[$code] = $presetMetadata[$code];
+        } else {
+            $short = strtoupper(substr($code, 0, 3));
+            $locales[$code] = [
+                'name' => ucfirst($code),
+                'short' => $short,
+                'flag_svg' => '<svg class="w-4 h-3 rounded-[2px] object-cover shrink-0 shadow-xs border border-slate-200/50 dark:border-slate-700/50" viewBox="0 0 640 480"><rect width="640" height="480" fill="#64748b"/><text x="320" y="275" font-size="120" font-weight="bold" fill="#ffffff" text-anchor="middle" font-family="sans-serif">' . $short . '</text></svg>'
+            ];
+        }
+    }
+    $current = $locales[$currentLocale] ?? (reset($locales) ?: ['short' => strtoupper($currentLocale)]);
 @endphp
 
 <div class="relative" 
@@ -21,7 +45,8 @@
         currentLocale: '{{ $currentLocale }}',
         init() {
             const saved = localStorage.getItem('locale');
-            if (saved && ['en', 'id'].includes(saved)) {
+            const allowed = {{ json_encode($allowedCodes) }};
+            if (saved && allowed.includes(saved)) {
                 document.cookie = 'locale=' + saved + ';path=/;max-age=31536000;SameSite=Lax';
                 if (saved !== this.currentLocale) {
                     this.switchLang(saved, false);
@@ -76,31 +101,21 @@
         x-transition:leave="transition ease-in duration-75"
         x-transition:leave-start="transform opacity-100 scale-100"
         x-transition:leave-end="transform opacity-0 scale-95"
-        class="absolute right-0 mt-2 w-32 rounded-xl bg-white dark:bg-[#181a24] border border-slate-200 dark:border-[#202230] shadow-xl py-1 z-50 text-xs"
+        class="absolute right-0 mt-2 w-36 rounded-xl bg-white dark:bg-[#181a24] border border-slate-200 dark:border-[#202230] shadow-xl py-1 z-50 text-xs"
         style="display: none;">
         
-        <button type="button"
-            @click="switchLang('en')"
-            class="w-full flex items-center justify-between px-3 py-2 text-slate-700 dark:text-slate-200 hover:bg-pink-500/10 hover:text-pink-600 dark:hover:text-pink-400 font-medium transition-colors cursor-pointer {{ $currentLocale === 'en' ? 'bg-pink-500/5 text-pink-600 dark:text-pink-400 font-bold' : '' }}">
-            <span class="flex items-center gap-2">
-                {!! $locales['en']['flag_svg'] !!}
-                <span>English</span>
-            </span>
-            @if($currentLocale === 'en')
-                <i class="fas fa-check text-[10px] text-pink-500"></i>
-            @endif
-        </button>
-
-        <button type="button"
-            @click="switchLang('id')"
-            class="w-full flex items-center justify-between px-3 py-2 text-slate-700 dark:text-slate-200 hover:bg-pink-500/10 hover:text-pink-600 dark:hover:text-pink-400 font-medium transition-colors cursor-pointer {{ $currentLocale === 'id' ? 'bg-pink-500/5 text-pink-600 dark:text-pink-400 font-bold' : '' }}">
-            <span class="flex items-center gap-2">
-                {!! $locales['id']['flag_svg'] !!}
-                <span>Indonesia</span>
-            </span>
-            @if($currentLocale === 'id')
-                <i class="fas fa-check text-[10px] text-pink-500"></i>
-            @endif
-        </button>
+        @foreach($locales as $code => $loc)
+            <button type="button"
+                @click="switchLang('{{ $code }}')"
+                class="w-full flex items-center justify-between px-3 py-2 text-slate-700 dark:text-slate-200 hover:bg-pink-500/10 hover:text-pink-600 dark:hover:text-pink-400 font-medium transition-colors cursor-pointer {{ $currentLocale === $code ? 'bg-pink-500/5 text-pink-600 dark:text-pink-400 font-bold' : '' }}">
+                <span class="flex items-center gap-2">
+                    {!! $loc['flag_svg'] !!}
+                    <span>{{ $loc['name'] }}</span>
+                </span>
+                @if($currentLocale === $code)
+                    <i class="fas fa-check text-[10px] text-pink-500"></i>
+                @endif
+            </button>
+        @endforeach
     </div>
 </div>
