@@ -233,7 +233,7 @@ new class extends Component {
                                         <span>{{ $usr->username }}</span>
                                         @if ($usr->is_suspended)
                                             <span
-                                                class="px-1.5 py-0.5 rounded text-[8px] font-bold bg-rose-100 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-500/30 uppercase tracking-wider animate-pulse">{{ __('SUSPENDED') }}</span>
+                                                class="px-1.5 py-0.5 rounded text-[8px] font-bold bg-rose-100 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-500/30 uppercase tracking-wider">{{ __('SUSPENDED') }}</span>
                                         @endif
                                     </div>
                                     @if ($usr->is_suspended && $usr->suspended_note)

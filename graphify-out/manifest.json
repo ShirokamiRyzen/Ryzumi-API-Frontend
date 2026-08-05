@@ -415,8 +415,8 @@
     "semantic_hash": ""
   },
   "resources/views/components/dashboards/users/\u26a1index.blade.php": {
-    "mtime": 1785934262.3622868,
-    "ast_hash": "3fc8ebc8d548515c3f1267ae67df5a72",
+    "mtime": 1785934460.1357133,
+    "ast_hash": "6b76596fdb1fe4fb1ea3e857ad58d28c",
     "semantic_hash": ""
   },
   "resources/views/components/dashboards/\u26a1change-password.blade.php": {
