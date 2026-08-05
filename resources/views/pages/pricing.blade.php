@@ -20,6 +20,27 @@
                 <i class="fas fa-check-circle mr-1.5"></i> {{ session('success') }}
             </div>
         @endif
+        @if (auth()->check() && auth()->user()->is_suspended)
+            <div class="mt-6 p-5 max-w-2xl mx-auto rounded-2xl bg-rose-500/10 border border-rose-500/30 text-rose-600 dark:text-rose-400 flex items-start gap-4 shadow-sm text-left">
+                <div class="w-10 h-10 rounded-xl bg-rose-500/20 text-rose-500 flex items-center justify-center shrink-0 text-lg">
+                    <i class="fas fa-user-slash"></i>
+                </div>
+                <div class="flex-1">
+                    <div class="flex items-center gap-2">
+                        <h4 class="font-extrabold text-sm uppercase tracking-wide text-slate-800 dark:text-white">{{ __('Account Suspended') }}</h4>
+                        <span class="px-2 py-0.5 rounded text-[9px] font-bold bg-rose-500 text-white uppercase tracking-wider">{{ __('SUSPENDED') }}</span>
+                    </div>
+                    <p class="text-xs text-slate-600 dark:text-slate-300 font-medium mt-1 leading-relaxed">
+                        {{ __('Your account is currently suspended. API request limits and plan purchases are restricted while suspended.') }}
+                    </p>
+                    @if (auth()->user()->suspended_note)
+                        <div class="mt-2 text-xs font-semibold text-rose-600 dark:text-rose-400 bg-rose-500/10 border border-rose-500/20 px-3 py-1 rounded-lg inline-block">
+                            <i class="fas fa-circle-info mr-1"></i> {{ __('Reason:') }} {{ auth()->user()->suspended_note }}
+                        </div>
+                    @endif
+                </div>
+            </div>
+        @endif
     </div>
 
     <!-- Plans Grid -->
@@ -62,7 +83,7 @@
                 }
             @endphp
             <!-- Plan Card -->
-            <div class="relative flex flex-col justify-between p-8 rounded-lg skeuo-card transition-all duration-300 hover:-translate-y-1.5 group">
+            <div class="relative flex flex-col justify-between p-8 rounded-lg skeuo-card transition-all duration-300 group">
                 
                 <div>
                     <!-- Name & Icon -->
@@ -183,11 +204,24 @@
                     @else
                         @guest
                             <a href="/login"
-                                class="w-full py-3 rounded-lg {{ $plan->is_default ? 'btn-skeuo-secondary' : 'btn-skeuo-primary' }} font-bold text-xs uppercase tracking-widest text-center block transition-all hover:scale-[1.02] cursor-pointer shadow-md">
+                                class="w-full py-3 rounded-lg {{ $plan->is_default ? 'btn-skeuo-secondary' : 'btn-skeuo-primary' }} font-bold text-xs uppercase tracking-widest text-center block transition-all cursor-pointer shadow-md">
                                 {{ __('Upgrade Plan') }}
                             </a>
                         @else
-                            @if (!$user->email_verified_at)
+                            @if ($user->is_suspended)
+                                <button onclick="Swal.fire({
+                                    title: '{{ __('Account Suspended') }}',
+                                    text: '{{ __('Your account is suspended. You cannot purchase or upgrade subscription plans while suspended.') }}',
+                                    icon: 'error',
+                                    background: document.documentElement.classList.contains('dark') ? '#1e293b' : '#ffffff',
+                                    color: document.documentElement.classList.contains('dark') ? '#f8fafc' : '#0f172a',
+                                    confirmButtonColor: '#f43f5e',
+                                    confirmButtonText: 'OK'
+                                })"
+                                    class="w-full py-3 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-600 dark:text-rose-400 font-bold text-xs uppercase tracking-widest text-center block transition-all cursor-pointer">
+                                    <i class="fas fa-user-slash mr-1"></i> {{ __('Account Suspended') }}
+                                </button>
+                            @elseif (!$user->email_verified_at)
                                 <button onclick="Swal.fire({
                                     title: '{{ __('Verification Required') }}',
                                     text: '{{ __('Please verify your email address first before purchasing or upgrading plans.') }}',
@@ -197,12 +231,12 @@
                                     confirmButtonColor: '#ec4899',
                                     confirmButtonText: 'OK'
                                 })"
-                                    class="w-full py-3 rounded-lg btn-skeuo-secondary text-white font-bold text-xs uppercase tracking-widest text-center block transition-all hover:scale-[1.02] cursor-pointer opacity-70">
+                                    class="w-full py-3 rounded-lg btn-skeuo-secondary text-white font-bold text-xs uppercase tracking-widest text-center block transition-all cursor-pointer opacity-70">
                                     {{ __('Upgrade Plan') }}
                                 </button>
                             @else
                                 <a href="/dashboard/pay/{{ $plan->id }}"
-                                    class="w-full py-3 rounded-lg {{ $plan->is_default ? 'btn-skeuo-secondary' : 'btn-skeuo-primary' }} font-bold text-xs uppercase tracking-widest text-center block transition-all hover:scale-[1.02] cursor-pointer shadow-md">
+                                    class="w-full py-3 rounded-lg {{ $plan->is_default ? 'btn-skeuo-secondary' : 'btn-skeuo-primary' }} font-bold text-xs uppercase tracking-widest text-center block transition-all cursor-pointer shadow-md">
                                     {{ __('Upgrade Plan') }}
                                 </a>
                             @endif

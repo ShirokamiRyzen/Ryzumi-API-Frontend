@@ -383,8 +383,12 @@ new class extends Component {
                                 <td class="py-3.5 px-3">
                                     @if ($ip->user)
                                         <div class="flex flex-col">
-                                            <span
-                                                class="font-bold text-slate-700 dark:text-slate-200">{{ $ip->user->username }}</span>
+                                            <div class="flex items-center gap-1.5 flex-wrap">
+                                                <span class="font-bold text-slate-700 dark:text-slate-200">{{ $ip->user->username }}</span>
+                                                @if ($ip->user->is_suspended)
+                                                    <span class="px-1.5 py-0.5 rounded text-[8px] font-bold bg-rose-100 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-500/30 uppercase tracking-wider">{{ __('SUSPENDED') }}</span>
+                                                @endif
+                                            </div>
                                             <span class="text-[10px] text-slate-400">{{ $ip->user->email }}</span>
                                         </div>
                                     @else

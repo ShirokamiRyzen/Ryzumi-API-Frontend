@@ -365,8 +365,8 @@
     "semantic_hash": ""
   },
   "resources/views/components/dashboards/ip-users/\u26a1index.blade.php": {
-    "mtime": 1785647826.916572,
-    "ast_hash": "00488ea75b040e65311f9568e364a195",
+    "mtime": 1785934280.963839,
+    "ast_hash": "8be43cac206c2ba5b65ca21b4f218b03",
     "semantic_hash": ""
   },
   "resources/views/components/dashboards/ips/\u26a1index.blade.php": {
@@ -380,13 +380,13 @@
     "semantic_hash": ""
   },
   "resources/views/components/dashboards/plans/\u26a1index.blade.php": {
-    "mtime": 1785647863.64734,
-    "ast_hash": "134377cf38ed43d1c4c37993b7e3c95d",
+    "mtime": 1785934276.6213856,
+    "ast_hash": "c9f916fa881c889a7456a46d336dd5d1",
     "semantic_hash": ""
   },
   "resources/views/components/dashboards/plans/\u26a1my-plan.blade.php": {
-    "mtime": 1785659123.2688904,
-    "ast_hash": "836b0cb1bb18d097c61d5c0958e1be9b",
+    "mtime": 1785934258.1711168,
+    "ast_hash": "96aed0e469af80edb6ef053f57dabe19",
     "semantic_hash": ""
   },
   "resources/views/components/dashboards/routes/\u26a1index.blade.php": {
@@ -415,8 +415,8 @@
     "semantic_hash": ""
   },
   "resources/views/components/dashboards/users/\u26a1index.blade.php": {
-    "mtime": 1785647796.5436778,
-    "ast_hash": "f2a9a10d3242dd5a5499c36e0d859080",
+    "mtime": 1785934262.3622868,
+    "ast_hash": "3fc8ebc8d548515c3f1267ae67df5a72",
     "semantic_hash": ""
   },
   "resources/views/components/dashboards/\u26a1change-password.blade.php": {
@@ -555,8 +555,8 @@
     "semantic_hash": ""
   },
   "resources/views/pages/pricing.blade.php": {
-    "mtime": 1785647502.8291967,
-    "ast_hash": "2d606092975083aa93e34c47da0a8635",
+    "mtime": 1785934185.8945017,
+    "ast_hash": "1144cdcd322b5c8c5cfaf263df4df608",
     "semantic_hash": ""
   },
   "resources/views/pages/privacy.blade.php": {

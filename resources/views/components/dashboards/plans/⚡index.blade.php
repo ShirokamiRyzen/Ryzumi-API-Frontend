@@ -542,11 +542,23 @@ new class extends Component
                     @php
                         $selectedUser = User::find($editingUserId);
                     @endphp
-                    <div class="p-3 bg-pink-50/50 dark:bg-pink-950/5 border border-pink-100 dark:border-pink-900/20 rounded-2xl text-xs space-y-1">
-                        <div class="font-bold text-slate-700 dark:text-slate-300">Target User Details</div>
-                        <div class="text-slate-500">Username: <strong class="text-pink-500">{{ $selectedUser->username }}</strong></div>
-                        <div class="text-slate-500">Email: <strong class="text-slate-600 dark:text-slate-400">{{ $selectedUser->email }}</strong></div>
-                    </div>
+                    @if ($selectedUser)
+                        <div class="p-3 bg-pink-50/50 dark:bg-pink-950/5 border border-pink-100 dark:border-pink-900/20 rounded-2xl text-xs space-y-1">
+                            <div class="flex items-center justify-between">
+                                <div class="font-bold text-slate-700 dark:text-slate-300">Target User Details</div>
+                                @if ($selectedUser->is_suspended)
+                                    <span class="px-1.5 py-0.5 rounded text-[8px] font-bold bg-rose-100 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-500/30 uppercase tracking-wider">{{ __('SUSPENDED') }}</span>
+                                @endif
+                            </div>
+                            <div class="text-slate-500">Username: <strong class="text-pink-500">{{ $selectedUser->username }}</strong></div>
+                            <div class="text-slate-500">Email: <strong class="text-slate-600 dark:text-slate-400">{{ $selectedUser->email }}</strong></div>
+                            @if ($selectedUser->is_suspended && $selectedUser->suspended_note)
+                                <div class="text-[10px] text-rose-500 font-normal italic mt-1" title="{{ $selectedUser->suspended_note }}">
+                                    Note: {{ $selectedUser->suspended_note }}
+                                </div>
+                            @endif
+                        </div>
+                    @endif
 
                     <form wire:submit.prevent="saveUserPlan" class="space-y-4">
                         <!-- Select Template -->
@@ -684,10 +696,20 @@ new class extends Component
                             @endphp
 
                             @forelse ($usersList as $user)
-                                <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/10 transition-colors {{ $editingUserId === $user->id ? 'bg-pink-50/20 dark:bg-pink-500/5' : '' }}">
+                                <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/10 transition-colors {{ $editingUserId === $user->id ? 'bg-pink-50/20 dark:bg-pink-500/5' : '' }} {{ $user->is_suspended ? 'bg-rose-500/5' : '' }}">
                                     <td class="py-3.5 px-3">
-                                        <span class="font-bold text-slate-700 dark:text-slate-200 block">{{ $user->username }}</span>
+                                        <div class="flex items-center gap-1.5 flex-wrap">
+                                            <span class="font-bold text-slate-700 dark:text-slate-200">{{ $user->username }}</span>
+                                            @if ($user->is_suspended)
+                                                <span class="px-1.5 py-0.5 rounded text-[8px] font-bold bg-rose-100 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-500/30 uppercase tracking-wider">{{ __('SUSPENDED') }}</span>
+                                            @endif
+                                        </div>
                                         <span class="text-[10px] text-slate-400 block mt-0.5">{{ $user->email }}</span>
+                                        @if ($user->is_suspended && $user->suspended_note)
+                                            <span class="text-[9px] text-rose-500/70 font-normal italic mt-0.5 max-w-xs truncate block" title="{{ $user->suspended_note }}">
+                                                {{ __('Note:') }} {{ $user->suspended_note }}
+                                            </span>
+                                        @endif
                                     </td>
                                     <td class="py-3.5 px-3">
                                         @if ($user->plan)
@@ -723,7 +745,12 @@ new class extends Component
                                         </div>
                                     </td>
                                     <td class="py-3.5 px-3 font-semibold text-slate-600 dark:text-slate-400">
-                                        @if($user->isPlanExpired())
+                                        @if($user->is_suspended)
+                                            <span class="px-2 py-0.5 rounded text-[8px] font-bold bg-rose-100 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-500/30 uppercase tracking-wider">SUSPENDED</span>
+                                            @if($user->suspended_note)
+                                                <span class="text-[9px] text-rose-500/80 block mt-1 italic truncate max-w-[140px]" title="{{ $user->suspended_note }}">{{ $user->suspended_note }}</span>
+                                            @endif
+                                        @elseif($user->isPlanExpired())
                                             <span class="px-2 py-0.5 rounded text-[8px] font-bold bg-rose-100 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-500/30">EXPIRED</span>
                                             <span class="text-[9px] text-slate-400 block mt-1">On {{ $user->plan_expired_at->format('d M Y') }}</span>
                                         @elseif($user->plan_expired_at)

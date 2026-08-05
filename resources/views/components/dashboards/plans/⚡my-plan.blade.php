@@ -3,8 +3,7 @@
 use Livewire\Component;
 use App\Models\User;
 
-new class extends Component
-{
+new class extends Component {
     public function mount()
     {
         // Initial setup if needed
@@ -18,34 +17,36 @@ new class extends Component
             $tempUser = auth()->user();
             $isPremium = $tempUser->plan && !$tempUser->plan->is_default;
         @endphp
-        
+
         @if ($isPremium)
             <div x-data x-init="Swal.fire({
-                title: '{{ __('Payment Successful!') }}',
-                text: '{{ __('Thank you! Your subscription plan has been successfully upgraded to :plan.', ['plan' => $tempUser->plan->name]) }}',
-                icon: 'success',
-                background: document.documentElement.classList.contains('dark') ? '#1e293b' : '#ffffff',
-                color: document.documentElement.classList.contains('dark') ? '#f8fafc' : '#0f172a',
-                confirmButtonColor: '#10b981',
-                confirmButtonText: '{{ __('Awesome!') }}'
-            })"></div>
+                        title: '{{ __('Payment Successful!') }}',
+                        text: '{{ __('Thank you! Your subscription plan has been successfully upgraded to :plan.', ['plan' => $tempUser->plan->name]) }}',
+                        icon: 'success',
+                        background: document.documentElement.classList.contains('dark') ? '#1e293b' : '#ffffff',
+                        color: document.documentElement.classList.contains('dark') ? '#f8fafc' : '#0f172a',
+                        confirmButtonColor: '#10b981',
+                        confirmButtonText: '{{ __('Awesome!') }}'
+                    })"></div>
         @else
             <div x-data x-init="Swal.fire({
-                title: '{{ __('Payment Processing...') }}',
-                text: '{{ __('Your transaction is currently being processed by the gateway. If your plan does not upgrade in a few seconds, please try refreshing this page.') }}',
-                icon: 'info',
-                background: document.documentElement.classList.contains('dark') ? '#1e293b' : '#ffffff',
-                color: document.documentElement.classList.contains('dark') ? '#f8fafc' : '#0f172a',
-                confirmButtonColor: '#ec4899',
-                confirmButtonText: '{{ __('OK') }}'
-            })"></div>
+                        title: '{{ __('Payment Processing...') }}',
+                        text: '{{ __('Your transaction is currently being processed by the gateway. If your plan does not upgrade in a few seconds, please try refreshing this page.') }}',
+                        icon: 'info',
+                        background: document.documentElement.classList.contains('dark') ? '#1e293b' : '#ffffff',
+                        color: document.documentElement.classList.contains('dark') ? '#f8fafc' : '#0f172a',
+                        confirmButtonColor: '#ec4899',
+                        confirmButtonText: '{{ __('OK') }}'
+                    })"></div>
         @endif
     @endif
 
     <!-- Header -->
     <div class="mb-4">
-        <h2 class="text-xl font-extrabold text-slate-800 dark:text-white font-cute">{{ __('My Subscription Plan') }}</h2>
-        <p class="text-xs text-slate-400 mt-1">{{ __('Check your API subscription details, current limits, quotas, and expiration status.') }}</p>
+        <h2 class="text-xl font-extrabold text-slate-800 dark:text-white font-cute">{{ __('My Subscription Plan') }}
+        </h2>
+        <p class="text-xs text-slate-400 mt-1">
+            {{ __('Check your API subscription details, current limits, quotas, and expiration status.') }}</p>
     </div>
 
     @php
@@ -55,13 +56,16 @@ new class extends Component
 
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
         <!-- Plan Badge & Expiry Card -->
-        <div class="bg-gradient-to-br from-[#ff758c] to-[#ff7eb3] rounded-3xl p-8 shadow-lg shadow-pink-500/10 text-white relative overflow-hidden flex flex-col justify-between lg:col-span-1">
-            <div class="absolute right-[-10px] bottom-[-20px] w-40 h-40 text-white opacity-10 transform rotate-12 select-none pointer-events-none">
+        <div
+            class="bg-gradient-to-br from-[#ff758c] to-[#ff7eb3] rounded-3xl p-8 shadow-lg shadow-pink-500/10 text-white relative overflow-hidden flex flex-col justify-between lg:col-span-1">
+            <div
+                class="absolute right-[-10px] bottom-[-20px] w-40 h-40 text-white opacity-10 transform rotate-12 select-none pointer-events-none">
                 <i class="fas fa-gem text-9xl"></i>
             </div>
-            
+
             <div>
-                <span class="text-[10px] font-bold uppercase tracking-wider text-white/80 bg-white/20 px-3 py-1 rounded-full">{{ __('Active Plan') }}</span>
+                <span
+                    class="text-[10px] font-bold uppercase tracking-wider text-white/80 bg-white/20 px-3 py-1 rounded-full">{{ __('Active Plan') }}</span>
                 <h3 class="text-4xl font-extrabold font-cute mt-6 tracking-tight">
                     {{ $plan ? $plan->name : __('No Active Plan') }}
                 </h3>
@@ -81,21 +85,24 @@ new class extends Component
             </div>
 
             <div class="mt-12 pt-6 border-t border-white/20">
-                <span class="text-[10px] font-bold uppercase tracking-widest text-white/70 block">{{ __('Expiration Status') }}</span>
+                <span
+                    class="text-[10px] font-bold uppercase tracking-widest text-white/70 block">{{ __('Expiration Status') }}</span>
                 <div class="mt-2 flex items-center gap-3">
                     @if($user->isPlanExpired())
                         <div class="w-2.5 h-2.5 rounded-full bg-rose-400 animate-ping"></div>
                         <span class="text-lg font-bold text-rose-200">{{ __('EXPIRED') }}</span>
                     @elseif($user->plan_expired_at)
                         <div class="w-2.5 h-2.5 rounded-full bg-emerald-300 animate-pulse"></div>
-                        <span class="text-lg font-bold">{{ now()->diffInDays($user->plan_expired_at) }} {{ __('Days Left') }}</span>
+                        <span class="text-lg font-bold">{{ now()->diffInDays($user->plan_expired_at) }}
+                            {{ __('Days Left') }}</span>
                     @else
                         <div class="w-2.5 h-2.5 rounded-full bg-emerald-300 animate-pulse"></div>
                         <span class="text-lg font-bold">{{ __('LIFETIME') }}</span>
                     @endif
                 </div>
                 @if($user->plan_expired_at)
-                    <span class="text-[10px] text-white/75 mt-1 block">{{ __('Expires on') }} {{ $user->plan_expired_at->format('d M Y, H:i') }}</span>
+                    <span class="text-[10px] text-white/75 mt-1 block">{{ __('Expires on') }}
+                        {{ $user->plan_expired_at->format('d M Y, H:i') }}</span>
                 @else
                     <span class="text-[10px] text-white/75 mt-1 block">{{ __('Your access token does not expire.') }}</span>
                 @endif
@@ -116,75 +123,97 @@ new class extends Component
         </div>
 
         <!-- Limits & Quotas Details -->
-        <div class="lg:col-span-2 glass-card-static p-8 rounded-[2.5rem] shadow-sm flex flex-col justify-between border border-slate-200 dark:border-transparent">
+        <div
+            class="lg:col-span-2 glass-card-static p-8 rounded-[2.5rem] shadow-sm flex flex-col justify-between border border-slate-200 dark:border-transparent">
             <div>
-                <h3 class="text-sm font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-6">{{ __('API Resource Quotas & Limits') }}</h3>
-                
+                <h3 class="text-sm font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-6">
+                    {{ __('API Resource Quotas & Limits') }}</h3>
+
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                     <!-- Whitelist IP Limit -->
-                    <div class="bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] p-6 rounded-2xl space-y-4">
-                        <div class="w-10 h-10 rounded-xl bg-pink-100 dark:bg-pink-500/10 text-pink-500 flex items-center justify-center">
+                    <div
+                        class="bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] p-6 rounded-2xl space-y-4">
+                        <div
+                            class="w-10 h-10 rounded-xl bg-pink-100 dark:bg-pink-500/10 text-pink-500 flex items-center justify-center">
                             <i class="fas fa-shield-halved text-lg"></i>
                         </div>
                         <div>
-                            <span class="text-[9px] font-bold text-slate-400 uppercase tracking-wider block">{{ __('Max Whitelist IP') }}</span>
+                            <span
+                                class="text-[9px] font-bold text-slate-400 uppercase tracking-wider block">{{ __('Max Whitelist IP') }}</span>
                             <div class="flex items-baseline gap-1 mt-1">
-                                <span class="text-2xl font-extrabold text-slate-800 dark:text-white font-cute">{{ $user->getEffectiveMaxWhitelistIps() }}</span>
+                                <span
+                                    class="text-2xl font-extrabold text-slate-800 dark:text-white font-cute">{{ $user->getEffectiveMaxWhitelistIps() }}</span>
                                 <span class="text-slate-400 text-xs font-semibold">{{ __('IP Address') }}</span>
                             </div>
                         </div>
                         @if(!is_null($user->max_whitelist_ips))
-                            <span class="inline-block text-[8px] font-bold bg-amber-50 dark:bg-amber-950/20 text-amber-600 dark:text-amber-400 px-2 py-0.5 rounded-full border border-amber-200/50">{{ __('Custom Override') }}</span>
+                            <span
+                                class="inline-block text-[8px] font-bold bg-amber-50 dark:bg-amber-950/20 text-amber-600 dark:text-amber-400 px-2 py-0.5 rounded-full border border-amber-200/50">{{ __('Custom Override') }}</span>
                         @else
-                            <span class="inline-block text-[8px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-400 px-2 py-0.5 rounded-full">{{ __('Plan Default') }}</span>
+                            <span
+                                class="inline-block text-[8px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-400 px-2 py-0.5 rounded-full">{{ __('Plan Default') }}</span>
                         @endif
                     </div>
 
                     <!-- Requests / Minute Limit -->
-                    <div class="bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] p-6 rounded-2xl space-y-4">
-                        <div class="w-10 h-10 rounded-xl bg-blue-100 dark:bg-blue-500/10 text-blue-500 flex items-center justify-center">
+                    <div
+                        class="bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] p-6 rounded-2xl space-y-4">
+                        <div
+                            class="w-10 h-10 rounded-xl bg-blue-100 dark:bg-blue-500/10 text-blue-500 flex items-center justify-center">
                             <i class="fas fa-bolt text-lg"></i>
                         </div>
                         <div>
-                            <span class="text-[9px] font-bold text-slate-400 uppercase tracking-wider block">{{ __('Speed Limit') }}</span>
+                            <span
+                                class="text-[9px] font-bold text-slate-400 uppercase tracking-wider block">{{ __('Speed Limit') }}</span>
                             <div class="flex items-baseline gap-1 mt-1">
-                                <span class="text-2xl font-extrabold text-slate-800 dark:text-white font-cute">{{ number_format($user->getEffectiveLimitPerMinute()) }}</span>
+                                <span
+                                    class="text-2xl font-extrabold text-slate-800 dark:text-white font-cute">{{ number_format($user->getEffectiveLimitPerMinute()) }}</span>
                                 <span class="text-slate-400 text-xs font-semibold">{{ __('req/min') }}</span>
                             </div>
                         </div>
                         @if(!is_null($user->limit_per_minute))
-                            <span class="inline-block text-[8px] font-bold bg-amber-50 dark:bg-amber-950/20 text-amber-600 dark:text-amber-400 px-2 py-0.5 rounded-full border border-amber-200/50">{{ __('Custom Override') }}</span>
+                            <span
+                                class="inline-block text-[8px] font-bold bg-amber-50 dark:bg-amber-950/20 text-amber-600 dark:text-amber-400 px-2 py-0.5 rounded-full border border-amber-200/50">{{ __('Custom Override') }}</span>
                         @else
-                            <span class="inline-block text-[8px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-400 px-2 py-0.5 rounded-full">{{ __('Plan Default') }}</span>
+                            <span
+                                class="inline-block text-[8px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-400 px-2 py-0.5 rounded-full">{{ __('Plan Default') }}</span>
                         @endif
                     </div>
 
                     <!-- Daily Quota Limit -->
-                    <div class="bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] p-6 rounded-2xl space-y-4">
-                        <div class="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-500/10 text-emerald-500 flex items-center justify-center">
+                    <div
+                        class="bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] p-6 rounded-2xl space-y-4">
+                        <div
+                            class="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-500/10 text-emerald-500 flex items-center justify-center">
                             <i class="fas fa-chart-bar text-lg"></i>
                         </div>
                         <div>
-                            <span class="text-[9px] font-bold text-slate-400 uppercase tracking-wider block">{{ __('Daily Quota') }}</span>
+                            <span
+                                class="text-[9px] font-bold text-slate-400 uppercase tracking-wider block">{{ __('Daily Quota') }}</span>
                             <div class="flex items-baseline gap-1 mt-1">
-                                <span class="text-2xl font-extrabold text-slate-800 dark:text-white font-cute">{{ number_format($user->getEffectiveLimitPerDay()) }}</span>
+                                <span
+                                    class="text-2xl font-extrabold text-slate-800 dark:text-white font-cute">{{ number_format($user->getEffectiveLimitPerDay()) }}</span>
                                 <span class="text-slate-400 text-xs font-semibold">{{ __('req/day') }}</span>
                             </div>
                         </div>
                         @if(!is_null($user->limit_per_day))
-                            <span class="inline-block text-[8px] font-bold bg-amber-50 dark:bg-amber-950/20 text-amber-600 dark:text-amber-400 px-2 py-0.5 rounded-full border border-amber-200/50">{{ __('Custom Override') }}</span>
+                            <span
+                                class="inline-block text-[8px] font-bold bg-amber-50 dark:bg-amber-950/20 text-amber-600 dark:text-amber-400 px-2 py-0.5 rounded-full border border-amber-200/50">{{ __('Custom Override') }}</span>
                         @else
-                            <span class="inline-block text-[8px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-400 px-2 py-0.5 rounded-full">{{ __('Plan Default') }}</span>
+                            <span
+                                class="inline-block text-[8px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-400 px-2 py-0.5 rounded-full">{{ __('Plan Default') }}</span>
                         @endif
                     </div>
                 </div>
             </div>
 
             <!-- Notes Section -->
-            <div class="mt-6 p-4 rounded-2xl bg-pink-50 dark:bg-pink-950/10 border border-pink-100 dark:border-pink-900/30 text-[11px] leading-relaxed text-pink-600 dark:text-pink-400 flex items-center gap-3">
+            <div
+                class="mt-6 p-4 rounded-2xl bg-pink-50 dark:bg-pink-950/10 border border-pink-100 dark:border-pink-900/30 text-[11px] leading-relaxed text-pink-600 dark:text-pink-400 flex items-center gap-3">
                 <i class="fas fa-info-circle text-lg shrink-0"></i>
                 <div>
-                    <strong>{{ __('Need higher limits or custom features?') }}</strong> {{ __('Contact the administrator to upgrade your plan, whitelists, or daily call thresholds.') }}
+                    <strong>{{ __('Need higher limits or custom features?') }}</strong>
+                    {{ __('Contact the administrator to upgrade your plan, whitelists, or daily call thresholds.') }}
                 </div>
             </div>
         </div>
@@ -192,8 +221,9 @@ new class extends Component
 
     <!-- Category Permissions Card -->
     <div class="glass-card-static p-8 rounded-[2.5rem] shadow-sm border border-slate-200 dark:border-transparent mt-8">
-        <h3 class="text-sm font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-6 font-cute">{{ __('Service Category Access Permissions') }}</h3>
-        
+        <h3 class="text-sm font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-6 font-cute">
+            {{ __('Service Category Access Permissions') }}</h3>
+
         @php
             $activeNode = \App\Models\BackendConfig::where('is_active', true)->first();
             $tagsList = [];
@@ -206,7 +236,8 @@ new class extends Component
         @endphp
 
         @if (empty($tagsList))
-            <p class="text-xs text-slate-400 italic">{{ __('No services are loaded yet. Please contact the administrator.') }}</p>
+            <p class="text-xs text-slate-400 italic">
+                {{ __('No services are loaded yet. Please contact the administrator.') }}</p>
         @else
             <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
                 @foreach ($tagsList as $tag)
@@ -228,12 +259,15 @@ new class extends Component
                             }
                         }
                     @endphp
-                    <div class="p-4 rounded-2xl border flex items-center justify-between gap-3 {{ $hasAccess ? 'bg-emerald-500/5 border-emerald-500/20 text-emerald-600 dark:text-emerald-400' : 'bg-slate-500/5 border-slate-200 dark:border-[#202230] text-slate-400 dark:text-slate-600' }}">
+                    <div
+                        class="p-4 rounded-2xl border flex items-center justify-between gap-3 {{ $hasAccess ? 'bg-emerald-500/5 border-emerald-500/20 text-emerald-600 dark:text-emerald-400' : 'bg-slate-500/5 border-slate-200 dark:border-[#202230] text-slate-400 dark:text-slate-600' }}">
                         <div class="flex items-center gap-2">
-                            <i class="{{ $hasAccess ? 'fas fa-circle-check text-base text-emerald-500' : 'fas fa-circle-xmark text-base text-slate-400 dark:text-slate-600' }}"></i>
+                            <i
+                                class="{{ $hasAccess ? 'fas fa-circle-check text-base text-emerald-500' : 'fas fa-circle-xmark text-base text-slate-400 dark:text-slate-600' }}"></i>
                             <span class="text-xs font-bold text-slate-700 dark:text-slate-200">{{ $tag }}</span>
                         </div>
-                        <span class="text-[9px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full {{ $hasAccess ? 'bg-emerald-100 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/30' : 'bg-slate-100 dark:bg-[#202230] text-slate-400 dark:text-slate-500 border border-slate-200 dark:border-transparent' }}">
+                        <span
+                            class="text-[9px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full {{ $hasAccess ? 'bg-emerald-100 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/30' : 'bg-slate-100 dark:bg-[#202230] text-slate-400 dark:text-slate-500 border border-slate-200 dark:border-transparent' }}">
                             {{ $hasAccess ? __('Access') : __('Locked') }}
                         </span>
                     </div>
