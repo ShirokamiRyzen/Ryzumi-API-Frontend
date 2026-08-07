@@ -270,6 +270,16 @@ new class extends Component
 
         let hasAccess = true;
 
+        function escapeHtml(str) {
+            if (str === null || str === undefined) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;');
+        }
+
         window.initEndpoints = function() {
             const wrapper = document.getElementById('endpoints-wrapper');
             if (!wrapper) return;
@@ -285,28 +295,81 @@ new class extends Component
 
             endpointsData.forEach(ep => {
                 let paramsList = [...(ep.parameters || [])];
+                let requestBodyInfo = null;
 
                 // Parse Request Body
-                if (ep.requestBody) {
+                if (ep.requestBody && ep.requestBody.content) {
                     const content = ep.requestBody.content || {};
-                    if (content['multipart/form-data']) {
-                        const schema = content['multipart/form-data'].schema || {};
+                    let contentType = Object.keys(content).find(ct => ct.includes('json'))
+                        || Object.keys(content).find(ct => ct.includes('form-data'))
+                        || Object.keys(content).find(ct => ct.includes('urlencoded'))
+                        || Object.keys(content)[0] || '';
+
+                    if (contentType && content[contentType]) {
+                        const mediaObj = content[contentType];
+                        const schema = mediaObj.schema || {};
                         const properties = schema.properties || {};
                         const required = schema.required || [];
 
-                        Object.keys(properties).forEach(key => {
-                            const prop = properties[key];
-                            paramsList.push({
-                                name: key,
-                                in: 'formData',
-                                required: required.includes(key),
-                                type: prop.type,
-                                format: prop.format,
-                                description: prop.description,
-                                example: prop.example,
-                                enum: prop.enum
+                        let exampleData = mediaObj.example || schema.example || null;
+                        if (!exampleData && mediaObj.examples) {
+                            const firstEx = Object.values(mediaObj.examples)[0];
+                            exampleData = firstEx ? (firstEx.value !== undefined ? firstEx.value : firstEx) : null;
+                        }
+
+                        // Generate example object from properties if no explicit example exists
+                        if (!exampleData && Object.keys(properties).length > 0) {
+                            const constructed = {};
+                            Object.keys(properties).forEach(key => {
+                                const prop = properties[key] || {};
+                                if (prop.example !== undefined) {
+                                    constructed[key] = prop.example;
+                                } else if (prop.default !== undefined) {
+                                    constructed[key] = prop.default;
+                                } else if (prop.type === 'integer' || prop.type === 'number') {
+                                    constructed[key] = 0;
+                                } else if (prop.type === 'boolean') {
+                                    constructed[key] = true;
+                                } else if (prop.type === 'array') {
+                                    constructed[key] = [];
+                                } else if (prop.type === 'object') {
+                                    constructed[key] = {};
+                                } else {
+                                    constructed[key] = prop.description || "string";
+                                }
                             });
+                            exampleData = constructed;
+                        }
+
+                        const paramIn = contentType.includes('json') ? 'body' : (contentType.includes('form-data') || contentType.includes('urlencoded') ? 'formData' : 'body');
+
+                        Object.keys(properties).forEach(key => {
+                            const prop = properties[key] || {};
+                            if (!paramsList.some(p => p.name === key)) {
+                                let paramEx = prop.example;
+                                if (paramEx === undefined && exampleData && typeof exampleData === 'object' && exampleData[key] !== undefined) {
+                                    paramEx = exampleData[key];
+                                }
+                                paramsList.push({
+                                    name: key,
+                                    in: paramIn,
+                                    required: required.includes(key),
+                                    type: prop.type || 'string',
+                                    format: prop.format,
+                                    description: prop.description || '',
+                                    example: paramEx !== undefined ? paramEx : '',
+                                    enum: prop.enum
+                                });
+                            }
                         });
+
+                        requestBodyInfo = {
+                            contentType: contentType,
+                            required: ep.requestBody.required || false,
+                            description: ep.requestBody.description || '',
+                            schema: schema,
+                            example: exampleData
+                        };
                     }
                 }
 
@@ -322,6 +385,8 @@ new class extends Component
                     description: ep.description || '-',
                     parameter: paramStr,
                     rawParameters: paramsList,
+                    requestBodyInfo: requestBodyInfo,
+                    rawRequestBody: ep.requestBody,
                     path: ep.path,
                     status: 'Active',
                     action: ep.path
@@ -531,6 +596,77 @@ new class extends Component
             renderTable();
         };
 
+        // Sync helper functions for payload & inputs
+        window.syncBodyInputsToPayload = function() {
+            const jsonTextarea = document.getElementById('jsonPayloadInput');
+            if (!jsonTextarea) return;
+
+            const bodyInputs = document.querySelectorAll('.param-input[data-in="body"], .param-input[data-in="json"]');
+            if (bodyInputs.length === 0) return;
+
+            let currentPayload = {};
+            try {
+                if (jsonTextarea.value.trim() !== '') {
+                    currentPayload = JSON.parse(jsonTextarea.value.trim());
+                }
+            } catch(e) {}
+
+            bodyInputs.forEach(input => {
+                const name = input.getAttribute('data-name');
+                const val = input.value;
+                if (val !== undefined) {
+                    if (val === 'true') currentPayload[name] = true;
+                    else if (val === 'false') currentPayload[name] = false;
+                    else if (!isNaN(val) && val.trim() !== '') currentPayload[name] = Number(val);
+                    else currentPayload[name] = val;
+                }
+            });
+
+            jsonTextarea.value = JSON.stringify(currentPayload, null, 2);
+        };
+
+        window.syncPayloadToBodyInputs = function() {
+            const jsonTextarea = document.getElementById('jsonPayloadInput');
+            if (!jsonTextarea) return;
+
+            try {
+                const parsed = JSON.parse(jsonTextarea.value);
+                if (parsed && typeof parsed === 'object') {
+                    Object.keys(parsed).forEach(key => {
+                        const input = document.getElementById(`param-${key}`);
+                        if (input && (input.getAttribute('data-in') === 'body' || input.getAttribute('data-in') === 'json')) {
+                            const val = parsed[key];
+                            input.value = typeof val === 'object' ? JSON.stringify(val) : val;
+                        }
+                    });
+                }
+            } catch(e) {}
+        };
+
+        window.resetJsonPayloadExample = function() {
+            if (!currentEndpoint) return;
+            const rbInfo = currentEndpoint.requestBodyInfo;
+            const jsonTextarea = document.getElementById('jsonPayloadInput');
+            if (!jsonTextarea) return;
+
+            let exampleObj = null;
+            if (rbInfo && rbInfo.example) {
+                exampleObj = rbInfo.example;
+            } else if (currentEndpoint.rawParameters) {
+                exampleObj = {};
+                currentEndpoint.rawParameters.forEach(p => {
+                    if (p.in === 'body' || p.in === 'json') {
+                        exampleObj[p.name] = p.example !== undefined ? p.example : '';
+                    }
+                });
+            }
+
+            if (exampleObj) {
+                jsonTextarea.value = JSON.stringify(exampleObj, null, 2);
+                window.syncPayloadToBodyInputs();
+            }
+        };
+
         // Modal triggers
         window.openTryModal = function(id) {
             const endpoint = rawData.find(r => r.id === id);
@@ -571,7 +707,10 @@ new class extends Component
             }
 
             if (hasAccess) {
-                if (endpoint.rawParameters && endpoint.rawParameters.length > 0) {
+                const rbInfo = endpoint.requestBodyInfo;
+                const hasParameters = endpoint.rawParameters && endpoint.rawParameters.length > 0;
+
+                if (hasParameters) {
                     endpoint.rawParameters.forEach(param => {
                         const div = document.createElement('div');
                         div.className = 'space-y-1.5';
@@ -584,13 +723,17 @@ new class extends Component
                             inputHtml = `<input type="file" id="param-${param.name}" class="w-full px-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-white focus:outline-none focus:border-pink-500 text-sm transition-colors param-input" data-name="${param.name}" data-in="${param.in}" data-type="file">`;
                         } else if (enumValues && enumValues.length > 0) {
                             const options = enumValues.map(val => `<option value="${val}">${val}</option>`).join('');
-                            inputHtml = `<select id="param-${param.name}" class="w-full px-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-white focus:outline-none focus:border-pink-500 text-sm transition-colors param-input cursor-pointer" data-name="${param.name}" data-in="${param.in}">
+                            inputHtml = `<select id="param-${param.name}" onchange="window.syncBodyInputsToPayload()" class="w-full px-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-white focus:outline-none focus:border-pink-500 text-sm transition-colors param-input cursor-pointer" data-name="${param.name}" data-in="${param.in}">
                                             <option value="" disabled selected>Select option</option>
                                             ${options}
                                          </select>`;
                         } else {
-                            const exampleVal = param.example || (param.schema && param.schema.example) || '';
-                            inputHtml = `<input type="text" id="param-${param.name}" value="${exampleVal}" placeholder="Type here..." class="w-full px-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-white focus:outline-none focus:border-pink-500 text-sm transition-colors param-input" data-name="${param.name}" data-in="${param.in}">`;
+                            let exampleVal = param.example !== undefined ? param.example : (param.schema && param.schema.example !== undefined ? param.schema.example : '');
+                            if (typeof exampleVal === 'object') {
+                                try { exampleVal = JSON.stringify(exampleVal); } catch(e) {}
+                            }
+                            const escapedVal = escapeHtml(exampleVal);
+                            inputHtml = `<input type="text" id="param-${param.name}" value="${escapedVal}" oninput="window.syncBodyInputsToPayload()" placeholder="Type here..." class="w-full px-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-white focus:outline-none focus:border-pink-500 text-sm transition-colors param-input" data-name="${param.name}" data-in="${param.in}">`;
                         }
 
                         div.innerHTML = `
@@ -601,7 +744,50 @@ new class extends Component
                         `;
                         paramsContainer.appendChild(div);
                     });
-                } else {
+                }
+
+                // Render Request Body Payload textarea if requestBodyInfo exists (or for non-GET methods)
+                if (rbInfo || (endpoint.method !== 'GET' && !hasParameters)) {
+                    const payloadDiv = document.createElement('div');
+                    payloadDiv.className = 'mt-6 pt-4 border-t border-slate-200 dark:border-[#202230] space-y-2';
+
+                    let formattedJson = '';
+                    if (rbInfo && rbInfo.example) {
+                        try {
+                            formattedJson = JSON.stringify(rbInfo.example, null, 2);
+                        } catch (e) {
+                            formattedJson = String(rbInfo.example);
+                        }
+                    } else if (hasParameters) {
+                        const initObj = {};
+                        endpoint.rawParameters.forEach(p => {
+                            if (p.in === 'body' || p.in === 'json') {
+                                initObj[p.name] = p.example !== undefined ? p.example : '';
+                            }
+                        });
+                        if (Object.keys(initObj).length > 0) {
+                            formattedJson = JSON.stringify(initObj, null, 2);
+                        }
+                    }
+
+                    const contentTypeLabel = (rbInfo && rbInfo.contentType) ? rbInfo.contentType : 'application/json';
+                    const requiredBadge = (rbInfo && rbInfo.required) ? '<span class="text-[10px] text-red-500 font-bold ml-1">*required</span>' : '';
+
+                    payloadDiv.innerHTML = `
+                        <div class="flex items-center justify-between mb-1.5">
+                            <label class="block text-xs font-bold text-slate-700 dark:text-slate-200 uppercase tracking-wide font-cute flex items-center gap-1.5">
+                                <i class="fas fa-file-code text-pink-500"></i> Request Body Payload
+                                <span class="text-[10px] lowercase px-2 py-0.5 rounded bg-pink-500/10 text-pink-500 font-mono font-semibold">${contentTypeLabel}</span>
+                                ${requiredBadge}
+                            </label>
+                            <button type="button" onclick="window.resetJsonPayloadExample()" class="text-[11px] text-pink-500 hover:text-pink-600 font-semibold cursor-pointer flex items-center gap-1">
+                                <i class="fas fa-undo text-[10px]"></i> Reset Example
+                            </button>
+                        </div>
+                        <textarea id="jsonPayloadInput" rows="6" oninput="window.syncPayloadToBodyInputs()" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-pink-400 font-mono text-xs focus:outline-none focus:border-pink-500 transition-colors custom-scrollbar shadow-inner leading-relaxed" placeholder='{\n  "key": "value"\n}'>${formattedJson}</textarea>
+                    `;
+                    paramsContainer.appendChild(payloadDiv);
+                } else if (!hasParameters) {
                     paramsContainer.innerHTML = '<div class="text-sm text-slate-400 italic bg-slate-50 dark:bg-slate-800/50 p-3 rounded-lg border border-slate-100 dark:border-slate-800">No parameters required for this endpoint.</div>';
                 }
             }
@@ -639,7 +825,7 @@ new class extends Component
 
             inputs.forEach(input => {
                 const name = input.getAttribute('data-name');
-                const type = input.getAttribute('data-in'); // 'query', 'path', 'formData'
+                const type = input.getAttribute('data-in'); // 'query', 'path', 'formData', 'body'
 
                 if (type === 'query' && input.value.trim() !== '') {
                     queryParams.append(name, input.value.trim());
@@ -658,9 +844,19 @@ new class extends Component
             });
 
             let url = currentEndpoint.path;
+
+            // Handle path parameters substitution
+            inputs.forEach(input => {
+                const name = input.getAttribute('data-name');
+                const type = input.getAttribute('data-in');
+                if (type === 'path' && input.value.trim() !== '') {
+                    url = url.replace(`{${name}}`, encodeURIComponent(input.value.trim()));
+                }
+            });
+
             const queryString = queryParams.toString();
             if (queryString) {
-                url += `?${queryString}`;
+                url += (url.includes('?') ? '&' : '?') + queryString;
             }
 
             const btn = document.getElementById('executeBtn');
@@ -670,12 +866,36 @@ new class extends Component
             btn.disabled = true;
             btn.classList.add('opacity-70', 'cursor-not-allowed');
 
+            const options = {
+                method: currentEndpoint.method,
+                headers: {}
+            };
+
+            const jsonPayloadTextarea = document.getElementById('jsonPayloadInput');
+            const rbInfo = currentEndpoint.requestBodyInfo;
+
+            if (currentEndpoint.method !== 'GET') {
+                if (jsonPayloadTextarea && jsonPayloadTextarea.value.trim() !== '') {
+                    options.headers['Content-Type'] = (rbInfo && rbInfo.contentType) ? rbInfo.contentType : 'application/json';
+                    options.body = jsonPayloadTextarea.value.trim();
+                } else if (hasFormData) {
+                    options.body = formData;
+                } else if (rbInfo && rbInfo.contentType && rbInfo.contentType.includes('urlencoded')) {
+                    const formUrlEncoded = new URLSearchParams();
+                    inputs.forEach(input => {
+                        const name = input.getAttribute('data-name');
+                        const type = input.getAttribute('data-in');
+                        if ((type === 'formData' || type === 'body') && input.value.trim() !== '') {
+                            formUrlEncoded.append(name, input.value.trim());
+                        }
+                    });
+                    options.headers['Content-Type'] = 'application/x-www-form-urlencoded';
+                    options.body = formUrlEncoded.toString();
+                }
+            }
+
             try {
                 const startTime = performance.now();
-                const options = { method: currentEndpoint.method };
-                if (hasFormData && currentEndpoint.method !== 'GET') {
-                    options.body = formData;
-                }
 
                 // Display Request URL
                 const fullUrl = window.location.origin + url;
