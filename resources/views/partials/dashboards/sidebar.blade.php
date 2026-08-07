@@ -5,7 +5,7 @@
         <!-- Logo -->
         <a href="/" wire:navigate class="flex items-center gap-2 group">
             <div class="w-10 h-10 rounded-xl flex items-center">
-                <img src="/favicon.ico" alt="Header">
+                <img src="/android-chrome-192x192.png" alt="Header">
             </div>
             <span class="text-2xl font-bold text-pink-600 dark:text-pink-400 tracking-tight font-cute">
                 Ryzumi<span class="text-slate-800 dark:text-slate-100">API</span>
