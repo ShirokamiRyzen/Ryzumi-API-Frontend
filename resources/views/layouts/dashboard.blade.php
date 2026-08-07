@@ -231,6 +231,7 @@
     });
     </script>
 
+    <livewire:dashboards.warns.popup />
     @livewireScripts
 </body>
 

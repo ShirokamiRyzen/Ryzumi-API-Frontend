@@ -2,6 +2,7 @@
 
 use Livewire\Component;
 use App\Models\User;
+use App\Models\UserWarn;
 use Livewire\WithPagination;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
@@ -14,6 +15,9 @@ new class extends Component {
     public $filter = 'all';
     public $suspendingUserId = null;
     public $suspendNote = '';
+    public $warningUserId = null;
+    public $warnTitle = '';
+    public $warnContent = '';
 
     public function updatingSearchQuery()
     {
@@ -93,6 +97,47 @@ new class extends Component {
 
         session()->flash('user_success', 'Pengguna ' . $usr->username . ' berhasil diaktifkan kembali.');
     }
+
+    public function startWarn($userId)
+    {
+        if (auth()->user()->role != 1) return;
+        $this->warningUserId = $userId;
+        $this->warnTitle = '';
+        $this->warnContent = '';
+    }
+
+    public function cancelWarn()
+    {
+        $this->warningUserId = null;
+        $this->warnTitle = '';
+        $this->warnContent = '';
+    }
+
+    public function confirmWarn()
+    {
+        if (auth()->user()->role != 1) return;
+        if (!$this->warningUserId) return;
+
+        $usr = User::find($this->warningUserId);
+        if (!$usr) return;
+
+        if (empty(trim($this->warnTitle)) || empty(trim($this->warnContent))) {
+            session()->flash('user_error', 'Judul dan isi peringatan wajib diisi.');
+            return;
+        }
+
+        UserWarn::create([
+            'user_id' => $usr->id,
+            'admin_id' => auth()->id(),
+            'title' => trim($this->warnTitle),
+            'content' => trim($this->warnContent),
+            'is_acknowledged' => false,
+        ]);
+
+        session()->flash('user_success', 'Peringatan berhasil dikirimkan kepada ' . $usr->username . '.');
+        $this->cancelWarn();
+    }
+
     public function deleteUser($userId)
     {
         if (auth()->user()->role != 1)
@@ -269,6 +314,16 @@ new class extends Component {
                             <td class="py-4 px-4 text-slate-400">{{ $usr->created_at->format('d M Y') }}</td>
                             <td class="py-4 px-4 text-right">
                                 <div class="flex items-center justify-end gap-1.5">
+                                    <!-- Give Warn Action -->
+                                    <div>
+                                        @if ($usr->role == 2)
+                                            <button wire:click="startWarn({{ $usr->id }})" title="Give Warn to User"
+                                                class="w-8 h-8 rounded-lg bg-pink-500/10 hover:bg-pink-500 text-pink-500 hover:text-white border border-pink-500/30 transition-all cursor-pointer inline-flex items-center justify-center">
+                                                <i class="fas fa-exclamation-triangle text-xs"></i>
+                                            </button>
+                                        @endif
+                                    </div>
+
                                     <!-- Suspend / Unsuspend Action -->
                                     <div>
                                         @if ($usr->role == 2)
@@ -354,6 +409,48 @@ new class extends Component {
                                             <button wire:click="cancelSuspend"
                                                 class="px-4 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs transition-all cursor-pointer">
                                                 Cancel
+                                            </button>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        @endif
+
+                        <!-- Warn Form Row -->
+                        @if ($warningUserId === $usr->id)
+                            <tr class="bg-pink-500/[0.03] dark:bg-pink-500/[0.02]">
+                                <td colspan="6" class="p-4 border-b border-pink-200/20">
+                                    <div class="space-y-3 max-w-4xl mx-auto">
+                                        <div class="flex items-center justify-between">
+                                            <span class="text-[10px] font-extrabold text-pink-500 uppercase tracking-widest flex items-center gap-1.5 font-cute">
+                                                <i class="fas fa-bullhorn"></i> {{ __('Give Warn to') }} {{ $usr->username }}
+                                            </span>
+                                            <button wire:click="cancelWarn" class="w-7 h-7 rounded-lg bg-slate-100 dark:bg-[#11131e] border border-slate-200 dark:border-[#202230] text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 flex items-center justify-center transition-all cursor-pointer shadow-sm active:scale-95 shrink-0">
+                                                <i class="fas fa-times text-xs"></i>
+                                            </button>
+                                        </div>
+                                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                            <div>
+                                                <label class="text-[9px] font-bold text-slate-500 uppercase block mb-1">{{ __('Warn Title') }} *</label>
+                                                <input type="text" wire:model.defer="warnTitle"
+                                                    class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold"
+                                                    placeholder="{{ __('e.g. Terms of Service Warning') }}">
+                                            </div>
+                                            <div>
+                                                <label class="text-[9px] font-bold text-slate-500 uppercase block mb-1">{{ __('Warn Content') }} *</label>
+                                                <input type="text" wire:model.defer="warnContent"
+                                                    class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold"
+                                                    placeholder="{{ __('e.g. Please refrain from excessive requests...') }}">
+                                            </div>
+                                        </div>
+                                        <div class="flex justify-end gap-2 pt-1">
+                                            <button wire:click="confirmWarn"
+                                                class="px-4 py-2.5 rounded-xl bg-pink-500 hover:bg-pink-600 text-white font-bold text-xs shadow-md shadow-pink-500/10 transition-all cursor-pointer font-cute">
+                                                {{ __('Send Warn') }}
+                                            </button>
+                                            <button wire:click="cancelWarn"
+                                                class="px-4 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs transition-all cursor-pointer">
+                                                {{ __('Cancel') }}
                                             </button>
                                         </div>
                                     </div>

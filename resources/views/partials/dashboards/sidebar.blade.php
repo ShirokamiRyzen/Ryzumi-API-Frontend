@@ -55,6 +55,22 @@
             <span class="truncate">{{ __('IP Checker') }}</span>
         </a>
 
+        @php
+            $unackCount = auth()->check() ? auth()->user()->unacknowledgedWarns()->count() : 0;
+        @endphp
+        <a href="/dashboard/my-warns" wire:navigate
+            class="flex items-center justify-between px-4 py-3 rounded-xl transition-all whitespace-nowrap {{ request()->is('dashboard/my-warns*') ? 'bg-pink-50 dark:bg-pink-500/10 text-pink-600 dark:text-pink-400 font-semibold' : 'text-slate-500 dark:text-slate-400 hover:bg-pink-500/5 dark:hover:bg-pink-500/10 hover:text-pink-600 dark:hover:text-pink-400' }}">
+            <div class="flex items-center gap-3 min-w-0">
+                <i class="fas fa-exclamation-triangle fa-fw shrink-0 text-amber-500"></i>
+                <span class="truncate">{{ __('My Warn') }}</span>
+            </div>
+            @if ($unackCount > 0)
+                <span class="px-2 py-0.5 text-[10px] font-extrabold bg-amber-500 text-white rounded-full animate-pulse ml-1">
+                    {{ $unackCount }}
+                </span>
+            @endif
+        </a>
+
         @if ($role == 1)
             <!-- Admin Specific Navigation -->
             <div class="pt-4 pb-2">
@@ -65,6 +81,12 @@
                 class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all whitespace-nowrap {{ request()->is('dashboard/users*') ? 'bg-pink-50 dark:bg-pink-500/10 text-pink-600 dark:text-pink-400 font-semibold' : 'text-slate-500 dark:text-slate-400 hover:bg-pink-500/5 dark:hover:bg-pink-500/10 hover:text-pink-600 dark:hover:text-pink-400' }}">
                 <i class="fas fa-users fa-fw shrink-0"></i>
                 <span class="truncate">{{ __('Users Manager') }}</span>
+            </a>
+
+            <a href="/dashboard/warns" wire:navigate
+                class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all whitespace-nowrap {{ request()->is('dashboard/warns*') ? 'bg-pink-50 dark:bg-pink-500/10 text-pink-600 dark:text-pink-400 font-semibold' : 'text-slate-500 dark:text-slate-400 hover:bg-pink-500/5 dark:hover:bg-pink-500/10 hover:text-pink-600 dark:hover:text-pink-400' }}">
+                <i class="fas fa-bullhorn fa-fw shrink-0"></i>
+                <span class="truncate">{{ __('Warn Manager') }}</span>
             </a>
 
             <a href="/dashboard/ip-users" wire:navigate

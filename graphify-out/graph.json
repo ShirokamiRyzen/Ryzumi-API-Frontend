@@ -99,7 +99,7 @@
       "_origin": "ast",
       "id": "app_http_controllers_api_paymentcontroller",
       "community": 4,
-      "community_name": "Illuminate\\Http\\Request",
+      "community_name": "Illuminate\\Database\\Eloquent\\Model",
       "norm_label": "paymentcontroller.php"
     },
     {
@@ -110,7 +110,7 @@
       "_origin": "ast",
       "id": "app_http_controllers_api_paymentcontroller_paymentcontroller",
       "community": 4,
-      "community_name": "Illuminate\\Http\\Request",
+      "community_name": "Illuminate\\Database\\Eloquent\\Model",
       "norm_label": "paymentcontroller"
     },
     {
@@ -121,7 +121,7 @@
       "_origin": "ast",
       "id": "app_http_controllers_api_paymentcontroller_paymentcontroller_checkout",
       "community": 4,
-      "community_name": "Illuminate\\Http\\Request",
+      "community_name": "Illuminate\\Database\\Eloquent\\Model",
       "norm_label": ".checkout()"
     },
     {
@@ -132,7 +132,7 @@
       "_origin": "ast",
       "id": "app_http_controllers_api_paymentcontroller_paymentcontroller_processpayment",
       "community": 4,
-      "community_name": "Illuminate\\Http\\Request",
+      "community_name": "Illuminate\\Database\\Eloquent\\Model",
       "norm_label": ".processpayment()"
     },
     {
@@ -143,7 +143,7 @@
       "_origin": "ast",
       "id": "app_http_controllers_api_paymentcontroller_paymentcontroller_handlecallback",
       "community": 4,
-      "community_name": "Illuminate\\Http\\Request",
+      "community_name": "Illuminate\\Database\\Eloquent\\Model",
       "norm_label": ".handlecallback()"
     },
     {
@@ -154,7 +154,7 @@
       "_origin": "ast",
       "id": "app_http_controllers_api_proxycontroller",
       "community": 1,
-      "community_name": "BackendConfig",
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": "proxycontroller.php"
     },
     {
@@ -165,7 +165,7 @@
       "_origin": "ast",
       "id": "app_http_controllers_api_proxycontroller_proxycontroller",
       "community": 1,
-      "community_name": "BackendConfig",
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": "proxycontroller"
     },
     {
@@ -176,7 +176,7 @@
       "_origin": "ast",
       "id": "app_http_controllers_api_proxycontroller_proxycontroller_proxy",
       "community": 1,
-      "community_name": "BackendConfig",
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": ".proxy()"
     },
     {
@@ -187,7 +187,7 @@
       "_origin": "ast",
       "id": "app_http_controllers_api_proxycontroller_proxycontroller_authorizeclient",
       "community": 1,
-      "community_name": "BackendConfig",
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": ".authorizeclient()"
     },
     {
@@ -198,7 +198,7 @@
       "_origin": "ast",
       "id": "app_http_controllers_api_proxycontroller_proxycontroller_resolveuserdata",
       "community": 1,
-      "community_name": "BackendConfig",
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": ".resolveuserdata()"
     },
     {
@@ -209,7 +209,7 @@
       "_origin": "ast",
       "id": "app_http_controllers_api_proxycontroller_proxycontroller_checkcategorypermission",
       "community": 1,
-      "community_name": "BackendConfig",
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": ".checkcategorypermission()"
     },
     {
@@ -220,7 +220,7 @@
       "_origin": "ast",
       "id": "app_http_controllers_api_proxycontroller_proxycontroller_checkratelimits",
       "community": 1,
-      "community_name": "BackendConfig",
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": ".checkratelimits()"
     },
     {
@@ -231,7 +231,7 @@
       "_origin": "ast",
       "id": "app_http_controllers_api_proxycontroller_proxycontroller_forwardrequest",
       "community": 1,
-      "community_name": "BackendConfig",
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": ".forwardrequest()"
     },
     {
@@ -242,7 +242,7 @@
       "_origin": "ast",
       "id": "app_http_controllers_api_proxycontroller_proxycontroller_sendbackendrequest",
       "community": 1,
-      "community_name": "BackendConfig",
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": ".sendbackendrequest()"
     },
     {
@@ -253,7 +253,7 @@
       "_origin": "ast",
       "id": "app_http_controllers_api_proxycontroller_proxycontroller_logapiaccess",
       "community": 1,
-      "community_name": "BackendConfig",
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": ".logapiaccess()"
     },
     {
@@ -264,7 +264,7 @@
       "_origin": "ast",
       "id": "app_http_controllers_api_proxycontroller_proxycontroller_incrementstats",
       "community": 1,
-      "community_name": "BackendConfig",
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": ".incrementstats()"
     },
     {
@@ -275,7 +275,7 @@
       "_origin": "ast",
       "id": "app_http_controllers_api_proxycontroller_proxycontroller_buildclientresponse",
       "community": 1,
-      "community_name": "BackendConfig",
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": ".buildclientresponse()"
     },
     {
@@ -286,7 +286,7 @@
       "_origin": "ast",
       "id": "app_http_controllers_api_proxycontroller_proxycontroller_getcategoryforpath",
       "community": 1,
-      "community_name": "BackendConfig",
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": ".getcategoryforpath()"
     },
     {
@@ -297,7 +297,7 @@
       "_origin": "ast",
       "id": "app_http_controllers_api_proxycontroller_proxycontroller_handledirects3upload",
       "community": 1,
-      "community_name": "BackendConfig",
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": ".handledirects3upload()"
     },
     {
@@ -307,7 +307,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_http_controllers_controller",
-      "community": 4,
+      "community": 1,
       "community_name": "Illuminate\\Http\\Request",
       "norm_label": "controller.php"
     },
@@ -318,7 +318,7 @@
       "source_location": "L5",
       "_origin": "ast",
       "id": "app_http_controllers_controller_controller",
-      "community": 4,
+      "community": 1,
       "community_name": "Illuminate\\Http\\Request",
       "norm_label": "controller"
     },
@@ -329,8 +329,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_http_controllers_homecontroller",
-      "community": 1,
-      "community_name": "BackendConfig",
+      "community": 4,
+      "community_name": "Illuminate\\Database\\Eloquent\\Model",
       "norm_label": "homecontroller.php"
     },
     {
@@ -340,8 +340,8 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "app_http_controllers_homecontroller_homecontroller",
-      "community": 1,
-      "community_name": "BackendConfig",
+      "community": 4,
+      "community_name": "Illuminate\\Database\\Eloquent\\Model",
       "norm_label": "homecontroller"
     },
     {
@@ -351,8 +351,8 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "app_http_controllers_homecontroller_homecontroller_index",
-      "community": 1,
-      "community_name": "BackendConfig",
+      "community": 4,
+      "community_name": "Illuminate\\Database\\Eloquent\\Model",
       "norm_label": ".index()"
     },
     {
@@ -362,7 +362,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_http_controllers_languagecontroller",
-      "community": 4,
+      "community": 1,
       "community_name": "Illuminate\\Http\\Request",
       "norm_label": "languagecontroller.php"
     },
@@ -373,7 +373,7 @@
       "source_location": "L11",
       "_origin": "ast",
       "id": "app_http_controllers_languagecontroller_languagecontroller",
-      "community": 4,
+      "community": 1,
       "community_name": "Illuminate\\Http\\Request",
       "norm_label": "languagecontroller"
     },
@@ -384,7 +384,7 @@
       "source_location": "L18",
       "_origin": "ast",
       "id": "app_http_controllers_languagecontroller_languagecontroller_getallowedlocales",
-      "community": 4,
+      "community": 1,
       "community_name": "Illuminate\\Http\\Request",
       "norm_label": ".getallowedlocales()"
     },
@@ -395,7 +395,7 @@
       "source_location": "L45",
       "_origin": "ast",
       "id": "app_http_controllers_languagecontroller_languagecontroller_switch",
-      "community": 4,
+      "community": 1,
       "community_name": "Illuminate\\Http\\Request",
       "norm_label": ".switch()"
     },
@@ -406,7 +406,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_http_middleware_antidebuggermiddleware",
-      "community": 4,
+      "community": 1,
       "community_name": "Illuminate\\Http\\Request",
       "norm_label": "antidebuggermiddleware.php"
     },
@@ -417,7 +417,7 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "app_http_middleware_antidebuggermiddleware_antidebuggermiddleware",
-      "community": 4,
+      "community": 1,
       "community_name": "Illuminate\\Http\\Request",
       "norm_label": "antidebuggermiddleware"
     },
@@ -428,7 +428,7 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "app_http_middleware_antidebuggermiddleware_antidebuggermiddleware_handle",
-      "community": 4,
+      "community": 1,
       "community_name": "Illuminate\\Http\\Request",
       "norm_label": ".handle()"
     },
@@ -439,7 +439,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_http_middleware_forcepasswordchange",
-      "community": 4,
+      "community": 1,
       "community_name": "Illuminate\\Http\\Request",
       "norm_label": "forcepasswordchange.php"
     },
@@ -450,7 +450,7 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "app_http_middleware_forcepasswordchange_forcepasswordchange",
-      "community": 4,
+      "community": 1,
       "community_name": "Illuminate\\Http\\Request",
       "norm_label": "forcepasswordchange"
     },
@@ -461,7 +461,7 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "app_http_middleware_forcepasswordchange_forcepasswordchange_handle",
-      "community": 4,
+      "community": 1,
       "community_name": "Illuminate\\Http\\Request",
       "norm_label": ".handle()"
     },
@@ -472,7 +472,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_http_middleware_redirectifsuspended",
-      "community": 4,
+      "community": 1,
       "community_name": "Illuminate\\Http\\Request",
       "norm_label": "redirectifsuspended.php"
     },
@@ -483,7 +483,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "app_http_middleware_redirectifsuspended_redirectifsuspended",
-      "community": 4,
+      "community": 1,
       "community_name": "Illuminate\\Http\\Request",
       "norm_label": "redirectifsuspended"
     },
@@ -494,7 +494,7 @@
       "source_location": "L17",
       "_origin": "ast",
       "id": "app_http_middleware_redirectifsuspended_redirectifsuspended_handle",
-      "community": 4,
+      "community": 1,
       "community_name": "Illuminate\\Http\\Request",
       "norm_label": ".handle()"
     },
@@ -505,7 +505,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_http_middleware_setlocale",
-      "community": 4,
+      "community": 1,
       "community_name": "Illuminate\\Http\\Request",
       "norm_label": "setlocale.php"
     },
@@ -516,7 +516,7 @@
       "source_location": "L12",
       "_origin": "ast",
       "id": "app_http_middleware_setlocale_setlocale",
-      "community": 4,
+      "community": 1,
       "community_name": "Illuminate\\Http\\Request",
       "norm_label": "setlocale"
     },
@@ -527,7 +527,7 @@
       "source_location": "L19",
       "_origin": "ast",
       "id": "app_http_middleware_setlocale_setlocale_handle",
-      "community": 4,
+      "community": 1,
       "community_name": "Illuminate\\Http\\Request",
       "norm_label": ".handle()"
     },
@@ -538,8 +538,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_models_backendconfig",
-      "community": 1,
-      "community_name": "BackendConfig",
+      "community": 4,
+      "community_name": "Illuminate\\Database\\Eloquent\\Model",
       "norm_label": "backendconfig.php"
     },
     {
@@ -550,7 +550,7 @@
       "_origin": "ast",
       "id": "app_models_backendconfig_backendconfig",
       "community": 1,
-      "community_name": "BackendConfig",
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": "backendconfig"
     },
     {
@@ -572,7 +572,7 @@
       "_origin": "ast",
       "id": "app_models_backendconfig_backendconfig_clearswaggercache",
       "community": 1,
-      "community_name": "BackendConfig",
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": ".clearswaggercache()"
     },
     {
@@ -583,7 +583,7 @@
       "_origin": "ast",
       "id": "app_models_backendconfig_backendconfig_getswaggerdata",
       "community": 1,
-      "community_name": "BackendConfig",
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": ".getswaggerdata()"
     },
     {
@@ -594,7 +594,7 @@
       "_origin": "ast",
       "id": "app_models_backendconfig_backendconfig_getswaggertags",
       "community": 1,
-      "community_name": "BackendConfig",
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": ".getswaggertags()"
     },
     {
@@ -604,8 +604,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_models_blacklistedip",
-      "community": 1,
-      "community_name": "BackendConfig",
+      "community": 4,
+      "community_name": "Illuminate\\Database\\Eloquent\\Model",
       "norm_label": "blacklistedip.php"
     },
     {
@@ -615,8 +615,8 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "app_models_blacklistedip_blacklistedip",
-      "community": 1,
-      "community_name": "BackendConfig",
+      "community": 4,
+      "community_name": "Illuminate\\Database\\Eloquent\\Model",
       "norm_label": "blacklistedip"
     },
     {
@@ -626,8 +626,8 @@
       "source_location": "L12",
       "_origin": "ast",
       "id": "app_models_blacklistedip_blacklistedip_booted",
-      "community": 2,
-      "community_name": "User",
+      "community": 4,
+      "community_name": "Illuminate\\Database\\Eloquent\\Model",
       "norm_label": ".booted()"
     },
     {
@@ -637,8 +637,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_models_categoryplan",
-      "community": 1,
-      "community_name": "BackendConfig",
+      "community": 4,
+      "community_name": "Illuminate\\Database\\Eloquent\\Model",
       "norm_label": "categoryplan.php"
     },
     {
@@ -648,8 +648,8 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "app_models_categoryplan_categoryplan",
-      "community": 1,
-      "community_name": "BackendConfig",
+      "community": 4,
+      "community_name": "Illuminate\\Database\\Eloquent\\Model",
       "norm_label": "categoryplan"
     },
     {
@@ -659,8 +659,8 @@
       "source_location": "L18",
       "_origin": "ast",
       "id": "app_models_categoryplan_categoryplan_booted",
-      "community": 2,
-      "community_name": "User",
+      "community": 4,
+      "community_name": "Illuminate\\Database\\Eloquent\\Model",
       "norm_label": ".booted()"
     },
     {
@@ -670,8 +670,8 @@
       "source_location": "L32",
       "_origin": "ast",
       "id": "app_models_categoryplan_categoryplan_plan",
-      "community": 1,
-      "community_name": "BackendConfig",
+      "community": 4,
+      "community_name": "Illuminate\\Database\\Eloquent\\Model",
       "norm_label": ".plan()"
     },
     {
@@ -682,7 +682,7 @@
       "_origin": "ast",
       "id": "app_models_plan",
       "community": 4,
-      "community_name": "Illuminate\\Http\\Request",
+      "community_name": "Illuminate\\Database\\Eloquent\\Model",
       "norm_label": "plan.php"
     },
     {
@@ -693,7 +693,7 @@
       "_origin": "ast",
       "id": "app_models_plan_plan",
       "community": 4,
-      "community_name": "Illuminate\\Http\\Request",
+      "community_name": "Illuminate\\Database\\Eloquent\\Model",
       "norm_label": "plan"
     },
     {
@@ -704,7 +704,7 @@
       "_origin": "ast",
       "id": "app_models_plan_plan_users",
       "community": 4,
-      "community_name": "Illuminate\\Http\\Request",
+      "community_name": "Illuminate\\Database\\Eloquent\\Model",
       "norm_label": ".users()"
     },
     {
@@ -715,7 +715,7 @@
       "_origin": "ast",
       "id": "app_models_plan_plan_categoryplans",
       "community": 4,
-      "community_name": "Illuminate\\Http\\Request",
+      "community_name": "Illuminate\\Database\\Eloquent\\Model",
       "norm_label": ".categoryplans()"
     },
     {
@@ -725,8 +725,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_models_s3config",
-      "community": 1,
-      "community_name": "BackendConfig",
+      "community": 4,
+      "community_name": "Illuminate\\Database\\Eloquent\\Model",
       "norm_label": "s3config.php"
     },
     {
@@ -737,7 +737,7 @@
       "_origin": "ast",
       "id": "app_models_s3config_s3config",
       "community": 1,
-      "community_name": "BackendConfig",
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": "s3config"
     },
     {
@@ -748,7 +748,7 @@
       "_origin": "ast",
       "id": "app_models_s3config_s3config_booted",
       "community": 1,
-      "community_name": "BackendConfig",
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": ".booted()"
     },
     {
@@ -758,8 +758,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_models_statistic",
-      "community": 1,
-      "community_name": "BackendConfig",
+      "community": 4,
+      "community_name": "Illuminate\\Database\\Eloquent\\Model",
       "norm_label": "statistic.php"
     },
     {
@@ -769,8 +769,8 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "app_models_statistic_statistic",
-      "community": 1,
-      "community_name": "BackendConfig",
+      "community": 4,
+      "community_name": "Illuminate\\Database\\Eloquent\\Model",
       "norm_label": "statistic"
     },
     {
@@ -840,10 +840,32 @@
       "norm_label": ".ips()"
     },
     {
-      "label": ".getEffectiveMaxWhitelistIps()",
+      "label": ".warns()",
       "file_type": "code",
       "source_file": "app/Models/User.php",
       "source_location": "L78",
+      "_origin": "ast",
+      "id": "app_models_user_user_warns",
+      "community": 2,
+      "community_name": "User",
+      "norm_label": ".warns()"
+    },
+    {
+      "label": ".unacknowledgedWarns()",
+      "file_type": "code",
+      "source_file": "app/Models/User.php",
+      "source_location": "L86",
+      "_origin": "ast",
+      "id": "app_models_user_user_unacknowledgedwarns",
+      "community": 2,
+      "community_name": "User",
+      "norm_label": ".unacknowledgedwarns()"
+    },
+    {
+      "label": ".getEffectiveMaxWhitelistIps()",
+      "file_type": "code",
+      "source_file": "app/Models/User.php",
+      "source_location": "L94",
       "_origin": "ast",
       "id": "app_models_user_user_geteffectivemaxwhitelistips",
       "community": 2,
@@ -854,7 +876,7 @@
       "label": ".getEffectiveLimitPerMinute()",
       "file_type": "code",
       "source_file": "app/Models/User.php",
-      "source_location": "L89",
+      "source_location": "L105",
       "_origin": "ast",
       "id": "app_models_user_user_geteffectivelimitperminute",
       "community": 2,
@@ -865,7 +887,7 @@
       "label": ".getEffectiveLimitPerDay()",
       "file_type": "code",
       "source_file": "app/Models/User.php",
-      "source_location": "L100",
+      "source_location": "L116",
       "_origin": "ast",
       "id": "app_models_user_user_geteffectivelimitperday",
       "community": 2,
@@ -876,7 +898,7 @@
       "label": ".isPlanExpired()",
       "file_type": "code",
       "source_file": "app/Models/User.php",
-      "source_location": "L111",
+      "source_location": "L127",
       "_origin": "ast",
       "id": "app_models_user_user_isplanexpired",
       "community": 2,
@@ -887,7 +909,7 @@
       "label": ".getAvatarUrl()",
       "file_type": "code",
       "source_file": "app/Models/User.php",
-      "source_location": "L125",
+      "source_location": "L141",
       "_origin": "ast",
       "id": "app_models_user_user_getavatarurl",
       "community": 2,
@@ -901,8 +923,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_models_userip",
-      "community": 1,
-      "community_name": "BackendConfig",
+      "community": 4,
+      "community_name": "Illuminate\\Database\\Eloquent\\Model",
       "norm_label": "userip.php"
     },
     {
@@ -912,8 +934,8 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "app_models_userip_userip",
-      "community": 1,
-      "community_name": "BackendConfig",
+      "community": 4,
+      "community_name": "Illuminate\\Database\\Eloquent\\Model",
       "norm_label": "userip"
     },
     {
@@ -923,8 +945,8 @@
       "source_location": "L19",
       "_origin": "ast",
       "id": "app_models_userip_userip_booted",
-      "community": 1,
-      "community_name": "BackendConfig",
+      "community": 4,
+      "community_name": "Illuminate\\Database\\Eloquent\\Model",
       "norm_label": ".booted()"
     },
     {
@@ -934,9 +956,64 @@
       "source_location": "L33",
       "_origin": "ast",
       "id": "app_models_userip_userip_user",
-      "community": 1,
-      "community_name": "BackendConfig",
+      "community": 4,
+      "community_name": "Illuminate\\Database\\Eloquent\\Model",
       "norm_label": ".user()"
+    },
+    {
+      "label": "UserWarn.php",
+      "file_type": "code",
+      "source_file": "app/Models/UserWarn.php",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "app_models_userwarn",
+      "community": 2,
+      "community_name": "User",
+      "norm_label": "userwarn.php"
+    },
+    {
+      "label": "UserWarn",
+      "file_type": "code",
+      "source_file": "app/Models/UserWarn.php",
+      "source_location": "L8",
+      "_origin": "ast",
+      "id": "app_models_userwarn_userwarn",
+      "community": 2,
+      "community_name": "User",
+      "norm_label": "userwarn"
+    },
+    {
+      "label": ".casts()",
+      "file_type": "code",
+      "source_file": "app/Models/UserWarn.php",
+      "source_location": "L23",
+      "_origin": "ast",
+      "id": "app_models_userwarn_userwarn_casts",
+      "community": 2,
+      "community_name": "User",
+      "norm_label": ".casts()"
+    },
+    {
+      "label": ".user()",
+      "file_type": "code",
+      "source_file": "app/Models/UserWarn.php",
+      "source_location": "L34",
+      "_origin": "ast",
+      "id": "app_models_userwarn_userwarn_user",
+      "community": 2,
+      "community_name": "User",
+      "norm_label": ".user()"
+    },
+    {
+      "label": ".admin()",
+      "file_type": "code",
+      "source_file": "app/Models/UserWarn.php",
+      "source_location": "L42",
+      "_origin": "ast",
+      "id": "app_models_userwarn_userwarn_admin",
+      "community": 2,
+      "community_name": "User",
+      "norm_label": ".admin()"
     },
     {
       "label": "AppServiceProvider.php",
@@ -989,8 +1066,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "artisan",
-      "community": 1,
-      "community_name": "BackendConfig",
+      "community": 4,
+      "community_name": "Illuminate\\Database\\Eloquent\\Model",
       "norm_label": "artisan"
     },
     {
@@ -1814,8 +1891,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "config_auth",
-      "community": 2,
-      "community_name": "User",
+      "community": 1,
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": "auth.php"
     },
     {
@@ -1825,8 +1902,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "config_cache",
-      "community": 1,
-      "community_name": "BackendConfig",
+      "community": 4,
+      "community_name": "Illuminate\\Database\\Eloquent\\Model",
       "norm_label": "cache.php"
     },
     {
@@ -1913,7 +1990,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "config_session",
-      "community": 4,
+      "community": 1,
       "community_name": "Illuminate\\Http\\Request",
       "norm_label": "session.php"
     },
@@ -2633,14 +2710,47 @@
       "norm_label": "down()"
     },
     {
+      "label": "2026_08_07_000000_create_user_warns_table.php",
+      "file_type": "code",
+      "source_file": "database/migrations/2026_08_07_000000_create_user_warns_table.php",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "database_migrations_2026_08_07_000000_create_user_warns_table",
+      "community": 119,
+      "community_name": "2026_08_07_000000_create_user_warns_table.php",
+      "norm_label": "2026_08_07_000000_create_user_warns_table.php"
+    },
+    {
+      "label": "up()",
+      "file_type": "code",
+      "source_file": "database/migrations/2026_08_07_000000_create_user_warns_table.php",
+      "source_location": "L12",
+      "_origin": "ast",
+      "id": "database_migrations_2026_08_07_000000_create_user_warns_table_up",
+      "community": 119,
+      "community_name": "2026_08_07_000000_create_user_warns_table.php",
+      "norm_label": "up()"
+    },
+    {
+      "label": "down()",
+      "file_type": "code",
+      "source_file": "database/migrations/2026_08_07_000000_create_user_warns_table.php",
+      "source_location": "L29",
+      "_origin": "ast",
+      "id": "database_migrations_2026_08_07_000000_create_user_warns_table_down",
+      "community": 119,
+      "community_name": "2026_08_07_000000_create_user_warns_table.php",
+      "norm_label": "down()"
+    },
+    {
       "label": "DatabaseSeeder.php",
       "file_type": "code",
       "source_file": "database/seeders/DatabaseSeeder.php",
       "source_location": "L1",
       "_origin": "ast",
       "id": "database_seeders_databaseseeder",
-      "community": 1,
-      "community_name": "BackendConfig",
+      "community": 2,
+      "community_name": "User",
       "norm_label": "databaseseeder.php"
     },
     {
@@ -2650,8 +2760,8 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "database_seeders_databaseseeder_databaseseeder",
-      "community": 1,
-      "community_name": "BackendConfig",
+      "community": 2,
+      "community_name": "User",
       "norm_label": "databaseseeder"
     },
     {
@@ -2661,8 +2771,8 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "database_seeders_databaseseeder_databaseseeder_run",
-      "community": 1,
-      "community_name": "BackendConfig",
+      "community": 2,
+      "community_name": "User",
       "norm_label": ".run()"
     },
     {
@@ -2672,8 +2782,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "database_seeders_testpresentationseeder",
-      "community": 1,
-      "community_name": "BackendConfig",
+      "community": 4,
+      "community_name": "Illuminate\\Database\\Eloquent\\Model",
       "norm_label": "testpresentationseeder.php"
     },
     {
@@ -2683,8 +2793,8 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "database_seeders_testpresentationseeder_testpresentationseeder",
-      "community": 1,
-      "community_name": "BackendConfig",
+      "community": 4,
+      "community_name": "Illuminate\\Database\\Eloquent\\Model",
       "norm_label": "testpresentationseeder"
     },
     {
@@ -2694,8 +2804,8 @@
       "source_location": "L21",
       "_origin": "ast",
       "id": "database_seeders_testpresentationseeder_testpresentationseeder_run",
-      "community": 1,
-      "community_name": "BackendConfig",
+      "community": 4,
+      "community_name": "Illuminate\\Database\\Eloquent\\Model",
       "norm_label": ".run()"
     },
     {
@@ -3518,7 +3628,7 @@
       "source_file": "resources/views/components/dashboards/ip-users/\u26a1index.blade.php",
       "source_location": null,
       "_origin": "ast",
-      "id": "selectuser_u_id",
+      "id": "resources_views_components_dashboards_ip_users_index_blade_php_selectuser_u_id",
       "community": 44,
       "community_name": "ip-users/\u26a1index.blade.php",
       "norm_label": "selectuser({{ $u->id }}, "
@@ -3810,6 +3920,17 @@
       "norm_label": "users/\u26a1index.blade.php"
     },
     {
+      "label": "startWarn({{ $usr->id }})",
+      "file_type": "code",
+      "source_file": "resources/views/components/dashboards/users/\u26a1index.blade.php",
+      "source_location": null,
+      "_origin": "ast",
+      "id": "startwarn_usr_id",
+      "community": 14,
+      "community_name": "users/\u26a1index.blade.php",
+      "norm_label": "startwarn({{ $usr->id }})"
+    },
+    {
       "label": "unsuspendUser({{ $usr->id }})",
       "file_type": "code",
       "source_file": "resources/views/components/dashboards/users/\u26a1index.blade.php",
@@ -3852,6 +3973,171 @@
       "community": 14,
       "community_name": "users/\u26a1index.blade.php",
       "norm_label": "cancelsuspend"
+    },
+    {
+      "label": "cancelWarn",
+      "file_type": "code",
+      "source_file": "resources/views/components/dashboards/users/\u26a1index.blade.php",
+      "source_location": null,
+      "_origin": "ast",
+      "id": "cancelwarn",
+      "community": 14,
+      "community_name": "users/\u26a1index.blade.php",
+      "norm_label": "cancelwarn"
+    },
+    {
+      "label": "confirmWarn",
+      "file_type": "code",
+      "source_file": "resources/views/components/dashboards/users/\u26a1index.blade.php",
+      "source_location": null,
+      "_origin": "ast",
+      "id": "confirmwarn",
+      "community": 14,
+      "community_name": "users/\u26a1index.blade.php",
+      "norm_label": "confirmwarn"
+    },
+    {
+      "label": "warns/\u26a1index.blade.php",
+      "file_type": "code",
+      "source_file": "resources/views/components/dashboards/warns/\u26a1index.blade.php",
+      "source_location": null,
+      "_origin": "ast",
+      "id": "resources_views_components_dashboards_warns_index_blade",
+      "community": 118,
+      "community_name": "warns/\u26a1index.blade.php",
+      "norm_label": "warns/\u26a1index.blade.php"
+    },
+    {
+      "label": "openCreateModal()",
+      "file_type": "code",
+      "source_file": "resources/views/components/dashboards/warns/\u26a1index.blade.php",
+      "source_location": null,
+      "_origin": "ast",
+      "id": "opencreatemodal",
+      "community": 118,
+      "community_name": "warns/\u26a1index.blade.php",
+      "norm_label": "opencreatemodal()"
+    },
+    {
+      "label": "showDetail({{ $warn->id }})",
+      "file_type": "code",
+      "source_file": "resources/views/components/dashboards/warns/\u26a1index.blade.php",
+      "source_location": null,
+      "_origin": "ast",
+      "id": "resources_views_components_dashboards_warns_index_blade_php_showdetail_warn_id",
+      "community": 118,
+      "community_name": "warns/\u26a1index.blade.php",
+      "norm_label": "showdetail({{ $warn->id }})"
+    },
+    {
+      "label": "closeCreateModal",
+      "file_type": "code",
+      "source_file": "resources/views/components/dashboards/warns/\u26a1index.blade.php",
+      "source_location": null,
+      "_origin": "ast",
+      "id": "closecreatemodal",
+      "community": 118,
+      "community_name": "warns/\u26a1index.blade.php",
+      "norm_label": "closecreatemodal"
+    },
+    {
+      "label": "selectUser({{ $u->id }}, ",
+      "file_type": "code",
+      "source_file": "resources/views/components/dashboards/warns/\u26a1index.blade.php",
+      "source_location": null,
+      "_origin": "ast",
+      "id": "resources_views_components_dashboards_warns_index_blade_php_selectuser_u_id",
+      "community": 118,
+      "community_name": "warns/\u26a1index.blade.php",
+      "norm_label": "selectuser({{ $u->id }}, "
+    },
+    {
+      "label": "closeDetail",
+      "file_type": "code",
+      "source_file": "resources/views/components/dashboards/warns/\u26a1index.blade.php",
+      "source_location": null,
+      "_origin": "ast",
+      "id": "resources_views_components_dashboards_warns_index_blade_php_closedetail",
+      "community": 118,
+      "community_name": "warns/\u26a1index.blade.php",
+      "norm_label": "closedetail"
+    },
+    {
+      "label": "\u26a1my-warn.blade.php",
+      "file_type": "code",
+      "source_file": "resources/views/components/dashboards/warns/\u26a1my-warn.blade.php",
+      "source_location": null,
+      "_origin": "ast",
+      "id": "resources_views_components_dashboards_warns_my_warn_blade",
+      "community": 117,
+      "community_name": "\u26a1my-warn.blade.php",
+      "norm_label": "\u26a1my-warn.blade.php"
+    },
+    {
+      "label": "acknowledge({{ $warn->id }})",
+      "file_type": "code",
+      "source_file": "resources/views/components/dashboards/warns/\u26a1my-warn.blade.php",
+      "source_location": null,
+      "_origin": "ast",
+      "id": "acknowledge_warn_id",
+      "community": 117,
+      "community_name": "\u26a1my-warn.blade.php",
+      "norm_label": "acknowledge({{ $warn->id }})"
+    },
+    {
+      "label": "showDetail({{ $warn->id }})",
+      "file_type": "code",
+      "source_file": "resources/views/components/dashboards/warns/\u26a1my-warn.blade.php",
+      "source_location": null,
+      "_origin": "ast",
+      "id": "resources_views_components_dashboards_warns_my_warn_blade_php_showdetail_warn_id",
+      "community": 117,
+      "community_name": "\u26a1my-warn.blade.php",
+      "norm_label": "showdetail({{ $warn->id }})"
+    },
+    {
+      "label": "closeDetail",
+      "file_type": "code",
+      "source_file": "resources/views/components/dashboards/warns/\u26a1my-warn.blade.php",
+      "source_location": null,
+      "_origin": "ast",
+      "id": "resources_views_components_dashboards_warns_my_warn_blade_php_closedetail",
+      "community": 117,
+      "community_name": "\u26a1my-warn.blade.php",
+      "norm_label": "closedetail"
+    },
+    {
+      "label": "acknowledge({{ $warnDetail->id }})",
+      "file_type": "code",
+      "source_file": "resources/views/components/dashboards/warns/\u26a1my-warn.blade.php",
+      "source_location": null,
+      "_origin": "ast",
+      "id": "acknowledge_warndetail_id",
+      "community": 117,
+      "community_name": "\u26a1my-warn.blade.php",
+      "norm_label": "acknowledge({{ $warndetail->id }})"
+    },
+    {
+      "label": "\u26a1popup.blade.php",
+      "file_type": "code",
+      "source_file": "resources/views/components/dashboards/warns/\u26a1popup.blade.php",
+      "source_location": null,
+      "_origin": "ast",
+      "id": "resources_views_components_dashboards_warns_popup_blade",
+      "community": 120,
+      "community_name": "acknowledge({{ $activeWarn->id }})",
+      "norm_label": "\u26a1popup.blade.php"
+    },
+    {
+      "label": "acknowledge({{ $activeWarn->id }})",
+      "file_type": "code",
+      "source_file": "resources/views/components/dashboards/warns/\u26a1popup.blade.php",
+      "source_location": null,
+      "_origin": "ast",
+      "id": "acknowledge_activewarn_id",
+      "community": 120,
+      "community_name": "acknowledge({{ $activeWarn->id }})",
+      "norm_label": "acknowledge({{ $activewarn->id }})"
     },
     {
       "label": "\u26a1change-password.blade.php",
@@ -4250,6 +4536,50 @@
       "norm_label": "dashboards.users.index"
     },
     {
+      "label": "warns/index.blade.php",
+      "file_type": "code",
+      "source_file": "resources/views/dashboards/warns/index.blade.php",
+      "source_location": null,
+      "_origin": "ast",
+      "id": "resources_views_dashboards_warns_index_blade",
+      "community": 121,
+      "community_name": "dashboards.warns.index",
+      "norm_label": "warns/index.blade.php"
+    },
+    {
+      "label": "dashboards.warns.index",
+      "file_type": "code",
+      "source_file": "resources/views/dashboards/warns/index.blade.php",
+      "source_location": null,
+      "_origin": "ast",
+      "id": "dashboards_warns_index",
+      "community": 121,
+      "community_name": "dashboards.warns.index",
+      "norm_label": "dashboards.warns.index"
+    },
+    {
+      "label": "my-warn.blade.php",
+      "file_type": "code",
+      "source_file": "resources/views/dashboards/warns/my-warn.blade.php",
+      "source_location": null,
+      "_origin": "ast",
+      "id": "resources_views_dashboards_warns_my_warn_blade",
+      "community": 122,
+      "community_name": "dashboards.warns.my-warn",
+      "norm_label": "my-warn.blade.php"
+    },
+    {
+      "label": "dashboards.warns.my-warn",
+      "file_type": "code",
+      "source_file": "resources/views/dashboards/warns/my-warn.blade.php",
+      "source_location": null,
+      "_origin": "ast",
+      "id": "dashboards_warns_my_warn",
+      "community": 122,
+      "community_name": "dashboards.warns.my-warn",
+      "norm_label": "dashboards.warns.my-warn"
+    },
+    {
       "label": "403.blade.php",
       "file_type": "code",
       "source_file": "resources/views/errors/403.blade.php",
@@ -4402,6 +4732,17 @@
       "community": 16,
       "community_name": "dashboard.blade.php",
       "norm_label": "partials.dashboards.header"
+    },
+    {
+      "label": "dashboards.warns.popup",
+      "file_type": "code",
+      "source_file": "resources/views/layouts/dashboard.blade.php",
+      "source_location": null,
+      "_origin": "ast",
+      "id": "dashboards_warns_popup",
+      "community": 16,
+      "community_name": "dashboard.blade.php",
+      "norm_label": "dashboards.warns.popup"
     },
     {
       "label": "docs.blade.php",
@@ -4785,7 +5126,7 @@
       "_origin": "ast",
       "id": "routes_api",
       "community": 1,
-      "community_name": "BackendConfig",
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": "api.php"
     },
     {
@@ -4795,8 +5136,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "routes_console",
-      "community": 1,
-      "community_name": "BackendConfig",
+      "community": 4,
+      "community_name": "Illuminate\\Database\\Eloquent\\Model",
       "norm_label": "console.php"
     },
     {
@@ -4806,8 +5147,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "routes_web",
-      "community": 2,
-      "community_name": "User",
+      "community": 4,
+      "community_name": "Illuminate\\Database\\Eloquent\\Model",
       "norm_label": "web.php"
     },
     {
@@ -5565,7 +5906,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "illuminate_http_request",
-      "community": 4,
+      "community": 1,
       "community_name": "Illuminate\\Http\\Request",
       "norm_label": "illuminate\\http\\request"
     },
@@ -5577,7 +5918,7 @@
       "_origin": "ast",
       "id": "illuminate_http_jsonresponse",
       "community": 1,
-      "community_name": "BackendConfig",
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": "illuminate\\http\\jsonresponse"
     },
     {
@@ -5588,7 +5929,7 @@
       "_origin": "ast",
       "id": "illuminate_http_response",
       "community": 1,
-      "community_name": "BackendConfig",
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": "illuminate\\http\\response"
     },
     {
@@ -5598,7 +5939,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "illuminate_http_redirectresponse",
-      "community": 4,
+      "community": 1,
       "community_name": "Illuminate\\Http\\Request",
       "norm_label": "illuminate\\http\\redirectresponse"
     },
@@ -5609,7 +5950,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "closure",
-      "community": 4,
+      "community": 1,
       "community_name": "Illuminate\\Http\\Request",
       "norm_label": "closure"
     },
@@ -5620,7 +5961,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "symfony_component_httpfoundation_response",
-      "community": 4,
+      "community": 1,
       "community_name": "Illuminate\\Http\\Request",
       "norm_label": "symfony\\component\\httpfoundation\\response"
     },
@@ -5631,8 +5972,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "illuminate_database_eloquent_model",
-      "community": 1,
-      "community_name": "BackendConfig",
+      "community": 4,
+      "community_name": "Illuminate\\Database\\Eloquent\\Model",
       "norm_label": "illuminate\\database\\eloquent\\model"
     },
     {
@@ -5642,8 +5983,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "illuminate_database_eloquent_relations_belongsto",
-      "community": 1,
-      "community_name": "BackendConfig",
+      "community": 4,
+      "community_name": "Illuminate\\Database\\Eloquent\\Model",
       "norm_label": "illuminate\\database\\eloquent\\relations\\belongsto"
     },
     {
@@ -5654,7 +5995,7 @@
       "_origin": "ast",
       "id": "illuminate_database_eloquent_relations_hasmany",
       "community": 4,
-      "community_name": "Illuminate\\Http\\Request",
+      "community_name": "Illuminate\\Database\\Eloquent\\Model",
       "norm_label": "illuminate\\database\\eloquent\\relations\\hasmany"
     },
     {
@@ -5730,8 +6071,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "illuminate_database_console_seeds_withoutmodelevents",
-      "community": 1,
-      "community_name": "BackendConfig",
+      "community": 2,
+      "community_name": "User",
       "norm_label": "illuminate\\database\\console\\seeds\\withoutmodelevents"
     },
     {
@@ -5741,8 +6082,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "illuminate_database_seeder",
-      "community": 1,
-      "community_name": "BackendConfig",
+      "community": 2,
+      "community_name": "User",
       "norm_label": "illuminate\\database\\seeder"
     },
     {
@@ -8358,7 +8699,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "app/Models/User.php",
-      "source_location": "L125",
+      "source_location": "L141",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_models_user_user",
@@ -8369,7 +8710,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "app/Models/User.php",
-      "source_location": "L100",
+      "source_location": "L116",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_models_user_user",
@@ -8380,7 +8721,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "app/Models/User.php",
-      "source_location": "L89",
+      "source_location": "L105",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_models_user_user",
@@ -8391,7 +8732,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "app/Models/User.php",
-      "source_location": "L78",
+      "source_location": "L94",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_models_user_user",
@@ -8413,7 +8754,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "app/Models/User.php",
-      "source_location": "L111",
+      "source_location": "L127",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_models_user_user",
@@ -8429,6 +8770,28 @@
       "_origin": "ast",
       "source": "app_models_user_user",
       "target": "app_models_user_user_plan",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "app/Models/User.php",
+      "source_location": "L86",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_models_user_user",
+      "target": "app_models_user_user_unacknowledgedwarns",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "app/Models/User.php",
+      "source_location": "L78",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_models_user_user",
+      "target": "app_models_user_user_warns",
       "confidence_score": 1.0
     },
     {
@@ -8626,6 +8989,107 @@
       "source": "app_models_userip_userip_user",
       "target": "illuminate_database_eloquent_relations_belongsto",
       "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/Models/UserWarn.php",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_models_userwarn",
+      "target": "app_models_userwarn_userwarn",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/Models/UserWarn.php",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_models_userwarn",
+      "target": "illuminate_database_eloquent_factories_hasfactory",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/Models/UserWarn.php",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_models_userwarn",
+      "target": "illuminate_database_eloquent_model",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "app/Models/UserWarn.php",
+      "source_location": "L42",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_models_userwarn_userwarn",
+      "target": "app_models_userwarn_userwarn_admin",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "app/Models/UserWarn.php",
+      "source_location": "L23",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_models_userwarn_userwarn",
+      "target": "app_models_userwarn_userwarn_casts",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "app/Models/UserWarn.php",
+      "source_location": "L34",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_models_userwarn_userwarn",
+      "target": "app_models_userwarn_userwarn_user",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "mixes_in",
+      "confidence": "EXTRACTED",
+      "source_file": "app/Models/UserWarn.php",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_models_userwarn_userwarn",
+      "target": "illuminate_database_eloquent_factories_hasfactory",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "app/Models/UserWarn.php",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_models_userwarn_userwarn",
+      "target": "illuminate_database_eloquent_model",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references_constant",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/Models/UserWarn.php",
+      "source_location": "L44",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_models_userwarn_userwarn_admin",
+      "target": "app_models_userwarn_userwarn_user"
     },
     {
       "relation": "contains",
@@ -10054,6 +10518,28 @@
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
+      "source_file": "database/migrations/2026_08_07_000000_create_user_warns_table.php",
+      "source_location": "L29",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "database_migrations_2026_08_07_000000_create_user_warns_table",
+      "target": "database_migrations_2026_08_07_000000_create_user_warns_table_down",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "database/migrations/2026_08_07_000000_create_user_warns_table.php",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "database_migrations_2026_08_07_000000_create_user_warns_table",
+      "target": "database_migrations_2026_08_07_000000_create_user_warns_table_up",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
       "source_file": "database/seeders/DatabaseSeeder.php",
       "source_location": "L9",
       "weight": 1.0,
@@ -11119,7 +11605,7 @@
       "weight": 1.0,
       "_origin": "ast",
       "source": "resources_views_components_dashboards_ip_users_index_blade",
-      "target": "resources_views_components_dashboards_ip_users_index_blade_php_settab"
+      "target": "resources_views_components_dashboards_ip_users_index_blade_php_selectuser_u_id"
     },
     {
       "relation": "binds_method",
@@ -11130,7 +11616,7 @@
       "weight": 1.0,
       "_origin": "ast",
       "source": "resources_views_components_dashboards_ip_users_index_blade",
-      "target": "selectuser_u_id"
+      "target": "resources_views_components_dashboards_ip_users_index_blade_php_settab"
     },
     {
       "relation": "binds_method",
@@ -11317,7 +11803,29 @@
       "weight": 1.0,
       "_origin": "ast",
       "source": "resources_views_components_dashboards_users_index_blade",
+      "target": "cancelwarn"
+    },
+    {
+      "relation": "binds_method",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "resources/views/components/dashboards/users/\u26a1index.blade.php",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "resources_views_components_dashboards_users_index_blade",
       "target": "confirmsuspend"
+    },
+    {
+      "relation": "binds_method",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "resources/views/components/dashboards/users/\u26a1index.blade.php",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "resources_views_components_dashboards_users_index_blade",
+      "target": "confirmwarn"
     },
     {
       "relation": "binds_method",
@@ -11339,7 +11847,128 @@
       "weight": 1.0,
       "_origin": "ast",
       "source": "resources_views_components_dashboards_users_index_blade",
+      "target": "startwarn_usr_id"
+    },
+    {
+      "relation": "binds_method",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "resources/views/components/dashboards/users/\u26a1index.blade.php",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "resources_views_components_dashboards_users_index_blade",
       "target": "unsuspenduser_usr_id"
+    },
+    {
+      "relation": "binds_method",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "resources/views/components/dashboards/warns/\u26a1index.blade.php",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "resources_views_components_dashboards_warns_index_blade",
+      "target": "closecreatemodal"
+    },
+    {
+      "relation": "binds_method",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "resources/views/components/dashboards/warns/\u26a1index.blade.php",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "resources_views_components_dashboards_warns_index_blade",
+      "target": "opencreatemodal"
+    },
+    {
+      "relation": "binds_method",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "resources/views/components/dashboards/warns/\u26a1index.blade.php",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "resources_views_components_dashboards_warns_index_blade",
+      "target": "resources_views_components_dashboards_warns_index_blade_php_closedetail"
+    },
+    {
+      "relation": "binds_method",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "resources/views/components/dashboards/warns/\u26a1index.blade.php",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "resources_views_components_dashboards_warns_index_blade",
+      "target": "resources_views_components_dashboards_warns_index_blade_php_selectuser_u_id"
+    },
+    {
+      "relation": "binds_method",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "resources/views/components/dashboards/warns/\u26a1index.blade.php",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "resources_views_components_dashboards_warns_index_blade",
+      "target": "resources_views_components_dashboards_warns_index_blade_php_showdetail_warn_id"
+    },
+    {
+      "relation": "binds_method",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "resources/views/components/dashboards/warns/\u26a1my-warn.blade.php",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "resources_views_components_dashboards_warns_my_warn_blade",
+      "target": "acknowledge_warn_id"
+    },
+    {
+      "relation": "binds_method",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "resources/views/components/dashboards/warns/\u26a1my-warn.blade.php",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "resources_views_components_dashboards_warns_my_warn_blade",
+      "target": "acknowledge_warndetail_id"
+    },
+    {
+      "relation": "binds_method",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "resources/views/components/dashboards/warns/\u26a1my-warn.blade.php",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "resources_views_components_dashboards_warns_my_warn_blade",
+      "target": "resources_views_components_dashboards_warns_my_warn_blade_php_closedetail"
+    },
+    {
+      "relation": "binds_method",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "resources/views/components/dashboards/warns/\u26a1my-warn.blade.php",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "resources_views_components_dashboards_warns_my_warn_blade",
+      "target": "resources_views_components_dashboards_warns_my_warn_blade_php_showdetail_warn_id"
+    },
+    {
+      "relation": "binds_method",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "resources/views/components/dashboards/warns/\u26a1popup.blade.php",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "resources_views_components_dashboards_warns_popup_blade",
+      "target": "acknowledge_activewarn_id"
     },
     {
       "relation": "uses_component",
@@ -11518,6 +12147,28 @@
       "target": "dashboards_users_index"
     },
     {
+      "relation": "uses_component",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "resources/views/dashboards/warns/index.blade.php",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "resources_views_dashboards_warns_index_blade",
+      "target": "dashboards_warns_index"
+    },
+    {
+      "relation": "uses_component",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "resources/views/dashboards/warns/my-warn.blade.php",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "resources_views_dashboards_warns_my_warn_blade",
+      "target": "dashboards_warns_my_warn"
+    },
+    {
       "relation": "includes",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
@@ -11571,6 +12222,17 @@
       "_origin": "ast",
       "source": "resources_views_layouts_app_blade",
       "target": "resources_views_layouts_app_blade_php_partials_theme_init"
+    },
+    {
+      "relation": "uses_component",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "resources/views/layouts/dashboard.blade.php",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "resources_views_layouts_dashboard_blade",
+      "target": "dashboards_warns_popup"
     },
     {
       "relation": "includes",
@@ -12457,5 +13119,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "f62b16402f5b8c593a7d4d16124bf4150068e1db"
+  "built_at_commit": "938be473002385b28af7e3aac6449a3d0f649278"
 }

@@ -62,6 +62,17 @@ Route::middleware('auth')->group(function () {
         return view('dashboards.users.index');
     })->name('dashboard.users');
 
+    Route::get('/dashboard/warns', function () {
+        if (auth()->user()->role != 1) {
+            abort(403);
+        }
+        return view('dashboards.warns.index');
+    })->name('dashboard.warns');
+
+    Route::get('/dashboard/my-warns', function () {
+        return view('dashboards.warns.my-warn');
+    })->name('dashboard.my-warns');
+
     Route::get('/dashboard/users/add', function () {
         if (auth()->user()->role != 1) {
             abort(403);

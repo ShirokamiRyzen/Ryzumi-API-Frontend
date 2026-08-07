@@ -73,6 +73,22 @@ class User extends Authenticatable implements MustVerifyEmail
     }
 
     /**
+     * Get all warnings issued to this user.
+     */
+    public function warns()
+    {
+        return $this->hasMany(UserWarn::class, 'user_id');
+    }
+
+    /**
+     * Get unacknowledged warnings issued to this user.
+     */
+    public function unacknowledgedWarns()
+    {
+        return $this->hasMany(UserWarn::class, 'user_id')->where('is_acknowledged', false);
+    }
+
+    /**
      * Get the effective max whitelist IPs for the user (taking override or default plan value).
      */
     public function getEffectiveMaxWhitelistIps(): int
