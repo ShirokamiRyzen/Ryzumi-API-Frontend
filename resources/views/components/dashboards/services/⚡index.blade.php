@@ -322,23 +322,26 @@ new class extends Component
                             const constructed = {};
                             Object.keys(properties).forEach(key => {
                                 const prop = properties[key] || {};
+                                const isRequired = required.includes(key);
                                 if (prop.example !== undefined) {
                                     constructed[key] = prop.example;
                                 } else if (prop.default !== undefined) {
                                     constructed[key] = prop.default;
-                                } else if (prop.type === 'integer' || prop.type === 'number') {
-                                    constructed[key] = 0;
-                                } else if (prop.type === 'boolean') {
-                                    constructed[key] = true;
-                                } else if (prop.type === 'array') {
-                                    constructed[key] = [];
-                                } else if (prop.type === 'object') {
-                                    constructed[key] = {};
-                                } else {
-                                    constructed[key] = prop.description || "string";
+                                } else if (isRequired) {
+                                    if (prop.type === 'integer' || prop.type === 'number') {
+                                        constructed[key] = 0;
+                                    } else if (prop.type === 'boolean') {
+                                        constructed[key] = true;
+                                    } else if (prop.type === 'array') {
+                                        constructed[key] = [];
+                                    } else if (prop.type === 'object') {
+                                        constructed[key] = {};
+                                    } else {
+                                        constructed[key] = "";
+                                    }
                                 }
                             });
-                            exampleData = constructed;
+                            exampleData = Object.keys(constructed).length > 0 ? constructed : null;
                         }
 
                         const paramIn = contentType.includes('json') ? 'body' : (contentType.includes('form-data') || contentType.includes('urlencoded') ? 'formData' : 'body');
@@ -346,10 +349,7 @@ new class extends Component
                         Object.keys(properties).forEach(key => {
                             const prop = properties[key] || {};
                             if (!paramsList.some(p => p.name === key)) {
-                                let paramEx = prop.example;
-                                if (paramEx === undefined && exampleData && typeof exampleData === 'object' && exampleData[key] !== undefined) {
-                                    paramEx = exampleData[key];
-                                }
+                                let paramEx = prop.example !== undefined ? prop.example : (prop.default !== undefined ? prop.default : '');
                                 paramsList.push({
                                     name: key,
                                     in: paramIn,
@@ -357,7 +357,7 @@ new class extends Component
                                     type: prop.type || 'string',
                                     format: prop.format,
                                     description: prop.description || '',
-                                    example: paramEx !== undefined ? paramEx : '',
+                                    example: paramEx,
                                     enum: prop.enum
                                 });
                             }
@@ -615,10 +615,15 @@ new class extends Component
                 const name = input.getAttribute('data-name');
                 const val = input.value;
                 if (val !== undefined) {
-                    if (val === 'true') currentPayload[name] = true;
-                    else if (val === 'false') currentPayload[name] = false;
-                    else if (!isNaN(val) && val.trim() !== '') currentPayload[name] = Number(val);
-                    else currentPayload[name] = val;
+                    if (val === 'true') {
+                        currentPayload[name] = true;
+                    } else if (val === 'false') {
+                        currentPayload[name] = false;
+                    } else if (!isNaN(val) && val.trim() !== '') {
+                        currentPayload[name] = Number(val);
+                    } else {
+                        currentPayload[name] = val;
+                    }
                 }
             });
 
@@ -632,11 +637,14 @@ new class extends Component
             try {
                 const parsed = JSON.parse(jsonTextarea.value);
                 if (parsed && typeof parsed === 'object') {
-                    Object.keys(parsed).forEach(key => {
-                        const input = document.getElementById(`param-${key}`);
-                        if (input && (input.getAttribute('data-in') === 'body' || input.getAttribute('data-in') === 'json')) {
-                            const val = parsed[key];
+                    const bodyInputs = document.querySelectorAll('.param-input[data-in="body"], .param-input[data-in="json"]');
+                    bodyInputs.forEach(input => {
+                        const name = input.getAttribute('data-name');
+                        if (parsed[name] !== undefined) {
+                            const val = parsed[name];
                             input.value = typeof val === 'object' ? JSON.stringify(val) : val;
+                        } else {
+                            input.value = '';
                         }
                     });
                 }
@@ -645,26 +653,20 @@ new class extends Component
 
         window.resetJsonPayloadExample = function() {
             if (!currentEndpoint) return;
-            const rbInfo = currentEndpoint.requestBodyInfo;
             const jsonTextarea = document.getElementById('jsonPayloadInput');
             if (!jsonTextarea) return;
 
-            let exampleObj = null;
-            if (rbInfo && rbInfo.example) {
-                exampleObj = rbInfo.example;
-            } else if (currentEndpoint.rawParameters) {
-                exampleObj = {};
+            let exampleObj = {};
+            if (currentEndpoint.rawParameters) {
                 currentEndpoint.rawParameters.forEach(p => {
                     if (p.in === 'body' || p.in === 'json') {
-                        exampleObj[p.name] = p.example !== undefined ? p.example : '';
+                        exampleObj[p.name] = (p.example !== undefined && String(p.example).trim() !== '') ? p.example : '';
                     }
                 });
             }
 
-            if (exampleObj) {
-                jsonTextarea.value = JSON.stringify(exampleObj, null, 2);
-                window.syncPayloadToBodyInputs();
-            }
+            jsonTextarea.value = JSON.stringify(exampleObj, null, 2);
+            window.syncPayloadToBodyInputs();
         };
 
         // Modal triggers
@@ -733,7 +735,8 @@ new class extends Component
                                 try { exampleVal = JSON.stringify(exampleVal); } catch(e) {}
                             }
                             const escapedVal = escapeHtml(exampleVal);
-                            inputHtml = `<input type="text" id="param-${param.name}" value="${escapedVal}" oninput="window.syncBodyInputsToPayload()" placeholder="Type here..." class="w-full px-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-white focus:outline-none focus:border-pink-500 text-sm transition-colors param-input" data-name="${param.name}" data-in="${param.in}">`;
+                            const placeholderText = escapeHtml(param.description || (param.required ? 'Type here...' : 'Optional...'));
+                            inputHtml = `<input type="text" id="param-${param.name}" value="${escapedVal}" oninput="window.syncBodyInputsToPayload()" placeholder="${placeholderText}" class="w-full px-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-white focus:outline-none focus:border-pink-500 text-sm transition-colors param-input" data-name="${param.name}" data-in="${param.in}">`;
                         }
 
                         div.innerHTML = `
@@ -752,21 +755,27 @@ new class extends Component
                     payloadDiv.className = 'mt-6 pt-4 border-t border-slate-200 dark:border-[#202230] space-y-2';
 
                     let formattedJson = '';
-                    if (rbInfo && rbInfo.example) {
+                    const initObj = {};
+                    if (endpoint.rawParameters) {
+                        endpoint.rawParameters.forEach(p => {
+                            if (p.in === 'body' || p.in === 'json') {
+                                const inputEl = document.getElementById(`param-${p.name}`);
+                                const val = inputEl ? inputEl.value : (p.example !== undefined ? p.example : '');
+                                if (val === 'true') initObj[p.name] = true;
+                                else if (val === 'false') initObj[p.name] = false;
+                                else if (!isNaN(val) && String(val).trim() !== '') initObj[p.name] = Number(val);
+                                else initObj[p.name] = val !== undefined ? val : '';
+                            }
+                        });
+                    }
+
+                    if (Object.keys(initObj).length > 0) {
+                        formattedJson = JSON.stringify(initObj, null, 2);
+                    } else if (rbInfo && rbInfo.example) {
                         try {
                             formattedJson = JSON.stringify(rbInfo.example, null, 2);
                         } catch (e) {
                             formattedJson = String(rbInfo.example);
-                        }
-                    } else if (hasParameters) {
-                        const initObj = {};
-                        endpoint.rawParameters.forEach(p => {
-                            if (p.in === 'body' || p.in === 'json') {
-                                initObj[p.name] = p.example !== undefined ? p.example : '';
-                            }
-                        });
-                        if (Object.keys(initObj).length > 0) {
-                            formattedJson = JSON.stringify(initObj, null, 2);
                         }
                     }
 
