@@ -207,7 +207,7 @@ new class extends Component
         </div>
 
         <!-- Body -->
-        <div class="flex-1 overflow-y-auto p-6 scroll-smooth">
+        <div class="flex-1 overflow-y-auto p-6 scroll-smooth custom-scrollbar">
             <p id="modalDesc" class="text-slate-600 dark:text-slate-300 mb-6 text-sm whitespace-pre-line leading-relaxed font-medium"></p>
 
             <!-- Parameters -->
@@ -780,8 +780,8 @@ new class extends Component
                                 <span class="text-[10px] lowercase px-2 py-0.5 rounded bg-pink-500/10 text-pink-500 font-mono font-semibold">${contentTypeLabel}</span>
                                 ${requiredBadge}
                             </label>
-                            <button type="button" onclick="window.resetJsonPayloadExample()" class="text-[11px] text-pink-500 hover:text-pink-600 font-semibold cursor-pointer flex items-center gap-1">
-                                <i class="fas fa-undo text-[10px]"></i> Reset Example
+                            <button type="button" onclick="window.resetJsonPayloadExample()" class="px-2.5 py-0.5 rounded-full border border-pink-500/30 bg-pink-500/10 text-pink-500 hover:bg-pink-500/20 text-[11px] font-semibold flex items-center gap-1 transition-colors cursor-pointer" title="Reset Example">
+                                <i class="fas fa-undo text-[10px]"></i> Reset
                             </button>
                         </div>
                         <textarea id="jsonPayloadInput" rows="6" oninput="window.syncPayloadToBodyInputs()" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-pink-400 font-mono text-xs focus:outline-none focus:border-pink-500 transition-colors custom-scrollbar shadow-inner leading-relaxed" placeholder='{\n  "key": "value"\n}'>${formattedJson}</textarea>
