@@ -749,8 +749,9 @@ new class extends Component
                     });
                 }
 
-                // Render Request Body Payload textarea if requestBodyInfo exists (or for non-GET methods)
-                if (rbInfo || (endpoint.method !== 'GET' && !hasParameters)) {
+                // Render Request Body Payload textarea if requestBodyInfo exists (or for non-GET methods, excluding form-data)
+                const isFormDataContentType = (rbInfo && rbInfo.contentType && rbInfo.contentType.includes('form-data'));
+                if (!isFormDataContentType && (rbInfo || (endpoint.method !== 'GET' && !hasParameters))) {
                     const payloadDiv = document.createElement('div');
                     payloadDiv.className = 'mt-6 pt-4 border-t border-slate-200 dark:border-[#202230] space-y-2';
 
@@ -884,11 +885,11 @@ new class extends Component
             const rbInfo = currentEndpoint.requestBodyInfo;
 
             if (currentEndpoint.method !== 'GET') {
-                if (jsonPayloadTextarea && jsonPayloadTextarea.value.trim() !== '') {
+                if (hasFormData || (rbInfo && rbInfo.contentType && rbInfo.contentType.includes('form-data'))) {
+                    options.body = formData;
+                } else if (jsonPayloadTextarea && jsonPayloadTextarea.value.trim() !== '') {
                     options.headers['Content-Type'] = (rbInfo && rbInfo.contentType) ? rbInfo.contentType : 'application/json';
                     options.body = jsonPayloadTextarea.value.trim();
-                } else if (hasFormData) {
-                    options.body = formData;
                 } else if (rbInfo && rbInfo.contentType && rbInfo.contentType.includes('urlencoded')) {
                     const formUrlEncoded = new URLSearchParams();
                     inputs.forEach(input => {
