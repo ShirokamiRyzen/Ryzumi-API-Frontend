@@ -636,7 +636,7 @@ class ProxyController extends Controller
             $this->logApiAccess($request->method(), $any, 500, $duration, $request->ip(), $userData, true);
 
             return response()->json([
-                'error' => 'Failed to upload to S3 storage: ' . $e->getMessage()
+                'error' => 'Failed to upload to S3 Compatible storage: ' . $e->getMessage()
             ], 500);
         }
     }

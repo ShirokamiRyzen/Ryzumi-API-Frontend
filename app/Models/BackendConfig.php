@@ -122,7 +122,7 @@ class BackendConfig extends Model
                 'post' => [
                     'tags' => ['Uploader'],
                     'summary' => 'Upload file to S3',
-                    'description' => 'Upload a file directly to the S3 bucket using the configured storage connector.',
+                    'description' => 'Upload a file directly to the S3 Compatible bucket using the configured storage connector.',
                     'parameters' => [],
                     'requestBody' => [
                         'required' => true,
@@ -176,8 +176,8 @@ class BackendConfig extends Model
                 
                 // Clone template and customize dynamically
                 $spec = $uploaderTemplate;
-                $spec['post']['summary'] = ucfirst($s3->name) . ' S3';
-                $spec['post']['description'] = 'Upload file to S3 storage.';
+                $spec['post']['summary'] = ucfirst($s3->name);
+                $spec['post']['description'] = 'Upload file to S3 Compatible storage.';
                 
                 $uploaderPaths[$routePath] = $spec;
             }
