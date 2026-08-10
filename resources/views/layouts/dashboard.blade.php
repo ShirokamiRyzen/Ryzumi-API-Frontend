@@ -98,7 +98,7 @@
             @include('partials.dashboards.header')
 
             <!-- Scrollable Page Slot -->
-            <div id="main-content-scroll" class="flex-1 overflow-y-auto p-6 z-10 scroll-smooth">
+            <div id="main-content-scroll" class="flex-1 overflow-y-auto p-6 scroll-smooth">
                 <div class="page-transition">
                     @if (isset($slot))
                         {{ $slot }}

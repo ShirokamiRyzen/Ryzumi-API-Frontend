@@ -188,12 +188,12 @@ new class extends Component
 </div>
 
 <!-- Swagger Modal -->
-<div id="tryModal" class="fixed inset-0 z-50 hidden overflow-y-auto p-3 sm:p-4 md:p-6 flex items-center justify-center">
+<div id="tryModal" class="fixed inset-0 z-[100] hidden overflow-y-auto p-3 sm:p-4 md:p-6 flex items-center justify-center">
     <!-- Overlay -->
     <div class="fixed inset-0 bg-black/60 backdrop-blur-sm transition-opacity" onclick="closeTryModal()"></div>
 
     <!-- Modal Content (3D Skeuomorphic Boxy Card) -->
-    <div class="relative w-full md:w-[800px] skeuo-card rounded-lg shadow-2xl flex flex-col max-h-[85vh] my-auto transition-all duration-300 transform translate-y-full md:translate-y-0 md:scale-95 opacity-0 z-50" id="modalPanel">
+    <div class="relative w-full md:w-[800px] skeuo-card rounded-lg shadow-2xl flex flex-col max-h-[80vh] sm:max-h-[85vh] my-auto transition-all duration-300 transform translate-y-full md:translate-y-0 md:scale-95 opacity-0 z-50" id="modalPanel">
         <!-- Header -->
         <div class="p-4 sm:p-5 border-b border-slate-200 dark:border-[#202230] flex justify-between items-center bg-white/40 dark:bg-[#1e2436]/40 rounded-t-lg z-20 shrink-0">
             <div class="flex items-center gap-3 overflow-hidden">

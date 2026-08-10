@@ -400,8 +400,8 @@
     "semantic_hash": ""
   },
   "resources/views/components/dashboards/services/\u26a1index.blade.php": {
-    "mtime": 1786383804.6449862,
-    "ast_hash": "94e70bcfb4e1e53d61d41812cb8d1251",
+    "mtime": 1786384176.622965,
+    "ast_hash": "dd7d3b577e599ce3f00ee93da66ae6d7",
     "semantic_hash": ""
   },
   "resources/views/components/dashboards/users/\u26a1add.blade.php": {
@@ -535,8 +535,8 @@
     "semantic_hash": ""
   },
   "resources/views/layouts/dashboard.blade.php": {
-    "mtime": 1786067553.2150166,
-    "ast_hash": "e033640a9208ee913fb97293dae6c911",
+    "mtime": 1786384172.3173633,
+    "ast_hash": "5dc8c5e59631d0f4f23251cb4b4523c4",
     "semantic_hash": ""
   },
   "resources/views/pages/docs.blade.php": {
