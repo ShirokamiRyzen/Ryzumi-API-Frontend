@@ -148,7 +148,7 @@ new class extends Component
                     <label class="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">{{ __('CDN URL') }}</label>
                     <input type="text" wire:model.defer="endpoint"
                         class="w-full px-4 py-2.5 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold"
-                        placeholder="e.g. https://s3.us-west-004.backblazeb2.com">
+                        placeholder="e.g. http://127.0.0.1:9000 (RustFS) or https://s3.example.com">
                     @error('endpoint') <span class="text-rose-500 text-[9px] font-semibold block mt-0.5">{{ $message }}</span> @enderror
                 </div>
 
