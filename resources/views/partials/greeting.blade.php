@@ -1,11 +1,11 @@
 <!-- Greeting Popup Modal -->
-<div id="greeting-popup" class="fixed inset-0 z-[100] hidden flex items-center justify-center">
+<div id="greeting-popup" class="fixed inset-0 z-[100] hidden flex items-center justify-center p-4 overflow-y-auto">
     <!-- Backdrop -->
-    <div class="absolute inset-0 bg-black/50 backdrop-blur-sm transition-opacity opacity-0" id="greeting-backdrop">
+    <div class="fixed inset-0 bg-black/50 backdrop-blur-sm transition-opacity opacity-0" id="greeting-backdrop">
     </div>
 
     <!-- Modal Content -->
-    <div class="relative skeuo-card p-6 md:p-10 max-w-md w-full mx-4 transform scale-95 opacity-0 transition-all duration-300"
+    <div class="relative skeuo-card p-6 md:p-10 max-w-md w-full max-h-[85vh] overflow-y-auto my-auto custom-scrollbar transform scale-95 opacity-0 transition-all duration-300"
         id="greeting-content">
         <!-- Close Button (Boxy 8px Rounded-lg 3D Button) -->
         <button onclick="closeGreetingPopup()" aria-label="Close"

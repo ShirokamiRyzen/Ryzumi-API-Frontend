@@ -31,9 +31,9 @@ new class extends Component {
         @endphp
 
         @if ($activeWarn)
-            <div class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md animate-fade-in">
+            <div class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md animate-fade-in overflow-y-auto">
                 <!-- Skeuomorphic 3D Card Container matching App & Swal Theme -->
-                <div class="relative w-full max-w-lg bg-white dark:bg-[#181a24] border border-slate-200 dark:border-[#202230] rounded-xl shadow-2xl p-6 md:p-7 space-y-4 text-slate-800 dark:text-slate-100 glass-card-static">
+                <div class="relative w-full max-w-lg max-h-[85vh] overflow-y-auto my-auto bg-white dark:bg-[#181a24] border border-slate-200 dark:border-[#202230] rounded-xl shadow-2xl p-6 md:p-7 space-y-4 text-slate-800 dark:text-slate-100 glass-card-static custom-scrollbar">
                     
                     <!-- Header with Warning Icon -->
                     <div class="flex items-start gap-3.5">

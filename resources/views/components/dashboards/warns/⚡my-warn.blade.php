@@ -206,8 +206,8 @@ new class extends Component {
             $warnDetail = UserWarn::where('user_id', auth()->id())->where('id', $selectedWarnId)->first();
         @endphp
         @if ($warnDetail)
-            <div class="fixed inset-0 z-[90] flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md animate-fade-in">
-                <div class="relative w-full max-w-lg bg-white dark:bg-[#181a24] border border-slate-200 dark:border-[#202230] rounded-xl shadow-2xl p-6 md:p-7 space-y-5 text-slate-800 dark:text-slate-100 glass-card-static">
+            <div class="fixed inset-0 z-[90] flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md animate-fade-in overflow-y-auto">
+                <div class="relative w-full max-w-lg max-h-[85vh] overflow-y-auto my-auto bg-white dark:bg-[#181a24] border border-slate-200 dark:border-[#202230] rounded-xl shadow-2xl p-6 md:p-7 space-y-5 text-slate-800 dark:text-slate-100 glass-card-static custom-scrollbar">
                     
                     <div class="flex items-start justify-between gap-4 border-b border-slate-100 dark:border-[#202230] pb-4">
                         <div class="flex items-center gap-3">

@@ -188,17 +188,17 @@ new class extends Component
 </div>
 
 <!-- Swagger Modal -->
-<div id="tryModal" class="fixed inset-0 z-30 hidden">
+<div id="tryModal" class="fixed inset-0 z-50 hidden overflow-y-auto p-3 sm:p-4 md:p-6 flex items-center justify-center">
     <!-- Overlay -->
-    <div class="absolute inset-0 bg-black/60 backdrop-blur-sm transition-opacity" onclick="closeTryModal()"></div>
+    <div class="fixed inset-0 bg-black/60 backdrop-blur-sm transition-opacity" onclick="closeTryModal()"></div>
 
     <!-- Modal Content (3D Skeuomorphic Boxy Card) -->
-    <div class="absolute w-full md:w-[800px] skeuo-card rounded-lg shadow-2xl flex flex-col md:max-h-[85vh] max-h-[90vh] transition-transform duration-300 transform translate-y-full md:translate-y-0 md:scale-95 opacity-0 m-0 md:m-auto z-50" id="modalPanel">
+    <div class="relative w-full md:w-[800px] skeuo-card rounded-lg shadow-2xl flex flex-col max-h-[85vh] my-auto transition-all duration-300 transform translate-y-full md:translate-y-0 md:scale-95 opacity-0 z-50" id="modalPanel">
         <!-- Header -->
-        <div class="p-5 border-b border-slate-200 dark:border-[#202230] flex justify-between items-center bg-white/40 dark:bg-[#1e2436]/40 rounded-t-lg z-20">
+        <div class="p-4 sm:p-5 border-b border-slate-200 dark:border-[#202230] flex justify-between items-center bg-white/40 dark:bg-[#1e2436]/40 rounded-t-lg z-20 shrink-0">
             <div class="flex items-center gap-3 overflow-hidden">
                 <span id="modalMethod" class="px-3 py-1 rounded-lg skeuo-card text-xs font-bold uppercase shrink-0">GET</span>
-                <h3 id="modalTitle" class="text-lg font-bold text-slate-800 dark:text-white truncate font-cute">Feature Name</h3>
+                <h3 id="modalTitle" class="text-base sm:text-lg font-bold text-slate-800 dark:text-white truncate font-cute">Feature Name</h3>
             </div>
             <!-- Close Button (Boxy 8px 3D Skeuomorphic, Static) -->
             <button onclick="closeTryModal()" aria-label="Close" class="w-9 h-9 rounded-lg skeuo-card flex items-center justify-center text-slate-400 hover:text-pink-500 shrink-0 cursor-pointer shadow-md">
@@ -207,7 +207,7 @@ new class extends Component
         </div>
 
         <!-- Body -->
-        <div class="flex-1 overflow-y-auto p-6 scroll-smooth custom-scrollbar">
+        <div class="flex-1 min-h-0 overflow-y-auto p-4 sm:p-6 scroll-smooth custom-scrollbar">
             <p id="modalDesc" class="text-slate-600 dark:text-slate-300 mb-6 text-sm whitespace-pre-line leading-relaxed font-medium"></p>
 
             <!-- Parameters -->
@@ -247,11 +247,11 @@ new class extends Component
         </div>
 
         <!-- Footer -->
-        <div class="p-5 border-t border-slate-200 dark:border-[#202230] flex justify-end gap-3 bg-white/40 dark:bg-slate-900/40 rounded-b-lg">
-            <button onclick="closeTryModal()" class="px-6 py-2.5 rounded-lg btn-skeuo-secondary text-sm font-bold shadow-md cursor-pointer">
+        <div class="p-4 sm:p-5 border-t border-slate-200 dark:border-[#202230] flex justify-end gap-3 bg-white/40 dark:bg-slate-900/40 rounded-b-lg shrink-0">
+            <button onclick="closeTryModal()" class="px-5 sm:px-6 py-2 sm:py-2.5 rounded-lg btn-skeuo-secondary text-xs sm:text-sm font-bold shadow-md cursor-pointer">
                 {{ __('Cancel') }}
             </button>
-            <button onclick="executeEndpoint()" id="executeBtn" class="px-6 py-2.5 rounded-lg btn-skeuo-primary text-sm font-bold text-white shadow-lg flex items-center gap-2 cursor-pointer">
+            <button onclick="executeEndpoint()" id="executeBtn" class="px-5 sm:px-6 py-2 sm:py-2.5 rounded-lg btn-skeuo-primary text-xs sm:text-sm font-bold text-white shadow-lg flex items-center gap-2 cursor-pointer">
                 <i class="fas fa-play"></i> Execute
             </button>
         </div>

@@ -473,14 +473,8 @@ html.dark .swal2-html-container {
 
 #tryModal:not(.hidden) {
     display: flex;
-    align-items: flex-end;
+    align-items: center;
     justify-content: center;
-}
-
-@media (min-width: 768px) {
-    #tryModal:not(.hidden) {
-        align-items: center;
-    }
 }
 
 /* Responsive font-size scaling for desktop resolutions (1024px & up) */
