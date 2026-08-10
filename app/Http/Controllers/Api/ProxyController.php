@@ -593,8 +593,8 @@ class ProxyController extends Controller
             }
 
             $randomString = bin2hex(random_bytes(12));
-            $directory = $s3Config->directory ? trim($s3Config->directory, '/') : 'ryzumi-api';
-            $key = $directory . '/' . $randomString . '.' . $extension;
+            $directory = !empty($s3Config->directory) ? trim($s3Config->directory, '/') : '';
+            $key = $directory !== '' ? $directory . '/' . $randomString . '.' . $extension : $randomString . '.' . $extension;
 
             // Dynamically configure and build Flysystem S3 disk
             $diskConfig = [

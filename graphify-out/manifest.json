@@ -15,8 +15,8 @@
     "semantic_hash": ""
   },
   "app/Http/Controllers/Api/ProxyController.php": {
-    "mtime": 1786388429.9272966,
-    "ast_hash": "a82c99e321b70b279e5fc668bb051a94",
+    "mtime": 1786388946.8082795,
+    "ast_hash": "a1a375d453693633e41c0025eda638c5",
     "semantic_hash": ""
   },
   "app/Http/Controllers/Controller.php": {
@@ -350,8 +350,8 @@
     "semantic_hash": ""
   },
   "resources/views/components/dashboards/configs/\u26a1index.blade.php": {
-    "mtime": 1785647910.0506089,
-    "ast_hash": "173a41eb26a489debd88ef556a7ee8a9",
+    "mtime": 1786388960.539528,
+    "ast_hash": "5a8c779f859cfe63956df1e8608a9eb7",
     "semantic_hash": ""
   },
   "resources/views/components/dashboards/homes/\u26a1index.blade.php": {
@@ -395,8 +395,8 @@
     "semantic_hash": ""
   },
   "resources/views/components/dashboards/s3/\u26a1index.blade.php": {
-    "mtime": 1786388130.036595,
-    "ast_hash": "fb714e0a0aa53fee2911d22310ec0f4c",
+    "mtime": 1786388954.9470563,
+    "ast_hash": "6402e6a697a66c956e1113d898646f63",
     "semantic_hash": ""
   },
   "resources/views/components/dashboards/services/\u26a1index.blade.php": {

@@ -129,7 +129,7 @@ new class extends Component
 
                 <!-- Region -->
                 <div class="space-y-1">
-                    <label class="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">{{ __('S3 REGION') }}</label>
+                    <label class="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">{{ __('REGION') }}</label>
                     <input type="text" wire:model.defer="region"
                         class="w-full px-4 py-2.5 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold"
                         placeholder="e.g. SG-01 or DEV">
@@ -185,7 +185,7 @@ new class extends Component
                     <thead class="bg-slate-50 dark:bg-[#11131e] text-slate-500 dark:text-slate-400 border-b border-slate-100 dark:border-[#202230]/50">
                         <tr class="text-[9px] font-bold uppercase tracking-widest">
                             <th class="py-3.5 px-4">{{ __('NODE NAME') }}</th>
-                            <th class="py-3.5 px-4">{{ __('S3 REGION') }}</th>
+                            <th class="py-3.5 px-4">{{ __('REGION') }}</th>
                             <th class="py-3.5 px-4">{{ __('API URL') }}</th>
                             <th class="py-3.5 px-4">{{ __('STATUS') }}</th>
                             <th class="py-3.5 px-4 text-right">{{ __('ACTIONS') }}</th>
