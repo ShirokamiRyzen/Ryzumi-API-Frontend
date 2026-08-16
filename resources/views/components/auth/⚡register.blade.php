@@ -53,6 +53,7 @@ new class extends Component
         try {
             $this->validate();
         } catch (ValidationException $e) {
+            $this->turnstileResponse = '';
             $this->dispatch('reset-turnstile');
             throw $e;
         }
@@ -181,10 +182,70 @@ new class extends Component
                 </div>
 
                 <!-- Turnstile Widget -->
-                <div class="flex flex-col items-center justify-center py-2" wire:ignore id="turnstile-container">
-                    <div id="cf-turnstile-widget"></div>
+                <div class="flex flex-col items-center justify-center py-2">
+                    <div wire:ignore
+                        x-data="{
+                            widgetId: null,
+                            currentTheme: document.documentElement.classList.contains('dark') ? 'dark' : 'light',
+                            init() {
+                                this.render();
+                                $wire.on('reset-turnstile', () => {
+                                    if (window.turnstile && this.widgetId !== null) {
+                                        try {
+                                            window.turnstile.reset(this.widgetId);
+                                        } catch (e) {}
+                                    }
+                                });
+
+                                const observer = new MutationObserver(() => {
+                                    const newTheme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+                                    if (newTheme !== this.currentTheme) {
+                                        this.currentTheme = newTheme;
+                                        this.render();
+                                    }
+                                });
+                                observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+
+                                this.$cleanup(() => {
+                                    observer.disconnect();
+                                    if (window.turnstile && this.widgetId !== null) {
+                                        try {
+                                            window.turnstile.remove(this.widgetId);
+                                        } catch (e) {}
+                                    }
+                                });
+                            },
+                            render() {
+                                if (window.turnstile) {
+                                    if (this.widgetId !== null) {
+                                        try {
+                                            window.turnstile.remove(this.widgetId);
+                                        } catch (e) {}
+                                        this.widgetId = null;
+                                    }
+                                    this.widgetId = window.turnstile.render(this.$refs.turnstileEl, {
+                                        sitekey: '{{ config('services.turnstile.site_key') }}',
+                                        theme: this.currentTheme,
+                                        callback: (token) => {
+                                            $wire.set('turnstileResponse', token, false);
+                                        },
+                                        'expired-callback': () => {
+                                            $wire.set('turnstileResponse', '', false);
+                                        },
+                                        'error-callback': () => {
+                                            $wire.set('turnstileResponse', '', false);
+                                        }
+                                    });
+                                } else {
+                                    setTimeout(() => this.render(), 100);
+                                }
+                            }
+                        }"
+                        id="turnstile-container">
+                        <div x-ref="turnstileEl"></div>
+                    </div>
                     @error('turnstileResponse')
-                        <span class="text-xs text-rose-500 mt-1 block font-semibold">{{ $message }}</span>
+                        <span class="text-xs text-rose-500 mt-2 block font-semibold text-center">{{ $message }}</span>
                     @enderror
                 </div>
 
@@ -211,50 +272,3 @@ new class extends Component
         </div>
     </div>
 </div>
-
-@script
-<script>
-    let widgetId = null;
-
-    function renderTurnstile() {
-        const element = document.getElementById('cf-turnstile-widget');
-        if (!element) return;
-
-        if (window.turnstile) {
-            if (widgetId !== null) {
-                try {
-                    window.turnstile.remove(widgetId);
-                } catch (e) {}
-            }
-            widgetId = window.turnstile.render(element, {
-                sitekey: "{{ config('services.turnstile.site_key') }}",
-                theme: document.documentElement.classList.contains('dark') ? 'dark' : 'light',
-                callback: function(token) {
-                    $wire.set('turnstileResponse', token);
-                },
-                'expired-callback': function() {
-                    $wire.set('turnstileResponse', '');
-                },
-                'error-callback': function() {
-                    $wire.set('turnstileResponse', '');
-                }
-            });
-        } else {
-            setTimeout(renderTurnstile, 100);
-        }
-    }
-
-    renderTurnstile();
-
-    const observer = new MutationObserver(() => {
-        renderTurnstile();
-    });
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
-
-    $wire.on('reset-turnstile', () => {
-        if (window.turnstile && widgetId !== null) {
-            window.turnstile.reset(widgetId);
-        }
-    });
-</script>
-@endscript

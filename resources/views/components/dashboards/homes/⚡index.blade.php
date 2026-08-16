@@ -184,6 +184,46 @@ new class extends Component
         $role = auth()->user()->role;
     @endphp
 
+    <!-- Promotional Banner for ai.ryzumi.net -->
+    <div class="mb-8 p-6 md:p-7 rounded-[2rem] glass-card-static relative overflow-hidden border border-pink-500/30 dark:border-pink-500/20 bg-gradient-to-r from-pink-500/10 via-purple-500/10 to-rose-500/10 dark:from-pink-950/20 dark:via-purple-950/20 dark:to-rose-950/20 shadow-sm">
+        <!-- Background decorative icon -->
+        <div class="absolute -right-6 -bottom-6 w-40 h-40 text-pink-500/10 dark:text-pink-400/10 transform rotate-12 pointer-events-none">
+            <i class="fas fa-sparkles text-9xl"></i>
+        </div>
+
+        <div class="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div class="flex items-start gap-4 flex-1">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-pink-500 to-rose-500 text-white flex items-center justify-center text-xl shrink-0 shadow-lg shadow-pink-500/30">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="space-y-1">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="px-2.5 py-0.5 rounded-full text-[9px] font-bold bg-pink-500 text-white uppercase tracking-wider shadow-sm">
+                            {{ __('Special Platform') }}
+                        </span>
+                        <span class="px-2.5 py-0.5 rounded-full text-[9px] font-bold bg-violet-100 dark:bg-violet-900/40 text-violet-600 dark:text-violet-300 border border-violet-200 dark:border-violet-700/50">
+                            {{ __('Starts from 6k IDR / 28 Days • 5M Tokens') }}
+                        </span>
+                    </div>
+                    <h3 class="text-base md:text-lg font-extrabold text-slate-800 dark:text-white font-cute">
+                        {{ __('Need AI for Heavy Workloads & High Traffic?') }}
+                    </h3>
+                    <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
+                        {{ __('Get flexible generative AI access with higher rate limits, unrestricted usage, and dedicated token allocations on our specialized platform.') }}
+                    </p>
+                </div>
+            </div>
+
+            <div class="shrink-0 w-full md:w-auto">
+                <a href="https://ai.ryzumi.net" target="_blank" rel="noopener noreferrer"
+                    class="w-full md:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl btn-skeuo-primary text-white text-xs font-extrabold uppercase tracking-wider shadow-md hover:shadow-lg transition-all">
+                    <span>{{ __('Try ai.ryzumi.net') }}</span>
+                    <i class="fas fa-arrow-up-right-from-square text-xs"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
     @if ($role == 1)
         <!-- ================= ADMIN DASHBOARD ================= -->
         <div class="space-y-8">
