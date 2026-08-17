@@ -64,7 +64,7 @@
                                     {{ __('If you need AI for intensive use cases, commercial workloads, or greater flexibility, check out our dedicated platform at') }}
                                     <a href="https://ai.ryzumi.net" target="_blank" rel="noopener noreferrer"
                                         class="font-bold text-pink-600 dark:text-pink-400 hover:text-pink-700 dark:hover:text-pink-300 underline decoration-pink-300 dark:decoration-pink-600 underline-offset-2">ai.ryzumi.net</a>,
-                                    {{ __('starting from just 6k IDR per 28 days with 5M tokens.') }}
+                                    {{ __('starting from just 4k IDR per 28 days with 5M tokens.') }}
                                 </p>
                             </div>
                         </div>

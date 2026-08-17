@@ -202,7 +202,7 @@ new class extends Component
                             {{ __('Special Platform') }}
                         </span>
                         <span class="px-2.5 py-0.5 rounded-full text-[9px] font-bold bg-violet-100 dark:bg-violet-900/40 text-violet-600 dark:text-violet-300 border border-violet-200 dark:border-violet-700/50">
-                            {{ __('Starts from 6k IDR / 28 Days • 5M Tokens') }}
+                            {{ __('Starts from 4k IDR / 28 Days • 5M Tokens') }}
                         </span>
                     </div>
                     <h3 class="text-base md:text-lg font-extrabold text-slate-800 dark:text-white font-cute">
