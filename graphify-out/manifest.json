@@ -45,8 +45,8 @@
     "semantic_hash": ""
   },
   "app/Models/BackendConfig.php": {
-    "mtime": 1786388425.415459,
-    "ast_hash": "a53557b3002e0a6935db12399b094dae",
+    "mtime": 1787044592.1321993,
+    "ast_hash": "a309efba474aa27b05b424474a4bf1b4",
     "semantic_hash": ""
   },
   "app/Models/BlacklistedIp.php": {
@@ -105,8 +105,8 @@
     "semantic_hash": ""
   },
   "composer.json": {
-    "mtime": 1784302603.4120927,
-    "ast_hash": "f79a17691c63a19e62020b77652ee27b",
+    "mtime": 1787044525.775961,
+    "ast_hash": "35c05b162ac2c148a8d5b60d78306fc6",
     "semantic_hash": ""
   },
   "config/app.php": {
@@ -827,6 +827,21 @@
   "database/migrations/2026_08_18_000000_add_cooldown_until_to_user_ips_table.php": {
     "mtime": 1787043618.5288746,
     "ast_hash": "dddf0769bdecc8dc2d700060befee460",
+    "semantic_hash": ""
+  },
+  "app/Console/Commands/WarmApiCache.php": {
+    "mtime": 1787044645.6310039,
+    "ast_hash": "25dfaddd00cba1e0dd942a90d68bc2a7",
+    "semantic_hash": ""
+  },
+  "app/Services/ConcurrencyService.php": {
+    "mtime": 1787044577.1718736,
+    "ast_hash": "a0f86c5f2cf50f1b9a75981014d956dd",
+    "semantic_hash": ""
+  },
+  "tests/Unit/ConcurrencyServiceTest.php": {
+    "mtime": 1787044621.565574,
+    "ast_hash": "be63fa89f475eef06ee4f820a8c05a84",
     "semantic_hash": ""
   }
 }

@@ -61,6 +61,25 @@ class BackendConfig extends Model
     }
 
     /**
+     * Pre-warm and refresh Swagger schema caches across all active backend nodes concurrently.
+     */
+    public static function warmAllNodesCache(): array
+    {
+        $nodes = self::where('is_active', true)->get();
+        if ($nodes->isEmpty()) {
+            return [];
+        }
+
+        return \App\Services\ConcurrencyService::map($nodes, function ($node) {
+            return [
+                'node_id' => $node->id,
+                'name' => $node->name,
+                'data' => self::getSwaggerData($node),
+            ];
+        });
+    }
+
+    /**
      * Get swagger OpenAPI documentation data dynamically from backend node and inject local uploaders.
      *
      * @param BackendConfig|null $node
