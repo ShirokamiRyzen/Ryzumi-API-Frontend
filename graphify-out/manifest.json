@@ -80,8 +80,8 @@
     "semantic_hash": ""
   },
   "app/Models/UserIp.php": {
-    "mtime": 1784626220.5515187,
-    "ast_hash": "11ef72df906966852342dea4140ca89d",
+    "mtime": 1787043627.5079887,
+    "ast_hash": "2b68212035a9d6b173d189b11285be33",
     "semantic_hash": ""
   },
   "app/Providers/AppServiceProvider.php": {
@@ -365,13 +365,13 @@
     "semantic_hash": ""
   },
   "resources/views/components/dashboards/ip-users/\u26a1index.blade.php": {
-    "mtime": 1785934280.963839,
-    "ast_hash": "8be43cac206c2ba5b65ca21b4f218b03",
+    "mtime": 1787044036.5989482,
+    "ast_hash": "fbd68272ab1319fc454be01dd4de4795",
     "semantic_hash": ""
   },
   "resources/views/components/dashboards/ips/\u26a1index.blade.php": {
-    "mtime": 1785647957.0334024,
-    "ast_hash": "373d66c1d9bd5e0c9f20ef80226e4d8f",
+    "mtime": 1787044327.663671,
+    "ast_hash": "905be0ed526a3db5d4bbac2d8f9c559e",
     "semantic_hash": ""
   },
   "resources/views/components/dashboards/logs/\u26a1index.blade.php": {
@@ -535,8 +535,8 @@
     "semantic_hash": ""
   },
   "resources/views/layouts/dashboard.blade.php": {
-    "mtime": 1786384172.3173633,
-    "ast_hash": "5dc8c5e59631d0f4f23251cb4b4523c4",
+    "mtime": 1787044238.9257343,
+    "ast_hash": "a625327dceffc164d09185cbb27305c2",
     "semantic_hash": ""
   },
   "resources/views/pages/docs.blade.php": {
@@ -765,8 +765,8 @@
     "semantic_hash": ""
   },
   "lang/en.json": {
-    "mtime": 1786956561.6505232,
-    "ast_hash": "0db1f6f709c0b25da6f8516f84f33f23",
+    "mtime": 1787044163.7151973,
+    "ast_hash": "13b9778c1c4bcb624ff6fc30b0b17c62",
     "semantic_hash": ""
   },
   "app/Http/Controllers/LanguageController.php": {
@@ -780,23 +780,13 @@
     "semantic_hash": ""
   },
   "lang/id.json": {
-    "mtime": 1786956566.8635693,
-    "ast_hash": "92b251518bef9e0a2b4ea192256d9956",
+    "mtime": 1787044183.5666711,
+    "ast_hash": "9fb6a1bec17ecdbe5d7046e6e3802ecd",
     "semantic_hash": ""
   },
   "resources/views/components/language-switcher.blade.php": {
-    "mtime": 1785934777.967376,
-    "ast_hash": "45098ca0c7cce806a5419da80c17fc68",
-    "semantic_hash": ""
-  },
-  "lang/jv.json": {
-    "mtime": 1786956571.8794088,
-    "ast_hash": "fa33c3738363a79f9b4886b9089419bc",
-    "semantic_hash": ""
-  },
-  "lang/su.json": {
-    "mtime": 1786956575.7184086,
-    "ast_hash": "e6f8d2600dc1cf385e2c39259603110c",
+    "mtime": 1787044074.1379876,
+    "ast_hash": "9e80328aca0227d9204c452f17a59799",
     "semantic_hash": ""
   },
   "app/Models/UserWarn.php": {
@@ -832,6 +822,11 @@
   "resources/views/dashboards/warns/my-warn.blade.php": {
     "mtime": 1786067556.8258533,
     "ast_hash": "a833cb5936c95232b64430f410f50b50",
+    "semantic_hash": ""
+  },
+  "database/migrations/2026_08_18_000000_add_cooldown_until_to_user_ips_table.php": {
+    "mtime": 1787043618.5288746,
+    "ast_hash": "dddf0769bdecc8dc2d700060befee460",
     "semantic_hash": ""
   }
 }

@@ -14,9 +14,12 @@
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-    <!-- Chart.js for Live Stats -->
+    <!-- Chart.js, Tippy.js, and SweetAlert2 -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://unpkg.com/@popperjs/core@2"></script>
+    <script src="https://unpkg.com/tippy.js@6"></script>
+    <link rel="stylesheet" href="https://unpkg.com/tippy.js@6/dist/tippy.css" />
 
     @include('partials.theme-init')
     @include('partials.anti-debugger')
@@ -133,6 +136,55 @@
         });
     };
 
+    window.showCooldownInfoModal = () => {
+        if (window.tippy && typeof window.tippy.hideAll === 'function') {
+            window.tippy.hideAll();
+        }
+        if (document.activeElement) {
+            document.activeElement.blur();
+        }
+
+        const isDark = document.documentElement.classList.contains('dark');
+        Swal.fire({
+            title: '<div class="flex items-center justify-center gap-2.5 text-lg font-extrabold font-cute text-slate-800 dark:text-white"><i class="fas fa-clock text-pink-500 text-xl"></i> {{ __("IP Slot Cooldown (48h)") }}</div>',
+            html: `
+                <div class="text-left space-y-4 text-xs leading-relaxed text-slate-600 dark:text-slate-300 pt-3">
+                    <div class="p-4 rounded-2xl bg-pink-500/10 border border-pink-500/20 text-pink-700 dark:text-pink-300">
+                        <strong class="font-bold block mb-1 text-pink-600 dark:text-pink-400 text-xs sm:text-sm"><i class="fas fa-shield-halved mr-1.5"></i> {{ __("Feature Purpose") }}:</strong>
+                        <p class="text-[11px] sm:text-xs leading-relaxed">{{ __("Prevent excessive IP rotation or slot abuse to ensure API reliability and security.") }}</p>
+                    </div>
+                    <div class="space-y-3 p-4 rounded-2xl bg-slate-50 dark:bg-[#11131e] border border-slate-200 dark:border-[#202230]">
+                        <strong class="font-bold text-slate-800 dark:text-slate-100 block text-xs sm:text-sm"><i class="fas fa-info-circle mr-1.5 text-amber-500"></i> {{ __("Cooldown Rules") }}:</strong>
+                        <ul class="space-y-2.5 text-[11px] sm:text-xs text-slate-600 dark:text-slate-400">
+                            <li class="flex items-start gap-2">
+                                <span class="w-5 h-5 rounded-lg bg-pink-500/10 text-pink-500 flex items-center justify-center text-[10px] mt-0.5 shrink-0"><i class="fas fa-pen"></i></span>
+                                <span><strong>{{ __("Edit IP") }}:</strong> {{ __("After modifying an IP address, this slot enters a 48-hour cooldown before it can be edited or deleted again.") }}</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="w-5 h-5 rounded-lg bg-pink-500/10 text-pink-500 flex items-center justify-center text-[10px] mt-0.5 shrink-0"><i class="fas fa-plus"></i></span>
+                                <span><strong>{{ __("Add IP") }}:</strong> {{ __("Newly whitelisted IPs enter a 48-hour cooldown before they can be edited or deleted.") }}</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="w-5 h-5 rounded-lg bg-emerald-500/10 text-emerald-500 flex items-center justify-center text-[10px] mt-0.5 shrink-0"><i class="fas fa-layer-group"></i></span>
+                                <span><strong>{{ __("Independent Slots") }}:</strong> {{ __("Each IP slot operates on its own separate cooldown timer without affecting other slots.") }}</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            `,
+            icon: 'info',
+            width: window.innerWidth < 640 ? '92%' : '660px',
+            padding: window.innerWidth < 640 ? '1.25rem' : '2rem',
+            background: isDark ? '#181a24' : '#ffffff',
+            color: isDark ? '#f8fafc' : '#0f172a',
+            confirmButtonColor: '#ec4899',
+            confirmButtonText: '{{ __("I Understand") }}',
+            customClass: {
+                popup: 'rounded-3xl border border-slate-200 dark:border-[#202230] shadow-2xl'
+            }
+        });
+    };
+
     document.addEventListener('livewire:navigating', () => {
         document.querySelectorAll('.page-transition').forEach(el => {
             el.style.opacity = '0';
@@ -157,6 +209,16 @@
                 el.style.willChange = 'auto';
             }, 450);
         });
+
+        // Initialize Tippy Tooltips (mouseenter only, not on focus)
+        if (window.tippy) {
+            window.tippy('[data-tippy-content]', {
+                allowHTML: true,
+                animation: 'fade',
+                trigger: 'mouseenter',
+                hideOnClick: true,
+            });
+        }
 
         // Sidebar Scroll Position Preservation
         const sidebarNav = document.getElementById('sidebar-nav');

@@ -11,16 +11,6 @@
             'name' => 'Indonesia',
             'short' => 'ID',
             'flag_svg' => '<svg class="w-4 h-3 rounded-[2px] object-cover shrink-0 shadow-xs border border-slate-200/50 dark:border-slate-700/50" viewBox="0 0 640 480"><path fill="#e70011" d="M0 0h640v240H0z"/><path fill="#fff" d="M0 240h640v240H0z"/></svg>'
-        ],
-        'jv' => [
-            'name' => 'Jawa',
-            'short' => 'JV',
-            'flag_svg' => '<svg class="w-4 h-3 rounded-[2px] object-cover shrink-0 shadow-xs border border-slate-200/50 dark:border-slate-700/50" viewBox="0 0 640 480"><path fill="#e70011" d="M0 0h640v240H0z"/><path fill="#fff" d="M0 240h640v240H0z"/><circle cx="320" cy="240" r="100" fill="#f59e0b"/><text x="320" y="275" font-size="110" font-weight="bold" fill="#ffffff" text-anchor="middle" font-family="sans-serif">JV</text></svg>'
-        ],
-        'su' => [
-            'name' => 'Sunda',
-            'short' => 'SU',
-            'flag_svg' => '<svg class="w-4 h-3 rounded-[2px] object-cover shrink-0 shadow-xs border border-slate-200/50 dark:border-slate-700/50" viewBox="0 0 640 480"><path fill="#e70011" d="M0 0h640v240H0z"/><path fill="#fff" d="M0 240h640v240H0z"/><circle cx="320" cy="240" r="100" fill="#10b981"/><text x="320" y="275" font-size="110" font-weight="bold" fill="#ffffff" text-anchor="middle" font-family="sans-serif">SU</text></svg>'
         ]
     ];
     $locales = [];

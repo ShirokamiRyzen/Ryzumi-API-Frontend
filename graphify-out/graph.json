@@ -307,8 +307,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_http_controllers_controller",
-      "community": 1,
-      "community_name": "Illuminate\\Http\\Request",
+      "community": 4,
+      "community_name": "Illuminate\\Database\\Eloquent\\Model",
       "norm_label": "controller.php"
     },
     {
@@ -318,8 +318,8 @@
       "source_location": "L5",
       "_origin": "ast",
       "id": "app_http_controllers_controller_controller",
-      "community": 1,
-      "community_name": "Illuminate\\Http\\Request",
+      "community": 4,
+      "community_name": "Illuminate\\Database\\Eloquent\\Model",
       "norm_label": "controller"
     },
     {
@@ -626,8 +626,8 @@
       "source_location": "L12",
       "_origin": "ast",
       "id": "app_models_blacklistedip_blacklistedip_booted",
-      "community": 4,
-      "community_name": "Illuminate\\Database\\Eloquent\\Model",
+      "community": 2,
+      "community_name": "User",
       "norm_label": ".booted()"
     },
     {
@@ -939,21 +939,54 @@
       "norm_label": "userip"
     },
     {
+      "label": ".casts()",
+      "file_type": "code",
+      "source_file": "app/Models/UserIp.php",
+      "source_location": "L20",
+      "_origin": "ast",
+      "id": "app_models_userip_userip_casts",
+      "community": 4,
+      "community_name": "Illuminate\\Database\\Eloquent\\Model",
+      "norm_label": ".casts()"
+    },
+    {
       "label": ".booted()",
       "file_type": "code",
       "source_file": "app/Models/UserIp.php",
-      "source_location": "L19",
+      "source_location": "L27",
       "_origin": "ast",
       "id": "app_models_userip_userip_booted",
+      "community": 2,
+      "community_name": "User",
+      "norm_label": ".booted()"
+    },
+    {
+      "label": ".isOnCooldown()",
+      "file_type": "code",
+      "source_file": "app/Models/UserIp.php",
+      "source_location": "L41",
+      "_origin": "ast",
+      "id": "app_models_userip_userip_isoncooldown",
       "community": 4,
       "community_name": "Illuminate\\Database\\Eloquent\\Model",
-      "norm_label": ".booted()"
+      "norm_label": ".isoncooldown()"
+    },
+    {
+      "label": ".getRemainingCooldownForHumans()",
+      "file_type": "code",
+      "source_file": "app/Models/UserIp.php",
+      "source_location": "L49",
+      "_origin": "ast",
+      "id": "app_models_userip_userip_getremainingcooldownforhumans",
+      "community": 4,
+      "community_name": "Illuminate\\Database\\Eloquent\\Model",
+      "norm_label": ".getremainingcooldownforhumans()"
     },
     {
       "label": ".user()",
       "file_type": "code",
       "source_file": "app/Models/UserIp.php",
-      "source_location": "L33",
+      "source_location": "L69",
       "_origin": "ast",
       "id": "app_models_userip_userip_user",
       "community": 4,
@@ -2743,6 +2776,39 @@
       "norm_label": "down()"
     },
     {
+      "label": "2026_08_18_000000_add_cooldown_until_to_user_ips_table.php",
+      "file_type": "code",
+      "source_file": "database/migrations/2026_08_18_000000_add_cooldown_until_to_user_ips_table.php",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "database_migrations_2026_08_18_000000_add_cooldown_until_to_user_ips_table",
+      "community": 116,
+      "community_name": "2026_08_18_000000_add_cooldown_until_to_user_ips_table.php",
+      "norm_label": "2026_08_18_000000_add_cooldown_until_to_user_ips_table.php"
+    },
+    {
+      "label": "up()",
+      "file_type": "code",
+      "source_file": "database/migrations/2026_08_18_000000_add_cooldown_until_to_user_ips_table.php",
+      "source_location": "L12",
+      "_origin": "ast",
+      "id": "database_migrations_2026_08_18_000000_add_cooldown_until_to_user_ips_table_up",
+      "community": 116,
+      "community_name": "2026_08_18_000000_add_cooldown_until_to_user_ips_table.php",
+      "norm_label": "up()"
+    },
+    {
+      "label": "down()",
+      "file_type": "code",
+      "source_file": "database/migrations/2026_08_18_000000_add_cooldown_until_to_user_ips_table.php",
+      "source_location": "L22",
+      "_origin": "ast",
+      "id": "database_migrations_2026_08_18_000000_add_cooldown_until_to_user_ips_table_down",
+      "community": 116,
+      "community_name": "2026_08_18_000000_add_cooldown_until_to_user_ips_table.php",
+      "norm_label": "down()"
+    },
+    {
       "label": "DatabaseSeeder.php",
       "file_type": "code",
       "source_file": "database/seeders/DatabaseSeeder.php",
@@ -3645,6 +3711,28 @@
       "norm_label": "settab("
     },
     {
+      "label": "startEdit({{ $ip->id }})",
+      "file_type": "code",
+      "source_file": "resources/views/components/dashboards/ip-users/\u26a1index.blade.php",
+      "source_location": null,
+      "_origin": "ast",
+      "id": "resources_views_components_dashboards_ip_users_index_blade_php_startedit_ip_id",
+      "community": 44,
+      "community_name": "ip-users/\u26a1index.blade.php",
+      "norm_label": "startedit({{ $ip->id }})"
+    },
+    {
+      "label": "cancelEdit",
+      "file_type": "code",
+      "source_file": "resources/views/components/dashboards/ip-users/\u26a1index.blade.php",
+      "source_location": null,
+      "_origin": "ast",
+      "id": "resources_views_components_dashboards_ip_users_index_blade_php_canceledit",
+      "community": 44,
+      "community_name": "ip-users/\u26a1index.blade.php",
+      "norm_label": "canceledit"
+    },
+    {
       "label": "ips/\u26a1index.blade.php",
       "file_type": "code",
       "source_file": "resources/views/components/dashboards/ips/\u26a1index.blade.php",
@@ -3667,15 +3755,15 @@
       "norm_label": "usecurrentip"
     },
     {
-      "label": "saveEdit",
+      "label": "startEdit({{ $ip->id }})",
       "file_type": "code",
       "source_file": "resources/views/components/dashboards/ips/\u26a1index.blade.php",
       "source_location": null,
       "_origin": "ast",
-      "id": "saveedit",
+      "id": "resources_views_components_dashboards_ips_index_blade_php_startedit_ip_id",
       "community": 17,
       "community_name": "ips/\u26a1index.blade.php",
-      "norm_label": "saveedit"
+      "norm_label": "startedit({{ $ip->id }})"
     },
     {
       "label": "cancelEdit",
@@ -3689,15 +3777,15 @@
       "norm_label": "canceledit"
     },
     {
-      "label": "startEdit({{ $ip->id }})",
+      "label": "useCurrentIpForEdit",
       "file_type": "code",
       "source_file": "resources/views/components/dashboards/ips/\u26a1index.blade.php",
       "source_location": null,
       "_origin": "ast",
-      "id": "startedit_ip_id",
+      "id": "usecurrentipforedit",
       "community": 17,
       "community_name": "ips/\u26a1index.blade.php",
-      "norm_label": "startedit({{ $ip->id }})"
+      "norm_label": "usecurrentipforedit"
     },
     {
       "label": "logs/\u26a1index.blade.php",
@@ -8925,7 +9013,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "app/Models/UserIp.php",
-      "source_location": "L19",
+      "source_location": "L27",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_models_userip_userip",
@@ -8936,7 +9024,40 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "app/Models/UserIp.php",
-      "source_location": "L33",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_models_userip_userip",
+      "target": "app_models_userip_userip_casts",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "app/Models/UserIp.php",
+      "source_location": "L49",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_models_userip_userip",
+      "target": "app_models_userip_userip_getremainingcooldownforhumans",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "app/Models/UserIp.php",
+      "source_location": "L41",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_models_userip_userip",
+      "target": "app_models_userip_userip_isoncooldown",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "app/Models/UserIp.php",
+      "source_location": "L69",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_models_userip_userip",
@@ -8947,7 +9068,7 @@
       "relation": "inherits",
       "confidence": "EXTRACTED",
       "source_file": "app/Models/UserIp.php",
-      "source_location": "L15",
+      "source_location": "L16",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_models_userip_userip",
@@ -8972,17 +9093,29 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "app/Models/UserIp.php",
-      "source_location": "L21",
+      "source_location": "L29",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_models_userip_userip_booted",
       "target": "static"
     },
     {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/Models/UserIp.php",
+      "source_location": "L51",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_models_userip_userip_getremainingcooldownforhumans",
+      "target": "app_models_userip_userip_isoncooldown",
+      "confidence_score": 1.0
+    },
+    {
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "app/Models/UserIp.php",
-      "source_location": "L33",
+      "source_location": "L69",
       "weight": 1.0,
       "context": "return_type",
       "_origin": "ast",
@@ -10540,6 +10673,28 @@
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
+      "source_file": "database/migrations/2026_08_18_000000_add_cooldown_until_to_user_ips_table.php",
+      "source_location": "L22",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "database_migrations_2026_08_18_000000_add_cooldown_until_to_user_ips_table",
+      "target": "database_migrations_2026_08_18_000000_add_cooldown_until_to_user_ips_table_down",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "database/migrations/2026_08_18_000000_add_cooldown_until_to_user_ips_table.php",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "database_migrations_2026_08_18_000000_add_cooldown_until_to_user_ips_table",
+      "target": "database_migrations_2026_08_18_000000_add_cooldown_until_to_user_ips_table_up",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
       "source_file": "database/seeders/DatabaseSeeder.php",
       "source_location": "L9",
       "weight": 1.0,
@@ -11605,6 +11760,17 @@
       "weight": 1.0,
       "_origin": "ast",
       "source": "resources_views_components_dashboards_ip_users_index_blade",
+      "target": "resources_views_components_dashboards_ip_users_index_blade_php_canceledit"
+    },
+    {
+      "relation": "binds_method",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "resources/views/components/dashboards/ip-users/\u26a1index.blade.php",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "resources_views_components_dashboards_ip_users_index_blade",
       "target": "resources_views_components_dashboards_ip_users_index_blade_php_selectuser_u_id"
     },
     {
@@ -11617,6 +11783,17 @@
       "_origin": "ast",
       "source": "resources_views_components_dashboards_ip_users_index_blade",
       "target": "resources_views_components_dashboards_ip_users_index_blade_php_settab"
+    },
+    {
+      "relation": "binds_method",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "resources/views/components/dashboards/ip-users/\u26a1index.blade.php",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "resources_views_components_dashboards_ip_users_index_blade",
+      "target": "resources_views_components_dashboards_ip_users_index_blade_php_startedit_ip_id"
     },
     {
       "relation": "binds_method",
@@ -11638,6 +11815,17 @@
       "weight": 1.0,
       "_origin": "ast",
       "source": "resources_views_components_dashboards_ips_index_blade",
+      "target": "resources_views_components_dashboards_ips_index_blade_php_startedit_ip_id"
+    },
+    {
+      "relation": "binds_method",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "resources/views/components/dashboards/ips/\u26a1index.blade.php",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "resources_views_components_dashboards_ips_index_blade",
       "target": "resources_views_components_dashboards_ips_index_blade_php_usecurrentip"
     },
     {
@@ -11649,18 +11837,7 @@
       "weight": 1.0,
       "_origin": "ast",
       "source": "resources_views_components_dashboards_ips_index_blade",
-      "target": "saveedit"
-    },
-    {
-      "relation": "binds_method",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "resources/views/components/dashboards/ips/\u26a1index.blade.php",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "resources_views_components_dashboards_ips_index_blade",
-      "target": "startedit_ip_id"
+      "target": "usecurrentipforedit"
     },
     {
       "relation": "binds_method",
@@ -13119,5 +13296,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "938be473002385b28af7e3aac6449a3d0f649278"
+  "built_at_commit": "7aeca33983f99c30290b06d6d7296b6d879dc6f0"
 }
