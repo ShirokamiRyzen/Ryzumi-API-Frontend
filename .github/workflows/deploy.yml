@@ -39,6 +39,9 @@ jobs:
               --no-interaction \
               --no-scripts
 
+            echo "Cleaning stale bootstrap cache manifests..."
+            rm -f bootstrap/cache/*.php || true
+
             echo "Running package discovery..."
             php artisan package:discover --ansi
 

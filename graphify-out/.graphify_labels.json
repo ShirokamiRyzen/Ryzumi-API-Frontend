@@ -1,6 +1,6 @@
 {
   "0": "composer.json",
-  "1": "Illuminate\\Http\\Request",
+  "1": "BackendConfig",
   "2": "User",
   "3": "scripts",
   "4": "Illuminate\\Database\\Eloquent\\Model",
@@ -9,7 +9,7 @@
   "7": "Ryzumi API Gateway & Subscription Frontend",
   "8": "seasonal-overlay.js",
   "9": "anti-debugger.js",
-  "10": "Statistic.php",
+  "10": "Illuminate\\Console\\Command",
   "11": "AppServiceProvider",
   "12": "plans/⚡index.blade.php",
   "13": "app.blade.php",
@@ -123,8 +123,5 @@
   "121": "dashboards.warns.index",
   "122": "dashboards.warns.my-warn",
   "123": "config",
-  "124": "static",
-  "125": "Plan",
-  "126": "TestPresentationSeeder.php",
-  "127": "UserWarn"
+  "124": "Illuminate\\Http\\Request"
 }

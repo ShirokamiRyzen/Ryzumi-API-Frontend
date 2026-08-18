@@ -1,22 +1,22 @@
 # Graph Report - Ryzumi-API-Frontend  (2026-08-18)
 
 ## Corpus Check
-- 156 files · ~131,075 words
+- 156 files · ~131,094 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 576 nodes · 644 edges · 128 communities (93 shown, 35 thin omitted)
+- 577 nodes · 646 edges · 125 communities (91 shown, 34 thin omitted)
 - Extraction: 95% EXTRACTED · 5% INFERRED · 0% AMBIGUOUS · INFERRED: 30 edges (avg confidence: 0.77)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `37b70d80`
+- Built from commit: `f9e9cb32`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - composer.json
-- Illuminate\Http\Request
+- BackendConfig
 - User
 - scripts
 - Illuminate\Database\Eloquent\Model
@@ -25,7 +25,7 @@
 - Ryzumi API Gateway & Subscription Frontend
 - seasonal-overlay.js
 - anti-debugger.js
-- Statistic.php
+- Illuminate\Console\Command
 - AppServiceProvider
 - plans/⚡index.blade.php
 - app.blade.php
@@ -76,10 +76,7 @@
 - dashboards.warns.index
 - dashboards.warns.my-warn
 - config
-- static
-- Plan
-- TestPresentationSeeder.php
-- UserWarn
+- Illuminate\Http\Request
 
 ## God Nodes (most connected - your core abstractions)
 1. `BackendConfig` - 19 edges
@@ -94,41 +91,41 @@
 10. `Ryzumi API Gateway & Subscription Frontend` - 8 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `PaymentController` --inherits--> `Controller`  [EXTRACTED]
-  app/Http/Controllers/Api/PaymentController.php → app/Http/Controllers/Controller.php
-- `HomeController` --inherits--> `Controller`  [EXTRACTED]
-  app/Http/Controllers/HomeController.php → app/Http/Controllers/Controller.php
 - `ProxyController` --inherits--> `Controller`  [EXTRACTED]
   app/Http/Controllers/Api/ProxyController.php → app/Http/Controllers/Controller.php
 - `LanguageController` --inherits--> `Controller`  [EXTRACTED]
   app/Http/Controllers/LanguageController.php → app/Http/Controllers/Controller.php
+- `PaymentController` --inherits--> `Controller`  [EXTRACTED]
+  app/Http/Controllers/Api/PaymentController.php → app/Http/Controllers/Controller.php
+- `HomeController` --inherits--> `Controller`  [EXTRACTED]
+  app/Http/Controllers/HomeController.php → app/Http/Controllers/Controller.php
 - `AntiDebuggerMiddlewareTest` --inherits--> `TestCase`  [EXTRACTED]
   tests/Unit/AntiDebuggerMiddlewareTest.php → tests/TestCase.php
 
 ## Import Cycles
 - None detected.
 
-## Communities (128 total, 35 thin omitted)
+## Communities (125 total, 34 thin omitted)
 
 ### Community 0 - "composer.json"
 Cohesion: 0.05
 Nodes (38): autoload, autoload-dev, psr-4, psr-4, description, extra, laravel, keywords (+30 more)
 
-### Community 1 - "Illuminate\Http\Request"
-Cohesion: 0.09
-Nodes (15): ProxyController, Controller, LanguageController, AntiDebuggerMiddleware, ForcePasswordChange, RedirectIfSuspended, SetLocale, BackendConfig (+7 more)
+### Community 1 - "BackendConfig"
+Cohesion: 0.20
+Nodes (5): ProxyController, BackendConfig, S3Config, Illuminate\Http\JsonResponse, Illuminate\Http\Response
 
 ### Community 2 - "User"
-Cohesion: 0.14
-Nodes (4): User, Illuminate\Contracts\Auth\MustVerifyEmail, Illuminate\Foundation\Auth\User, Illuminate\Notifications\Notifiable
+Cohesion: 0.07
+Nodes (11): User, UserWarn, UserFactory, DatabaseSeeder, Illuminate\Contracts\Auth\MustVerifyEmail, Illuminate\Database\Console\Seeds\WithoutModelEvents, Illuminate\Database\Eloquent\Factories\Factory, Illuminate\Database\Eloquent\Factories\HasFactory (+3 more)
 
 ### Community 3 - "scripts"
 Cohesion: 0.08
-Nodes (26): scripts, dev, post-autoload-dump, post-create-project-cmd, post-root-package-install, post-update-cmd, pre-package-uninstall, setup (+18 more)
+Nodes (27): scripts, dev, post-autoload-dump, post-create-project-cmd, post-root-package-install, post-update-cmd, pre-package-uninstall, setup (+19 more)
 
 ### Community 4 - "Illuminate\Database\Eloquent\Model"
-Cohesion: 0.19
-Nodes (5): BlacklistedIp, CategoryPlan, UserIp, Illuminate\Database\Eloquent\Model, Illuminate\Database\Eloquent\Relations\BelongsTo
+Cohesion: 0.09
+Nodes (13): PaymentController, Controller, HomeController, BlacklistedIp, CategoryPlan, Plan, Statistic, UserIp (+5 more)
 
 ### Community 5 - "2. Standard Workflow for Adding New Features"
 Cohesion: 0.17
@@ -150,9 +147,9 @@ Nodes (9): animate(), handleMouseLeave(), handleMouseMove(), handleVisibilityCha
 Cohesion: 0.36
 Nodes (11): blockContextAndKeys(), blockDynamicCodeExecution(), currentDiffs(), hardenAgainstInjectedDevtools(), init(), isDockedDevtoolsOpen(), setupConsoleGetterTrap(), setupDebuggerPulse() (+3 more)
 
-### Community 10 - "Statistic.php"
-Cohesion: 0.12
-Nodes (7): BackupDatabase, FakeRequestIncrementer, WarmApiCache, HomeController, Statistic, ConcurrencyService, Illuminate\Console\Command
+### Community 10 - "Illuminate\Console\Command"
+Cohesion: 0.16
+Nodes (5): BackupDatabase, FakeRequestIncrementer, WarmApiCache, ConcurrencyService, Illuminate\Console\Command
 
 ### Community 12 - "plans/⚡index.blade.php"
 Cohesion: 0.33
@@ -218,30 +215,22 @@ Nodes (4): closeCreateModal, closeDetail, selectUser({{ $u->id }}, , showDetail(
 Cohesion: 0.20
 Nodes (10): pestphp/pest-plugin, php-http/discovery, config, allow-plugins, optimize-autoloader, platform, preferred-install, sort-packages (+2 more)
 
-### Community 124 - "static"
-Cohesion: 0.28
-Nodes (3): UserFactory, Illuminate\Database\Eloquent\Factories\Factory, static
-
-### Community 125 - "Plan"
-Cohesion: 0.25
-Nodes (3): PaymentController, Plan, Illuminate\Database\Eloquent\Relations\HasMany
-
-### Community 126 - "TestPresentationSeeder.php"
-Cohesion: 0.43
-Nodes (4): DatabaseSeeder, TestPresentationSeeder, Illuminate\Database\Console\Seeds\WithoutModelEvents, Illuminate\Database\Seeder
+### Community 124 - "Illuminate\Http\Request"
+Cohesion: 0.20
+Nodes (9): LanguageController, AntiDebuggerMiddleware, ForcePasswordChange, RedirectIfSuspended, SetLocale, Closure, Illuminate\Http\RedirectResponse, Illuminate\Http\Request (+1 more)
 
 ## Knowledge Gaps
 - **190 isolated node(s):** `$schema`, `name`, `type`, `description`, `laravel` (+185 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **35 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **34 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `BackendConfig` connect `Illuminate\Http\Request` to `Statistic.php`, `static`, `Illuminate\Database\Eloquent\Model`, `TestPresentationSeeder.php`?**
+- **Why does `BackendConfig` connect `BackendConfig` to `Illuminate\Console\Command`, `User`, `Illuminate\Database\Eloquent\Model`?**
   _High betweenness centrality (0.019) - this node is a cross-community bridge._
-- **Why does `User` connect `User` to `Illuminate\Database\Eloquent\Model`, `static`, `Plan`, `UserWarn`?**
-  _High betweenness centrality (0.012) - this node is a cross-community bridge._
+- **Why does `User` connect `User` to `Illuminate\Database\Eloquent\Model`?**
+  _High betweenness centrality (0.011) - this node is a cross-community bridge._
 - **Why does `scripts` connect `scripts` to `composer.json`?**
   _High betweenness centrality (0.009) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `User` (e.g. with `.handleCallback()` and `.run()`) actually correct?**
@@ -250,5 +239,5 @@ _Questions this graph is uniquely positioned to answer:_
   _190 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `composer.json` be split into smaller, more focused modules?**
   _Cohesion score 0.05128205128205128 - nodes in this community are weakly interconnected._
-- **Should `Illuminate\Http\Request` be split into smaller, more focused modules?**
-  _Cohesion score 0.09276018099547512 - nodes in this community are weakly interconnected._
+- **Should `User` be split into smaller, more focused modules?**
+  _Cohesion score 0.06906906906906907 - nodes in this community are weakly interconnected._
