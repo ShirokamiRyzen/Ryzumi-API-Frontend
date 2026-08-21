@@ -159,27 +159,27 @@ class BackendConfig extends Model
                                     'required' => ['file']
                                 ]
                             ]
-                        ],
-                        'responses' => [
-                            '200' => [
-                                'description' => 'File uploaded successfully',
-                                'content' => [
-                                    'application/json' => [
-                                        'schema' => [
-                                            'type' => 'object',
-                                            'properties' => [
-                                                'success' => [
-                                                    'type' => 'boolean'
-                                                ],
-                                                'url' => [
-                                                    'type' => 'string'
-                                                ],
-                                                'fileName' => [
-                                                    'type' => 'string'
-                                                ],
-                                                'size' => [
-                                                    'type' => 'integer'
-                                                ]
+                        ]
+                    ],
+                    'responses' => [
+                        '200' => [
+                            'description' => 'File uploaded successfully',
+                            'content' => [
+                                'application/json' => [
+                                    'schema' => [
+                                        'type' => 'object',
+                                        'properties' => [
+                                            'success' => [
+                                                'type' => 'boolean'
+                                            ],
+                                            'url' => [
+                                                'type' => 'string'
+                                            ],
+                                            'filename' => [
+                                                'type' => 'string'
+                                            ],
+                                            'size' => [
+                                                'type' => 'integer'
                                             ]
                                         ]
                                     ]

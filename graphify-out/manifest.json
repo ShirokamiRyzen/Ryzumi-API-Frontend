@@ -15,8 +15,8 @@
     "semantic_hash": ""
   },
   "app/Http/Controllers/Api/ProxyController.php": {
-    "mtime": 1786388946.8082795,
-    "ast_hash": "a1a375d453693633e41c0025eda638c5",
+    "mtime": 1787322234.226569,
+    "ast_hash": "0fddef11f52e2f4e44f3685afe9988c6",
     "semantic_hash": ""
   },
   "app/Http/Controllers/Controller.php": {
@@ -45,8 +45,8 @@
     "semantic_hash": ""
   },
   "app/Models/BackendConfig.php": {
-    "mtime": 1787044592.1321993,
-    "ast_hash": "a309efba474aa27b05b424474a4bf1b4",
+    "mtime": 1787322229.29759,
+    "ast_hash": "4c7ae6b0c50d69f6120d3c926acea336",
     "semantic_hash": ""
   },
   "app/Models/BlacklistedIp.php": {

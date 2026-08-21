@@ -627,6 +627,7 @@ class ProxyController extends Controller
             return response()->json([
                 'success' => true,
                 'url' => $url,
+                'filename' => $key,
                 'fileName' => $key,
                 'size' => strlen($contents)
             ]);
