@@ -140,8 +140,8 @@
     "semantic_hash": ""
   },
   "config/mail.php": {
-    "mtime": 1779700312.0,
-    "ast_hash": "18601a927b48d38337ba2077426a7d60",
+    "mtime": 1788581624.6298544,
+    "ast_hash": "a182cb4f6a911df231aca9aca91923ca",
     "semantic_hash": ""
   },
   "config/queue.php": {
