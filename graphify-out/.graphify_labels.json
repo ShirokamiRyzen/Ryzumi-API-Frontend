@@ -1,6 +1,6 @@
 {
   "0": "composer.json",
-  "1": "BackendConfig",
+  "1": "Illuminate\\Http\\Request",
   "2": "User",
   "3": "scripts",
   "4": "Illuminate\\Database\\Eloquent\\Model",
@@ -72,7 +72,6 @@
   "70": "ip-check/index.blade.php",
   "71": "docs.blade.php",
   "72": "ip-check.blade.php",
-  "73": "bootstrap/app.php",
   "74": "config/app.php",
   "75": "database.php",
   "76": "filesystems.php",
@@ -122,6 +121,5 @@
   "120": "acknowledge({{ $activeWarn->id }})",
   "121": "dashboards.warns.index",
   "122": "dashboards.warns.my-warn",
-  "123": "config",
-  "124": "Illuminate\\Http\\Request"
+  "123": "config"
 }

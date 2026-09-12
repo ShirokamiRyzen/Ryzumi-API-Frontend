@@ -95,8 +95,8 @@
     "semantic_hash": ""
   },
   "bootstrap/app.php": {
-    "mtime": 1789217469.6987634,
-    "ast_hash": "c99ec6149c02c7ce366bec2abe0f38f4",
+    "mtime": 1789218147.437407,
+    "ast_hash": "1719287d10c3da40ca4b4ef1dbbd0e4c",
     "semantic_hash": ""
   },
   "bootstrap/providers.php": {
@@ -842,6 +842,11 @@
   "tests/Unit/ConcurrencyServiceTest.php": {
     "mtime": 1787044621.565574,
     "ast_hash": "be63fa89f475eef06ee4f820a8c05a84",
+    "semantic_hash": ""
+  },
+  "app/Http/Middleware/TrustRealClientIp.php": {
+    "mtime": 1789218073.9613216,
+    "ast_hash": "109423412031d1adf13675f874219476",
     "semantic_hash": ""
   }
 }

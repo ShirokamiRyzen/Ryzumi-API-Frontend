@@ -186,8 +186,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_http_controllers_api_proxycontroller",
-      "community": 1,
-      "community_name": "BackendConfig",
+      "community": 4,
+      "community_name": "Illuminate\\Database\\Eloquent\\Model",
       "norm_label": "proxycontroller.php"
     },
     {
@@ -198,7 +198,7 @@
       "_origin": "ast",
       "id": "app_http_controllers_api_proxycontroller_proxycontroller",
       "community": 1,
-      "community_name": "BackendConfig",
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": "proxycontroller"
     },
     {
@@ -209,7 +209,7 @@
       "_origin": "ast",
       "id": "app_http_controllers_api_proxycontroller_proxycontroller_proxy",
       "community": 1,
-      "community_name": "BackendConfig",
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": ".proxy()"
     },
     {
@@ -220,7 +220,7 @@
       "_origin": "ast",
       "id": "app_http_controllers_api_proxycontroller_proxycontroller_authorizeclient",
       "community": 1,
-      "community_name": "BackendConfig",
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": ".authorizeclient()"
     },
     {
@@ -231,7 +231,7 @@
       "_origin": "ast",
       "id": "app_http_controllers_api_proxycontroller_proxycontroller_resolveuserdata",
       "community": 1,
-      "community_name": "BackendConfig",
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": ".resolveuserdata()"
     },
     {
@@ -242,7 +242,7 @@
       "_origin": "ast",
       "id": "app_http_controllers_api_proxycontroller_proxycontroller_checkcategorypermission",
       "community": 1,
-      "community_name": "BackendConfig",
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": ".checkcategorypermission()"
     },
     {
@@ -253,7 +253,7 @@
       "_origin": "ast",
       "id": "app_http_controllers_api_proxycontroller_proxycontroller_checkratelimits",
       "community": 1,
-      "community_name": "BackendConfig",
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": ".checkratelimits()"
     },
     {
@@ -264,7 +264,7 @@
       "_origin": "ast",
       "id": "app_http_controllers_api_proxycontroller_proxycontroller_forwardrequest",
       "community": 1,
-      "community_name": "BackendConfig",
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": ".forwardrequest()"
     },
     {
@@ -275,7 +275,7 @@
       "_origin": "ast",
       "id": "app_http_controllers_api_proxycontroller_proxycontroller_sendbackendrequest",
       "community": 1,
-      "community_name": "BackendConfig",
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": ".sendbackendrequest()"
     },
     {
@@ -286,7 +286,7 @@
       "_origin": "ast",
       "id": "app_http_controllers_api_proxycontroller_proxycontroller_logapiaccess",
       "community": 1,
-      "community_name": "BackendConfig",
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": ".logapiaccess()"
     },
     {
@@ -297,7 +297,7 @@
       "_origin": "ast",
       "id": "app_http_controllers_api_proxycontroller_proxycontroller_incrementstats",
       "community": 1,
-      "community_name": "BackendConfig",
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": ".incrementstats()"
     },
     {
@@ -308,7 +308,7 @@
       "_origin": "ast",
       "id": "app_http_controllers_api_proxycontroller_proxycontroller_buildclientresponse",
       "community": 1,
-      "community_name": "BackendConfig",
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": ".buildclientresponse()"
     },
     {
@@ -319,7 +319,7 @@
       "_origin": "ast",
       "id": "app_http_controllers_api_proxycontroller_proxycontroller_getcategoryforpath",
       "community": 1,
-      "community_name": "BackendConfig",
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": ".getcategoryforpath()"
     },
     {
@@ -330,7 +330,7 @@
       "_origin": "ast",
       "id": "app_http_controllers_api_proxycontroller_proxycontroller_handledirects3upload",
       "community": 1,
-      "community_name": "BackendConfig",
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": ".handledirects3upload()"
     },
     {
@@ -395,7 +395,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_http_controllers_languagecontroller",
-      "community": 124,
+      "community": 1,
       "community_name": "Illuminate\\Http\\Request",
       "norm_label": "languagecontroller.php"
     },
@@ -406,7 +406,7 @@
       "source_location": "L11",
       "_origin": "ast",
       "id": "app_http_controllers_languagecontroller_languagecontroller",
-      "community": 124,
+      "community": 1,
       "community_name": "Illuminate\\Http\\Request",
       "norm_label": "languagecontroller"
     },
@@ -417,7 +417,7 @@
       "source_location": "L18",
       "_origin": "ast",
       "id": "app_http_controllers_languagecontroller_languagecontroller_getallowedlocales",
-      "community": 124,
+      "community": 1,
       "community_name": "Illuminate\\Http\\Request",
       "norm_label": ".getallowedlocales()"
     },
@@ -428,7 +428,7 @@
       "source_location": "L45",
       "_origin": "ast",
       "id": "app_http_controllers_languagecontroller_languagecontroller_switch",
-      "community": 124,
+      "community": 1,
       "community_name": "Illuminate\\Http\\Request",
       "norm_label": ".switch()"
     },
@@ -439,7 +439,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_http_middleware_antidebuggermiddleware",
-      "community": 124,
+      "community": 1,
       "community_name": "Illuminate\\Http\\Request",
       "norm_label": "antidebuggermiddleware.php"
     },
@@ -450,7 +450,7 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "app_http_middleware_antidebuggermiddleware_antidebuggermiddleware",
-      "community": 124,
+      "community": 1,
       "community_name": "Illuminate\\Http\\Request",
       "norm_label": "antidebuggermiddleware"
     },
@@ -461,7 +461,7 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "app_http_middleware_antidebuggermiddleware_antidebuggermiddleware_handle",
-      "community": 124,
+      "community": 1,
       "community_name": "Illuminate\\Http\\Request",
       "norm_label": ".handle()"
     },
@@ -472,7 +472,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_http_middleware_forcepasswordchange",
-      "community": 124,
+      "community": 1,
       "community_name": "Illuminate\\Http\\Request",
       "norm_label": "forcepasswordchange.php"
     },
@@ -483,7 +483,7 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "app_http_middleware_forcepasswordchange_forcepasswordchange",
-      "community": 124,
+      "community": 1,
       "community_name": "Illuminate\\Http\\Request",
       "norm_label": "forcepasswordchange"
     },
@@ -494,7 +494,7 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "app_http_middleware_forcepasswordchange_forcepasswordchange_handle",
-      "community": 124,
+      "community": 1,
       "community_name": "Illuminate\\Http\\Request",
       "norm_label": ".handle()"
     },
@@ -505,7 +505,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_http_middleware_redirectifsuspended",
-      "community": 124,
+      "community": 1,
       "community_name": "Illuminate\\Http\\Request",
       "norm_label": "redirectifsuspended.php"
     },
@@ -516,7 +516,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "app_http_middleware_redirectifsuspended_redirectifsuspended",
-      "community": 124,
+      "community": 1,
       "community_name": "Illuminate\\Http\\Request",
       "norm_label": "redirectifsuspended"
     },
@@ -527,7 +527,7 @@
       "source_location": "L17",
       "_origin": "ast",
       "id": "app_http_middleware_redirectifsuspended_redirectifsuspended_handle",
-      "community": 124,
+      "community": 1,
       "community_name": "Illuminate\\Http\\Request",
       "norm_label": ".handle()"
     },
@@ -538,7 +538,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_http_middleware_setlocale",
-      "community": 124,
+      "community": 1,
       "community_name": "Illuminate\\Http\\Request",
       "norm_label": "setlocale.php"
     },
@@ -549,7 +549,7 @@
       "source_location": "L12",
       "_origin": "ast",
       "id": "app_http_middleware_setlocale_setlocale",
-      "community": 124,
+      "community": 1,
       "community_name": "Illuminate\\Http\\Request",
       "norm_label": "setlocale"
     },
@@ -560,7 +560,40 @@
       "source_location": "L19",
       "_origin": "ast",
       "id": "app_http_middleware_setlocale_setlocale_handle",
-      "community": 124,
+      "community": 1,
+      "community_name": "Illuminate\\Http\\Request",
+      "norm_label": ".handle()"
+    },
+    {
+      "label": "TrustRealClientIp.php",
+      "file_type": "code",
+      "source_file": "app/Http/Middleware/TrustRealClientIp.php",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "app_http_middleware_trustrealclientip",
+      "community": 1,
+      "community_name": "Illuminate\\Http\\Request",
+      "norm_label": "trustrealclientip.php"
+    },
+    {
+      "label": "TrustRealClientIp",
+      "file_type": "code",
+      "source_file": "app/Http/Middleware/TrustRealClientIp.php",
+      "source_location": "L9",
+      "_origin": "ast",
+      "id": "app_http_middleware_trustrealclientip_trustrealclientip",
+      "community": 1,
+      "community_name": "Illuminate\\Http\\Request",
+      "norm_label": "trustrealclientip"
+    },
+    {
+      "label": ".handle()",
+      "file_type": "code",
+      "source_file": "app/Http/Middleware/TrustRealClientIp.php",
+      "source_location": "L17",
+      "_origin": "ast",
+      "id": "app_http_middleware_trustrealclientip_trustrealclientip_handle",
+      "community": 1,
       "community_name": "Illuminate\\Http\\Request",
       "norm_label": ".handle()"
     },
@@ -583,7 +616,7 @@
       "_origin": "ast",
       "id": "app_models_backendconfig_backendconfig",
       "community": 1,
-      "community_name": "BackendConfig",
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": "backendconfig"
     },
     {
@@ -605,7 +638,7 @@
       "_origin": "ast",
       "id": "app_models_backendconfig_backendconfig_clearswaggercache",
       "community": 1,
-      "community_name": "BackendConfig",
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": ".clearswaggercache()"
     },
     {
@@ -616,7 +649,7 @@
       "_origin": "ast",
       "id": "app_models_backendconfig_backendconfig_warmallnodescache",
       "community": 1,
-      "community_name": "BackendConfig",
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": ".warmallnodescache()"
     },
     {
@@ -627,7 +660,7 @@
       "_origin": "ast",
       "id": "app_models_backendconfig_backendconfig_getswaggerdata",
       "community": 1,
-      "community_name": "BackendConfig",
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": ".getswaggerdata()"
     },
     {
@@ -638,7 +671,7 @@
       "_origin": "ast",
       "id": "app_models_backendconfig_backendconfig_getswaggertags",
       "community": 1,
-      "community_name": "BackendConfig",
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": ".getswaggertags()"
     },
     {
@@ -781,7 +814,7 @@
       "_origin": "ast",
       "id": "app_models_s3config_s3config",
       "community": 1,
-      "community_name": "BackendConfig",
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": "s3config"
     },
     {
@@ -792,7 +825,7 @@
       "_origin": "ast",
       "id": "app_models_s3config_s3config_booted",
       "community": 1,
-      "community_name": "BackendConfig",
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": ".booted()"
     },
     {
@@ -1209,8 +1242,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "bootstrap_app",
-      "community": 73,
-      "community_name": "bootstrap/app.php",
+      "community": 1,
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": "bootstrap/app.php"
     },
     {
@@ -2177,7 +2210,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "config_session",
-      "community": 124,
+      "community": 1,
       "community_name": "Illuminate\\Http\\Request",
       "norm_label": "session.php"
     },
@@ -5367,8 +5400,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "routes_api",
-      "community": 1,
-      "community_name": "BackendConfig",
+      "community": 4,
+      "community_name": "Illuminate\\Database\\Eloquent\\Model",
       "norm_label": "api.php"
     },
     {
@@ -5455,8 +5488,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "tests_unit_antidebuggermiddlewaretest",
-      "community": 115,
-      "community_name": "TestCase",
+      "community": 1,
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": "antidebuggermiddlewaretest.php"
     },
     {
@@ -6159,7 +6192,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "illuminate_http_request",
-      "community": 124,
+      "community": 1,
       "community_name": "Illuminate\\Http\\Request",
       "norm_label": "illuminate\\http\\request"
     },
@@ -6171,7 +6204,7 @@
       "_origin": "ast",
       "id": "illuminate_http_jsonresponse",
       "community": 1,
-      "community_name": "BackendConfig",
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": "illuminate\\http\\jsonresponse"
     },
     {
@@ -6182,7 +6215,7 @@
       "_origin": "ast",
       "id": "illuminate_http_response",
       "community": 1,
-      "community_name": "BackendConfig",
+      "community_name": "Illuminate\\Http\\Request",
       "norm_label": "illuminate\\http\\response"
     },
     {
@@ -6192,7 +6225,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "illuminate_http_redirectresponse",
-      "community": 124,
+      "community": 1,
       "community_name": "Illuminate\\Http\\Request",
       "norm_label": "illuminate\\http\\redirectresponse"
     },
@@ -6203,7 +6236,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "closure",
-      "community": 124,
+      "community": 1,
       "community_name": "Illuminate\\Http\\Request",
       "norm_label": "closure"
     },
@@ -6214,7 +6247,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "symfony_component_httpfoundation_response",
-      "community": 124,
+      "community": 1,
       "community_name": "Illuminate\\Http\\Request",
       "norm_label": "symfony\\component\\httpfoundation\\response"
     },
@@ -6335,8 +6368,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "illuminate_database_seeder",
-      "community": 4,
-      "community_name": "Illuminate\\Database\\Eloquent\\Model",
+      "community": 2,
+      "community_name": "User",
       "norm_label": "illuminate\\database\\seeder"
     },
     {
@@ -7913,6 +7946,18 @@
       "relation": "imports",
       "context": "import",
       "confidence": "EXTRACTED",
+      "source_file": "bootstrap/app.php",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "bootstrap_app",
+      "target": "app_http_middleware_antidebuggermiddleware",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
       "source_file": "tests/Unit/AntiDebuggerMiddlewareTest.php",
       "source_location": "L5",
       "weight": 1.0,
@@ -8013,6 +8058,18 @@
       "_origin": "ast",
       "source": "app_http_middleware_forcepasswordchange",
       "target": "symfony_component_httpfoundation_response",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "bootstrap/app.php",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "bootstrap_app",
+      "target": "app_http_middleware_forcepasswordchange",
       "confidence_score": 1.0
     },
     {
@@ -8122,6 +8179,18 @@
       "confidence_score": 1.0
     },
     {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "bootstrap/app.php",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "bootstrap_app",
+      "target": "app_http_middleware_redirectifsuspended",
+      "confidence_score": 1.0
+    },
+    {
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "app/Http/Middleware/RedirectIfSuspended.php",
@@ -8228,6 +8297,18 @@
       "confidence_score": 1.0
     },
     {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "bootstrap/app.php",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "bootstrap_app",
+      "target": "app_http_middleware_setlocale",
+      "confidence_score": 1.0
+    },
+    {
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "app/Http/Middleware/SetLocale.php",
@@ -8271,6 +8352,112 @@
       "context": "return_type",
       "_origin": "ast",
       "source": "app_http_middleware_setlocale_setlocale_handle",
+      "target": "symfony_component_httpfoundation_response",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/Http/Middleware/TrustRealClientIp.php",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_http_middleware_trustrealclientip",
+      "target": "app_http_middleware_trustrealclientip_trustrealclientip",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/Http/Middleware/TrustRealClientIp.php",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_http_middleware_trustrealclientip",
+      "target": "closure",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/Http/Middleware/TrustRealClientIp.php",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_http_middleware_trustrealclientip",
+      "target": "illuminate_http_request",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/Http/Middleware/TrustRealClientIp.php",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_http_middleware_trustrealclientip",
+      "target": "symfony_component_httpfoundation_response",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "bootstrap/app.php",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "bootstrap_app",
+      "target": "app_http_middleware_trustrealclientip",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "app/Http/Middleware/TrustRealClientIp.php",
+      "source_location": "L17",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_http_middleware_trustrealclientip_trustrealclientip",
+      "target": "app_http_middleware_trustrealclientip_trustrealclientip_handle",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "app/Http/Middleware/TrustRealClientIp.php",
+      "source_location": "L17",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast",
+      "source": "app_http_middleware_trustrealclientip_trustrealclientip_handle",
+      "target": "closure",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "app/Http/Middleware/TrustRealClientIp.php",
+      "source_location": "L17",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast",
+      "source": "app_http_middleware_trustrealclientip_trustrealclientip_handle",
+      "target": "illuminate_http_request",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "app/Http/Middleware/TrustRealClientIp.php",
+      "source_location": "L17",
+      "weight": 1.0,
+      "context": "return_type",
+      "_origin": "ast",
+      "source": "app_http_middleware_trustrealclientip_trustrealclientip_handle",
       "target": "symfony_component_httpfoundation_response",
       "confidence_score": 1.0
     },
@@ -13701,5 +13888,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "f9e9cb32beef572e84958e1964da947950d08312"
+  "built_at_commit": "e977dd68dc15e95b79299e2745e3362b3da1f1be"
 }
