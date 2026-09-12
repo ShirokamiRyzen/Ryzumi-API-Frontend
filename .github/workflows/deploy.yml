@@ -27,7 +27,7 @@ jobs:
           script: |
             set -e
 
-            cd /home/ryzumine/domains/api.ryzumi.net
+            cd /var/www/RyzumiAPI-FE
 
             echo "Pulling latest changes..."
             git pull origin main
