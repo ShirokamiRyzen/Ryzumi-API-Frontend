@@ -56,11 +56,8 @@ new class extends Component
             session()->flash('success', 'Backend Node baru berhasil ditambahkan.');
         }
 
-        // Clear sidebar tags cache to reload next time
-        if ($this->editingId) {
-            \Illuminate\Support\Facades\Cache::forget('swagger_tags_' . $this->editingId);
-            \Illuminate\Support\Facades\Cache::forget('swagger_data_' . $this->editingId);
-        }
+        // Clear swagger cache across all models
+        BackendConfig::clearSwaggerCache($this->editingId);
 
         $this->resetFields();
     }
@@ -82,8 +79,7 @@ new class extends Component
     {
         BackendConfig::destroy($id);
         // Clear cached tags
-        \Illuminate\Support\Facades\Cache::forget('swagger_tags_' . $id);
-        \Illuminate\Support\Facades\Cache::forget('swagger_data_' . $id);
+        BackendConfig::clearSwaggerCache($id);
         session()->flash('success', 'Backend Node berhasil dihapus.');
     }
 

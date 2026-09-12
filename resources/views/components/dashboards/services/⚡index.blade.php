@@ -293,105 +293,111 @@ new class extends Component
             rawData = [];
             let index = 1;
 
-            endpointsData.forEach(ep => {
-                let paramsList = [...(ep.parameters || [])];
-                let requestBodyInfo = null;
+            try {
+                endpointsData.forEach(ep => {
+                    let paramsList = Array.isArray(ep.parameters)
+                        ? [...ep.parameters]
+                        : (ep.parameters && typeof ep.parameters === 'object' ? Object.values(ep.parameters) : []);
+                    let requestBodyInfo = null;
 
-                // Parse Request Body
-                if (ep.requestBody && ep.requestBody.content) {
-                    const content = ep.requestBody.content || {};
-                    let contentType = Object.keys(content).find(ct => ct.includes('json'))
-                        || Object.keys(content).find(ct => ct.includes('form-data'))
-                        || Object.keys(content).find(ct => ct.includes('urlencoded'))
-                        || Object.keys(content)[0] || '';
+                    // Parse Request Body
+                    if (ep.requestBody && ep.requestBody.content) {
+                        const content = ep.requestBody.content || {};
+                        let contentType = Object.keys(content).find(ct => ct.includes('json'))
+                            || Object.keys(content).find(ct => ct.includes('form-data'))
+                            || Object.keys(content).find(ct => ct.includes('urlencoded'))
+                            || Object.keys(content)[0] || '';
 
-                    if (contentType && content[contentType]) {
-                        const mediaObj = content[contentType];
-                        const schema = mediaObj.schema || {};
-                        const properties = schema.properties || {};
-                        const required = schema.required || [];
+                        if (contentType && content[contentType]) {
+                            const mediaObj = content[contentType];
+                            const schema = mediaObj.schema || {};
+                            const properties = schema.properties || {};
+                            const required = schema.required || [];
 
-                        let exampleData = mediaObj.example || schema.example || null;
-                        if (!exampleData && mediaObj.examples) {
-                            const firstEx = Object.values(mediaObj.examples)[0];
-                            exampleData = firstEx ? (firstEx.value !== undefined ? firstEx.value : firstEx) : null;
-                        }
+                            let exampleData = mediaObj.example || schema.example || null;
+                            if (!exampleData && mediaObj.examples) {
+                                const firstEx = Object.values(mediaObj.examples)[0];
+                                exampleData = firstEx ? (firstEx.value !== undefined ? firstEx.value : firstEx) : null;
+                            }
 
-                        // Generate example object from properties if no explicit example exists
-                        if (!exampleData && Object.keys(properties).length > 0) {
-                            const constructed = {};
+                            // Generate example object from properties if no explicit example exists
+                            if (!exampleData && Object.keys(properties).length > 0) {
+                                const constructed = {};
+                                Object.keys(properties).forEach(key => {
+                                    const prop = properties[key] || {};
+                                    const isRequired = required.includes(key);
+                                    if (prop.example !== undefined) {
+                                        constructed[key] = prop.example;
+                                    } else if (prop.default !== undefined) {
+                                        constructed[key] = prop.default;
+                                    } else if (isRequired) {
+                                        if (prop.type === 'integer' || prop.type === 'number') {
+                                            constructed[key] = 0;
+                                        } else if (prop.type === 'boolean') {
+                                            constructed[key] = true;
+                                        } else if (prop.type === 'array') {
+                                            constructed[key] = [];
+                                        } else if (prop.type === 'object') {
+                                            constructed[key] = {};
+                                        } else {
+                                            constructed[key] = "";
+                                        }
+                                    }
+                                });
+                                exampleData = Object.keys(constructed).length > 0 ? constructed : null;
+                            }
+
+                            const paramIn = contentType.includes('json') ? 'body' : (contentType.includes('form-data') || contentType.includes('urlencoded') ? 'formData' : 'body');
+
                             Object.keys(properties).forEach(key => {
                                 const prop = properties[key] || {};
-                                const isRequired = required.includes(key);
-                                if (prop.example !== undefined) {
-                                    constructed[key] = prop.example;
-                                } else if (prop.default !== undefined) {
-                                    constructed[key] = prop.default;
-                                } else if (isRequired) {
-                                    if (prop.type === 'integer' || prop.type === 'number') {
-                                        constructed[key] = 0;
-                                    } else if (prop.type === 'boolean') {
-                                        constructed[key] = true;
-                                    } else if (prop.type === 'array') {
-                                        constructed[key] = [];
-                                    } else if (prop.type === 'object') {
-                                        constructed[key] = {};
-                                    } else {
-                                        constructed[key] = "";
-                                    }
+                                if (!paramsList.some(p => p.name === key)) {
+                                    let paramEx = prop.example !== undefined ? prop.example : (prop.default !== undefined ? prop.default : '');
+                                    paramsList.push({
+                                        name: key,
+                                        in: paramIn,
+                                        required: required.includes(key),
+                                        type: prop.type || 'string',
+                                        format: prop.format,
+                                        description: prop.description || '',
+                                        example: paramEx,
+                                        enum: prop.enum
+                                    });
                                 }
                             });
-                            exampleData = Object.keys(constructed).length > 0 ? constructed : null;
+
+                            requestBodyInfo = {
+                                contentType: contentType,
+                                required: ep.requestBody.required || false,
+                                description: ep.requestBody.description || '',
+                                schema: schema,
+                                example: exampleData
+                            };
                         }
-
-                        const paramIn = contentType.includes('json') ? 'body' : (contentType.includes('form-data') || contentType.includes('urlencoded') ? 'formData' : 'body');
-
-                        Object.keys(properties).forEach(key => {
-                            const prop = properties[key] || {};
-                            if (!paramsList.some(p => p.name === key)) {
-                                let paramEx = prop.example !== undefined ? prop.example : (prop.default !== undefined ? prop.default : '');
-                                paramsList.push({
-                                    name: key,
-                                    in: paramIn,
-                                    required: required.includes(key),
-                                    type: prop.type || 'string',
-                                    format: prop.format,
-                                    description: prop.description || '',
-                                    example: paramEx,
-                                    enum: prop.enum
-                                });
-                            }
-                        });
-
-                        requestBodyInfo = {
-                            contentType: contentType,
-                            required: ep.requestBody.required || false,
-                            description: ep.requestBody.description || '',
-                            schema: schema,
-                            example: exampleData
-                        };
                     }
-                }
 
-                let paramStr = '-';
-                if (paramsList.length > 0) {
-                    paramStr = paramsList.map(p => p.name).join(', ');
-                }
+                    let paramStr = '-';
+                    if (paramsList.length > 0) {
+                        paramStr = paramsList.map(p => p.name).join(', ');
+                    }
 
-                rawData.push({
-                    id: index++,
-                    feature: ep.summary || ep.path,
-                    method: ep.method,
-                    description: ep.description || '-',
-                    parameter: paramStr,
-                    rawParameters: paramsList,
-                    requestBodyInfo: requestBodyInfo,
-                    rawRequestBody: ep.requestBody,
-                    path: ep.path,
-                    status: 'Active',
-                    action: ep.path
+                    rawData.push({
+                        id: index++,
+                        feature: ep.summary || ep.path,
+                        method: ep.method,
+                        description: ep.description || '-',
+                        parameter: paramStr,
+                        rawParameters: paramsList,
+                        requestBodyInfo: requestBodyInfo,
+                        rawRequestBody: ep.requestBody,
+                        path: ep.path,
+                        status: 'Active',
+                        action: ep.path
+                    });
                 });
-            });
+            } catch (err) {
+                console.error("Error processing endpoints data", err);
+            }
 
             filteredData = [...rawData];
             renderTable();
@@ -1093,6 +1099,7 @@ new class extends Component
 
         // Auto initialize on DOM Load & Livewire navigation
         initEndpoints();
+        document.addEventListener('DOMContentLoaded', initEndpoints);
         document.addEventListener('livewire:navigated', initEndpoints);
     })();
 </script>
