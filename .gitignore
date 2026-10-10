@@ -23,7 +23,6 @@
 _ide_helper.php
 Homestead.json
 Homestead.yaml
-/graphify-out/****-**-**
 composer.lock
 /bootstrap/cache/*
 !/bootstrap/cache/.gitignore

@@ -36,7 +36,7 @@ Ryzumi-API-Frontend/
 │       └── partials/         # Core layout inclusions (header, footer, etc.)
 └── .agents/
     ├── rules/                # Project behavioral rules
-    ├── workflows/            # Task workflows (e.g., graphify)
+├── workflows/ # Task workflows
     └── skills/               # Agent skill knowledge base
 ```
 
@@ -107,9 +107,6 @@ Route::middleware('auth')->group(function () {
 - Synchronize all new text keys across both `lang/en.json` and `lang/id.json`.
 - Maintain the language switcher component `<x-language-switcher />` in layout headers.
 
-### Step 6: Keep Knowledge Graph Updated
-- After adding or modifying files, run `graphify update .` in terminal to refresh the codebase graph without API costs.
-
 ---
 
 ## 3. Maintenance & Refactoring Guidelines
@@ -141,4 +138,3 @@ Before declaring a feature update complete:
 - [ ] PHP imports are clean with simplified PHPDoc type hints (no unimported FQCNs).
 - [ ] UI components follow the `website-design-theme` skeuomorphic & boxy design rules.
 - [ ] Admin permissions (Role `1`) are checked for sensitive endpoints.
-- [ ] Knowledge graph updated via `graphify update .`.
