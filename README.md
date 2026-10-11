@@ -70,7 +70,13 @@ Run the migrations to create the tables, indexes, and seed the default plan conf
 php artisan migrate
 ```
 
-### 6. Build Production Assets
+### 6. Set Directory Permissions (Production / Linux)
+```bash
+sudo chown -R www-data:www-data /var/www/Ryzumi-API-Frontend
+sudo chmod -R 775 /var/www/Ryzumi-API-Frontend/storage /var/www/Ryzumi-API-Frontend/bootstrap/cache
+```
+
+### 7. Build Production Assets
 Compile the Javascript and CSS files using Vite:
 ```bash
 npm run build
