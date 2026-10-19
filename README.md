@@ -74,6 +74,7 @@ php artisan migrate
 ```bash
 sudo chown -R www-data:www-data /var/www/Ryzumi-API-Frontend
 sudo chmod -R 775 /var/www/Ryzumi-API-Frontend/storage /var/www/Ryzumi-API-Frontend/bootstrap/cache
+sudo chown -R www-data:www-data /var/www/Ryzumi-API-Frontend/storage /var/www/Ryzumi-API-Frontend/bootstrap/cache
 ```
 
 ### 7. Build Production Assets
