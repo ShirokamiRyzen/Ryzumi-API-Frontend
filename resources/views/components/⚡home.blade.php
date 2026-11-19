@@ -50,9 +50,28 @@ new class extends Component {
 
 <div class="w-full">
 
-    <!-- Hero Section -->
-    <section class="relative border-b border-border bg-grid-subtle">
-        <div class="w-full max-w-7xl mx-auto px-4 md:px-6 pt-28 pb-20 lg:pt-36 lg:pb-24">
+    <!-- Hero Section (Full viewport, Dot Matrix + Cursor Spotlight scoped here only) -->
+    <section class="relative min-h-screen flex items-center border-b border-border overflow-hidden"
+        x-data="{
+            spotVisible: false,
+            spotX: -999,
+            spotY: -999,
+            onMove(e) {
+                if (e.pointerType === 'touch') return;
+                const rect = this.$el.getBoundingClientRect();
+                this.spotX = e.clientX - rect.left;
+                this.spotY = e.clientY - rect.top;
+                this.spotVisible = true;
+            }
+        }"
+        @pointermove.passive="onMove($event)"
+        @pointerleave="spotVisible = false">
+        <div aria-hidden="true" class="absolute inset-0 z-0 pointer-events-none bg-grid-subtle"></div>
+        <div aria-hidden="true"
+            class="absolute inset-0 z-0 pointer-events-none dot-cursor-spotlight"
+            :style="`--mouse-x: ${spotX}px; --mouse-y: ${spotY}px; opacity: ${spotVisible ? 1 : 0};`"></div>
+
+        <div class="relative z-10 w-full max-w-7xl mx-auto px-4 md:px-6 py-24 lg:py-28">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
 
                 <!-- Left: Editorial Copy & Metrics -->
