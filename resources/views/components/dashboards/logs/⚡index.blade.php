@@ -29,7 +29,7 @@ new class extends Component
 <div class="space-y-6" @if($autoRefresh) wire:poll.3s @endif>
     <div class="mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-            <h2 class="text-xl font-extrabold text-slate-800 dark:text-white font-cute">{{ __('System Logs') }}</h2>
+            <h2 class="text-xl font-extrabold text-slate-800 dark:text-white ">{{ __('System Logs') }}</h2>
             <p class="text-xs text-slate-400 mt-1">{{ __('Monitor system events, API errors, and audit logs in real-time.') }}</p>
         </div>
 
@@ -38,7 +38,7 @@ new class extends Component
             <button wire:click="toggleAutoRefresh"
                 wire:loading.attr="disabled"
                 wire:target="toggleAutoRefresh"
-                class="px-4 py-2 text-xs font-bold rounded-xl transition-all cursor-pointer inline-flex items-center gap-1.5 {{ $autoRefresh ? 'bg-emerald-500 text-white shadow-md shadow-emerald-500/10' : 'bg-slate-100 dark:bg-[#11131e] border border-slate-200 dark:border-[#202230] text-slate-500 dark:text-slate-400' }} disabled:opacity-50 disabled:cursor-not-allowed">
+                class="px-4 py-2 text-xs font-bold rounded-xl transition-all cursor-pointer inline-flex items-center gap-1.5 {{ $autoRefresh ? 'bg-emerald-500 text-white shadow-md shadow-emerald-500/10' : 'bg-slate-100 dark:bg-muted/50 border border-slate-200 dark:border-border text-slate-500 dark:text-slate-400' }} disabled:opacity-50 disabled:cursor-not-allowed">
                 @if($autoRefresh)
                     <i class="fas fa-sync fa-spin"></i> {{ __('Live Active') }}
                 @else
@@ -78,21 +78,21 @@ new class extends Component
         <div x-data x-init="showToast('Success!', '{{ session('success') }}', 'success')"></div>
     @endif
 
-    <div class="bg-white dark:bg-[#181a24] border border-slate-200 dark:border-[#202230] p-6 rounded-3xl shadow-sm space-y-4">
+    <div class="bg-white dark:bg-card border border-slate-200 dark:border-border p-6 rounded-lg shadow-sm space-y-4">
         <!-- Filters header -->
         <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
             <!-- Search bar -->
             <div class="relative w-full sm:w-80">
                 <i class="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-[10px] text-slate-400"></i>
                 <input type="text" wire:model.live="search"
-                    class="w-full pl-9 pr-4 py-2 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold"
+                    class="w-full pl-9 pr-4 py-2 rounded-xl bg-slate-50/50 dark:bg-muted/40 border border-slate-200 dark:border-border text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-rose-500 transition-all font-semibold"
                     placeholder="{{ __('Search') }} (e.g. POST, ytmp3, 200, 127.0.0.1)...">
             </div>
 
             <!-- Limit selector -->
             <div class="flex items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
                 <span>View Limit:</span>
-                <select wire:model.live="limit" class="px-2 py-1.5 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 outline-none focus:border-pink-500 transition-all font-semibold cursor-pointer">
+                <select wire:model.live="limit" class="px-2 py-1.5 rounded-xl bg-slate-50/50 dark:bg-muted/40 border border-slate-200 dark:border-border text-slate-700 dark:text-slate-200 outline-none focus:border-rose-500 transition-all font-semibold cursor-pointer">
                     <option value="100">100 lines</option>
                     <option value="200">200 lines</option>
                     <option value="500">500 lines</option>
@@ -149,7 +149,7 @@ new class extends Component
         @endphp
 
         <!-- Terminal Console View -->
-        <div class="relative bg-slate-950 border border-slate-900 dark:border-slate-800 rounded-2xl overflow-hidden shadow-inner font-mono text-[11px] leading-relaxed">
+        <div class="relative bg-slate-950 border border-slate-900 dark:border-border rounded-lg overflow-hidden shadow-inner font-mono text-[11px] leading-relaxed">
             <!-- Console Header -->
             <div class="flex items-center gap-2 px-4 py-2.5 bg-slate-900 border-b border-slate-950 text-slate-500 font-semibold select-none">
                 <div class="flex gap-1.5">
@@ -204,7 +204,7 @@ new class extends Component
                             <!-- IP -->
                             <span class="text-slate-500">{{ $item['ip'] }}</span>
                             <!-- User -->
-                            <span class="text-pink-400/90 font-medium">({{ $item['user'] }})</span>
+                            <span class="text-rose-400/90 font-medium">({{ $item['user'] }})</span>
 
                             @if ($item['failed'])
                                 <span class="px-1.5 py-0.2 rounded bg-rose-950/50 text-rose-400 border border-rose-900/50 font-bold text-[8px] uppercase tracking-wider">Failed</span>

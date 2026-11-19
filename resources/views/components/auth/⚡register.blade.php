@@ -76,108 +76,85 @@ new class extends Component
 };
 ?>
 
-<div class="relative min-h-[100dvh] flex flex-col items-center justify-center pt-24 pb-12">
-    <div class="w-full max-w-xl mx-auto px-4">
+<div class="min-h-[100dvh] flex flex-col items-center justify-center pt-24 pb-16 px-4">
+    <div class="w-full max-w-md mx-auto">
         <!-- Back to Home -->
-        <div class="mb-6 text-center sm:text-left">
-            <a href="/" wire:navigate class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-pink-500 dark:text-pink-400 hover:underline">
-                <i class="fas fa-arrow-left"></i> {{ __('Back to Landing Page') }}
+        <div class="mb-6">
+            <a href="/" wire:navigate class="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors">
+                <i class="fas fa-arrow-left text-[10px]"></i>
+                <span>{{ __('Back to Landing Page') }}</span>
             </a>
         </div>
 
-        <!-- Skeuomorphic Card Form -->
-        <div class="skeuo-card p-8 sm:p-10 rounded-lg shadow-2xl relative overflow-hidden">
-            <div class="text-center mb-8">
-                <h2 class="text-3xl font-black text-slate-900 dark:text-white font-cute">{{ __('Join Us!') }}</h2>
-                <p class="text-xs text-slate-500 dark:text-slate-400 mt-2 font-medium">{{ __('Create your Ryzumi developer account') }}</p>
+        <!-- Shadcn Auth Card -->
+        <div class="rounded-lg border border-border bg-card text-card-foreground shadow-xs p-6 sm:p-8">
+            <div class="space-y-1.5 mb-6">
+                <h2 class="text-2xl font-semibold tracking-tight text-foreground">{{ __('Join Us!') }}</h2>
+                <p class="text-sm text-muted-foreground">{{ __('Create your Ryzumi developer account') }}</p>
             </div>
 
-            <!-- Form -->
-            <form wire:submit="submit" class="space-y-5">
+            <form wire:submit="submit" class="space-y-4">
                 <!-- Username -->
-                <div>
-                    <label for="username" class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">{{ __('Username') }}</label>
-                    <div class="relative">
-                        <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400">
-                            <i class="fas fa-user"></i>
-                        </span>
-                        <input type="text" id="username" wire:model="username"
-                            class="w-full pl-11 pr-4 py-3 rounded-lg bg-white/60 dark:bg-slate-900/60 border border-slate-300 dark:border-slate-700/80 focus:border-pink-500 focus:ring-1 focus:ring-pink-500 text-sm outline-none transition-all dark:text-white"
-                            placeholder="{{ __('Enter username') }}" required>
-                    </div>
+                <div class="space-y-1.5">
+                    <label for="username" class="block text-sm font-medium text-foreground">{{ __('Username') }}</label>
+                    <input type="text" id="username" wire:model="username"
+                        class="ui-input"
+                        placeholder="{{ __('Enter username') }}" required>
                     @error('username')
-                        <span class="text-xs text-rose-500 mt-1 block font-semibold">{{ $message }}</span>
+                        <p class="text-xs text-destructive">{{ $message }}</p>
                     @enderror
                 </div>
 
                 <!-- Email -->
-                <div>
-                    <label for="email" class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">{{ __('Email Address') }}</label>
-                    <div class="relative">
-                        <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400">
-                            <i class="fas fa-envelope"></i>
-                        </span>
-                        <input type="email" id="email" wire:model="email"
-                            class="w-full pl-11 pr-4 py-3 rounded-lg bg-white/60 dark:bg-slate-900/60 border border-slate-300 dark:border-slate-700/80 focus:border-pink-500 focus:ring-1 focus:ring-pink-500 text-sm outline-none transition-all dark:text-white"
-                            placeholder="{{ __('Enter email address') }}" required>
-                    </div>
+                <div class="space-y-1.5">
+                    <label for="email" class="block text-sm font-medium text-foreground">{{ __('Email Address') }}</label>
+                    <input type="email" id="email" wire:model="email"
+                        class="ui-input"
+                        placeholder="{{ __('Enter email address') }}" required>
                     @error('email')
-                        <span class="text-xs text-rose-500 mt-1 block font-semibold">{{ $message }}</span>
+                        <p class="text-xs text-destructive">{{ $message }}</p>
                     @enderror
                 </div>
 
                 <!-- Phone -->
-                <div>
-                    <label for="phone" class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">{{ __('WhatsApp Phone Number') }}</label>
-                    <div class="relative">
-                        <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400">
-                            <i class="fab fa-whatsapp text-emerald-500"></i>
-                        </span>
-                        <input type="text" id="phone" wire:model="phone"
-                            class="w-full pl-11 pr-4 py-3 rounded-lg bg-white/60 dark:bg-slate-900/60 border border-slate-300 dark:border-slate-700/80 focus:border-pink-500 focus:ring-1 focus:ring-pink-500 text-sm outline-none transition-all dark:text-white"
-                            placeholder="e.g. 08123456789" required>
-                    </div>
+                <div class="space-y-1.5">
+                    <label for="phone" class="block text-sm font-medium text-foreground">{{ __('WhatsApp Phone Number') }}</label>
+                    <input type="text" id="phone" wire:model="phone"
+                        class="ui-input font-mono"
+                        placeholder="e.g. 08123456789" required>
                     @error('phone')
-                        <span class="text-xs text-rose-500 mt-1 block font-semibold">{{ $message }}</span>
+                        <p class="text-xs text-destructive">{{ $message }}</p>
                     @enderror
                 </div>
 
                 <!-- Password -->
-                <div>
-                    <label for="password" class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">{{ __('Password') }}</label>
+                <div class="space-y-1.5">
+                    <label for="password" class="block text-sm font-medium text-foreground">{{ __('Password') }}</label>
                     <div x-data="{ show: false }" class="relative">
-                        <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
-                            <i class="fas fa-lock"></i>
-                        </div>
                         <input :type="show ? 'text' : 'password'" id="password" wire:model="password"
-                            class="w-full pl-10 pr-10 py-3 rounded-lg bg-white/60 dark:bg-slate-900/60 border border-slate-300 dark:border-slate-700/80 focus:border-pink-500 focus:ring-1 focus:ring-pink-500 text-sm outline-none transition-all dark:text-white"
+                            class="ui-input pr-10"
                             placeholder="••••••••" required>
-                        <div class="absolute inset-y-0 right-0 pr-3.5 flex items-center">
-                            <button type="button" @click="show = !show" class="btn-pass-toggle text-slate-400 hover:text-pink-500 focus:outline-none p-1 cursor-pointer">
-                                <i class="fas" :class="show ? 'fa-eye-slash' : 'fa-eye'"></i>
-                            </button>
-                        </div>
+                        <button type="button" @click="show = !show"
+                            class="btn-pass-toggle absolute inset-y-0 right-0 pr-3 flex items-center text-muted-foreground hover:text-foreground cursor-pointer">
+                            <i class="fas text-xs" :class="show ? 'fa-eye-slash' : 'fa-eye'"></i>
+                        </button>
                     </div>
                     @error('password')
-                        <span class="text-xs text-rose-500 mt-1 block font-semibold">{{ $message }}</span>
+                        <p class="text-xs text-destructive">{{ $message }}</p>
                     @enderror
                 </div>
 
                 <!-- Confirm Password -->
-                <div>
-                    <label for="password_confirmation" class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">{{ __('Confirm Password') }}</label>
+                <div class="space-y-1.5">
+                    <label for="password_confirmation" class="block text-sm font-medium text-foreground">{{ __('Confirm Password') }}</label>
                     <div x-data="{ show: false }" class="relative">
-                        <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
-                            <i class="fas fa-check-double"></i>
-                        </div>
                         <input :type="show ? 'text' : 'password'" id="password_confirmation" wire:model="password_confirmation"
-                            class="w-full pl-10 pr-10 py-3 rounded-lg bg-white/60 dark:bg-slate-900/60 border border-slate-300 dark:border-slate-700/80 focus:border-pink-500 focus:ring-1 focus:ring-pink-500 text-sm outline-none transition-all dark:text-white"
+                            class="ui-input pr-10"
                             placeholder="••••••••" required>
-                        <div class="absolute inset-y-0 right-0 pr-3.5 flex items-center">
-                            <button type="button" @click="show = !show" class="btn-pass-toggle text-slate-400 hover:text-pink-500 focus:outline-none p-1 cursor-pointer">
-                                <i class="fas" :class="show ? 'fa-eye-slash' : 'fa-eye'"></i>
-                            </button>
-                        </div>
+                        <button type="button" @click="show = !show"
+                            class="btn-pass-toggle absolute inset-y-0 right-0 pr-3 flex items-center text-muted-foreground hover:text-foreground cursor-pointer">
+                            <i class="fas text-xs" :class="show ? 'fa-eye-slash' : 'fa-eye'"></i>
+                        </button>
                     </div>
                 </div>
 
@@ -245,28 +222,26 @@ new class extends Component
                         <div x-ref="turnstileEl"></div>
                     </div>
                     @error('turnstileResponse')
-                        <span class="text-xs text-rose-500 mt-2 block font-semibold text-center">{{ $message }}</span>
+                        <p class="text-xs text-destructive mt-2 text-center">{{ $message }}</p>
                     @enderror
                 </div>
 
                 <!-- Submit Button -->
-                <div class="pt-2">
-                    <button type="submit" wire:loading.attr="disabled"
-                        class="w-full py-3.5 rounded-lg btn-skeuo-primary text-white font-extrabold shadow-lg transition-all duration-300 cursor-pointer disabled:opacity-75 disabled:cursor-not-allowed uppercase tracking-wider text-xs">
-                        <span wire:loading.remove wire:target="submit">
-                            {{ __('Register Account') }} <i class="fas fa-user-plus ml-2"></i>
-                        </span>
-                        <span wire:loading wire:target="submit" class="flex items-center justify-center gap-2">
-                            <i class="fas fa-circle-notch fa-spin"></i> {{ __('Processing...') }}
-                        </span>
-                    </button>
-                </div>
+                <button type="submit" wire:loading.attr="disabled"
+                    class="w-full h-10 px-4 rounded-md bg-primary text-primary-foreground hover:opacity-90 font-medium text-sm transition-opacity cursor-pointer disabled:opacity-50 inline-flex items-center justify-center gap-2">
+                    <span wire:loading.remove wire:target="submit">
+                        {{ __('Register Account') }}
+                    </span>
+                    <span wire:loading wire:target="submit" class="inline-flex items-center gap-2">
+                        <i class="fas fa-circle-notch fa-spin text-xs"></i> {{ __('Processing...') }}
+                    </span>
+                </button>
             </form>
 
-            <div class="mt-8 text-center border-t border-slate-200/60 dark:border-slate-800 pt-6">
-                <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">
-                    {{ __('Already have an account?') }} 
-                    <a href="/login" wire:navigate class="text-pink-500 dark:text-pink-400 font-bold hover:underline">{{ __('Log in here') }}</a>
+            <div class="mt-6 text-center border-t border-border pt-5">
+                <p class="text-sm text-muted-foreground">
+                    {{ __('Already have an account?') }}
+                    <a href="/login" wire:navigate class="text-foreground font-medium underline underline-offset-4 hover:opacity-80">{{ __('Log in here') }}</a>
                 </p>
             </div>
         </div>

@@ -64,44 +64,39 @@ new class extends Component
 };
 ?>
 
-<div class="relative min-h-[100dvh] flex flex-col items-center justify-center pt-24 pb-12">
-    <div class="w-full max-w-xl mx-auto px-4">
+<div class="min-h-[100dvh] flex flex-col items-center justify-center pt-24 pb-16 px-4">
+    <div class="w-full max-w-md mx-auto">
         <!-- Back to Home -->
-        <div class="mb-6 text-center sm:text-left">
-            <a href="/" wire:navigate class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-pink-500 dark:text-pink-400 hover:underline">
-                <i class="fas fa-arrow-left"></i> {{ __('Back to Landing Page') }}
+        <div class="mb-6">
+            <a href="/" wire:navigate class="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors">
+                <i class="fas fa-arrow-left text-[10px]"></i>
+                <span>{{ __('Back to Landing Page') }}</span>
             </a>
         </div>
 
-        <!-- Skeuomorphic Card Form -->
-        <div class="skeuo-card p-8 sm:p-10 rounded-lg shadow-2xl relative overflow-hidden">
-            <div class="text-center mb-8">
-                <h2 class="text-3xl font-black text-slate-900 dark:text-white font-cute">{{ __('Reset Password') }}</h2>
-                <p class="text-xs text-slate-500 dark:text-slate-400 mt-2 font-medium">{{ __('Enter your email to receive a password reset link') }}</p>
+        <!-- Shadcn Auth Card -->
+        <div class="rounded-lg border border-border bg-card text-card-foreground shadow-xs p-6 sm:p-8">
+            <div class="space-y-1.5 mb-6">
+                <h2 class="text-2xl font-semibold tracking-tight text-foreground">{{ __('Reset Password') }}</h2>
+                <p class="text-sm text-muted-foreground">{{ __('Enter your email to receive a password reset link') }}</p>
             </div>
 
             <!-- Status Alert -->
             @if ($statusMessage)
-                <div class="p-4 mb-6 rounded-lg skeuo-card border border-emerald-500/30 text-emerald-600 dark:text-emerald-300 text-xs font-semibold leading-relaxed">
-                    <i class="fas fa-check-circle mr-1"></i> {{ __($statusMessage) }}
+                <div class="p-3.5 mb-5 rounded-md border border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 text-xs flex items-center gap-2">
+                    <i class="fas fa-check-circle shrink-0"></i>
+                    <span>{{ __($statusMessage) }}</span>
                 </div>
             @endif
 
-            <!-- Form -->
-            <form wire:submit="submit" class="space-y-6">
-                <!-- Email Address -->
-                <div>
-                    <label for="email" class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">{{ __('Email Address') }}</label>
-                    <div class="relative">
-                        <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400">
-                            <i class="fas fa-envelope"></i>
-                        </span>
-                        <input type="email" id="email" wire:model="email"
-                            class="w-full pl-11 pr-4 py-3 rounded-lg bg-white/60 dark:bg-slate-900/60 border border-slate-300 dark:border-slate-700/80 focus:border-pink-500 focus:ring-1 focus:ring-pink-500 text-sm outline-none transition-all dark:text-white"
-                            placeholder="{{ __('Enter email address') }}" required>
-                    </div>
+            <form wire:submit="submit" class="space-y-4">
+                <div class="space-y-1.5">
+                    <label for="email" class="block text-sm font-medium text-foreground">{{ __('Email Address') }}</label>
+                    <input type="email" id="email" wire:model="email"
+                        class="ui-input"
+                        placeholder="{{ __('Enter email address') }}" required>
                     @error('email')
-                        <span class="text-xs text-rose-500 mt-1 block font-semibold">{{ $message }}</span>
+                        <p class="text-xs text-destructive">{{ $message }}</p>
                     @enderror
                 </div>
 
@@ -169,28 +164,25 @@ new class extends Component
                         <div x-ref="turnstileEl"></div>
                     </div>
                     @error('turnstileResponse')
-                        <span class="text-xs text-rose-500 mt-2 block font-semibold text-center">{{ $message }}</span>
+                        <p class="text-xs text-destructive mt-2 text-center">{{ $message }}</p>
                     @enderror
                 </div>
 
-                <!-- Submit Button -->
-                <div>
-                    <button type="submit" wire:loading.attr="disabled"
-                        class="w-full py-3.5 rounded-lg btn-skeuo-primary text-white font-extrabold shadow-lg transition-all duration-300 cursor-pointer disabled:opacity-75 disabled:cursor-not-allowed uppercase tracking-wider text-xs">
-                        <span wire:loading.remove wire:target="submit">
-                            {{ __('Send Reset Link') }} <i class="fas fa-paper-plane ml-2"></i>
-                        </span>
-                        <span wire:loading wire:target="submit" class="flex items-center justify-center gap-2">
-                            <i class="fas fa-circle-notch fa-spin"></i> {{ __('Sending...') }}
-                        </span>
-                    </button>
-                </div>
+                <button type="submit" wire:loading.attr="disabled"
+                    class="w-full h-10 px-4 rounded-md bg-primary text-primary-foreground hover:opacity-90 font-medium text-sm transition-opacity cursor-pointer disabled:opacity-50 inline-flex items-center justify-center gap-2">
+                    <span wire:loading.remove wire:target="submit">
+                        {{ __('Send Reset Link') }}
+                    </span>
+                    <span wire:loading wire:target="submit" class="inline-flex items-center gap-2">
+                        <i class="fas fa-circle-notch fa-spin text-xs"></i> {{ __('Sending...') }}
+                    </span>
+                </button>
             </form>
 
-            <div class="mt-8 text-center border-t border-slate-200/60 dark:border-slate-800 pt-6">
-                <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">
+            <div class="mt-6 text-center border-t border-border pt-5">
+                <p class="text-sm text-muted-foreground">
                     {{ __('Remembered your password?') }}
-                    <a href="/login" wire:navigate class="text-pink-500 dark:text-pink-400 font-bold hover:underline">{{ __('Log in here') }}</a>
+                    <a href="/login" wire:navigate class="text-foreground font-medium underline underline-offset-4 hover:opacity-80">{{ __('Log in here') }}</a>
                 </p>
             </div>
         </div>

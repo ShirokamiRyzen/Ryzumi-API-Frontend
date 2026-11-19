@@ -54,10 +54,10 @@ new class extends Component {
 ?>
 
 <div class="space-y-6">
-    <div class="bg-white dark:bg-[#181a24] p-6 md:p-8 rounded-3xl shadow-sm border border-slate-200 dark:border-[#202230] overflow-hidden">
+    <div class="bg-white dark:bg-card p-6 md:p-8 rounded-lg shadow-sm border border-slate-200 dark:border-border overflow-hidden">
         <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
             <div>
-                <h3 class="text-lg font-extrabold text-slate-800 dark:text-white font-cute flex items-center gap-2">
+                <h3 class="text-lg font-extrabold text-slate-800 dark:text-white  flex items-center gap-2">
                     <i class="fas fa-exclamation-triangle text-amber-500"></i>
                     {{ __('My Warnings') }}
                 </h3>
@@ -78,13 +78,13 @@ new class extends Component {
                     <i class="fas fa-search text-xs"></i>
                 </span>
                 <input type="text" wire:model.live="searchQuery"
-                    class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold"
+                    class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50/50 dark:bg-muted/40 border border-slate-200 dark:border-border text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-rose-500 transition-all font-semibold"
                     placeholder="{{ __('Search warnings by title or message content...') }}">
             </div>
             <div class="flex items-center gap-2 shrink-0">
                 <span class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">{{ __('FILTER:') }}</span>
                 <select wire:model.live="filter"
-                    class="px-3.5 py-2.5 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold cursor-pointer">
+                    class="px-3.5 py-2.5 rounded-xl bg-slate-50/50 dark:bg-muted/40 border border-slate-200 dark:border-border text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-rose-500 transition-all font-semibold cursor-pointer">
                     <option value="all">{{ __('All Warnings') }}</option>
                     <option value="pending">{{ __('Pending Acknowledgment') }}</option>
                     <option value="acknowledged">{{ __('Acknowledged') }}</option>
@@ -93,9 +93,9 @@ new class extends Component {
         </div>
 
         <!-- Table -->
-        <div class="overflow-x-auto border border-slate-100 dark:border-[#202230]/50 rounded-2xl">
+        <div class="overflow-x-auto border border-slate-100 dark:border-border/60 rounded-lg">
             <table class="w-full text-left border-collapse min-w-[660px]">
-                <thead class="bg-slate-50 dark:bg-[#11131e] text-slate-500 dark:text-slate-400 border-b border-slate-100 dark:border-[#202230]/50">
+                <thead class="bg-slate-50 dark:bg-muted/50 text-slate-500 dark:text-slate-400 border-b border-slate-100 dark:border-border/60">
                     <tr class="text-[10px] font-bold uppercase tracking-widest">
                         <th class="py-3.5 px-4">{{ __('TITLE') }}</th>
                         <th class="py-3.5 px-4">{{ __('PREVIEW CONTENT') }}</th>
@@ -104,7 +104,7 @@ new class extends Component {
                         <th class="py-3.5 px-4 text-right">{{ __('ACTIONS') }}</th>
                     </tr>
                 </thead>
-                <tbody wire:key="my-warns-tbody-{{ $this->getPage('page') }}" class="divide-y divide-slate-100 dark:divide-[#202230] text-xs page-transition">
+                <tbody wire:key="my-warns-tbody-{{ $this->getPage('page') }}" class="divide-y divide-slate-100 dark:divide-border text-xs page-transition">
                     @php
                         $query = UserWarn::where('user_id', auth()->id());
                         if ($searchQuery) {
@@ -123,7 +123,7 @@ new class extends Component {
                     @endphp
 
                     @forelse ($warns as $warn)
-                        <tr wire:key="user-warn-row-{{ $warn->id }}" class="hover:bg-slate-50/50 dark:hover:bg-slate-800/10 transition-colors {{ !$warn->is_acknowledged ? 'bg-amber-500/5' : '' }}">
+                        <tr wire:key="user-warn-row-{{ $warn->id }}" class="hover:bg-slate-50/50 dark:hover:bg-muted/40 transition-colors {{ !$warn->is_acknowledged ? 'bg-amber-500/5' : '' }}">
                             <td class="py-4 px-4 font-bold text-slate-800 dark:text-slate-200">
                                 <div class="flex items-center gap-2">
                                     <i class="fas fa-exclamation-circle text-amber-500 text-xs"></i>
@@ -161,7 +161,7 @@ new class extends Component {
                                         </button>
                                     @endif
                                     <button wire:click="showDetail({{ $warn->id }})" title="{{ __('View Details') }}"
-                                        class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 font-bold text-[11px] transition-all cursor-pointer inline-flex items-center gap-1">
+                                        class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-border text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-accent font-bold text-[11px] transition-all cursor-pointer inline-flex items-center gap-1">
                                         <i class="fas fa-eye text-xs"></i>
                                         <span>{{ __('Details') }}</span>
                                     </button>
@@ -183,11 +183,11 @@ new class extends Component {
         </div>
 
         <!-- Pagination -->
-        <div class="flex flex-col sm:flex-row justify-between items-center gap-4 mt-6 pt-4 border-t border-slate-100 dark:border-[#202230]">
+        <div class="flex flex-col sm:flex-row justify-between items-center gap-4 mt-6 pt-4 border-t border-slate-100 dark:border-border">
             <div class="flex items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
                 <span>Show</span>
                 <select wire:model.live="perPage"
-                    class="px-2 py-1.5 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 outline-none focus:border-pink-500 transition-all font-semibold cursor-pointer">
+                    class="px-2 py-1.5 rounded-xl bg-slate-50/50 dark:bg-muted/40 border border-slate-200 dark:border-border text-slate-700 dark:text-slate-200 outline-none focus:border-rose-500 transition-all font-semibold cursor-pointer">
                     <option value="10">10</option>
                     <option value="25">25</option>
                     <option value="50">50</option>
@@ -207,15 +207,15 @@ new class extends Component {
         @endphp
         @if ($warnDetail)
             <div class="fixed inset-0 z-[90] flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md animate-fade-in overflow-y-auto">
-                <div class="relative w-full max-w-lg max-h-[85vh] overflow-y-auto my-auto bg-white dark:bg-[#181a24] border border-slate-200 dark:border-[#202230] rounded-xl shadow-2xl p-6 md:p-7 space-y-5 text-slate-800 dark:text-slate-100 glass-card-static custom-scrollbar">
+                <div class="relative w-full max-w-lg max-h-[85vh] overflow-y-auto my-auto bg-white dark:bg-card border border-slate-200 dark:border-border rounded-xl shadow-2xl p-6 md:p-7 space-y-5 text-slate-800 dark:text-slate-100 glass-card-static custom-scrollbar">
                     
-                    <div class="flex items-start justify-between gap-4 border-b border-slate-100 dark:border-[#202230] pb-4">
+                    <div class="flex items-start justify-between gap-4 border-b border-slate-100 dark:border-border pb-4">
                         <div class="flex items-center gap-3">
                             <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-500 border border-amber-500/30 flex items-center justify-center text-lg font-bold shadow-inner">
                                 <i class="fas fa-exclamation-triangle"></i>
                             </div>
                             <div>
-                                <h4 class="font-extrabold text-base text-slate-900 dark:text-white font-cute">
+                                <h4 class="font-extrabold text-base text-slate-900 dark:text-white ">
                                     {{ __('Warning Detail') }}
                                 </h4>
                                 <p class="text-[11px] text-slate-400">
@@ -231,14 +231,14 @@ new class extends Component {
                     <div class="space-y-4 text-xs">
                         <div>
                             <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1">{{ __('WARNING TITLE') }}</span>
-                            <div class="font-bold text-sm text-slate-800 dark:text-slate-100 bg-slate-50 dark:bg-[#11131e] p-3 rounded-xl border border-slate-200 dark:border-[#202230]">
+                            <div class="font-bold text-sm text-slate-800 dark:text-slate-100 bg-slate-50 dark:bg-muted/50 p-3 rounded-xl border border-slate-200 dark:border-border">
                                 {{ $warnDetail->title }}
                             </div>
                         </div>
 
                         <div>
                             <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1">{{ __('WARNING CONTENT / MESSAGE') }}</span>
-                            <div class="text-slate-700 dark:text-slate-300 leading-relaxed bg-slate-50 dark:bg-[#11131e] p-4 rounded-xl border border-slate-200 dark:border-[#202230] whitespace-pre-line max-h-60 overflow-y-auto">
+                            <div class="text-slate-700 dark:text-slate-300 leading-relaxed bg-slate-50 dark:bg-muted/50 p-4 rounded-xl border border-slate-200 dark:border-border whitespace-pre-line max-h-60 overflow-y-auto">
                                 {{ $warnDetail->content }}
                             </div>
                         </div>
@@ -247,11 +247,11 @@ new class extends Component {
                             <div>
                                 <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1">{{ __('STATUS') }}</span>
                                 @if ($warnDetail->is_acknowledged)
-                                    <span class="px-2.5 py-1 rounded-md text-[10px] font-extrabold bg-emerald-100 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/30 inline-block font-cute">
+                                    <span class="px-2.5 py-1 rounded-md text-[10px] font-extrabold bg-emerald-100 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/30 inline-block ">
                                         {{ __('ACKNOWLEDGED') }}
                                     </span>
                                 @else
-                                    <span class="px-2.5 py-1 rounded-md text-[10px] font-extrabold bg-amber-100 dark:bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-200 dark:border-amber-500/30 inline-block font-cute">
+                                    <span class="px-2.5 py-1 rounded-md text-[10px] font-extrabold bg-amber-100 dark:bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-200 dark:border-amber-500/30 inline-block ">
                                         {{ __('PENDING ACKNOWLEDGMENT') }}
                                     </span>
                                 @endif
@@ -265,16 +265,16 @@ new class extends Component {
                         </div>
                     </div>
 
-                    <div class="flex justify-end gap-2 pt-4 border-t border-slate-100 dark:border-[#202230]">
+                    <div class="flex justify-end gap-2 pt-4 border-t border-slate-100 dark:border-border">
                         @if (!$warnDetail->is_acknowledged)
                             <button wire:click="acknowledge({{ $warnDetail->id }})"
-                                class="px-4 py-2.5 rounded-xl btn-skeuo-primary font-extrabold text-xs cursor-pointer flex items-center gap-1.5 font-cute">
+                                class="px-4 py-2.5 rounded-xl btn-skeuo-primary font-extrabold text-xs cursor-pointer flex items-center gap-1.5 ">
                                 <i class="fas fa-check text-xs"></i>
                                 <span>{{ __('Acknowledge Now') }}</span>
                             </button>
                         @endif
                         <button wire:click="closeDetail"
-                            class="px-4 py-2.5 rounded-xl btn-skeuo-secondary font-bold text-xs cursor-pointer font-cute">
+                            class="px-4 py-2.5 rounded-xl btn-skeuo-secondary font-bold text-xs cursor-pointer ">
                             {{ __('Close') }}
                         </button>
                     </div>

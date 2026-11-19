@@ -75,15 +75,15 @@ new class extends Component
 <div class="max-w-2xl mx-auto space-y-6">
     <div class="flex items-center justify-between mb-4">
         <a href="/dashboard/users" wire:navigate
-            class="px-4 py-2 rounded-xl bg-white dark:bg-[#181a24] hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 font-bold transition-all text-xs flex items-center gap-2 border border-slate-200 dark:border-transparent cursor-pointer shadow-sm">
+            class="px-4 py-2 rounded-xl bg-white dark:bg-card hover:bg-slate-100 dark:hover:bg-accent text-slate-600 dark:text-slate-300 font-bold transition-all text-xs flex items-center gap-2 border border-slate-200 dark:border-transparent cursor-pointer shadow-sm">
             <i class="fas fa-arrow-left"></i> Back to Users List
         </a>
         <h3 class="text-sm font-extrabold text-slate-500 dark:text-slate-400 uppercase tracking-widest font-sans">Create Profile</h3>
     </div>
 
-    <div class="bg-white dark:bg-[#181a24] border border-slate-200 dark:border-[#202230] p-6 md:p-8 rounded-3xl shadow-sm relative overflow-hidden">
+    <div class="bg-white dark:bg-card border border-slate-200 dark:border-border p-6 md:p-8 rounded-lg shadow-sm relative overflow-hidden">
         <div class="mb-6">
-            <h2 class="text-xl font-extrabold text-slate-800 dark:text-white font-cute">Add New User Account</h2>
+            <h2 class="text-xl font-extrabold text-slate-800 dark:text-white ">Add New User Account</h2>
             <p class="text-xs text-slate-400 mt-1">Create a new developer or administrator account. A secure temporary password will be auto-generated and sent via email.</p>
         </div>
 
@@ -96,7 +96,7 @@ new class extends Component
                         <i class="fas fa-user"></i>
                     </div>
                     <input type="text" id="username" wire:model.defer="username"
-                        class="w-full pl-11 pr-4 py-3 rounded-2xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] focus:border-pink-500 dark:focus:border-pink-500 focus:ring-1 focus:ring-pink-500/20 text-slate-700 dark:text-slate-200 text-xs transition-all outline-none font-semibold"
+                        class="w-full pl-11 pr-4 py-3 rounded-lg bg-slate-50/50 dark:bg-muted/40 border border-slate-200 dark:border-border focus:border-rose-500 dark:focus:border-rose-500 focus:ring-1 focus:ring-rose-500/20 text-slate-700 dark:text-slate-200 text-xs transition-all outline-none font-semibold"
                         placeholder="Enter username (min 4 characters)">
                 </div>
                 @error('username') <span class="text-rose-500 text-[10px] font-semibold block mt-1">{{ $message }}</span> @enderror
@@ -110,7 +110,7 @@ new class extends Component
                         <i class="fas fa-envelope"></i>
                     </div>
                     <input type="email" id="email" wire:model.defer="email"
-                        class="w-full pl-11 pr-4 py-3 rounded-2xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] focus:border-pink-500 dark:focus:border-pink-500 focus:ring-1 focus:ring-pink-500/20 text-slate-700 dark:text-slate-200 text-xs transition-all outline-none font-semibold"
+                        class="w-full pl-11 pr-4 py-3 rounded-lg bg-slate-50/50 dark:bg-muted/40 border border-slate-200 dark:border-border focus:border-rose-500 dark:focus:border-rose-500 focus:ring-1 focus:ring-rose-500/20 text-slate-700 dark:text-slate-200 text-xs transition-all outline-none font-semibold"
                         placeholder="Enter email address">
                 </div>
                 @error('email') <span class="text-rose-500 text-[10px] font-semibold block mt-1">{{ $message }}</span> @enderror
@@ -124,7 +124,7 @@ new class extends Component
                         <i class="fab fa-whatsapp text-emerald-500"></i>
                     </div>
                     <input type="text" id="phone" wire:model.defer="phone"
-                        class="w-full pl-11 pr-4 py-3 rounded-2xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] focus:border-pink-500 dark:focus:border-pink-500 focus:ring-1 focus:ring-pink-500/20 text-slate-700 dark:text-slate-200 text-xs transition-all outline-none font-semibold"
+                        class="w-full pl-11 pr-4 py-3 rounded-lg bg-slate-50/50 dark:bg-muted/40 border border-slate-200 dark:border-border focus:border-rose-500 dark:focus:border-rose-500 focus:ring-1 focus:ring-rose-500/20 text-slate-700 dark:text-slate-200 text-xs transition-all outline-none font-semibold"
                         placeholder="e.g. 08123456789">
                 </div>
                 @error('phone') <span class="text-rose-500 text-[10px] font-semibold block mt-1">{{ $message }}</span> @enderror
@@ -138,7 +138,7 @@ new class extends Component
                         <i class="fas fa-user-shield"></i>
                     </div>
                     <select id="role" wire:model.defer="role"
-                        class="w-full pl-11 pr-4 py-3 rounded-2xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] focus:border-pink-500 dark:focus:border-pink-500 focus:ring-1 focus:ring-pink-500/20 text-slate-700 dark:text-slate-200 text-xs transition-all outline-none font-semibold appearance-none">
+                        class="w-full pl-11 pr-4 py-3 rounded-lg bg-slate-50/50 dark:bg-muted/40 border border-slate-200 dark:border-border focus:border-rose-500 dark:focus:border-rose-500 focus:ring-1 focus:ring-rose-500/20 text-slate-700 dark:text-slate-200 text-xs transition-all outline-none font-semibold appearance-none">
                         <option value="2">User (Standard Access)</option>
                         <option value="1">Administrator (Full Access)</option>
                     </select>
@@ -154,7 +154,7 @@ new class extends Component
                 <button type="submit"
                     wire:loading.attr="disabled"
                     wire:target="save"
-                    class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white font-bold text-xs shadow-md shadow-pink-500/10 hover:shadow-pink-500/30 transition-all duration-300 transform active:scale-95 cursor-pointer flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed">
+                    class="w-full py-3.5 rounded-lg bg-primary hover:bg-rose-700 dark:hover:bg-rose-500 text-white font-bold text-xs shadow-md shadow-pink-500/10 hover: transition-all duration-300 transform active:scale-95 cursor-pointer flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed">
                     <span wire:loading.remove wire:target="save"><i class="fas fa-user-plus text-sm"></i> Create Account & Send Email</span>
                     <span wire:loading wire:target="save" class="inline-flex items-center gap-1.5">
                         <i class="fas fa-spinner fa-spin"></i> Processing...

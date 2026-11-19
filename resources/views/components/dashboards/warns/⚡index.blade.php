@@ -138,10 +138,10 @@ new class extends Component {
 ?>
 
 <div class="space-y-6">
-    <div class="bg-white dark:bg-[#181a24] p-6 md:p-8 rounded-3xl shadow-sm border border-slate-200 dark:border-[#202230] overflow-hidden">
+    <div class="bg-white dark:bg-card p-6 md:p-8 rounded-lg shadow-sm border border-slate-200 dark:border-border overflow-hidden">
         <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
             <div>
-                <h3 class="text-lg font-extrabold text-slate-800 dark:text-white font-cute flex items-center gap-2">
+                <h3 class="text-lg font-extrabold text-slate-800 dark:text-white  flex items-center gap-2">
                     <i class="fas fa-exclamation-triangle text-rose-500"></i>
                     {{ __('Warn Manager') }}
                 </h3>
@@ -150,7 +150,7 @@ new class extends Component {
                 </p>
             </div>
             <button wire:click="openCreateModal()"
-                class="px-4 py-2.5 rounded-xl bg-pink-500 hover:bg-pink-600 text-white font-bold transition-all text-xs flex items-center gap-2 cursor-pointer shadow-md shadow-pink-500/10 hover:shadow-pink-500/20">
+                class="px-4 py-2.5 rounded-xl bg-primary hover:bg-rose-700 dark:hover:bg-rose-500 text-white font-bold transition-all text-xs flex items-center gap-2 cursor-pointer shadow-md shadow-pink-500/10 hover:">
                 <i class="fas fa-plus"></i> {{ __('Give Warn to User') }}
             </button>
         </div>
@@ -166,13 +166,13 @@ new class extends Component {
                     <i class="fas fa-search text-xs"></i>
                 </span>
                 <input type="text" wire:model.live="searchQuery"
-                    class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold"
+                    class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50/50 dark:bg-muted/40 border border-slate-200 dark:border-border text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-rose-500 transition-all font-semibold"
                     placeholder="{{ __('Search by target user, title, or message content...') }}">
             </div>
             <div class="flex items-center gap-2 shrink-0">
                 <span class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">{{ __('FILTER:') }}</span>
                 <select wire:model.live="filter"
-                    class="px-3.5 py-2.5 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold cursor-pointer">
+                    class="px-3.5 py-2.5 rounded-xl bg-slate-50/50 dark:bg-muted/40 border border-slate-200 dark:border-border text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-rose-500 transition-all font-semibold cursor-pointer">
                     <option value="all">{{ __('All Warnings') }}</option>
                     <option value="pending">{{ __('Pending Acknowledgment') }}</option>
                     <option value="acknowledged">{{ __('Acknowledged') }}</option>
@@ -181,9 +181,9 @@ new class extends Component {
         </div>
 
         <!-- Table -->
-        <div class="overflow-x-auto border border-slate-100 dark:border-[#202230]/50 rounded-2xl">
+        <div class="overflow-x-auto border border-slate-100 dark:border-border/60 rounded-lg">
             <table class="w-full text-left border-collapse min-w-[660px]">
-                <thead class="bg-slate-50 dark:bg-[#11131e] text-slate-500 dark:text-slate-400 border-b border-slate-100 dark:border-[#202230]/50">
+                <thead class="bg-slate-50 dark:bg-muted/50 text-slate-500 dark:text-slate-400 border-b border-slate-100 dark:border-border/60">
                     <tr class="text-[10px] font-bold uppercase tracking-widest">
                         <th class="py-3.5 px-4">{{ __('TARGET USER') }}</th>
                         <th class="py-3.5 px-4">{{ __('WARN TITLE') }}</th>
@@ -193,7 +193,7 @@ new class extends Component {
                         <th class="py-3.5 px-4 text-right">{{ __('ACTIONS') }}</th>
                     </tr>
                 </thead>
-                <tbody wire:key="admin-warns-tbody-{{ $this->getPage('page') }}" class="divide-y divide-slate-100 dark:divide-[#202230] text-xs page-transition">
+                <tbody wire:key="admin-warns-tbody-{{ $this->getPage('page') }}" class="divide-y divide-slate-100 dark:divide-border text-xs page-transition">
                     @php
                         $query = UserWarn::with(['user', 'admin']);
                         if ($searchQuery) {
@@ -216,16 +216,16 @@ new class extends Component {
                     @endphp
 
                     @forelse ($warns as $warn)
-                        <tr wire:key="admin-warn-row-{{ $warn->id }}" class="hover:bg-slate-50/50 dark:hover:bg-slate-800/10 transition-colors">
+                        <tr wire:key="admin-warn-row-{{ $warn->id }}" class="hover:bg-slate-50/50 dark:hover:bg-muted/40 transition-colors">
                             <td class="py-4 px-4 font-bold text-slate-800 dark:text-slate-200">
                                 @if ($warn->user)
                                     <div class="flex items-center gap-2">
                                         <div x-data="{ imageFailed: false }" class="relative w-6 h-6 shrink-0">
                                             <img x-show="!imageFailed" src="{{ $warn->user->getAvatarUrl() }}" alt="{{ $warn->user->username }}"
-                                                class="w-6 h-6 rounded-md object-cover border border-slate-200 dark:border-slate-800"
+                                                class="w-6 h-6 rounded-md object-cover border border-slate-200 dark:border-border"
                                                 x-init="if ($el.complete && $el.naturalWidth === 0) imageFailed = true"
                                                 x-on:error="imageFailed = true">
-                                            <div x-show="imageFailed" class="w-6 h-6 rounded-md bg-pink-100 dark:bg-pink-900/30 text-pink-600 dark:text-pink-400 flex items-center justify-center font-bold text-[9px]" style="display: none;">
+                                            <div x-show="imageFailed" class="w-6 h-6 rounded-md bg-rose-500/10 dark:bg-pink-900/30 text-rose-600 dark:text-rose-400 flex items-center justify-center font-bold text-[9px]" style="display: none;">
                                                 {{ strtoupper(substr($warn->user->username, 0, 2)) }}
                                             </div>
                                         </div>
@@ -261,7 +261,7 @@ new class extends Component {
                                 <div class="flex items-center justify-end gap-1.5">
                                     <!-- View detail button -->
                                     <button wire:click="showDetail({{ $warn->id }})" title="{{ __('View Details') }}"
-                                        class="w-8 h-8 rounded-lg border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all cursor-pointer inline-flex items-center justify-center">
+                                        class="w-8 h-8 rounded-lg border border-slate-200 dark:border-border text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-accent transition-all cursor-pointer inline-flex items-center justify-center">
                                         <i class="fas fa-eye text-xs"></i>
                                     </button>
 
@@ -300,11 +300,11 @@ new class extends Component {
         </div>
 
         <!-- Pagination -->
-        <div class="flex flex-col sm:flex-row justify-between items-center gap-4 mt-6 pt-4 border-t border-slate-100 dark:border-[#202230]">
+        <div class="flex flex-col sm:flex-row justify-between items-center gap-4 mt-6 pt-4 border-t border-slate-100 dark:border-border">
             <div class="flex items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
                 <span>Show</span>
                 <select wire:model.live="perPage"
-                    class="px-2 py-1.5 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 outline-none focus:border-pink-500 transition-all font-semibold cursor-pointer">
+                    class="px-2 py-1.5 rounded-xl bg-slate-50/50 dark:bg-muted/40 border border-slate-200 dark:border-border text-slate-700 dark:text-slate-200 outline-none focus:border-rose-500 transition-all font-semibold cursor-pointer">
                     <option value="10">10</option>
                     <option value="25">25</option>
                     <option value="50">50</option>
@@ -321,15 +321,15 @@ new class extends Component {
     <!-- Create Warn Modal -->
     @if ($showCreateModal)
             <div class="fixed inset-0 z-[90] flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md animate-fade-in overflow-y-auto">
-                <div class="relative w-full max-w-lg max-h-[85vh] overflow-y-auto my-auto bg-white dark:bg-[#181a24] border border-slate-200 dark:border-[#202230] rounded-xl shadow-2xl p-6 md:p-7 space-y-5 text-slate-800 dark:text-slate-100 glass-card-static custom-scrollbar">
+                <div class="relative w-full max-w-lg max-h-[85vh] overflow-y-auto my-auto bg-white dark:bg-card border border-slate-200 dark:border-border rounded-xl shadow-2xl p-6 md:p-7 space-y-5 text-slate-800 dark:text-slate-100 glass-card-static custom-scrollbar">
                 
-                <div class="flex items-start justify-between gap-4 border-b border-slate-100 dark:border-[#202230] pb-4">
+                <div class="flex items-start justify-between gap-4 border-b border-slate-100 dark:border-border pb-4">
                     <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-xl bg-pink-500/10 text-pink-500 border border-pink-500/30 flex items-center justify-center text-lg font-bold shadow-inner">
+                        <div class="w-10 h-10 rounded-xl bg-rose-600/10 text-rose-500 border border-rose-500/30 flex items-center justify-center text-lg font-bold shadow-inner">
                             <i class="fas fa-bullhorn"></i>
                         </div>
                         <div>
-                            <h4 class="font-extrabold text-base text-slate-900 dark:text-white font-cute">
+                            <h4 class="font-extrabold text-base text-slate-900 dark:text-white ">
                                 {{ __('Give Warn to User') }}
                             </h4>
                             <p class="text-[11px] text-slate-400">
@@ -350,7 +350,7 @@ new class extends Component {
                         </label>
                         <div class="relative">
                             <input type="text" wire:model.live="userSearchQuery"
-                                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold"
+                                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50/50 dark:bg-muted/40 border border-slate-200 dark:border-border text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-rose-500 transition-all font-semibold"
                                 placeholder="{{ __('Type Username, Email, or User ID...') }}" autocomplete="off">
                             @if ($targetUserId)
                                 <span class="absolute inset-y-0 right-0 flex items-center pr-3 text-emerald-500">
@@ -376,18 +376,18 @@ new class extends Component {
                                     ->get();
                             @endphp
                             @if ($users->count() > 0)
-                                <div class="absolute z-50 left-0 right-0 mt-1 bg-white dark:bg-[#1a1c29] border border-slate-200 dark:border-[#202230] rounded-xl shadow-xl max-h-48 overflow-y-auto divide-y divide-slate-100 dark:divide-[#202230]">
+                                <div class="absolute z-50 left-0 right-0 mt-1 bg-white dark:bg-muted/60 border border-slate-200 dark:border-border rounded-xl shadow-xl max-h-48 overflow-y-auto divide-y divide-slate-100 dark:divide-border">
                                     @foreach ($users as $u)
                                         <button type="button"
                                             wire:click="selectUser({{ $u->id }}, '{{ $u->username }}', '{{ $u->email }}')"
-                                            class="w-full text-left px-4 py-2.5 hover:bg-slate-50 dark:hover:bg-slate-800/50 text-xs flex flex-col gap-0.5 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer">
+                                            class="w-full text-left px-4 py-2.5 hover:bg-slate-50 dark:hover:bg-accent/50 text-xs flex flex-col gap-0.5 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer">
                                             <span class="font-bold">{{ $u->username }} <span class="text-[9px] text-slate-400 font-normal ml-1">#{{ $u->id }}</span></span>
                                             <span class="text-[10px] text-slate-400">{{ $u->email }}</span>
                                         </button>
                                     @endforeach
                                 </div>
                             @else
-                                <div class="absolute z-50 left-0 right-0 mt-1 bg-white dark:bg-[#1a1c29] border border-slate-200 dark:border-[#202230] rounded-xl shadow-xl p-3 text-xs text-slate-400 italic">
+                                <div class="absolute z-50 left-0 right-0 mt-1 bg-white dark:bg-muted/60 border border-slate-200 dark:border-border rounded-xl shadow-xl p-3 text-xs text-slate-400 italic">
                                     {{ __('No users found.') }}
                                 </div>
                             @endif
@@ -400,7 +400,7 @@ new class extends Component {
                             {{ __('WARN TITLE') }} <span class="text-rose-500">*</span>
                         </label>
                         <input type="text" wire:model="warnTitle"
-                            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50/50 dark:bg-muted/40 border border-slate-200 dark:border-border text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-rose-500 transition-all font-semibold"
                             placeholder="{{ __('e.g. Excessive Endpoint Rate Limit Violation') }}">
                         @error('warnTitle')
                             <span class="text-rose-500 text-[10px] mt-1 block font-semibold">{{ $message }}</span>
@@ -413,20 +413,20 @@ new class extends Component {
                             {{ __('WARN CONTENT / MESSAGE') }} <span class="text-rose-500">*</span>
                         </label>
                         <textarea wire:model="warnContent" rows="4"
-                            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50/50 dark:bg-muted/40 border border-slate-200 dark:border-border text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-rose-500 transition-all font-semibold"
                             placeholder="{{ __('Detailed explanation of the warning, policy violated, or instructions for the user...') }}"></textarea>
                         @error('warnContent')
                             <span class="text-rose-500 text-[10px] mt-1 block font-semibold">{{ $message }}</span>
                         @enderror
                     </div>
 
-                    <div class="flex justify-end gap-2 pt-4 border-t border-slate-100 dark:border-[#202230]">
+                    <div class="flex justify-end gap-2 pt-4 border-t border-slate-100 dark:border-border">
                         <button type="button" wire:click="closeCreateModal"
-                            class="px-4 py-2.5 rounded-xl btn-skeuo-secondary font-bold text-xs cursor-pointer font-cute">
+                            class="px-4 py-2.5 rounded-xl btn-skeuo-secondary font-bold text-xs cursor-pointer ">
                             {{ __('Cancel') }}
                         </button>
                         <button type="submit" wire:loading.attr="disabled"
-                            class="px-5 py-2.5 rounded-xl btn-skeuo-primary font-extrabold text-xs cursor-pointer flex items-center gap-1.5 font-cute">
+                            class="px-5 py-2.5 rounded-xl btn-skeuo-primary font-extrabold text-xs cursor-pointer flex items-center gap-1.5 ">
                             <i wire:loading.remove wire:target="createWarn" class="fas fa-paper-plane text-xs"></i>
                             <i wire:loading wire:target="createWarn" class="fas fa-spinner fa-spin text-xs"></i>
                             <span>{{ __('Send Warn') }}</span>
@@ -444,15 +444,15 @@ new class extends Component {
         @endphp
         @if ($warnDetail)
             <div class="fixed inset-0 z-[90] flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md animate-fade-in overflow-y-auto">
-                <div class="relative w-full max-w-lg max-h-[85vh] overflow-y-auto my-auto bg-white dark:bg-[#181a24] border border-slate-200 dark:border-[#202230] rounded-xl shadow-2xl p-6 md:p-7 space-y-5 text-slate-800 dark:text-slate-100 glass-card-static custom-scrollbar">
+                <div class="relative w-full max-w-lg max-h-[85vh] overflow-y-auto my-auto bg-white dark:bg-card border border-slate-200 dark:border-border rounded-xl shadow-2xl p-6 md:p-7 space-y-5 text-slate-800 dark:text-slate-100 glass-card-static custom-scrollbar">
                     
-                    <div class="flex items-start justify-between gap-4 border-b border-slate-100 dark:border-[#202230] pb-4">
+                    <div class="flex items-start justify-between gap-4 border-b border-slate-100 dark:border-border pb-4">
                         <div class="flex items-center gap-3">
                             <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-500 border border-amber-500/30 flex items-center justify-center text-lg font-bold shadow-inner">
                                 <i class="fas fa-exclamation-triangle"></i>
                             </div>
                             <div>
-                                <h4 class="font-extrabold text-base text-slate-900 dark:text-white font-cute">
+                                <h4 class="font-extrabold text-base text-slate-900 dark:text-white ">
                                     {{ __('Warning Details') }}
                                 </h4>
                                 <p class="text-[11px] text-slate-400">
@@ -483,14 +483,14 @@ new class extends Component {
 
                         <div>
                             <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1">{{ __('WARN TITLE') }}</span>
-                            <div class="font-bold text-sm text-slate-800 dark:text-slate-100 bg-slate-50 dark:bg-[#11131e] p-3 rounded-xl border border-slate-200 dark:border-[#202230]">
+                            <div class="font-bold text-sm text-slate-800 dark:text-slate-100 bg-slate-50 dark:bg-muted/50 p-3 rounded-xl border border-slate-200 dark:border-border">
                                 {{ $warnDetail->title }}
                             </div>
                         </div>
 
                         <div>
                             <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1">{{ __('WARN CONTENT / MESSAGE') }}</span>
-                            <div class="text-slate-700 dark:text-slate-300 leading-relaxed bg-slate-50 dark:bg-[#11131e] p-4 rounded-xl border border-slate-200 dark:border-[#202230] whitespace-pre-line max-h-60 overflow-y-auto">
+                            <div class="text-slate-700 dark:text-slate-300 leading-relaxed bg-slate-50 dark:bg-muted/50 p-4 rounded-xl border border-slate-200 dark:border-border whitespace-pre-line max-h-60 overflow-y-auto">
                                 {{ $warnDetail->content }}
                             </div>
                         </div>
@@ -499,11 +499,11 @@ new class extends Component {
                             <div>
                                 <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1">{{ __('STATUS') }}</span>
                                 @if ($warnDetail->is_acknowledged)
-                                    <span class="px-2.5 py-1 rounded-md text-[10px] font-extrabold bg-emerald-100 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/30 inline-block font-cute">
+                                    <span class="px-2.5 py-1 rounded-md text-[10px] font-extrabold bg-emerald-100 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/30 inline-block ">
                                         {{ __('ACKNOWLEDGED') }}
                                     </span>
                                 @else
-                                    <span class="px-2.5 py-1 rounded-md text-[10px] font-extrabold bg-amber-100 dark:bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-200 dark:border-amber-500/30 inline-block font-cute">
+                                    <span class="px-2.5 py-1 rounded-md text-[10px] font-extrabold bg-amber-100 dark:bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-200 dark:border-amber-500/30 inline-block ">
                                         {{ __('PENDING ACKNOWLEDGMENT') }}
                                     </span>
                                 @endif
@@ -517,9 +517,9 @@ new class extends Component {
                         </div>
                     </div>
 
-                    <div class="flex justify-end pt-4 border-t border-slate-100 dark:border-[#202230]">
+                    <div class="flex justify-end pt-4 border-t border-slate-100 dark:border-border">
                         <button wire:click="closeDetail"
-                            class="px-4 py-2.5 rounded-xl btn-skeuo-secondary font-bold text-xs cursor-pointer font-cute">
+                            class="px-4 py-2.5 rounded-xl btn-skeuo-secondary font-bold text-xs cursor-pointer ">
                             {{ __('Close') }}
                         </button>
                     </div>

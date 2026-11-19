@@ -97,7 +97,7 @@ new class extends Component
 
 <div class="space-y-6">
     <div class="mb-4">
-        <h2 class="text-xl font-extrabold text-slate-800 dark:text-white font-cute">{{ __('Manage API Backend Nodes') }}</h2>
+        <h2 class="text-xl font-extrabold text-slate-800 dark:text-white ">{{ __('Manage API Backend Nodes') }}</h2>
         <p class="text-xs text-slate-400 mt-1">{{ __('Configure connection settings for API backend nodes.') }}</p>
     </div>
 
@@ -108,8 +108,8 @@ new class extends Component
 
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
         <!-- Form Panel -->
-        <div class="bg-white dark:bg-[#181a24] border border-slate-200 dark:border-[#202230] p-6 rounded-3xl shadow-sm space-y-4">
-            <h3 class="text-sm font-bold text-slate-700 dark:text-white uppercase tracking-wider mb-2 font-cute">
+        <div class="bg-white dark:bg-card border border-slate-200 dark:border-border p-6 rounded-lg shadow-sm space-y-4">
+            <h3 class="text-sm font-bold text-slate-700 dark:text-white uppercase tracking-wider mb-2 ">
                 {{ $editingId ? __('Edit Node Config') : __('Add Node') }}
             </h3>
 
@@ -118,7 +118,7 @@ new class extends Component
                 <div class="space-y-1">
                     <label class="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">{{ __('NODE NAME') }}</label>
                     <input type="text" wire:model.defer="name"
-                        class="w-full px-4 py-2.5 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold"
+                        class="w-full px-4 py-2.5 rounded-xl bg-slate-50/50 dark:bg-muted/40 border border-slate-200 dark:border-border text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-rose-500 transition-all font-semibold"
                         placeholder="e.g. Ryzumi API Node 1">
                     @error('name') <span class="text-rose-500 text-[9px] font-semibold block mt-0.5">{{ $message }}</span> @enderror
                 </div>
@@ -127,7 +127,7 @@ new class extends Component
                 <div class="space-y-1">
                     <label class="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">{{ __('REGION') }}</label>
                     <input type="text" wire:model.defer="region"
-                        class="w-full px-4 py-2.5 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold"
+                        class="w-full px-4 py-2.5 rounded-xl bg-slate-50/50 dark:bg-muted/40 border border-slate-200 dark:border-border text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-rose-500 transition-all font-semibold"
                         placeholder="e.g. SG-01 or DEV">
                     @error('region') <span class="text-rose-500 text-[9px] font-semibold block mt-0.5">{{ $message }}</span> @enderror
                 </div>
@@ -136,7 +136,7 @@ new class extends Component
                 <div class="space-y-1">
                     <label class="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">{{ __('API URL') }}</label>
                     <input type="text" wire:model.defer="api_url"
-                        class="w-full px-4 py-2.5 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold"
+                        class="w-full px-4 py-2.5 rounded-xl bg-slate-50/50 dark:bg-muted/40 border border-slate-200 dark:border-border text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-rose-500 transition-all font-semibold"
                         placeholder="e.g. http://localhost:3010">
                     @error('api_url') <span class="text-rose-500 text-[9px] font-semibold block mt-0.5">{{ $message }}</span> @enderror
                 </div>
@@ -145,7 +145,7 @@ new class extends Component
                 <div class="space-y-1">
                     <label class="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">{{ __('ACCESS KEY') }}</label>
                     <input type="password" wire:model.defer="api_key"
-                        class="w-full px-4 py-2.5 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold"
+                        class="w-full px-4 py-2.5 rounded-xl bg-slate-50/50 dark:bg-muted/40 border border-slate-200 dark:border-border text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-rose-500 transition-all font-semibold"
                         placeholder="Enter backend authorization key">
                     @error('api_key') <span class="text-rose-500 text-[9px] font-semibold block mt-0.5">{{ $message }}</span> @enderror
                 </div>
@@ -153,18 +153,18 @@ new class extends Component
                 <!-- Active Toggle -->
                 <div class="flex items-center gap-3 pt-2">
                     <input type="checkbox" id="is_active" wire:model="is_active"
-                        class="w-4 h-4 rounded text-pink-500 focus:ring-pink-500/20 border-slate-300 dark:border-slate-800 bg-slate-50 dark:bg-[#11131e]">
+                        class="w-4 h-4 rounded text-rose-500 focus:ring-rose-500/20 border-slate-300 dark:border-border bg-slate-50 dark:bg-muted/50">
                     <label for="is_active" class="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider select-none cursor-pointer">{{ __('Active') }}</label>
                 </div>
 
                 <div class="flex gap-2 pt-2">
                     <button type="submit"
-                        class="flex-1 py-2.5 rounded-xl bg-pink-500 hover:bg-pink-600 text-white font-bold text-xs shadow-md shadow-pink-500/10 transition-all cursor-pointer">
+                        class="flex-1 py-2.5 rounded-xl bg-primary hover:bg-rose-700 dark:hover:bg-rose-500 text-white font-bold text-xs shadow-md shadow-pink-500/10 transition-all cursor-pointer">
                         {{ $editingId ? __('Save Changes') : __('Add Node') }}
                     </button>
                     @if ($editingId)
                         <button type="button" wire:click="resetFields"
-                            class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 font-bold text-xs transition-all cursor-pointer">
+                            class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-border text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-accent font-bold text-xs transition-all cursor-pointer">
                             {{ __('Cancel') }}
                         </button>
                     @endif
@@ -173,12 +173,12 @@ new class extends Component
         </div>
 
         <!-- Table Panel -->
-        <div class="lg:col-span-2 bg-white dark:bg-[#181a24] border border-slate-200 dark:border-[#202230] p-6 rounded-3xl shadow-sm overflow-hidden">
-            <h3 class="text-sm font-bold text-slate-700 dark:text-white uppercase tracking-wider mb-6 font-cute">{{ __('Backend Nodes') }}</h3>
+        <div class="lg:col-span-2 bg-white dark:bg-card border border-slate-200 dark:border-border p-6 rounded-lg shadow-sm overflow-hidden">
+            <h3 class="text-sm font-bold text-slate-700 dark:text-white uppercase tracking-wider mb-6 ">{{ __('Backend Nodes') }}</h3>
 
-            <div class="overflow-x-auto border border-slate-100 dark:border-[#202230]/50 rounded-2xl">
+            <div class="overflow-x-auto border border-slate-100 dark:border-border/60 rounded-lg">
                 <table class="w-full text-left border-collapse">
-                    <thead class="bg-slate-50 dark:bg-[#11131e] text-slate-500 dark:text-slate-400 border-b border-slate-100 dark:border-[#202230]/50">
+                    <thead class="bg-slate-50 dark:bg-muted/50 text-slate-500 dark:text-slate-400 border-b border-slate-100 dark:border-border/60">
                         <tr class="text-[9px] font-bold uppercase tracking-widest">
                             <th class="py-3.5 px-4">{{ __('NODE NAME') }}</th>
                             <th class="py-3.5 px-4">{{ __('REGION') }}</th>
@@ -187,12 +187,12 @@ new class extends Component
                             <th class="py-3.5 px-4 text-right">{{ __('ACTIONS') }}</th>
                         </tr>
                     </thead>
-                    <tbody wire:key="nodes-tbody-page-{{ $this->getPage('page') }}" class="divide-y divide-slate-100 dark:divide-[#202230] text-xs page-transition">
+                    <tbody wire:key="nodes-tbody-page-{{ $this->getPage('page') }}" class="divide-y divide-slate-100 dark:divide-border text-xs page-transition">
                         @php
                             $nodes = BackendConfig::paginate($this->perPage, ['*'], 'page', $this->getPage('page'));
                         @endphp
                         @forelse ($nodes as $node)
-                            <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/10 transition-colors">
+                            <tr class="hover:bg-slate-50/50 dark:hover:bg-muted/40 transition-colors">
                                 <td class="py-3.5 px-3">
                                     <span class="font-bold text-slate-700 dark:text-slate-200 block">{{ $node->name }}</span>
                                 </td>
@@ -202,7 +202,7 @@ new class extends Component
                                     <div class="text-[9px] text-slate-400 dark:text-slate-500">
                                         <i class="fas fa-key text-[8px] mr-1"></i>
                                         @if($node->api_key)
-                                            <span class="bg-slate-100 dark:bg-slate-800 px-1 py-0.5 rounded">
+                                            <span class="bg-slate-100 dark:bg-muted px-1 py-0.5 rounded">
                                                 {{ substr($node->api_key, 0, 6) }}***{{ substr($node->api_key, -4) }}
                                             </span>
                                         @else
@@ -212,15 +212,15 @@ new class extends Component
                                 </td>
                                 <td class="py-3.5 px-3">
                                     @if ($node->is_active)
-                                        <span class="px-2 py-0.5 rounded-md text-[8px] font-bold bg-pink-100 dark:bg-pink-500/10 text-pink-600 dark:text-pink-400 border border-pink-200 dark:border-pink-500/30">ACTIVE</span>
+                                        <span class="px-2 py-0.5 rounded-md text-[8px] font-bold bg-rose-500/10 dark:bg-rose-600/10 text-rose-600 dark:text-rose-400 border border-rose-500/25 dark:border-rose-500/30">ACTIVE</span>
                                     @else
-                                        <span class="px-2 py-0.5 rounded-md text-[8px] font-bold bg-slate-100 dark:bg-[#202230] text-slate-500 dark:text-slate-500 border border-slate-200 dark:border-transparent">STANDBY</span>
+                                        <span class="px-2 py-0.5 rounded-md text-[8px] font-bold bg-slate-100 dark:bg-muted text-slate-500 dark:text-slate-500 border border-slate-200 dark:border-transparent">STANDBY</span>
                                     @endif
                                 </td>
                                 <td class="py-3.5 px-3 text-right">
                                     <div class="flex items-center justify-end gap-1.5">
                                         <button wire:click="edit({{ $node->id }})" title="Edit Node"
-                                            class="w-8 h-8 rounded-lg border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all cursor-pointer inline-flex items-center justify-center">
+                                            class="w-8 h-8 rounded-lg border border-slate-200 dark:border-border text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-accent transition-all cursor-pointer inline-flex items-center justify-center">
                                             <i class="fas fa-edit text-xs"></i>
                                         </button>
                                         <button @click="Swal.fire({
@@ -255,10 +255,10 @@ new class extends Component
             </div>
 
             <!-- Pagination Controls -->
-            <div class="flex flex-col sm:flex-row justify-between items-center gap-4 mt-6 pt-4 border-t border-slate-100 dark:border-[#202230]">
+            <div class="flex flex-col sm:flex-row justify-between items-center gap-4 mt-6 pt-4 border-t border-slate-100 dark:border-border">
                 <div class="flex items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
                     <span>Show</span>
-                    <select wire:model.live="perPage" class="px-2 py-1.5 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 outline-none focus:border-pink-500 transition-all font-semibold cursor-pointer">
+                    <select wire:model.live="perPage" class="px-2 py-1.5 rounded-xl bg-slate-50/50 dark:bg-muted/40 border border-slate-200 dark:border-border text-slate-700 dark:text-slate-200 outline-none focus:border-rose-500 transition-all font-semibold cursor-pointer">
                         <option value="10">10</option>
                         <option value="50">50</option>
                         <option value="100">100</option>

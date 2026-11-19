@@ -228,7 +228,7 @@ new class extends Component {
     <!-- Header -->
     <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-            <h2 class="text-2xl font-extrabold text-slate-800 dark:text-white font-cute">{{ __('IP User Manager') }}</h2>
+            <h2 class="text-2xl font-extrabold text-slate-800 dark:text-white ">{{ __('IP User Manager') }}</h2>
             <p class="text-xs text-slate-400 mt-1">{{ __('Manage all whitelisted client IPs, edit slot entries, and control system blacklists globally.') }}</p>
         </div>
     </div>
@@ -236,8 +236,8 @@ new class extends Component {
     <!-- Forms grid -->
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <!-- Assign IP Form -->
-        <div class="bg-white dark:bg-[#181a24] border border-slate-200 dark:border-[#202230] p-6 rounded-3xl shadow-sm space-y-4">
-            <h3 class="text-sm font-bold text-slate-700 dark:text-white uppercase tracking-wider mb-2 font-cute">
+        <div class="bg-white dark:bg-card border border-slate-200 dark:border-border p-6 rounded-lg shadow-sm space-y-4">
+            <h3 class="text-sm font-bold text-slate-700 dark:text-white uppercase tracking-wider mb-2 ">
                 {{ __('ASSIGN IP TO USER ACCOUNT') }}
             </h3>
 
@@ -254,7 +254,7 @@ new class extends Component {
                         <label
                             class="text-[9px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest block">{{ __('IP ADDRESS') }}</label>
                         <input type="text" wire:model.defer="assignIp"
-                            class="w-full px-3 py-2 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold"
+                            class="w-full px-3 py-2 rounded-xl bg-slate-50/50 dark:bg-muted/40 border border-slate-200 dark:border-border text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-rose-500 transition-all font-semibold"
                             placeholder="e.g. 192.168.1.1">
                         @error('assignIp') <span
                         class="text-rose-500 text-[9px] font-semibold block mt-0.5">{{ $message }}</span> @enderror
@@ -263,7 +263,7 @@ new class extends Component {
                         <label
                             class="text-[9px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest block">{{ __('LABEL') }}</label>
                         <input type="text" wire:model.defer="assignLabel"
-                            class="w-full px-3 py-2 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold"
+                            class="w-full px-3 py-2 rounded-xl bg-slate-50/50 dark:bg-muted/40 border border-slate-200 dark:border-border text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-rose-500 transition-all font-semibold"
                             placeholder="e.g. Office VPS">
                         @error('assignLabel') <span
                         class="text-rose-500 text-[9px] font-semibold block mt-0.5">{{ $message }}</span> @enderror
@@ -275,7 +275,7 @@ new class extends Component {
                         class="text-[9px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest block">{{ __('ASSIGN USER ACCOUNT') }}</label>
                     <div class="relative">
                         <input type="text" wire:model.live="userSearchQuery"
-                            class="w-full px-3 py-2 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold"
+                            class="w-full px-3 py-2 rounded-xl bg-slate-50/50 dark:bg-muted/40 border border-slate-200 dark:border-border text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-rose-500 transition-all font-semibold"
                             placeholder="{{ __('Type Username, Email, or User ID...') }}" autocomplete="off">
                         @if ($assignUserId)
                             <span class="absolute inset-y-0 right-0 flex items-center pr-3 text-emerald-500">
@@ -298,11 +298,11 @@ new class extends Component {
                         @endphp
                         @if ($users->count() > 0)
                             <div
-                                class="absolute z-50 left-0 right-0 mt-1 bg-white dark:bg-[#1a1c29] border border-slate-200 dark:border-[#202230] rounded-xl shadow-xl max-h-48 overflow-y-auto divide-y divide-slate-100 dark:divide-[#202230]">
+                                class="absolute z-50 left-0 right-0 mt-1 bg-white dark:bg-muted/60 border border-slate-200 dark:border-border rounded-xl shadow-xl max-h-48 overflow-y-auto divide-y divide-slate-100 dark:divide-border">
                                 @foreach ($users as $u)
                                     <button type="button"
                                         wire:click="selectUser({{ $u->id }}, '{{ $u->username }}', '{{ $u->email }}')"
-                                        class="w-full text-left px-4 py-2.5 hover:bg-slate-50 dark:hover:bg-slate-800/50 text-xs flex flex-col gap-0.5 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer">
+                                        class="w-full text-left px-4 py-2.5 hover:bg-slate-50 dark:hover:bg-accent/50 text-xs flex flex-col gap-0.5 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer">
                                         <span class="font-bold">{{ $u->username }} <span
                                                 class="text-[9px] text-slate-400 font-normal ml-1">#{{ $u->id }}</span></span>
                                         <span class="text-[10px] text-slate-400">{{ $u->email }}</span>
@@ -311,7 +311,7 @@ new class extends Component {
                             </div>
                         @else
                             <div
-                                class="absolute z-50 left-0 right-0 mt-1 bg-white dark:bg-[#1a1c29] border border-slate-200 dark:border-[#202230] rounded-xl shadow-xl p-3 text-xs text-slate-400 italic">
+                                class="absolute z-50 left-0 right-0 mt-1 bg-white dark:bg-muted/60 border border-slate-200 dark:border-border rounded-xl shadow-xl p-3 text-xs text-slate-400 italic">
                                 No users found matching "{{ $userSearchQuery }}".
                             </div>
                         @endif
@@ -319,15 +319,15 @@ new class extends Component {
                 </div>
 
                 <button type="submit"
-                    class="px-4 py-2 rounded-xl bg-pink-500 hover:bg-pink-600 text-white font-bold text-xs shadow-md shadow-pink-500/10 transition-all cursor-pointer">
+                    class="px-4 py-2 rounded-xl bg-primary hover:bg-rose-700 dark:hover:bg-rose-500 text-white font-bold text-xs shadow-md shadow-pink-500/10 transition-all cursor-pointer">
                     {{ __('Assign and Whitelist') }}
                 </button>
             </form>
         </div>
 
         <!-- Direct Blacklist Form -->
-        <div class="bg-white dark:bg-[#181a24] border border-slate-200 dark:border-[#202230] p-6 rounded-3xl shadow-sm space-y-4">
-            <h3 class="text-sm font-bold text-slate-700 dark:text-white uppercase tracking-wider mb-2 font-cute">
+        <div class="bg-white dark:bg-card border border-slate-200 dark:border-border p-6 rounded-lg shadow-sm space-y-4">
+            <h3 class="text-sm font-bold text-slate-700 dark:text-white uppercase tracking-wider mb-2 ">
                 {{ __('DIRECTLY BLACKLIST IP ADDRESS') }}
             </h3>
 
@@ -343,7 +343,7 @@ new class extends Component {
                     <label
                         class="text-[9px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest block">{{ __('IP ADDRESS') }}</label>
                     <input type="text" wire:model.defer="blacklistIp"
-                        class="w-full px-3 py-2 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold"
+                        class="w-full px-3 py-2 rounded-xl bg-slate-50/50 dark:bg-muted/40 border border-slate-200 dark:border-border text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-rose-500 transition-all font-semibold"
                         placeholder="e.g. 182.253.11.12">
                     @error('blacklistIp') <span
                     class="text-rose-500 text-[9px] font-semibold block mt-0.5">{{ $message }}</span> @enderror
@@ -353,7 +353,7 @@ new class extends Component {
                     <label
                         class="text-[9px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest block">{{ __('REASON FOR BLACKLIST') }}</label>
                     <input type="text" wire:model.defer="blacklistReason"
-                        class="w-full px-3 py-2 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold"
+                        class="w-full px-3 py-2 rounded-xl bg-slate-50/50 dark:bg-muted/40 border border-slate-200 dark:border-border text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-rose-500 transition-all font-semibold"
                         placeholder="e.g. Spamming AI endpoints, NSFW generator loops">
                     @error('blacklistReason') <span
                     class="text-rose-500 text-[9px] font-semibold block mt-0.5">{{ $message }}</span> @enderror
@@ -368,7 +368,7 @@ new class extends Component {
     </div>
 
     <!-- IP Lists Tabbed panel -->
-    <div class="bg-white dark:bg-[#181a24] border border-slate-200 dark:border-[#202230] rounded-3xl shadow-sm overflow-hidden p-6 md:p-8 space-y-6">
+    <div class="bg-white dark:bg-card border border-slate-200 dark:border-border rounded-lg shadow-sm overflow-hidden p-6 md:p-8 space-y-6">
         <!-- Notification list alert -->
         @if (session()->has('list_success'))
             <div x-data x-init="showToast('Success!', '{{ session('list_success') }}', 'success')"></div>
@@ -379,11 +379,11 @@ new class extends Component {
 
         <!-- Tab & Search line -->
         <div
-            class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 dark:border-[#202230] pb-4">
+            class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 dark:border-border pb-4">
             <!-- Tabs -->
             <div class="flex gap-2">
                 <button wire:click="setTab('whitelist')"
-                    class="px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer {{ $activeTab === 'whitelist' ? 'bg-pink-500 text-white shadow-md shadow-pink-500/10' : 'text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200' }}">
+                    class="px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer {{ $activeTab === 'whitelist' ? 'bg-rose-600 text-white shadow-md shadow-pink-500/10' : 'text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200' }}">
                     <i class="fas fa-shield-halved mr-1.5"></i> {{ __('Whitelists') }}
                 </button>
                 <button wire:click="setTab('blacklist')"
@@ -398,7 +398,7 @@ new class extends Component {
                     <i class="fas fa-search text-xs"></i>
                 </span>
                 <input type="text" wire:model.live="searchQuery"
-                    class="w-full pl-9 pr-4 py-1.5 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold"
+                    class="w-full pl-9 pr-4 py-1.5 rounded-xl bg-slate-50/50 dark:bg-muted/40 border border-slate-200 dark:border-border text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-rose-500 transition-all font-semibold"
                     placeholder="{{ __('Search IP, label, user...') }}">
             </div>
         </div>
@@ -406,9 +406,9 @@ new class extends Component {
         <!-- Tab contents -->
         @if ($activeTab === 'whitelist')
             <!-- Whitelisted User IPs Table -->
-            <div class="overflow-x-auto border border-slate-100 dark:border-[#202230]/50 rounded-2xl">
+            <div class="overflow-x-auto border border-slate-100 dark:border-border/60 rounded-lg">
                 <table class="w-full text-left border-collapse">
-                    <thead class="bg-slate-50 dark:bg-[#11131e] text-slate-500 dark:text-slate-400 border-b border-slate-100 dark:border-[#202230]/50">
+                    <thead class="bg-slate-50 dark:bg-muted/50 text-slate-500 dark:text-slate-400 border-b border-slate-100 dark:border-border/60">
                         <tr class="text-[9px] font-bold uppercase tracking-widest">
                             <th class="py-3.5 px-4">{{ __('IP ADDRESS') }}</th>
                             <th class="py-3.5 px-4">{{ __('LABEL') }}</th>
@@ -418,7 +418,7 @@ new class extends Component {
                             <th class="py-3.5 px-4 text-right">{{ __('ACTIONS') }}</th>
                         </tr>
                     </thead>
-                    <tbody wire:key="whitelist-tbody-page-{{ $this->getPage('whitelistPage') }}" class="divide-y divide-slate-100 dark:divide-[#202230] text-xs page-transition">
+                    <tbody wire:key="whitelist-tbody-page-{{ $this->getPage('whitelistPage') }}" class="divide-y divide-slate-100 dark:divide-border text-xs page-transition">
                         @php
                             $query = UserIp::with('user');
                             if ($searchQuery) {
@@ -440,10 +440,10 @@ new class extends Component {
                                 $onCooldown = $ip->isOnCooldown();
                                 $remainingCooldown = $ip->getRemainingCooldownForHumans();
                             @endphp
-                            <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/10 transition-colors">
+                            <tr class="hover:bg-slate-50/50 dark:hover:bg-muted/40 transition-colors">
                                 <td class="py-3.5 px-3">
                                     <code
-                                        class="font-mono font-bold text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-slate-800/20 px-2 py-1 rounded-lg">
+                                        class="font-mono font-bold text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-muted/20 px-2 py-1 rounded-lg">
                                                 {{ $ip->ip_address }}
                                             </code>
                                     @if ($isBlacklisted)
@@ -489,7 +489,7 @@ new class extends Component {
                                         <button type="button"
                                             onclick="window.showCooldownInfoModal()"
                                             data-tippy-content="<div class='text-left text-xs'><strong>IP Slot Cooldown (48h)</strong><br><span class='text-slate-300 text-[10px]'>Click for detailed info & rules</span></div>"
-                                            class="w-4 h-4 rounded-full bg-slate-100 hover:bg-pink-50 dark:bg-slate-800 dark:hover:bg-pink-500/10 text-slate-400 hover:text-pink-500 dark:hover:text-pink-400 border border-slate-200 dark:border-[#202230] inline-flex items-center justify-center text-[8px] transition-all cursor-pointer shadow-xs">
+                                            class="w-4 h-4 rounded-full bg-slate-100 hover:bg-rose-500/10 dark:bg-muted dark:hover:bg-rose-600/10 text-slate-400 hover:text-rose-500 dark:hover:text-rose-400 border border-slate-200 dark:border-border inline-flex items-center justify-center text-[8px] transition-all cursor-pointer shadow-xs">
                                             <i class="fas fa-info"></i>
                                         </button>
                                     </div>
@@ -502,7 +502,7 @@ new class extends Component {
                                         <!-- Edit IP button (Admin bypasses cooldown) -->
                                         <button wire:click="startEdit({{ $ip->id }})"
                                             title="Edit IP & Label"
-                                            class="w-8 h-8 rounded-lg bg-pink-500/10 hover:bg-pink-500 text-pink-500 hover:text-white border border-pink-500/30 transition-all cursor-pointer inline-flex items-center justify-center">
+                                            class="w-8 h-8 rounded-lg bg-rose-600/10 hover:bg-rose-600 text-rose-500 hover:text-white border border-rose-500/30 transition-all cursor-pointer inline-flex items-center justify-center">
                                             <i class="fas fa-pen text-xs"></i>
                                         </button>
 
@@ -581,16 +581,16 @@ new class extends Component {
             </div>
 
             <!-- Pagination -->
-            <div class="pt-4 border-t border-slate-100 dark:border-[#202230]">
+            <div class="pt-4 border-t border-slate-100 dark:border-border">
                 {{ $whitelists->links() }}
             </div>
 
         @else
 
             <!-- Blacklisted IPs Table -->
-            <div class="overflow-x-auto border border-slate-100 dark:border-[#202230]/50 rounded-2xl">
+            <div class="overflow-x-auto border border-slate-100 dark:border-border/60 rounded-lg">
                 <table class="w-full text-left border-collapse">
-                    <thead class="bg-slate-50 dark:bg-[#11131e] text-slate-500 dark:text-slate-400 border-b border-slate-100 dark:border-[#202230]/50">
+                    <thead class="bg-slate-50 dark:bg-muted/50 text-slate-500 dark:text-slate-400 border-b border-slate-100 dark:border-border/60">
                         <tr class="text-[9px] font-bold uppercase tracking-widest">
                             <th class="py-3.5 px-4">IP Address</th>
                             <th class="py-3.5 px-4">Blacklist Reason</th>
@@ -598,7 +598,7 @@ new class extends Component {
                             <th class="py-3.5 px-4 text-right">Actions</th>
                         </tr>
                     </thead>
-                    <tbody wire:key="blacklist-tbody-page-{{ $this->getPage('blacklistPage') }}" class="divide-y divide-slate-100 dark:divide-[#202230] text-xs page-transition">
+                    <tbody wire:key="blacklist-tbody-page-{{ $this->getPage('blacklistPage') }}" class="divide-y divide-slate-100 dark:divide-border text-xs page-transition">
                         @php
                             $query = BlacklistedIp::query();
                             if ($searchQuery) {
@@ -608,7 +608,7 @@ new class extends Component {
                             $blacklists = $query->paginate(10, ['*'], 'blacklistPage', $this->getPage('blacklistPage'));
                         @endphp
                         @forelse ($blacklists as $b)
-                            <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/10 transition-colors">
+                            <tr class="hover:bg-slate-50/50 dark:hover:bg-muted/40 transition-colors">
                                 <td class="py-3.5 px-3">
                                     <code
                                         class="font-mono font-bold text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-500/10 px-2 py-1 rounded-lg">
@@ -655,7 +655,7 @@ new class extends Component {
             </div>
 
             <!-- Pagination -->
-            <div class="pt-4 border-t border-slate-100 dark:border-[#202230]">
+            <div class="pt-4 border-t border-slate-100 dark:border-border">
                 {{ $blacklists->links() }}
             </div>
         @endif
@@ -669,17 +669,17 @@ new class extends Component {
 
                 <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
 
-                <div class="relative inline-block align-bottom bg-white dark:bg-[#181a24] rounded-3xl text-left overflow-hidden shadow-2xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full border border-slate-200 dark:border-[#202230] p-6 space-y-5">
-                    <div class="flex items-center justify-between border-b border-slate-100 dark:border-[#202230] pb-4">
+                <div class="relative inline-block align-bottom bg-white dark:bg-card rounded-lg text-left overflow-hidden shadow-2xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full border border-slate-200 dark:border-border p-6 space-y-5">
+                    <div class="flex items-center justify-between border-b border-slate-100 dark:border-border pb-4">
                         <div class="flex items-center gap-2.5">
-                            <div class="w-8 h-8 rounded-xl bg-pink-500/10 text-pink-500 flex items-center justify-center text-sm font-bold">
+                            <div class="w-8 h-8 rounded-xl bg-rose-600/10 text-rose-500 flex items-center justify-center text-sm font-bold">
                                 <i class="fas fa-pen"></i>
                             </div>
                             <div>
-                                <h3 class="text-base font-extrabold text-slate-800 dark:text-white font-cute" id="modal-title">
+                                <h3 class="text-base font-extrabold text-slate-800 dark:text-white " id="modal-title">
                                     Edit Whitelisted IP (Admin)
                                 </h3>
-                                <p class="text-[11px] text-slate-400">User: <strong class="text-pink-500">{{ $editingUsername }}</strong></p>
+                                <p class="text-[11px] text-slate-400">User: <strong class="text-rose-500">{{ $editingUsername }}</strong></p>
                             </div>
                         </div>
                         <button type="button" wire:click="cancelEdit" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors">
@@ -693,7 +693,7 @@ new class extends Component {
                                 IP ADDRESS
                             </label>
                             <input type="text" wire:model.defer="editingIpAddress"
-                                class="w-full px-3 py-2.5 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold"
+                                class="w-full px-3 py-2.5 rounded-xl bg-slate-50/50 dark:bg-muted/40 border border-slate-200 dark:border-border text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-rose-500 transition-all font-semibold"
                                 placeholder="e.g. 192.168.1.1">
                             @error('editingIpAddress') <span class="text-rose-500 text-[9px] font-semibold block mt-0.5">{{ $message }}</span> @enderror
                         </div>
@@ -703,12 +703,12 @@ new class extends Component {
                                 LABEL
                             </label>
                             <input type="text" wire:model.defer="editingLabel"
-                                class="w-full px-3 py-2.5 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold"
+                                class="w-full px-3 py-2.5 rounded-xl bg-slate-50/50 dark:bg-muted/40 border border-slate-200 dark:border-border text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-rose-500 transition-all font-semibold"
                                 placeholder="e.g. Production VPS, Office IP">
                             @error('editingLabel') <span class="text-rose-500 text-[9px] font-semibold block mt-0.5">{{ $message }}</span> @enderror
                         </div>
 
-                        <div class="p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900/30 text-amber-700 dark:text-amber-400 text-xs flex items-start gap-2.5">
+                        <div class="p-3.5 rounded-lg bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900/30 text-amber-700 dark:text-amber-400 text-xs flex items-start gap-2.5">
                             <i class="fas fa-info-circle text-sm mt-0.5 flex-shrink-0 text-amber-500"></i>
                             <div class="space-y-0.5 text-[11px] leading-relaxed">
                                 <strong class="font-bold text-amber-800 dark:text-amber-300">Admin Override Notice:</strong>
@@ -718,13 +718,13 @@ new class extends Component {
 
                         <div class="flex items-center justify-end gap-2.5 pt-2">
                             <button type="button" wire:click="cancelEdit"
-                                class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-[#202230] text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/50 text-xs font-bold transition-all cursor-pointer">
+                                class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-border text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-accent/50 text-xs font-bold transition-all cursor-pointer">
                                 Cancel
                             </button>
                             <button type="submit"
                                 wire:loading.attr="disabled"
                                 wire:target="saveEdit"
-                                class="px-5 py-2.5 rounded-xl bg-pink-500 hover:bg-pink-600 text-white text-xs font-bold shadow-md shadow-pink-500/10 transition-all cursor-pointer flex items-center gap-1.5">
+                                class="px-5 py-2.5 rounded-xl bg-primary hover:bg-rose-700 dark:hover:bg-rose-500 text-white text-xs font-bold shadow-md shadow-pink-500/10 transition-all cursor-pointer flex items-center gap-1.5">
                                 <span wire:loading.remove wire:target="saveEdit"><i class="fas fa-save mr-1"></i> Save Changes</span>
                                 <span wire:loading wire:target="saveEdit"><i class="fas fa-spinner fa-spin mr-1"></i> Saving...</span>
                             </button>

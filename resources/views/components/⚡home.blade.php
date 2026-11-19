@@ -48,442 +48,367 @@ new class extends Component {
 };
 ?>
 
-<div>
+<div class="w-full">
 
     <!-- Hero Section -->
-    <div class="relative min-h-[calc(100dvh-70px)] flex items-center justify-center pt-32 pb-16 md:pt-28 md:pb-16 lg:pt-28 lg:pb-16 z-10">
-        <div class="w-full max-w-7xl mx-auto px-4 md:px-6">
-            <div class="flex flex-col lg:flex-row items-center gap-10 lg:gap-14">
+    <section class="relative border-b border-border bg-grid-subtle">
+        <div class="w-full max-w-7xl mx-auto px-4 md:px-6 pt-28 pb-20 lg:pt-36 lg:pb-24">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
 
-                <!-- Text Content -->
-                <div class="flex-1 text-center lg:text-left z-10 order-1 lg:order-1">
-                    <!-- Tech Pill Badge (Static, no hover) -->
-                    <div
-                        class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg skeuo-card-static text-pink-600 dark:text-pink-300 text-[11px] font-bold mb-4 tracking-wide uppercase border border-pink-500/20 shadow-sm">
-                        <span class="flex h-2 w-2 rounded-full bg-pink-500 animate-ping"></span>
-                        <span class="flex h-2 w-2 rounded-full bg-pink-500 -ml-4"></span>
-                        {{ __('Blazing Fast & Reliable REST API Engine') }}
+                <!-- Left: Editorial Copy & Metrics -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 rounded-full border border-border bg-background px-3 py-1 text-xs font-medium text-muted-foreground">
+                        <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+                        <span>{{ __('Blazing Fast & Reliable REST API Engine') }}</span>
                     </div>
 
-                    <h1
-                        class="text-3xl sm:text-4xl lg:text-5xl font-black mb-4 leading-[1.15] tracking-tight text-slate-900 dark:text-white font-cute">
-                        {{ __('Power Up Your') }} <br>
-                        <span
-                            class="bg-gradient-to-r from-pink-500 via-rose-500 to-purple-600 bg-clip-text text-transparent">{{ __('Next-Gen Applications') }}</span>
+                    <h1 class="text-4xl sm:text-5xl lg:text-[3.5rem] font-semibold tracking-tight text-foreground leading-[1.08]">
+                        {{ __('Power Up Your') }}
+                        <span class="block text-muted-foreground">{{ __('Next-Gen Applications') }}</span>
                     </h1>
 
-                    <p
-                        class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mb-6 leading-relaxed max-w-xl mx-auto lg:mx-0 font-medium">
-                        {{ __('Access a powerful suite of RESTful tools, utilities, and integrations with a high-performance 3D architecture engineered for modern development.') }}
+                    <p class="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-xl">
+                        {{ __('Access a powerful suite of RESTful tools, utilities, and integrations with a high-performance architecture engineered for modern development.') }}
                     </p>
 
-                    <div class="flex flex-wrap justify-center lg:justify-start gap-3 mb-8">
+                    <div class="flex flex-wrap items-center gap-3 pt-2">
                         <a href="/docs" onclick="openGreetingPopup(event)"
-                            class="h-10 px-6 rounded-lg btn-skeuo-primary font-bold shadow-md flex items-center gap-2.5 text-sm tracking-wide">
-                            <i class="fas fa-book text-sm"></i> {{ __('Documentation') }}
+                            class="h-10 px-5 rounded-md bg-primary text-primary-foreground hover:opacity-90 font-medium text-sm inline-flex items-center gap-2 transition-opacity">
+                            <i class="fas fa-book text-xs"></i>
+                            <span>{{ __('Documentation') }}</span>
                         </a>
                         <a href="/dashboard" onclick="openGreetingPopup(event)"
-                            class="h-10 px-6 rounded-lg btn-skeuo-secondary font-bold shadow-md flex items-center gap-2.5 text-sm tracking-wide">
-                            <i class="fas fa-gauge-high text-sm"></i> {{ __('Dashboard') }}
+                            class="h-10 px-5 rounded-md border border-border bg-background hover:bg-accent text-foreground font-medium text-sm inline-flex items-center gap-2 transition-colors">
+                            <i class="fas fa-gauge-high text-xs text-muted-foreground"></i>
+                            <span>{{ __('Dashboard') }}</span>
                         </a>
                     </div>
 
-                    <!-- 3D Stat Cards (Static, no hover) -->
-                    <div
-                        class="grid grid-cols-3 gap-3 sm:gap-4 pt-6 border-t border-slate-200/80 dark:border-slate-800 w-full max-w-lg mx-auto lg:mx-0">
-                        <div class="p-3.5 rounded-lg skeuo-card-static text-center border border-slate-200 dark:border-slate-800">
-                            <h4 id="stats-total"
-                                class="text-xl sm:text-3xl font-black text-pink-600 dark:text-pink-300 font-cute truncate">
+                    <!-- Hairline Metrics Strip -->
+                    <div class="grid grid-cols-3 gap-6 pt-8 mt-4 border-t border-border max-w-lg">
+                        <div>
+                            <p id="stats-total" class="text-2xl sm:text-3xl font-semibold tracking-tight font-mono tabular-nums text-foreground">
                                 {{ $this->formatStat($totalRequests) }}
-                            </h4>
-                            <p
-                                class="text-[10px] sm:text-xs text-slate-700 dark:text-slate-200 font-bold uppercase tracking-wider mt-1 flex items-center justify-center gap-1">
-                                <i class="fas fa-chart-line text-pink-500"></i> {{ __('Requests') }}
+                            </p>
+                            <p class="text-xs text-muted-foreground mt-1">
+                                {{ __('Requests') }}
                             </p>
                         </div>
 
-                        <div class="p-3.5 rounded-lg skeuo-card-static text-center border border-slate-200 dark:border-slate-800">
-                            <h4 id="stats-daily"
-                                class="text-xl sm:text-3xl font-black text-rose-600 dark:text-rose-300 font-cute truncate">
+                        <div class="border-l border-border pl-6">
+                            <p id="stats-daily" class="text-2xl sm:text-3xl font-semibold tracking-tight font-mono tabular-nums text-foreground">
                                 {{ $this->formatStat($dailyRequests) }}
-                            </h4>
-                            <p
-                                class="text-[10px] sm:text-xs text-slate-700 dark:text-slate-200 font-bold uppercase tracking-wider mt-1 flex items-center justify-center gap-1">
-                                <i class="fas fa-bolt text-rose-500"></i> {{ __('Daily') }}
+                            </p>
+                            <p class="text-xs text-muted-foreground mt-1">
+                                {{ __('Daily') }}
                             </p>
                         </div>
 
-                        <div class="p-3.5 rounded-lg skeuo-card-static text-center border border-slate-200 dark:border-slate-800">
-                            <h4 id="stats-endpoints"
-                                class="text-xl sm:text-3xl font-black text-purple-600 dark:text-purple-300 font-cute truncate">
+                        <div class="border-l border-border pl-6">
+                            <p id="stats-endpoints" class="text-2xl sm:text-3xl font-semibold tracking-tight font-mono tabular-nums text-foreground">
                                 {{ $this->formatStat($totalEndpoints) }}
-                            </h4>
-                            <p
-                                class="text-[10px] sm:text-xs text-slate-700 dark:text-slate-200 font-bold uppercase tracking-wider mt-1 flex items-center justify-center gap-1">
-                                <i class="fas fa-cubes text-purple-500"></i> {{ __('Endpoints') }}
+                            </p>
+                            <p class="text-xs text-muted-foreground mt-1">
+                                {{ __('Endpoints') }}
                             </p>
                         </div>
                     </div>
                 </div>
 
-                <!-- Hero Image / Mascot -->
-                <div class="w-full lg:flex-1 relative z-10 flex justify-center order-2 lg:order-2 mt-8 lg:mt-0">
-                    <div class="relative w-full max-w-[340px] h-[400px] lg:w-full lg:h-auto lg:max-w-xl">
-
-                        <!-- Speech Bubble (Floating Up & Down) -->
-                        <div
-                            class="absolute -top-10 left-0 right-0 mx-auto w-[90%] max-w-[300px] lg:-top-4 lg:left-4 lg:right-auto lg:mx-0 bg-white dark:bg-[#1a1e2e] text-slate-800 dark:text-pink-200 border border-slate-200 dark:border-slate-800 px-4 py-2.5 rounded-lg shadow-xl font-cute text-xs md:text-sm flex items-center gap-2.5 z-30 justify-center lg:justify-start hero-float-card float-updown-1">
-                            <i class="fas fa-sparkles text-pink-500 shrink-0 text-base"></i>
-                            <span class="text-center lg:text-left font-bold">{{ __('Welcome back, Senpai! Ready to build?') }}</span>
+                <!-- Right: Clean Framed Showcase -->
+                <div class="lg:col-span-5">
+                    <div class="rounded-lg border border-border bg-card overflow-hidden shadow-xs">
+                        <!-- Card Header Bar -->
+                        <div class="flex items-center justify-between px-4 py-2.5 border-b border-border bg-muted/40">
+                            <div class="flex items-center gap-2 text-xs font-mono text-muted-foreground">
+                                <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+                                <span>api.ryzumi.net</span>
+                            </div>
+                            <span class="text-[11px] font-mono px-2 py-0.5 rounded border border-border bg-background text-foreground">
+                                {{ __('Operational') }}
+                            </span>
                         </div>
 
-                        <!-- 3D Overlapping Floating Squares Cluster Backdrop (Broad & Balanced Composition) -->
-                        <div class="absolute inset-0 -z-10 w-full h-full pointer-events-none flex items-center justify-center">
-                            <div class="relative w-full max-w-xl h-[440px] sm:h-[500px]">
-                                <!-- Square 1 (Far Top Left) -->
-                                <div class="absolute top-[2%] left-[2%] w-28 h-28 sm:w-36 sm:h-36 skeuo-card-static rounded-xl shadow-xl -rotate-6 opacity-80"></div>
+                        <!-- Mascot Visual -->
+                        <div class="p-6 sm:p-8 flex items-center justify-center bg-muted/20">
+                            <img src="/assets/images/ryzumi/ryzumi_starlette_sitting.webp" alt="Ryzumi Starlette"
+                                class="w-full max-w-[300px] h-[300px] sm:h-[340px] object-contain"
+                                onerror="this.src='https://via.placeholder.com/500x600.png?text=Ryzumi+Starlette'">
+                        </div>
 
-                                <!-- Square 2 (Top Center-Left) -->
-                                <div class="absolute top-[8%] left-[22%] w-36 h-36 sm:w-44 sm:h-44 skeuo-card-static rounded-2xl shadow-xl rotate-3 opacity-90"></div>
-
-                                <!-- Square 3 (Top Far Right) -->
-                                <div class="absolute top-[4%] right-[4%] w-32 h-32 sm:w-40 sm:h-40 skeuo-card-static rounded-xl shadow-lg -rotate-4 opacity-85"></div>
-
-                                <!-- Square 4 (Center Main Backdrop) -->
-                                <div class="absolute top-[20%] left-[16%] right-[14%] h-52 sm:h-64 skeuo-card-static rounded-2xl shadow-2xl rotate-1"></div>
-
-                                <!-- Square 5 (Middle Far Left) -->
-                                <div class="absolute top-[40%] left-[-4%] w-32 h-32 sm:w-40 sm:h-40 skeuo-card-static rounded-xl shadow-xl rotate-4 opacity-80"></div>
-
-                                <!-- Square 6 (Middle Far Right) -->
-                                <div class="absolute top-[36%] right-[-2%] w-36 h-36 sm:w-44 sm:h-44 skeuo-card-static rounded-2xl shadow-xl -rotate-3 opacity-85"></div>
-
-                                <!-- Square 7 (Bottom Left) -->
-                                <div class="absolute bottom-[2%] left-[10%] w-36 h-36 sm:w-44 sm:h-44 skeuo-card-static rounded-2xl shadow-xl -rotate-6 opacity-90"></div>
-
-                                <!-- Square 8 (Bottom Far Right) -->
-                                <div class="absolute bottom-[4%] right-[6%] w-32 h-32 sm:w-40 sm:h-40 skeuo-card-static rounded-xl shadow-lg rotate-5 opacity-80"></div>
+                        <!-- Card Footer Metadata -->
+                        <div class="grid grid-cols-2 divide-x divide-border border-t border-border bg-card text-xs">
+                            <div class="px-4 py-3">
+                                <p class="text-muted-foreground">{{ __('Status') }}</p>
+                                <p class="font-medium text-foreground mt-0.5 flex items-center gap-1.5">
+                                    <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+                                    {{ __('Operational') }}
+                                </p>
+                            </div>
+                            <div class="px-4 py-3">
+                                <p class="text-muted-foreground">{{ __('Speed') }}</p>
+                                <p class="font-medium text-foreground mt-0.5">{{ __('Lightning Fast') }}</p>
                             </div>
                         </div>
-
-                        <!-- Main Character Image (Static, no hover scale) -->
-                        <img src="/assets/images/ryzumi/ryzumi_starlette_sitting.webp" alt="Ryzumi Starlette"
-                            class="w-full h-full object-contain relative z-20 drop-shadow-xl"
-                            onerror="this.src='https://via.placeholder.com/500x600.png?text=Ryzumi+Starlette'">
-
-                        <!-- Floating Card 1: Status (Visible on Mobile & Desktop) -->
-                        <div
-                            class="absolute left-1 top-1/4 md:left-0 hero-float-card p-2 sm:p-3 rounded-lg shadow-xl z-30 float-updown-2">
-                            <div class="flex items-center gap-2">
-                                <div
-                                    class="w-7 h-7 sm:w-8 sm:h-8 rounded-md bg-emerald-500/10 text-emerald-500 flex items-center justify-center border border-emerald-500/20 shrink-0">
-                                    <i class="fas fa-heart text-[10px] sm:text-xs"></i>
-                                </div>
-                                <div class="text-left">
-                                    <p class="text-[8px] sm:text-[9px] text-slate-400 font-bold uppercase tracking-wider">{{ __('Status') }}</p>
-                                    <p class="text-[11px] sm:text-xs font-black text-slate-800 dark:text-slate-100 font-cute">
-                                        {{ __('Operational') }}</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Floating Card 2: Speed (Visible on Mobile & Desktop) -->
-                        <div
-                            class="absolute right-1 bottom-1/4 md:right-0 hero-float-card p-2 sm:p-3 rounded-lg shadow-xl z-30 float-updown-3">
-                            <div class="flex items-center gap-2">
-                                <div
-                                    class="w-7 h-7 sm:w-8 sm:h-8 rounded-md bg-pink-500/10 text-pink-500 flex items-center justify-center border border-pink-500/20 shrink-0">
-                                    <i class="fas fa-bolt text-[10px] sm:text-xs"></i>
-                                </div>
-                                <div class="text-left">
-                                    <p class="text-[8px] sm:text-[9px] text-slate-400 font-bold uppercase tracking-wider">{{ __('Speed') }}</p>
-                                    <p class="text-[11px] sm:text-xs font-black text-slate-800 dark:text-slate-100 font-cute">{{ __('Lightning Fast') }}</p>
-                                </div>
-                            </div>
-                        </div>
-
                     </div>
                 </div>
+
             </div>
         </div>
-    </div>
+    </section>
 
-    <!-- Features Grid -->
-    <section id="features" class="w-full max-w-7xl mx-auto px-4 md:px-6 mt-24 lg:mt-32 relative z-10">
-        <div class="text-center mb-12">
-            <span
-                class="px-3 py-1 rounded-md skeuo-card text-pink-500 dark:text-pink-400 font-extrabold uppercase tracking-widest text-[10px]">
+    <!-- Core Capabilities -->
+    <section id="features" class="w-full max-w-7xl mx-auto px-4 md:px-6 py-20 lg:py-24">
+        <div class="max-w-2xl mb-12">
+            <p class="text-xs font-mono uppercase tracking-wider text-muted-foreground mb-2">
                 {{ __('Why Choose Us') }}
-            </span>
-            <h2 class="text-3xl md:text-4xl font-black text-slate-900 dark:text-white mt-3 font-cute tracking-tight">
+            </p>
+            <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground">
                 {{ __('Everything You Need To Build Faster') }}
             </h2>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <!-- Card 1 -->
-            <div class="skeuo-card p-6 rounded-lg text-left flex flex-col items-start group">
-                <div
-                    class="w-12 h-12 rounded-lg bg-gradient-to-br from-pink-500 to-rose-600 text-white flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-all shadow-md shadow-pink-500/20">
-                    <i class="fas fa-magic text-base"></i>
+            <div class="rounded-lg border border-border bg-card p-6 space-y-3">
+                <div class="w-9 h-9 rounded-md border border-border bg-muted/60 text-foreground flex items-center justify-center">
+                    <i class="fas fa-magic text-sm"></i>
                 </div>
-                <h3 class="text-lg font-extrabold text-slate-900 dark:text-white mb-2 font-cute">{{ __('Easy Integration') }}</h3>
-                <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed font-medium">
+                <h3 class="text-base font-semibold tracking-tight text-foreground">{{ __('Easy Integration') }}</h3>
+                <p class="text-sm text-muted-foreground leading-relaxed">
                     {{ __('Simple RESTful endpoints that work with any language. Drop into your codebase and start building in minutes.') }}
                 </p>
             </div>
 
-            <!-- Card 2 -->
-            <div class="skeuo-card p-6 rounded-lg text-left flex flex-col items-start group">
-                <div
-                    class="w-12 h-12 rounded-lg bg-gradient-to-br from-rose-500 to-purple-600 text-white flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-all shadow-md shadow-rose-500/20">
-                    <i class="fas fa-shield-alt text-base"></i>
+            <div class="rounded-lg border border-border bg-card p-6 space-y-3">
+                <div class="w-9 h-9 rounded-md border border-border bg-muted/60 text-foreground flex items-center justify-center">
+                    <i class="fas fa-shield-alt text-sm"></i>
                 </div>
-                <h3 class="text-lg font-extrabold text-slate-900 dark:text-white mb-2 font-cute">{{ __('Secure & Reliable') }}</h3>
-                <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed font-medium">
+                <h3 class="text-base font-semibold tracking-tight text-foreground">{{ __('Secure & Reliable') }}</h3>
+                <p class="text-sm text-muted-foreground leading-relaxed">
                     {{ __('Enterprise-grade security with rate limiting, IP whitelist management, and sub-second latency.') }}
                 </p>
             </div>
 
-            <!-- Card 3 -->
-            <div class="skeuo-card p-6 rounded-lg text-left flex flex-col items-start group">
-                <div
-                    class="w-12 h-12 rounded-lg bg-gradient-to-br from-purple-500 to-indigo-600 text-white flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-all shadow-md shadow-purple-500/20">
-                    <i class="fas fa-sync text-base"></i>
+            <div class="rounded-lg border border-border bg-card p-6 space-y-3">
+                <div class="w-9 h-9 rounded-md border border-border bg-muted/60 text-foreground flex items-center justify-center">
+                    <i class="fas fa-sync text-sm"></i>
                 </div>
-                <h3 class="text-lg font-extrabold text-slate-900 dark:text-white mb-2 font-cute">{{ __('Real-time Updates') }}</h3>
-                <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed font-medium">
+                <h3 class="text-base font-semibold tracking-tight text-foreground">{{ __('Real-time Updates') }}</h3>
+                <p class="text-sm text-muted-foreground leading-relaxed">
                     {{ __('Data is constantly refreshed to ensure your application gets the most up-to-date responses.') }}
                 </p>
             </div>
         </div>
     </section>
 
-    <!-- New Section: Integration/Code Demo -->
-    <section class="w-full max-w-7xl mx-auto px-4 md:px-6 mt-48 mb-48">
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-            <!-- Left: Content -->
-            <div>
-                <span class="text-violet-600 dark:text-violet-400 font-bold uppercase tracking-wider text-xs">{{ __('Developer Experience') }}</span>
-                <h2 class="text-2xl md:text-3xl font-extrabold text-slate-800 dark:text-white leading-tight mt-2">
-                    {{ __('Powerful Endpoints.') }} <br>
-                    <span class="text-violet-600 dark:text-violet-400">{{ __('Simple Integration.') }}</span>
-                </h2>
-                <p class="text-slate-600 dark:text-slate-400 mt-6 text-lg leading-relaxed font-light">
-                    {{ __('RyzumiAPI follows standard REST conventions. Our API is predictable, resource-oriented, and uses HTTP response codes to indicate API errors.') }}
-                </p>
+    <!-- Developer Experience / Code Demo -->
+    <section class="border-y border-border bg-muted/20">
+        <div class="w-full max-w-7xl mx-auto px-4 md:px-6 py-20 lg:py-24">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
 
-                <div class="mt-10 space-y-4">
-                    <!-- Step 1 -->
-                    <div
-                        class="flex items-start gap-5 p-4 rounded-lg skeuo-card-static transition-all duration-300">
-                        <div
-                            class="w-12 h-12 rounded-lg skeuo-card-static text-pink-600 dark:text-pink-300 border border-pink-500/40 font-black text-xl flex items-center justify-center shrink-0 shadow-md">
-                            01</div>
-                        <div>
-                            <h4 class="text-slate-900 dark:text-white font-extrabold text-lg font-cute">{{ __('Public API') }}</h4>
-                            <p class="text-slate-600 dark:text-slate-300 text-sm mt-1 leading-relaxed font-medium">
-                                {{ __('No Authentication required. Free for everyone.') }}</p>
-                        </div>
+                <!-- Left: Explanation & Steps -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div>
+                        <p class="text-xs font-mono uppercase tracking-wider text-muted-foreground mb-2">
+                            {{ __('Developer Experience') }}
+                        </p>
+                        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground leading-tight">
+                            {{ __('Powerful Endpoints.') }}
+                            <span class="block text-muted-foreground">{{ __('Simple Integration.') }}</span>
+                        </h2>
+                        <p class="text-sm sm:text-base text-muted-foreground mt-4 leading-relaxed">
+                            {{ __('RyzumiAPI follows standard REST conventions. Our API is predictable, resource-oriented, and uses HTTP response codes to indicate API errors.') }}
+                        </p>
                     </div>
-                    <!-- Step 2 -->
-                    <div
-                        class="flex items-start gap-5 p-4 rounded-lg skeuo-card-static transition-all duration-300">
-                        <div
-                            class="w-12 h-12 rounded-lg skeuo-card-static text-purple-600 dark:text-purple-300 border border-purple-500/40 font-black text-xl flex items-center justify-center shrink-0 shadow-md">
-                            02</div>
-                        <div>
-                            <h4 class="text-slate-900 dark:text-white font-extrabold text-lg font-cute">{{ __('Data Retrieval') }}</h4>
-                            <p class="text-slate-600 dark:text-slate-300 text-sm mt-1 leading-relaxed font-medium">{{ __('Rich filtering, sorting, and pagination options.') }}</p>
+
+                    <div class="divide-y divide-border border-y border-border">
+                        <div class="py-4 flex items-start gap-4">
+                            <span class="font-mono text-xs text-muted-foreground pt-0.5 shrink-0">01</span>
+                            <div>
+                                <h4 class="text-sm font-semibold text-foreground">{{ __('Public API') }}</h4>
+                                <p class="text-sm text-muted-foreground mt-0.5">
+                                    {{ __('No Authentication required. Free for everyone.') }}
+                                </p>
+                            </div>
                         </div>
-                    </div>
-                    <!-- Step 3 -->
-                    <div
-                        class="flex items-start gap-5 p-4 rounded-lg skeuo-card-static transition-all duration-300">
-                        <div
-                            class="w-12 h-12 rounded-lg skeuo-card-static text-indigo-600 dark:text-indigo-300 border border-indigo-500/40 font-black text-xl flex items-center justify-center shrink-0 shadow-md">
-                            03</div>
-                        <div>
-                            <h4 class="text-slate-900 dark:text-white font-extrabold text-lg font-cute">{{ __('Real-time Information') }}</h4>
-                            <p class="text-slate-600 dark:text-slate-300 text-sm mt-1 leading-relaxed font-medium">{{ __('Get notified instantly when data events occur.') }}</p>
+
+                        <div class="py-4 flex items-start gap-4">
+                            <span class="font-mono text-xs text-muted-foreground pt-0.5 shrink-0">02</span>
+                            <div>
+                                <h4 class="text-sm font-semibold text-foreground">{{ __('Data Retrieval') }}</h4>
+                                <p class="text-sm text-muted-foreground mt-0.5">
+                                    {{ __('Rich filtering, sorting, and pagination options.') }}
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="py-4 flex items-start gap-4">
+                            <span class="font-mono text-xs text-muted-foreground pt-0.5 shrink-0">03</span>
+                            <div>
+                                <h4 class="text-sm font-semibold text-foreground">{{ __('Real-time Information') }}</h4>
+                                <p class="text-sm text-muted-foreground mt-0.5">
+                                    {{ __('Get notified instantly when data events occur.') }}
+                                </p>
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
 
-            <!-- Right: Code Terminal -->
-            <div class="relative group mt-10 lg:mt-0">
-                <!-- Glow effect -->
-                <div
-                    class="relative rounded-2xl bg-[#1a1b26] dark:bg-[#0f111a] border-4 border-white/5 dark:border-white/5 shadow-2xl overflow-hidden">
-                    <!-- Terminal Header -->
-                    <div
-                        class="flex items-center justify-between px-4 py-2 bg-[#1e1e2e] dark:bg-[#0f111a] border-b border-white/5">
-                        <div class="flex space-x-2">
-                            <div class="w-3 h-3 rounded-full bg-red-500"></div>
-                            <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
-                            <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                <!-- Right: Crisp Code Block -->
+                <div class="lg:col-span-7">
+                    <div class="rounded-lg border border-zinc-800 bg-zinc-950 text-zinc-100 overflow-hidden shadow-sm">
+                        <div class="flex items-center justify-between px-4 py-2.5 bg-zinc-900/80 border-b border-zinc-800">
+                            <div class="flex items-center gap-2 font-mono text-xs">
+                                <span class="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-400 font-semibold text-[11px]">GET</span>
+                                <span class="text-zinc-300">/api/misc/server-info</span>
+                            </div>
+                            <span class="font-mono text-[11px] text-zinc-400">200 OK · JSON</span>
+                        </div>
+
+                        <div class="p-4 sm:p-5 overflow-x-auto custom-scrollbar">
+                            <pre class="font-mono text-xs leading-relaxed text-zinc-200"><span class="text-zinc-400">$</span> curl -X GET \
+  <span class="text-emerald-400">'https://api.ryzumi.net/api/misc/server-info'</span> \
+  -H <span class="text-sky-300">'accept: application/json'</span>
+
+<span class="text-zinc-500">// Response 200 OK</span>
+{
+  <span class="text-sky-300">"os"</span>: {
+    <span class="text-sky-300">"platform"</span>: <span class="text-emerald-400">"win32"</span>,
+    <span class="text-sky-300">"release"</span>: <span class="text-emerald-400">"10.0.22631"</span>,
+    <span class="text-sky-300">"type"</span>: <span class="text-emerald-400">"Windows_NT"</span>
+  },
+  <span class="text-sky-300">"cpu"</span>: {
+    <span class="text-sky-300">"model"</span>: <span class="text-emerald-400">"AMD Ryzen 5 7535HS with Radeon Graphics"</span>,
+    <span class="text-sky-300">"cores"</span>: <span class="text-amber-300">12</span>
+  },
+  <span class="text-sky-300">"ram"</span>: {
+    <span class="text-sky-300">"totalMemory"</span>: <span class="text-emerald-400">"31.64 GB"</span>,
+    <span class="text-sky-300">"freeMemory"</span>: <span class="text-emerald-400">"17.81 GB"</span>
+  },
+  <span class="text-sky-300">"storage"</span>: [
+    {
+      <span class="text-sky-300">"drive"</span>: <span class="text-emerald-400">"C:"</span>,
+      <span class="text-sky-300">"free"</span>: <span class="text-emerald-400">"1315.16 GB"</span>,
+      <span class="text-sky-300">"used"</span>: <span class="text-emerald-400">"655.24 GB"</span>,
+      <span class="text-sky-300">"total"</span>: <span class="text-emerald-400">"1970.40 GB"</span>
+    }
+  ]
+}</pre>
                         </div>
                     </div>
-
-                    <!-- Code Content -->
-                    <div class="p-3 overflow-x-auto scrollbar-hide">
-                        <pre class="font-mono text-xs leading-relaxed">
-<span class="text-fuchsia-400">curl</span> <span class="text-cyan-300">-X 'GET'</span> \
-  <span class="text-green-400">'https://api.ryzumi.net/api/misc/server-info'</span> \
-  <span class="text-cyan-300">-H 'accept: application/json'</span>
-
-<span class="text-slate-500">// Response 200 OK</span>
-<span class="text-yellow-100">{</span>
-  <span class="text-blue-300">"os"</span><span class="text-white">:</span> <span class="text-yellow-100">{</span>
-    <span class="text-blue-300">"platform"</span><span class="text-white">:</span> <span class="text-green-400">"win32"</span><span class="text-white">,</span>
-    <span class="text-blue-300">"release"</span><span class="text-white">:</span> <span class="text-green-400">"10.0.22631"</span><span class="text-white">,</span>
-    <span class="text-blue-300">"type"</span><span class="text-white">:</span> <span class="text-green-400">"Windows_NT"</span>
-  <span class="text-yellow-100">}</span><span class="text-white">,</span>
-  <span class="text-blue-300">"cpu"</span><span class="text-white">:</span> <span class="text-yellow-100">{</span>
-    <span class="text-blue-300">"model"</span><span class="text-white">:</span> <span class="text-green-400">"AMD Ryzen 5 7535HS with Radeon Graphics"</span><span class="text-white">,</span>
-    <span class="text-blue-300">"cores"</span><span class="text-white">:</span> <span class="text-orange-400">12</span>
-  <span class="text-yellow-100">}</span><span class="text-white">,</span>
-  <span class="text-blue-300">"ram"</span><span class="text-white">:</span> <span class="text-yellow-100">{</span>
-    <span class="text-blue-300">"totalMemory"</span><span class="text-white">:</span> <span class="text-green-400">"31.64 GB"</span><span class="text-white">,</span>
-    <span class="text-blue-300">"freeMemory"</span><span class="text-white">:</span> <span class="text-green-400">"17.81 GB"</span>
-  <span class="text-yellow-100">}</span><span class="text-white">,</span>
-  <span class="text-blue-300">"storage"</span><span class="text-white">:</span> <span class="text-yellow-100">[</span>
-    <span class="text-yellow-100">{</span>
-      <span class="text-blue-300">"drive"</span><span class="text-white">:</span> <span class="text-green-400">"C:"</span><span class="text-white">,</span>
-      <span class="text-blue-300">"free"</span><span class="text-white">:</span> <span class="text-green-400">"1315.16 GB"</span><span class="text-white">,</span>
-      <span class="text-blue-300">"used"</span><span class="text-white">:</span> <span class="text-green-400">"655.24 GB"</span><span class="text-white">,</span>
-      <span class="text-blue-300">"total"</span><span class="text-white">:</span> <span class="text-green-400">"1970.40 GB"</span>
-    <span class="text-yellow-100">}</span>
-  <span class="text-yellow-100">]</span>
-<span class="text-yellow-100">}</span></pre>
-                    </div>
                 </div>
+
             </div>
         </div>
     </section>
 
-    <!-- Detailed Services Section -->
-    <section class="w-full max-w-7xl mx-auto px-4 md:px-6 mt-24 mb-16 relative z-10">
-        <div class="text-center mb-12">
-            <span
-                class="px-3 py-1 rounded-md skeuo-card text-purple-500 dark:text-purple-400 font-extrabold uppercase tracking-widest text-[10px]">
+    <!-- Ecosystem Bento Grid (1px Hairline Dividers) -->
+    <section class="w-full max-w-7xl mx-auto px-4 md:px-6 py-20 lg:py-24">
+        <div class="max-w-2xl mb-12">
+            <p class="text-xs font-mono uppercase tracking-wider text-muted-foreground mb-2">
                 {{ __('Our Ecosystem') }}
-            </span>
-            <h2 class="text-3xl md:text-4xl font-black text-slate-900 dark:text-white mt-3 font-cute tracking-tight">
+            </p>
+            <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground">
                 {{ __('High-Performance Features & Services') }}
             </h2>
-            <p class="max-w-2xl mx-auto text-slate-600 dark:text-slate-400 text-xs font-medium leading-relaxed mt-2">
+            <p class="text-sm sm:text-base text-muted-foreground mt-3 leading-relaxed">
                 {{ __('Engineered for maximum reliability and ultra-low latency with Cloudflare CDN, Dockerized endpoints, and isolated Node backends.') }}
             </p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
-            <!-- Service 1 -->
-            <div class="skeuo-card p-6 rounded-lg text-left flex flex-col items-start group">
-                <div
-                    class="w-12 h-12 rounded-lg bg-gradient-to-br from-pink-500 to-rose-600 text-white flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-all shadow-md shadow-pink-500/20">
-                    <i class="fas fa-code text-base"></i>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-border border border-border rounded-lg overflow-hidden">
+            <div class="bg-card p-6 space-y-3">
+                <div class="w-8 h-8 rounded-md border border-border bg-muted/50 text-foreground flex items-center justify-center">
+                    <i class="fas fa-code text-xs"></i>
                 </div>
-                <h3 class="text-base font-extrabold text-slate-900 dark:text-white mb-2 font-cute">{{ __('Developer Friendly') }}
-                </h3>
-                <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed font-medium">
+                <h3 class="text-sm font-semibold text-foreground">{{ __('Developer Friendly') }}</h3>
+                <p class="text-sm text-muted-foreground leading-relaxed">
                     {{ __('Easy integration design and simple schema tailored for your learning and testing workflow.') }}
                 </p>
             </div>
 
-            <!-- Service 2 -->
-            <div class="skeuo-card p-6 rounded-lg text-left flex flex-col items-start group">
-                <div
-                    class="w-12 h-12 rounded-lg bg-gradient-to-br from-rose-500 to-purple-600 text-white flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-all shadow-md shadow-rose-500/20">
-                    <i class="fas fa-sync-alt text-base"></i>
+            <div class="bg-card p-6 space-y-3">
+                <div class="w-8 h-8 rounded-md border border-border bg-muted/50 text-foreground flex items-center justify-center">
+                    <i class="fas fa-sync-alt text-xs"></i>
                 </div>
-                <h3 class="text-base font-extrabold text-slate-900 dark:text-white mb-2 font-cute">{{ __('Fast Server & CDN') }}
-                </h3>
-                <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed font-medium">
+                <h3 class="text-sm font-semibold text-foreground">{{ __('Fast Server & CDN') }}</h3>
+                <p class="text-sm text-muted-foreground leading-relaxed">
                     {{ __('Our servers use premium peering routes & Cloudflare CDN for minimal latency.') }}
                 </p>
             </div>
 
-            <!-- Service 3 -->
-            <div class="skeuo-card p-6 rounded-lg text-left flex flex-col items-start group">
-                <div
-                    class="w-12 h-12 rounded-lg bg-gradient-to-br from-purple-500 to-indigo-600 text-white flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-all shadow-md shadow-purple-500/20">
-                    <i class="fas fa-users text-base"></i>
+            <div class="bg-card p-6 space-y-3">
+                <div class="w-8 h-8 rounded-md border border-border bg-muted/50 text-foreground flex items-center justify-center">
+                    <i class="fas fa-users text-xs"></i>
                 </div>
-                <h3 class="text-base font-extrabold text-slate-900 dark:text-white mb-2 font-cute">{{ __('Community Sandbox') }}
-                </h3>
-                <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed font-medium">
+                <h3 class="text-sm font-semibold text-foreground">{{ __('Community Sandbox') }}</h3>
+                <p class="text-sm text-muted-foreground leading-relaxed">
                     {{ __('Designed as an open sandbox for students, developers, and hobbyists to test out REST APIs.') }}
                 </p>
             </div>
 
-            <!-- Service 4 -->
-            <div class="skeuo-card p-6 rounded-lg text-left flex flex-col items-start group">
-                <div
-                    class="w-12 h-12 rounded-lg bg-gradient-to-br from-indigo-500 to-blue-600 text-white flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-all shadow-md shadow-indigo-500/20">
-                    <i class="fas fa-bolt text-base"></i>
+            <div class="bg-card p-6 space-y-3">
+                <div class="w-8 h-8 rounded-md border border-border bg-muted/50 text-foreground flex items-center justify-center">
+                    <i class="fas fa-bolt text-xs"></i>
                 </div>
-                <h3 class="text-base font-extrabold text-slate-900 dark:text-white mb-2 font-cute">{{ __('Blazing Fast API') }}</h3>
-                <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed font-medium">
+                <h3 class="text-sm font-semibold text-foreground">{{ __('Blazing Fast API') }}</h3>
+                <p class="text-sm text-muted-foreground leading-relaxed">
                     {{ __('Super fast datacenter hosting with optimized memory caches for smooth execution.') }}
                 </p>
             </div>
 
-            <!-- Service 5 -->
-            <div class="skeuo-card p-6 rounded-lg text-left flex flex-col items-start group">
-                <div
-                    class="w-12 h-12 rounded-lg bg-gradient-to-br from-amber-500 to-rose-600 text-white flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-all shadow-md shadow-amber-500/20">
-                    <i class="fab fa-js text-base"></i>
+            <div class="bg-card p-6 space-y-3">
+                <div class="w-8 h-8 rounded-md border border-border bg-muted/50 text-foreground flex items-center justify-center">
+                    <i class="fab fa-js text-xs"></i>
                 </div>
-                <h3 class="text-base font-extrabold text-slate-900 dark:text-white mb-2 font-cute">{{ __('Async JavaScript') }}</h3>
-                <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed font-medium">
+                <h3 class="text-sm font-semibold text-foreground">{{ __('Async JavaScript') }}</h3>
+                <p class="text-sm text-muted-foreground leading-relaxed">
                     {{ __('Built with modern asynchronous processing loops to handle non-blocking concurrent requests.') }}
                 </p>
             </div>
 
-            <!-- Service 6 -->
-            <div class="skeuo-card p-6 rounded-lg text-left flex flex-col items-start group">
-                <div
-                    class="w-12 h-12 rounded-lg bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-all shadow-md shadow-emerald-500/20">
-                    <i class="fas fa-globe text-base"></i>
+            <div class="bg-card p-6 space-y-3">
+                <div class="w-8 h-8 rounded-md border border-border bg-muted/50 text-foreground flex items-center justify-center">
+                    <i class="fas fa-globe text-xs"></i>
                 </div>
-                <h3 class="text-base font-extrabold text-slate-900 dark:text-white mb-2 font-cute">{{ __('Free API Access') }}</h3>
-                <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed font-medium">
+                <h3 class="text-sm font-semibold text-foreground">{{ __('Free API Access') }}</h3>
+                <p class="text-sm text-muted-foreground leading-relaxed">
                     {{ __('Access a rich catalog of endpoints completely free to kickstart your next personal side project.') }}
                 </p>
             </div>
         </div>
     </section>
 
-    <!-- Tech Stack Logos -->
-    <div class="w-full max-w-7xl mx-auto px-4 md:px-6 relative z-10 mb-16">
-        <div class="w-full overflow-hidden marquee-wrapper select-none skeuo-card p-4 rounded-lg">
-            <div class="marquee-content flex items-center py-4">
-                @php
-                    $techItems = [
-                        ['name' => 'PROXMOX', 'icon' => 'fas fa-server', 'hover' => 'hover:text-orange-500'],
-                        ['name' => 'Swagger', 'icon' => 'fas fa-code', 'hover' => 'hover:text-green-500'],
-                        ['name' => 'MongoDB', 'icon' => 'fab fa-envira', 'hover' => 'hover:text-green-600'],
-                        ['name' => 'Node.js', 'icon' => 'fab fa-node', 'hover' => 'hover:text-green-500'],
-                        ['name' => 'Express JS', 'icon' => 'fas fa-bolt', 'hover' => 'hover:text-yellow-500'],
-                        ['name' => 'Docker', 'icon' => 'fab fa-docker', 'hover' => 'hover:text-blue-500']
-                    ];
-                @endphp
-                @for ($g = 0; $g < 2; $g++)
-                    <div class="flex gap-12 md:gap-24 items-center pr-12 md:pr-24 shrink-0">
-                        @for ($i = 0; $i < 3; $i++)
-                            @foreach ($techItems as $item)
-                                <div
-                                    class="flex items-center gap-3 text-xl md:text-2xl font-extrabold text-slate-800 dark:text-slate-200 {{ $item['hover'] }} transition-colors cursor-pointer whitespace-nowrap shrink-0">
-                                    <i class="{{ $item['icon'] }}"></i> <span>{{ $item['name'] }}</span>
-                                </div>
-                            @endforeach
-                        @endfor
-                    </div>
-                @endfor
+    <!-- Infrastructure Tech Stack Strip -->
+    <section class="border-t border-border bg-muted/20">
+        <div class="w-full max-w-7xl mx-auto px-4 md:px-6 py-10">
+            <div class="w-full overflow-hidden marquee-wrapper select-none">
+                <div class="marquee-content flex items-center">
+                    @php
+                        $techItems = [
+                            ['name' => 'Proxmox', 'icon' => 'fas fa-server'],
+                            ['name' => 'Swagger', 'icon' => 'fas fa-code'],
+                            ['name' => 'MongoDB', 'icon' => 'fab fa-envira'],
+                            ['name' => 'Node.js', 'icon' => 'fab fa-node'],
+                            ['name' => 'Express', 'icon' => 'fas fa-bolt'],
+                            ['name' => 'Docker', 'icon' => 'fab fa-docker'],
+                        ];
+                    @endphp
+                    @for ($g = 0; $g < 2; $g++)
+                        <div class="flex gap-12 md:gap-20 items-center pr-12 md:pr-20 shrink-0">
+                            @for ($i = 0; $i < 3; $i++)
+                                @foreach ($techItems as $item)
+                                    <div class="flex items-center gap-2.5 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors whitespace-nowrap shrink-0">
+                                        <i class="{{ $item['icon'] }} text-base"></i>
+                                        <span>{{ $item['name'] }}</span>
+                                    </div>
+                                @endforeach
+                            @endfor
+                        </div>
+                    @endfor
+                </div>
             </div>
         </div>
-    </div>
+    </section>
 
 </div>

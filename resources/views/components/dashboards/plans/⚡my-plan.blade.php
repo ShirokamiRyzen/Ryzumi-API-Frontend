@@ -43,7 +43,7 @@ new class extends Component {
 
     <!-- Header -->
     <div class="mb-4">
-        <h2 class="text-xl font-extrabold text-slate-800 dark:text-white font-cute">{{ __('My Subscription Plan') }}
+        <h2 class="text-xl font-extrabold text-slate-800 dark:text-white ">{{ __('My Subscription Plan') }}
         </h2>
         <p class="text-xs text-slate-400 mt-1">
             {{ __('Check your API subscription details, current limits, quotas, and expiration status.') }}</p>
@@ -57,16 +57,17 @@ new class extends Component {
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
         <!-- Plan Badge & Expiry Card -->
         <div
-            class="bg-gradient-to-br from-[#ff758c] to-[#ff7eb3] rounded-3xl p-8 shadow-lg shadow-pink-500/10 text-white relative overflow-hidden flex flex-col justify-between lg:col-span-1">
-            <div
-                class="absolute right-[-10px] bottom-[-20px] w-40 h-40 text-white opacity-10 transform rotate-12 select-none pointer-events-none">
-                <i class="fas fa-gem text-9xl"></i>
-            </div>
+            class="relative overflow-hidden rounded-lg bg-gradient-to-br from-rose-600 to-rose-700 p-6 text-white shadow-xs flex flex-col justify-between lg:col-span-1">
+            <div class="pointer-events-none absolute -right-8 -top-8 h-32 w-32 rounded-full bg-white/10"></div>
+            <div class="pointer-events-none absolute -right-4 -bottom-10 h-36 w-36 rounded-full border border-white/15"></div>
+            <div class="pointer-events-none absolute right-14 bottom-4 h-12 w-12 rounded-full bg-white/10"></div>
 
-            <div>
-                <span
-                    class="text-[10px] font-bold uppercase tracking-wider text-white/80 bg-white/20 px-3 py-1 rounded-full">{{ __('Active Plan') }}</span>
-                <h3 class="text-4xl font-extrabold font-cute mt-6 tracking-tight">
+            <div class="relative z-10">
+                <div class="flex items-center justify-between">
+                    <span class="text-[11px] font-medium text-white bg-white/15 border border-white/20 px-2.5 py-0.5 rounded-md">{{ __('Active Plan') }}</span>
+                    <i class="fas fa-gem text-sm text-white/80"></i>
+                </div>
+                <h3 class="text-3xl font-semibold text-white mt-5 tracking-tight">
                     {{ $plan ? $plan->name : __('No Active Plan') }}
                 </h3>
                 <p class="text-xs text-white/80 mt-2 leading-relaxed">
@@ -84,15 +85,14 @@ new class extends Component {
                 </p>
             </div>
 
-            <div class="mt-12 pt-6 border-t border-white/20">
-                <span
-                    class="text-[10px] font-bold uppercase tracking-widest text-white/70 block">{{ __('Expiration Status') }}</span>
-                <div class="mt-2 flex items-center gap-3">
+            <div class="relative z-10 mt-10 pt-5 border-t border-white/20">
+                <span class="text-xs font-medium text-white/75 block">{{ __('Expiration Status') }}</span>
+                <div class="mt-2 flex items-center gap-2.5">
                     @if($user->isPlanExpired())
-                        <div class="w-2.5 h-2.5 rounded-full bg-rose-400 animate-ping"></div>
-                        <span class="text-lg font-bold text-rose-200">{{ __('EXPIRED') }}</span>
+                        <span class="w-2 h-2 rounded-full bg-rose-200"></span>
+                        <span class="text-base font-semibold text-white">{{ __('EXPIRED') }}</span>
                     @elseif($user->plan_expired_at)
-                        <div class="w-2.5 h-2.5 rounded-full bg-emerald-300 animate-pulse"></div>
+                        <span class="w-2 h-2 rounded-full bg-emerald-300"></span>
                         <span class="text-lg font-bold">{{ now()->diffInDays($user->plan_expired_at) }}
                             {{ __('Days Left') }}</span>
                     @else
@@ -115,7 +115,7 @@ new class extends Component {
             @if (!$isHighest)
                 <div class="mt-6 pt-6 border-t border-white/20">
                     <a href="/pricing"
-                        class="w-full py-2.5 rounded-2xl bg-white text-pink-600 font-extrabold text-xs uppercase tracking-widest text-center block transition-all hover:scale-[1.02] shadow-md shadow-pink-600/10 cursor-pointer">
+                        class="w-full py-2.5 rounded-lg bg-white text-rose-600 font-extrabold text-xs uppercase tracking-widest text-center block transition-all hover:scale-[1.02] shadow-md shadow-pink-600/10 cursor-pointer">
                         {{ __('Upgrade Plan') }}
                     </a>
                 </div>
@@ -124,7 +124,7 @@ new class extends Component {
 
         <!-- Limits & Quotas Details -->
         <div
-            class="lg:col-span-2 glass-card-static p-8 rounded-[2.5rem] shadow-sm flex flex-col justify-between border border-slate-200 dark:border-transparent">
+            class="lg:col-span-2 glass-card-static p-8 rounded-lg shadow-sm flex flex-col justify-between border border-slate-200 dark:border-transparent">
             <div>
                 <h3 class="text-sm font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-6">
                     {{ __('API Resource Quotas & Limits') }}</h3>
@@ -132,9 +132,9 @@ new class extends Component {
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                     <!-- Whitelist IP Limit -->
                     <div
-                        class="bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] p-6 rounded-2xl space-y-4">
+                        class="bg-slate-50/50 dark:bg-muted/40 border border-slate-200 dark:border-border p-6 rounded-lg space-y-4">
                         <div
-                            class="w-10 h-10 rounded-xl bg-pink-100 dark:bg-pink-500/10 text-pink-500 flex items-center justify-center">
+                            class="w-10 h-10 rounded-xl bg-rose-500/10 dark:bg-rose-600/10 text-rose-500 flex items-center justify-center">
                             <i class="fas fa-shield-halved text-lg"></i>
                         </div>
                         <div>
@@ -142,7 +142,7 @@ new class extends Component {
                                 class="text-[9px] font-bold text-slate-400 uppercase tracking-wider block">{{ __('Max Whitelist IP') }}</span>
                             <div class="flex items-baseline gap-1 mt-1">
                                 <span
-                                    class="text-2xl font-extrabold text-slate-800 dark:text-white font-cute">{{ $user->getEffectiveMaxWhitelistIps() }}</span>
+                                    class="text-2xl font-extrabold text-slate-800 dark:text-white ">{{ $user->getEffectiveMaxWhitelistIps() }}</span>
                                 <span class="text-slate-400 text-xs font-semibold">{{ __('IP Address') }}</span>
                             </div>
                         </div>
@@ -151,13 +151,13 @@ new class extends Component {
                                 class="inline-block text-[8px] font-bold bg-amber-50 dark:bg-amber-950/20 text-amber-600 dark:text-amber-400 px-2 py-0.5 rounded-full border border-amber-200/50">{{ __('Custom Override') }}</span>
                         @else
                             <span
-                                class="inline-block text-[8px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-400 px-2 py-0.5 rounded-full">{{ __('Plan Default') }}</span>
+                                class="inline-block text-[8px] font-bold bg-slate-100 dark:bg-muted text-slate-400 px-2 py-0.5 rounded-full">{{ __('Plan Default') }}</span>
                         @endif
                     </div>
 
                     <!-- Requests / Minute Limit -->
                     <div
-                        class="bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] p-6 rounded-2xl space-y-4">
+                        class="bg-slate-50/50 dark:bg-muted/40 border border-slate-200 dark:border-border p-6 rounded-lg space-y-4">
                         <div
                             class="w-10 h-10 rounded-xl bg-blue-100 dark:bg-blue-500/10 text-blue-500 flex items-center justify-center">
                             <i class="fas fa-bolt text-lg"></i>
@@ -167,7 +167,7 @@ new class extends Component {
                                 class="text-[9px] font-bold text-slate-400 uppercase tracking-wider block">{{ __('Speed Limit') }}</span>
                             <div class="flex items-baseline gap-1 mt-1">
                                 <span
-                                    class="text-2xl font-extrabold text-slate-800 dark:text-white font-cute">{{ number_format($user->getEffectiveLimitPerMinute()) }}</span>
+                                    class="text-2xl font-extrabold text-slate-800 dark:text-white ">{{ number_format($user->getEffectiveLimitPerMinute()) }}</span>
                                 <span class="text-slate-400 text-xs font-semibold">{{ __('req/min') }}</span>
                             </div>
                         </div>
@@ -176,13 +176,13 @@ new class extends Component {
                                 class="inline-block text-[8px] font-bold bg-amber-50 dark:bg-amber-950/20 text-amber-600 dark:text-amber-400 px-2 py-0.5 rounded-full border border-amber-200/50">{{ __('Custom Override') }}</span>
                         @else
                             <span
-                                class="inline-block text-[8px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-400 px-2 py-0.5 rounded-full">{{ __('Plan Default') }}</span>
+                                class="inline-block text-[8px] font-bold bg-slate-100 dark:bg-muted text-slate-400 px-2 py-0.5 rounded-full">{{ __('Plan Default') }}</span>
                         @endif
                     </div>
 
                     <!-- Daily Quota Limit -->
                     <div
-                        class="bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] p-6 rounded-2xl space-y-4">
+                        class="bg-slate-50/50 dark:bg-muted/40 border border-slate-200 dark:border-border p-6 rounded-lg space-y-4">
                         <div
                             class="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-500/10 text-emerald-500 flex items-center justify-center">
                             <i class="fas fa-chart-bar text-lg"></i>
@@ -192,7 +192,7 @@ new class extends Component {
                                 class="text-[9px] font-bold text-slate-400 uppercase tracking-wider block">{{ __('Daily Quota') }}</span>
                             <div class="flex items-baseline gap-1 mt-1">
                                 <span
-                                    class="text-2xl font-extrabold text-slate-800 dark:text-white font-cute">{{ number_format($user->getEffectiveLimitPerDay()) }}</span>
+                                    class="text-2xl font-extrabold text-slate-800 dark:text-white ">{{ number_format($user->getEffectiveLimitPerDay()) }}</span>
                                 <span class="text-slate-400 text-xs font-semibold">{{ __('req/day') }}</span>
                             </div>
                         </div>
@@ -201,7 +201,7 @@ new class extends Component {
                                 class="inline-block text-[8px] font-bold bg-amber-50 dark:bg-amber-950/20 text-amber-600 dark:text-amber-400 px-2 py-0.5 rounded-full border border-amber-200/50">{{ __('Custom Override') }}</span>
                         @else
                             <span
-                                class="inline-block text-[8px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-400 px-2 py-0.5 rounded-full">{{ __('Plan Default') }}</span>
+                                class="inline-block text-[8px] font-bold bg-slate-100 dark:bg-muted text-slate-400 px-2 py-0.5 rounded-full">{{ __('Plan Default') }}</span>
                         @endif
                     </div>
                 </div>
@@ -209,7 +209,7 @@ new class extends Component {
 
             <!-- Notes Section -->
             <div
-                class="mt-6 p-4 rounded-2xl bg-pink-50 dark:bg-pink-950/10 border border-pink-100 dark:border-pink-900/30 text-[11px] leading-relaxed text-pink-600 dark:text-pink-400 flex items-center gap-3">
+                class="mt-6 p-4 rounded-lg bg-rose-500/10 dark:bg-pink-950/10 border border-pink-100 dark:border-pink-900/30 text-[11px] leading-relaxed text-rose-600 dark:text-rose-400 flex items-center gap-3">
                 <i class="fas fa-info-circle text-lg shrink-0"></i>
                 <div>
                     <strong>{{ __('Need higher limits or custom features?') }}</strong>
@@ -220,8 +220,8 @@ new class extends Component {
     </div>
 
     <!-- Category Permissions Card -->
-    <div class="glass-card-static p-8 rounded-[2.5rem] shadow-sm border border-slate-200 dark:border-transparent mt-8">
-        <h3 class="text-sm font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-6 font-cute">
+    <div class="glass-card-static p-8 rounded-lg shadow-sm border border-slate-200 dark:border-transparent mt-8">
+        <h3 class="text-sm font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-6 ">
             {{ __('Service Category Access Permissions') }}</h3>
 
         @php
@@ -260,14 +260,14 @@ new class extends Component {
                         }
                     @endphp
                     <div
-                        class="p-4 rounded-2xl border flex items-center justify-between gap-3 {{ $hasAccess ? 'bg-emerald-500/5 border-emerald-500/20 text-emerald-600 dark:text-emerald-400' : 'bg-slate-500/5 border-slate-200 dark:border-[#202230] text-slate-400 dark:text-slate-600' }}">
+                        class="p-4 rounded-lg border flex items-center justify-between gap-3 {{ $hasAccess ? 'bg-emerald-500/5 border-emerald-500/20 text-emerald-600 dark:text-emerald-400' : 'bg-slate-500/5 border-slate-200 dark:border-border text-slate-400 dark:text-slate-600' }}">
                         <div class="flex items-center gap-2">
                             <i
                                 class="{{ $hasAccess ? 'fas fa-circle-check text-base text-emerald-500' : 'fas fa-circle-xmark text-base text-slate-400 dark:text-slate-600' }}"></i>
                             <span class="text-xs font-bold text-slate-700 dark:text-slate-200">{{ $tag }}</span>
                         </div>
                         <span
-                            class="text-[9px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full {{ $hasAccess ? 'bg-emerald-100 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/30' : 'bg-slate-100 dark:bg-[#202230] text-slate-400 dark:text-slate-500 border border-slate-200 dark:border-transparent' }}">
+                            class="text-[9px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full {{ $hasAccess ? 'bg-emerald-100 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/30' : 'bg-slate-100 dark:bg-muted text-slate-400 dark:text-slate-500 border border-slate-200 dark:border-transparent' }}">
                             {{ $hasAccess ? __('Access') : __('Locked') }}
                         </span>
                     </div>

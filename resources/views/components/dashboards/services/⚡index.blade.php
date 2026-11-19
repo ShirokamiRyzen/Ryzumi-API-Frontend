@@ -101,9 +101,9 @@ new class extends Component
             $user = auth()->user();
         @endphp
         <!-- Access Denied Banner -->
-        <div class="p-4 rounded-3xl bg-amber-500/10 border border-amber-500/20 text-amber-600 dark:text-amber-400 text-xs font-semibold backdrop-blur-md shadow-xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+        <div class="p-4 rounded-lg bg-amber-500/10 border border-amber-500/20 text-amber-600 dark:text-amber-400 text-xs font-semibold backdrop-blur-md shadow-xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
             <div class="flex gap-3 items-center">
-                <div class="w-10 h-10 rounded-2xl bg-amber-500/20 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+                <div class="w-10 h-10 rounded-lg bg-amber-500/20 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
                     <i class="fas fa-lock text-base"></i>
                 </div>
                 <div class="space-y-0.5 text-left">
@@ -119,7 +119,7 @@ new class extends Component
                     </span>
                 </div>
             </div>
-            <a href="/dashboard/my-plan" wire:navigate class="px-4 py-2 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-[11px] uppercase tracking-wider shadow-md shadow-amber-500/20 transition-all duration-300 transform hover:-translate-y-0.5 shrink-0 self-stretch sm:self-auto text-center">
+            <a href="/dashboard/my-plan" wire:navigate class="px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-600 text-white font-bold text-[11px] uppercase tracking-wider shadow-md shadow-amber-500/20 transition-all duration-300 transform hover:-translate-y-0.5 shrink-0 self-stretch sm:self-auto text-center">
                 {{ __('Manage Plan') }} <i class="fas fa-gem ml-1"></i>
             </a>
         </div>
@@ -128,11 +128,11 @@ new class extends Component
     <!-- Header -->
     <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 shrink-0">
         <div>
-            <h2 class="text-2xl font-extrabold text-slate-800 dark:text-white font-cute">{{ $tag === 'All Feature' ? __('All Feature') : $tag }}</h2>
+            <h2 class="text-2xl font-extrabold text-slate-800 dark:text-white ">{{ $tag === 'All Feature' ? __('All Feature') : $tag }}</h2>
             <p class="text-xs text-slate-400 mt-1 flex items-center gap-1.5">
                 <span>{{ __('Base URL:') }}</span>
-                <strong id="baseUrlText" class="text-pink-500 font-mono select-all">{{ url('/') }}</strong>
-                <button onclick="copyBaseUrl()" class="p-0.5 text-slate-400 hover:text-pink-500 transition-colors cursor-pointer" title="Copy Base URL">
+                <strong id="baseUrlText" class="text-rose-500 font-mono select-all">{{ url('/') }}</strong>
+                <button onclick="copyBaseUrl()" class="p-0.5 text-slate-400 hover:text-rose-500 transition-colors cursor-pointer" title="Copy Base URL">
                     <i id="baseUrlCopyIcon" class="fas fa-copy text-xs"></i>
                 </button>
             </p>
@@ -140,22 +140,22 @@ new class extends Component
     </div>
 
     <!-- Search & Table Card -->
-    <div class="bg-white dark:bg-[#181a24] rounded-3xl shadow-sm border border-slate-200 dark:border-[#202230] overflow-hidden flex flex-col">
+    <div class="bg-white dark:bg-card rounded-lg shadow-sm border border-slate-200 dark:border-border overflow-hidden flex flex-col">
         <!-- Search Bar -->
-        <div class="p-6 border-b border-slate-200 dark:border-[#202230]">
+        <div class="p-6 border-b border-slate-200 dark:border-border">
             <div class="relative max-w-sm">
                 <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
                     <i class="fas fa-search"></i>
                 </span>
                 <input type="text" id="searchInput" placeholder="{{ __('Search features...') }}" onkeyup="handleSearch(this)"
-                    class="w-full pl-10 pr-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-gray-300 focus:outline-none focus:border-pink-500 transition-colors">
+                    class="w-full pl-10 pr-4 py-2 rounded-xl bg-slate-50 dark:bg-background border border-slate-200 dark:border-border text-slate-700 dark:text-gray-300 focus:outline-none focus:border-rose-500 transition-colors">
             </div>
         </div>
 
         <!-- Table Container -->
         <div class="flex-1 overflow-auto table-container relative min-h-[490px]">
             <table class="w-full text-left border-collapse">
-                <thead class="bg-slate-50 dark:bg-[#11131e] text-slate-600 dark:text-slate-400 border-b border-slate-200 dark:border-[#202230] sticky top-0 z-10">
+                <thead class="bg-slate-50 dark:bg-muted/50 text-slate-600 dark:text-slate-400 border-b border-slate-200 dark:border-border sticky top-0 z-10">
                     <tr>
                         <th class="py-3.5 px-4 font-semibold text-xs uppercase tracking-wide cursor-pointer select-none group w-16 whitespace-nowrap" onclick="sortTable(0)">
                             {{ __('NO') }} <i class="fas fa-sort ml-1 opacity-50 group-hover:opacity-100"></i>
@@ -181,7 +181,7 @@ new class extends Component
         </div>
 
         <!-- Pagination -->
-        <div class="p-4 border-t border-slate-200 dark:border-[#202230] flex justify-center items-center gap-2" id="pagination">
+        <div class="p-4 border-t border-slate-200 dark:border-border flex justify-center items-center gap-2" id="pagination">
             <!-- Generated dynamically -->
         </div>
     </div>
@@ -190,69 +190,67 @@ new class extends Component
 <!-- Swagger Modal -->
 <div id="tryModal" class="fixed inset-0 z-[100] hidden overflow-y-auto p-3 sm:p-4 md:p-6 flex items-center justify-center">
     <!-- Overlay -->
-    <div class="fixed inset-0 bg-black/60 backdrop-blur-sm transition-opacity" onclick="closeTryModal()"></div>
+    <div class="fixed inset-0 bg-black/60 backdrop-blur-[2px] transition-opacity" onclick="closeTryModal()"></div>
 
-    <!-- Modal Content (3D Skeuomorphic Boxy Card) -->
-    <div class="relative w-full md:w-[800px] skeuo-card rounded-lg shadow-2xl flex flex-col max-h-[80vh] sm:max-h-[85vh] my-auto transition-all duration-300 transform translate-y-full md:translate-y-0 md:scale-95 opacity-0 z-50" id="modalPanel">
+    <!-- Modal Content (Shadcn Dialog) -->
+    <div class="relative w-full md:w-[780px] bg-card text-card-foreground border border-border rounded-lg shadow-xl flex flex-col max-h-[85vh] my-auto transition-all duration-200 transform translate-y-full md:translate-y-0 md:scale-95 opacity-0 z-50" id="modalPanel">
         <!-- Header -->
-        <div class="p-4 sm:p-5 border-b border-slate-200 dark:border-[#202230] flex justify-between items-center bg-white/40 dark:bg-[#1e2436]/40 rounded-t-lg z-20 shrink-0">
-            <div class="flex items-center gap-3 overflow-hidden">
-                <span id="modalMethod" class="px-3 py-1 rounded-lg skeuo-card text-xs font-bold uppercase shrink-0">GET</span>
-                <h3 id="modalTitle" class="text-base sm:text-lg font-bold text-slate-800 dark:text-white truncate font-cute">Feature Name</h3>
+        <div class="px-5 py-4 border-b border-border flex justify-between items-center bg-muted/30 rounded-t-lg z-20 shrink-0">
+            <div class="flex items-center gap-2.5 overflow-hidden">
+                <span id="modalMethod" class="px-2 py-0.5 rounded-md border border-border bg-muted text-xs font-mono font-semibold uppercase shrink-0">GET</span>
+                <h3 id="modalTitle" class="text-base font-semibold text-foreground truncate font-mono">Feature Name</h3>
             </div>
-            <!-- Close Button (Boxy 8px 3D Skeuomorphic, Static) -->
-            <button onclick="closeTryModal()" aria-label="Close" class="w-9 h-9 rounded-lg skeuo-card flex items-center justify-center text-slate-400 hover:text-pink-500 shrink-0 cursor-pointer shadow-md">
-                <i class="fas fa-xmark text-lg"></i>
+            <button onclick="closeTryModal()" aria-label="Close" class="w-8 h-8 rounded-md border border-border bg-background hover:bg-accent flex items-center justify-center text-muted-foreground hover:text-foreground shrink-0 cursor-pointer transition-colors">
+                <i class="fas fa-xmark text-sm"></i>
             </button>
         </div>
 
         <!-- Body -->
-        <div class="flex-1 min-h-0 overflow-y-auto p-4 sm:p-6 scroll-smooth custom-scrollbar">
-            <p id="modalDesc" class="text-slate-600 dark:text-slate-300 mb-6 text-sm whitespace-pre-line leading-relaxed font-medium"></p>
+        <div class="flex-1 min-h-0 overflow-y-auto p-5 scroll-smooth custom-scrollbar">
+            <p id="modalDesc" class="text-muted-foreground mb-5 text-sm whitespace-pre-line leading-relaxed"></p>
 
             <!-- Parameters -->
-            <div class="mb-6">
-                <h4 class="text-sm font-bold text-slate-800 dark:text-white mb-4 flex items-center gap-2 font-cute">
-                    <i class="fas fa-sliders-h text-pink-500"></i> Parameters
+            <div class="mb-5">
+                <h4 class="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3 flex items-center gap-2">
+                    <i class="fas fa-sliders-h text-rose-500"></i> Parameters
                 </h4>
                 <form id="modalParams" class="space-y-4" onsubmit="event.preventDefault(); executeEndpoint();">
-                    <!-- Param Inputs -->
-                    <div class="text-xs text-slate-400 italic">No parameters required.</div>
+                    <div class="text-xs text-muted-foreground italic">No parameters required.</div>
                 </form>
             </div>
 
             <!-- Response -->
             <div id="responseContainer" class="hidden">
-                <div id="requestUrlContainer" class="hidden mb-4 p-3 skeuo-card rounded-lg">
-                    <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">Request URL</label>
-                    <div class="flex items-center gap-2">
-                        <code id="requestUrl" class="text-xs font-mono text-pink-400 break-all select-all"></code>
-                        <button onclick="copyRequestUrl()" class="p-1.5 text-slate-400 hover:text-pink-500 transition-colors cursor-pointer" title="Copy Link">
-                            <i class="fas fa-link"></i>
+                <div id="requestUrlContainer" class="hidden mb-4 p-3 rounded-md border border-border bg-muted/40">
+                    <label class="block text-[11px] font-medium text-muted-foreground uppercase tracking-wider mb-1">Request URL</label>
+                    <div class="flex items-center justify-between gap-2">
+                        <code id="requestUrl" class="text-xs font-mono text-rose-600 dark:text-rose-400 break-all select-all"></code>
+                        <button onclick="copyRequestUrl()" class="p-1.5 rounded-md text-muted-foreground hover:text-foreground hover:bg-accent transition-colors cursor-pointer shrink-0" title="Copy Link">
+                            <i class="fas fa-link text-xs"></i>
                         </button>
                     </div>
                 </div>
 
-                <h4 class="text-sm font-bold text-slate-800 dark:text-white mb-2 flex items-center gap-2 font-cute">
-                    <i class="fas fa-code text-blue-500"></i> Response
-                    <span id="responseStatus" class="ml-auto text-xs font-normal px-2.5 py-0.5 rounded-lg skeuo-card font-mono"></span>
+                <h4 class="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2 flex items-center gap-2">
+                    <i class="fas fa-code text-sky-500"></i> Response
+                    <span id="responseStatus" class="ml-auto text-xs font-mono px-2 py-0.5 rounded-md border border-border bg-muted"></span>
                 </h4>
                 <div class="relative group">
                     <div class="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity z-10">
-                        <button onclick="copyResponse()" class="px-3 py-1 btn-skeuo-secondary text-xs rounded-lg shadow-md transition-all cursor-pointer">{{ __('Copy') }}</button>
+                        <button onclick="copyResponse()" class="h-7 px-2.5 rounded-md border border-zinc-700 bg-zinc-900 hover:bg-zinc-800 text-zinc-200 text-xs font-medium transition-colors cursor-pointer">{{ __('Copy') }}</button>
                     </div>
-                    <pre id="modalResponse" class="bg-slate-950 text-gray-300 p-4 rounded-lg text-xs font-mono overflow-auto max-h-60 custom-scrollbar border border-slate-800 select-all"></pre>
+                    <pre id="modalResponse" class="bg-zinc-950 text-zinc-200 p-4 rounded-md text-xs font-mono overflow-auto max-h-64 custom-scrollbar border border-zinc-800 select-all"></pre>
                 </div>
             </div>
         </div>
 
         <!-- Footer -->
-        <div class="p-4 sm:p-5 border-t border-slate-200 dark:border-[#202230] flex justify-end gap-3 bg-white/40 dark:bg-slate-900/40 rounded-b-lg shrink-0">
-            <button onclick="closeTryModal()" class="px-5 sm:px-6 py-2 sm:py-2.5 rounded-lg btn-skeuo-secondary text-xs sm:text-sm font-bold shadow-md cursor-pointer">
+        <div class="px-5 py-3.5 border-t border-border flex justify-end gap-2 bg-muted/20 rounded-b-lg shrink-0">
+            <button onclick="closeTryModal()" class="h-9 px-4 rounded-md border border-border bg-background hover:bg-accent text-foreground text-sm font-medium transition-colors cursor-pointer">
                 {{ __('Cancel') }}
             </button>
-            <button onclick="executeEndpoint()" id="executeBtn" class="px-5 sm:px-6 py-2 sm:py-2.5 rounded-lg btn-skeuo-primary text-xs sm:text-sm font-bold text-white shadow-lg flex items-center gap-2 cursor-pointer">
-                <i class="fas fa-play"></i> Execute
+            <button onclick="executeEndpoint()" id="executeBtn" class="h-9 px-4 rounded-md bg-primary hover:bg-rose-700 dark:hover:bg-rose-500 text-primary-foreground text-sm font-medium inline-flex items-center gap-2 transition-colors cursor-pointer">
+                <i class="fas fa-play text-xs"></i> Execute
             </button>
         </div>
     </div>
@@ -429,11 +427,11 @@ new class extends Component
 
             pageData.forEach(row => {
                 const tr = document.createElement('tr');
-                tr.className = 'hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors border-b border-slate-100 dark:border-[#202230] last:border-0';
+                tr.className = 'hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors border-b border-slate-100 dark:border-border last:border-0';
 
                 const statusBadge = `<span class="px-3 py-1 bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 rounded-full text-xs font-bold ring-1 ring-green-600/20">${row.status}</span>`;
 
-                const actionBtn = `<button onclick="openTryModal(${row.id})" title="Try Endpoint" class="w-8 h-8 rounded-lg bg-pink-500 hover:bg-pink-600 text-white shadow-sm transition-all inline-flex items-center justify-center cursor-pointer"><i class="fas fa-play text-xs"></i></button>`;
+                const actionBtn = `<button onclick="openTryModal(${row.id})" title="Try Endpoint" class="w-8 h-8 rounded-lg bg-primary hover:bg-rose-700 dark:hover:bg-rose-500 text-white shadow-sm transition-all inline-flex items-center justify-center cursor-pointer"><i class="fas fa-play text-xs"></i></button>`;
 
                 // Method Colors
                 let methodClass = "bg-gray-100 text-gray-600";
@@ -468,9 +466,10 @@ new class extends Component
             const prevBtn = document.createElement('button');
             prevBtn.innerHTML = '<i class="fas fa-chevron-left text-xs"></i>';
             if (currentPage === 1) {
-                prevBtn.className = 'relative inline-flex items-center justify-center w-8 h-8 rounded-xl text-slate-400 dark:text-slate-600 bg-slate-50/50 dark:bg-[#11131e]/20 border border-slate-100 dark:border-[#202230]/50 cursor-not-allowed select-none opacity-50';
+                prevBtn.className = 'inline-flex items-center justify-center w-8 h-8 rounded-md text-muted-foreground bg-muted/40 border border-border cursor-not-allowed select-none opacity-40';
+                prevBtn.disabled = true;
             } else {
-                prevBtn.className = 'relative inline-flex items-center justify-center w-8 h-8 rounded-xl text-slate-600 dark:text-slate-400 bg-slate-100/50 hover:bg-slate-200/80 dark:bg-[#11131e]/50 dark:hover:bg-[#202230] hover:text-slate-900 dark:hover:text-white border border-slate-200/60 dark:border-[#202230] transition-all duration-300 cursor-pointer active:scale-90 hover:scale-105';
+                prevBtn.className = 'inline-flex items-center justify-center w-8 h-8 rounded-md text-foreground bg-background hover:bg-accent border border-border transition-colors cursor-pointer';
                 prevBtn.onclick = () => { currentPage--; renderTable(); };
             }
             container.appendChild(prevBtn);
@@ -479,13 +478,13 @@ new class extends Component
             if (currentPage > 1) {
                 const firstBtn = document.createElement('button');
                 firstBtn.innerText = '1';
-                firstBtn.className = 'hidden sm:inline-flex items-center justify-center w-8 h-8 text-xs font-bold rounded-xl text-slate-600 dark:text-slate-400 bg-slate-100/50 hover:bg-slate-200/80 dark:bg-[#11131e]/50 dark:hover:bg-[#202230] hover:text-slate-900 dark:hover:text-white border border-slate-200/60 dark:border-[#202230] transition-all duration-300 cursor-pointer active:scale-90 hover:scale-105';
+                firstBtn.className = 'hidden sm:inline-flex items-center justify-center min-w-8 h-8 px-2 text-xs font-medium font-mono tabular-nums rounded-md text-muted-foreground hover:text-foreground bg-background hover:bg-accent border border-border transition-colors cursor-pointer';
                 firstBtn.onclick = () => { currentPage = 1; renderTable(); };
-                
+
                 if (currentPage > 3) {
                     const dots = document.createElement('span');
                     dots.innerText = '...';
-                    dots.className = 'hidden sm:inline text-xs font-bold text-slate-400 dark:text-slate-600 px-0.5';
+                    dots.className = 'hidden sm:inline text-xs text-muted-foreground px-1';
                     container.appendChild(firstBtn);
                     container.appendChild(dots);
                 } else {
@@ -495,17 +494,17 @@ new class extends Component
 
             // 3. Center Page Input Container
             const inputWrapper = document.createElement('div');
-            inputWrapper.className = 'flex items-center gap-1.5 px-3 py-1 rounded-xl bg-slate-100/50 dark:bg-[#11131e]/50 border border-slate-200/60 dark:border-[#202230] text-xs font-semibold text-slate-500 dark:text-slate-400 select-none';
+            inputWrapper.className = 'flex items-center gap-1.5 px-2.5 h-8 rounded-md bg-muted/40 border border-border text-xs text-muted-foreground select-none';
             inputWrapper.innerHTML = `
-                <input type="number" 
-                    min="1" 
-                    max="${totalPages}" 
-                    value="${currentPage}" 
-                    class="w-12 h-6 text-center rounded-lg bg-white dark:bg-[#1e2235] border border-slate-200/60 dark:border-[#2b2e46] text-pink-500 font-extrabold focus:border-pink-500 outline-none transition-all [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none">
+                <input type="number"
+                    min="1"
+                    max="${totalPages}"
+                    value="${currentPage}"
+                    class="w-10 h-6 text-center rounded-sm bg-background border border-input text-foreground font-mono font-medium tabular-nums focus:border-ring outline-none transition-colors [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none">
                 <span>of</span>
-                <span class="text-slate-800 dark:text-slate-200 font-bold">${totalPages}</span>
+                <span class="text-foreground font-medium font-mono tabular-nums">${totalPages}</span>
             `;
-            
+
             const inputEl = inputWrapper.querySelector('input');
             const handlePageSubmit = (val) => {
                 let targetPage = parseInt(val);
@@ -519,7 +518,7 @@ new class extends Component
                     inputEl.value = currentPage;
                 }
             };
-            
+
             inputEl.onkeydown = (e) => {
                 if (e.key === 'Enter') {
                     handlePageSubmit(e.target.value);
@@ -536,12 +535,12 @@ new class extends Component
                 if (currentPage < totalPages - 2) {
                     const dots = document.createElement('span');
                     dots.innerText = '...';
-                    dots.className = 'hidden sm:inline text-xs font-bold text-slate-400 dark:text-slate-600 px-0.5';
+                    dots.className = 'hidden sm:inline text-xs text-muted-foreground px-1';
                     container.appendChild(dots);
                 }
                 const lastBtn = document.createElement('button');
                 lastBtn.innerText = totalPages;
-                lastBtn.className = 'hidden sm:inline-flex items-center justify-center w-8 h-8 text-xs font-bold rounded-xl text-slate-600 dark:text-slate-400 bg-slate-100/50 hover:bg-slate-200/80 dark:bg-[#11131e]/50 dark:hover:bg-[#202230] hover:text-slate-900 dark:hover:text-white border border-slate-200/60 dark:border-[#202230] transition-all duration-300 cursor-pointer active:scale-90 hover:scale-105';
+                lastBtn.className = 'hidden sm:inline-flex items-center justify-center min-w-8 h-8 px-2 text-xs font-medium font-mono tabular-nums rounded-md text-muted-foreground hover:text-foreground bg-background hover:bg-accent border border-border transition-colors cursor-pointer';
                 lastBtn.onclick = () => { currentPage = totalPages; renderTable(); };
                 container.appendChild(lastBtn);
             }
@@ -550,9 +549,10 @@ new class extends Component
             const nextBtn = document.createElement('button');
             nextBtn.innerHTML = '<i class="fas fa-chevron-right text-xs"></i>';
             if (currentPage === totalPages) {
-                nextBtn.className = 'relative inline-flex items-center justify-center w-8 h-8 rounded-xl text-slate-400 dark:text-slate-600 bg-slate-50/50 dark:bg-[#11131e]/20 border border-slate-100 dark:border-[#202230]/50 cursor-not-allowed select-none opacity-50';
+                nextBtn.className = 'inline-flex items-center justify-center w-8 h-8 rounded-md text-muted-foreground bg-muted/40 border border-border cursor-not-allowed select-none opacity-40';
+                nextBtn.disabled = true;
             } else {
-                nextBtn.className = 'relative inline-flex items-center justify-center w-8 h-8 rounded-xl text-slate-600 dark:text-slate-400 bg-slate-100/50 hover:bg-slate-200/80 dark:bg-[#11131e]/50 dark:hover:bg-[#202230] hover:text-slate-900 dark:hover:text-white border border-slate-200/60 dark:border-[#202230] transition-all duration-300 cursor-pointer active:scale-90 hover:scale-105';
+                nextBtn.className = 'inline-flex items-center justify-center w-8 h-8 rounded-md text-foreground bg-background hover:bg-accent border border-border transition-colors cursor-pointer';
                 nextBtn.onclick = () => { currentPage++; renderTable(); };
             }
             container.appendChild(nextBtn);
@@ -708,7 +708,7 @@ new class extends Component
                 paramsContainer.innerHTML = '<div class="text-sm text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/15 p-4 rounded-xl border border-amber-200 dark:border-amber-900/30 flex items-center gap-3 font-semibold"><i class="fas fa-exclamation-triangle text-base shrink-0"></i> You need to upgrade your subscription plan to fetch or test this service.</div>';
             } else {
                 executeBtn.innerHTML = '<i class="fas fa-play"></i> Execute';
-                executeBtn.className = "px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 shadow-sm shadow-pink-500/20 transition-all flex items-center gap-2 cursor-pointer";
+                executeBtn.className = "px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-primary hover:bg-rose-700 dark:hover:bg-rose-500 shadow-sm  transition-all flex items-center gap-2 cursor-pointer";
                 executeBtn.onclick = function() {
                     executeEndpoint();
                 };
@@ -728,10 +728,10 @@ new class extends Component
                         const enumValues = param.enum || (param.schema && param.schema.enum);
 
                         if (param.format === 'binary' || (param.in === 'formData' && param.type === 'string' && param.format === 'binary')) { // Detect file
-                            inputHtml = `<input type="file" id="param-${param.name}" class="w-full px-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-white focus:outline-none focus:border-pink-500 text-sm transition-colors param-input" data-name="${param.name}" data-in="${param.in}" data-type="file">`;
+                            inputHtml = `<input type="file" id="param-${param.name}" class="w-full px-4 py-2 rounded-xl bg-slate-50 dark:bg-muted border border-slate-200 dark:border-border text-slate-700 dark:text-white focus:outline-none focus:border-rose-500 text-sm transition-colors param-input" data-name="${param.name}" data-in="${param.in}" data-type="file">`;
                         } else if (enumValues && enumValues.length > 0) {
                             const options = enumValues.map(val => `<option value="${val}">${val}</option>`).join('');
-                            inputHtml = `<select id="param-${param.name}" onchange="window.syncBodyInputsToPayload()" class="w-full px-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-white focus:outline-none focus:border-pink-500 text-sm transition-colors param-input cursor-pointer" data-name="${param.name}" data-in="${param.in}">
+                            inputHtml = `<select id="param-${param.name}" onchange="window.syncBodyInputsToPayload()" class="w-full px-4 py-2 rounded-xl bg-slate-50 dark:bg-muted border border-slate-200 dark:border-border text-slate-700 dark:text-white focus:outline-none focus:border-rose-500 text-sm transition-colors param-input cursor-pointer" data-name="${param.name}" data-in="${param.in}">
                                             <option value="" disabled selected>Select option</option>
                                             ${options}
                                          </select>`;
@@ -742,7 +742,7 @@ new class extends Component
                             }
                             const escapedVal = escapeHtml(exampleVal);
                             const placeholderText = escapeHtml(param.description || (param.required ? 'Type here...' : 'Optional...'));
-                            inputHtml = `<input type="text" id="param-${param.name}" value="${escapedVal}" oninput="window.syncBodyInputsToPayload()" placeholder="${placeholderText}" class="w-full px-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-white focus:outline-none focus:border-pink-500 text-sm transition-colors param-input" data-name="${param.name}" data-in="${param.in}">`;
+                            inputHtml = `<input type="text" id="param-${param.name}" value="${escapedVal}" oninput="window.syncBodyInputsToPayload()" placeholder="${placeholderText}" class="w-full px-4 py-2 rounded-xl bg-slate-50 dark:bg-muted border border-slate-200 dark:border-border text-slate-700 dark:text-white focus:outline-none focus:border-rose-500 text-sm transition-colors param-input" data-name="${param.name}" data-in="${param.in}">`;
                         }
 
                         div.innerHTML = `
@@ -759,7 +759,7 @@ new class extends Component
                 const isFormDataContentType = (rbInfo && rbInfo.contentType && rbInfo.contentType.includes('form-data'));
                 if (!isFormDataContentType && (rbInfo || (endpoint.method !== 'GET' && !hasParameters))) {
                     const payloadDiv = document.createElement('div');
-                    payloadDiv.className = 'mt-6 pt-4 border-t border-slate-200 dark:border-[#202230] space-y-2';
+                    payloadDiv.className = 'mt-6 pt-4 border-t border-slate-200 dark:border-border space-y-2';
 
                     let formattedJson = '';
                     const initObj = {};
@@ -791,20 +791,20 @@ new class extends Component
 
                     payloadDiv.innerHTML = `
                         <div class="flex items-center justify-between mb-1.5">
-                            <label class="block text-xs font-bold text-slate-700 dark:text-slate-200 uppercase tracking-wide font-cute flex items-center gap-1.5">
-                                <i class="fas fa-file-code text-pink-500"></i> Request Body Payload
-                                <span class="text-[10px] lowercase px-2 py-0.5 rounded bg-pink-500/10 text-pink-500 font-mono font-semibold">${contentTypeLabel}</span>
+                            <label class="block text-xs font-bold text-slate-700 dark:text-slate-200 uppercase tracking-wide  flex items-center gap-1.5">
+                                <i class="fas fa-file-code text-rose-500"></i> Request Body Payload
+                                <span class="text-[10px] lowercase px-2 py-0.5 rounded bg-rose-600/10 text-rose-500 font-mono font-semibold">${contentTypeLabel}</span>
                                 ${requiredBadge}
                             </label>
-                            <button type="button" onclick="window.resetJsonPayloadExample()" class="px-2.5 py-0.5 rounded-full border border-pink-500/30 bg-pink-500/10 text-pink-500 hover:bg-pink-500/20 text-[11px] font-semibold flex items-center gap-1 transition-colors cursor-pointer" title="Reset Example">
+                            <button type="button" onclick="window.resetJsonPayloadExample()" class="px-2.5 py-0.5 rounded-full border border-rose-500/30 bg-rose-600/10 text-rose-500 hover:bg-rose-600/20 text-[11px] font-semibold flex items-center gap-1 transition-colors cursor-pointer" title="Reset Example">
                                 <i class="fas fa-undo text-[10px]"></i> Reset
                             </button>
                         </div>
-                        <textarea id="jsonPayloadInput" rows="6" oninput="window.syncPayloadToBodyInputs()" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-pink-400 font-mono text-xs focus:outline-none focus:border-pink-500 transition-colors custom-scrollbar shadow-inner leading-relaxed" placeholder='{\n  "key": "value"\n}'>${formattedJson}</textarea>
+                        <textarea id="jsonPayloadInput" rows="6" oninput="window.syncPayloadToBodyInputs()" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-rose-400 font-mono text-xs focus:outline-none focus:border-rose-500 transition-colors custom-scrollbar shadow-inner leading-relaxed" placeholder='{\n  "key": "value"\n}'>${formattedJson}</textarea>
                     `;
                     paramsContainer.appendChild(payloadDiv);
                 } else if (!hasParameters) {
-                    paramsContainer.innerHTML = '<div class="text-sm text-slate-400 italic bg-slate-50 dark:bg-slate-800/50 p-3 rounded-lg border border-slate-100 dark:border-slate-800">No parameters required for this endpoint.</div>';
+                    paramsContainer.innerHTML = '<div class="text-sm text-slate-400 italic bg-slate-50 dark:bg-muted/50 p-3 rounded-lg border border-slate-100 dark:border-border">No parameters required for this endpoint.</div>';
                 }
             }
 

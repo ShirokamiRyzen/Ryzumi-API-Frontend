@@ -33,7 +33,7 @@ new class extends Component {
         @if ($activeWarn)
             <div class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md animate-fade-in overflow-y-auto">
                 <!-- Skeuomorphic 3D Card Container matching App & Swal Theme -->
-                <div class="relative w-full max-w-lg max-h-[85vh] overflow-y-auto my-auto bg-white dark:bg-[#181a24] border border-slate-200 dark:border-[#202230] rounded-xl shadow-2xl p-6 md:p-7 space-y-4 text-slate-800 dark:text-slate-100 glass-card-static custom-scrollbar">
+                <div class="relative w-full max-w-lg max-h-[85vh] overflow-y-auto my-auto bg-white dark:bg-card border border-slate-200 dark:border-border rounded-xl shadow-2xl p-6 md:p-7 space-y-4 text-slate-800 dark:text-slate-100 glass-card-static custom-scrollbar">
                     
                     <!-- Header with Warning Icon -->
                     <div class="flex items-start gap-3.5">
@@ -42,21 +42,21 @@ new class extends Component {
                         </div>
                         <div class="flex-1 min-w-0">
                             <div class="flex items-center gap-2">
-                                <span class="px-2 py-0.5 rounded-md text-[9px] font-extrabold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/30 uppercase tracking-wider font-cute">
+                                <span class="px-2 py-0.5 rounded-md text-[9px] font-extrabold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/30 uppercase tracking-wider ">
                                     {{ __('Official Warning') }}
                                 </span>
                                 <span class="text-[10px] text-slate-400 font-semibold ml-auto">
                                     {{ $activeWarn->created_at->format('d M Y, H:i') }}
                                 </span>
                             </div>
-                            <h3 class="text-base font-extrabold text-slate-900 dark:text-white mt-1 leading-snug font-cute">
+                            <h3 class="text-base font-extrabold text-slate-900 dark:text-white mt-1 leading-snug ">
                                 {{ $activeWarn->title }}
                             </h3>
                         </div>
                     </div>
 
                     <!-- Warning Content Box -->
-                    <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#11131e]/90 border border-slate-200 dark:border-[#202230] text-xs text-slate-700 dark:text-slate-200 leading-relaxed max-h-60 overflow-y-auto whitespace-pre-line font-medium shadow-inner">
+                    <div class="p-4 rounded-xl bg-slate-50 dark:bg-muted/40 border border-slate-200 dark:border-border text-xs text-slate-700 dark:text-slate-200 leading-relaxed max-h-60 overflow-y-auto whitespace-pre-line font-medium shadow-inner">
                         {{ $activeWarn->content }}
                     </div>
 
@@ -70,7 +70,7 @@ new class extends Component {
                     <div class="pt-1">
                         <button wire:click="acknowledge({{ $activeWarn->id }})"
                             wire:loading.attr="disabled"
-                            class="w-full py-3.5 px-5 rounded-xl btn-skeuo-primary font-extrabold text-xs cursor-pointer flex items-center justify-center gap-2 font-cute uppercase tracking-wider">
+                            class="w-full py-3.5 px-5 rounded-xl btn-skeuo-primary font-extrabold text-xs cursor-pointer flex items-center justify-center gap-2  uppercase tracking-wider">
                             <i wire:loading.remove wire:target="acknowledge({{ $activeWarn->id }})" class="fas fa-check text-xs"></i>
                             <i wire:loading wire:target="acknowledge({{ $activeWarn->id }})" class="fas fa-spinner fa-spin text-xs"></i>
                             <span>{{ __('I Understand & Acknowledge Warning') }}</span>

@@ -5,12 +5,12 @@
         'en' => [
             'name' => 'English',
             'short' => 'EN',
-            'flag_svg' => '<svg class="w-4 h-3 rounded-[2px] object-cover shrink-0 shadow-xs" viewBox="0 0 640 480"><path fill="#bd3d44" d="M0 0h640v480H0z"/><path stroke="#fff" stroke-width="37" d="M0 55.5h640M0 129h640M0 203h640M0 277h640M0 351h640M0 424.5h640"/><path fill="#192f5d" d="M0 0h286v258H0z"/></svg>'
+            'flag_svg' => '<svg class="w-4 h-3 rounded-[2px] object-cover shrink-0" viewBox="0 0 640 480"><path fill="#bd3d44" d="M0 0h640v480H0z"/><path stroke="#fff" stroke-width="37" d="M0 55.5h640M0 129h640M0 203h640M0 277h640M0 351h640M0 424.5h640"/><path fill="#192f5d" d="M0 0h286v258H0z"/></svg>'
         ],
         'id' => [
             'name' => 'Indonesia',
             'short' => 'ID',
-            'flag_svg' => '<svg class="w-4 h-3 rounded-[2px] object-cover shrink-0 shadow-xs border border-slate-200/50 dark:border-slate-700/50" viewBox="0 0 640 480"><path fill="#e70011" d="M0 0h640v240H0z"/><path fill="#fff" d="M0 240h640v240H0z"/></svg>'
+            'flag_svg' => '<svg class="w-4 h-3 rounded-[2px] object-cover shrink-0 border border-border" viewBox="0 0 640 480"><path fill="#e70011" d="M0 0h640v240H0z"/><path fill="#fff" d="M0 240h640v240H0z"/></svg>'
         ]
     ];
     $locales = [];
@@ -22,16 +22,16 @@
             $locales[$code] = [
                 'name' => ucfirst($code),
                 'short' => $short,
-                'flag_svg' => '<svg class="w-4 h-3 rounded-[2px] object-cover shrink-0 shadow-xs border border-slate-200/50 dark:border-slate-700/50" viewBox="0 0 640 480"><rect width="640" height="480" fill="#64748b"/><text x="320" y="275" font-size="120" font-weight="bold" fill="#ffffff" text-anchor="middle" font-family="sans-serif">' . $short . '</text></svg>'
+                'flag_svg' => '<svg class="w-4 h-3 rounded-[2px] object-cover shrink-0 border border-border" viewBox="0 0 640 480"><rect width="640" height="480" fill="#71717a"/><text x="320" y="275" font-size="120" font-weight="bold" fill="#ffffff" text-anchor="middle" font-family="sans-serif">' . $short . '</text></svg>'
             ];
         }
     }
     $current = $locales[$currentLocale] ?? (reset($locales) ?: ['short' => strtoupper($currentLocale)]);
 @endphp
 
-<div class="relative" 
-    x-data="{ 
-        open: false, 
+<div class="relative"
+    x-data="{
+        open: false,
         currentLocale: '{{ $currentLocale }}',
         init() {
             const saved = localStorage.getItem('locale');
@@ -70,40 +70,40 @@
             }
             this.open = false;
         }
-    }" 
+    }"
     @click.outside="open = false">
-    
-    <!-- Compact Language Switcher Trigger Button -->
-    <button @click="open = !open" 
+
+    <!-- Trigger Button -->
+    <button @click="open = !open"
         type="button"
         aria-label="Switch Language"
-        class="group h-10 px-3 inline-flex items-center justify-center rounded-lg skeuo-card hover:border-pink-500/40 transition-all duration-300 gap-1.5 shadow-sm cursor-pointer text-slate-700 dark:text-slate-200 text-xs shrink-0 select-none">
-        <i class="fas fa-globe text-pink-500 dark:text-pink-400 text-sm"></i>
-        <span class="font-bold uppercase tracking-wider text-slate-800 dark:text-slate-100 text-xs leading-none">{{ $current['short'] }}</span>
-        <i class="fas fa-chevron-down text-[10px] text-slate-400 dark:text-slate-500 transition-transform duration-200" :class="{ 'rotate-180': open }"></i>
+        class="h-9 px-2.5 inline-flex items-center justify-center rounded-md border border-border bg-background hover:bg-accent text-foreground transition-colors gap-1.5 cursor-pointer text-xs font-medium shrink-0 select-none">
+        <i class="fas fa-globe text-muted-foreground text-xs"></i>
+        <span class="uppercase tracking-wide leading-none">{{ $current['short'] }}</span>
+        <i class="fas fa-chevron-down text-[9px] text-muted-foreground transition-transform duration-150" :class="{ 'rotate-180': open }"></i>
     </button>
 
-    <!-- Simple Compact Dropdown Menu -->
-    <div x-show="open" 
+    <!-- Popover Menu -->
+    <div x-show="open"
         x-transition:enter="transition ease-out duration-100"
         x-transition:enter-start="transform opacity-0 scale-95"
         x-transition:enter-end="transform opacity-100 scale-100"
         x-transition:leave="transition ease-in duration-75"
         x-transition:leave-start="transform opacity-100 scale-100"
         x-transition:leave-end="transform opacity-0 scale-95"
-        class="absolute right-0 mt-2 w-36 rounded-xl bg-white dark:bg-[#181a24] border border-slate-200 dark:border-[#202230] shadow-xl py-1 z-50 text-xs"
+        class="absolute right-0 mt-1.5 w-36 rounded-md bg-popover text-popover-foreground border border-border shadow-md p-1 z-50 text-xs"
         style="display: none;">
-        
+
         @foreach($locales as $code => $loc)
             <button type="button"
                 @click="switchLang('{{ $code }}')"
-                class="w-full flex items-center justify-between px-3 py-2 text-slate-700 dark:text-slate-200 hover:bg-pink-500/10 hover:text-pink-600 dark:hover:text-pink-400 font-medium transition-colors cursor-pointer {{ $currentLocale === $code ? 'bg-pink-500/5 text-pink-600 dark:text-pink-400 font-bold' : '' }}">
+                class="w-full flex items-center justify-between px-2.5 py-1.5 rounded-sm text-foreground hover:bg-accent transition-colors cursor-pointer {{ $currentLocale === $code ? 'bg-accent font-medium' : 'text-muted-foreground' }}">
                 <span class="flex items-center gap-2">
                     {!! $loc['flag_svg'] !!}
                     <span>{{ $loc['name'] }}</span>
                 </span>
                 @if($currentLocale === $code)
-                    <i class="fas fa-check text-[10px] text-pink-500"></i>
+                    <i class="fas fa-check text-[10px] text-foreground"></i>
                 @endif
             </button>
         @endforeach

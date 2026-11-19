@@ -1,157 +1,79 @@
 ---
 name: website-design-theme
-description: Use when creating, modifying, or refactoring UI components, Blade views, CSS styles, pages, forms, tables, popups, or layouts in this website to strictly maintain the Skeuomorphic 3D & Glassmorphic theme, color system, typography, boxy rounded corners, animations, and UI best practices.
+description: Use when creating, modifying, or refactoring UI components, Blade views, CSS styles, pages, forms, tables, popups, or layouts in this website to strictly maintain the Shadcn Modern UI & Anti-Slop Design System, semantic tokens, typography, hairline borders, and UI best practices.
 ---
 
-# Website Design System & Theme Conventions
+# Website Design System & Theme Conventions (Shadcn Modern UI + Anti-Slop)
 
-This document defines the core design identity, theme tokens, component styling, animations, and UI/UX best practices for the **Ryzumi API Frontend** codebase. All new pages, components, and design updates MUST follow these guidelines to maintain visual consistency and a premium user experience.
+This document defines the core design identity, semantic CSS tokens, component primitives, typography, and anti-slop UI/UX standards for the **Ryzumi API Frontend** codebase.
 
 ---
 
-## 1. Design Identity & Core Aesthetic
+## 1. Design Identity & Anti-Slop Principles
 
-The website uses a hybrid **3D Skeuomorphic Tactile & Glassmorphic Design System**.
+The website uses a **Shadcn Modern UI** design system built on strict **Anti-Slop Design** discipline:
 
-### Core Visual Principles
-1. **Skeuomorphic 3D Elevation**: Buttons, cards, modals, and input elements feature physical depth, dual inset specular highlights, top/bottom bevel reflections, and subtle drop shadows.
-2. **Sharp / Tegas Boxy Corners**: Card radiuses, buttons, inputs, modal containers, and badges are standardized to sharp boxy corners (`border-radius: 0.5rem !important` / 8px). Avoid large rounded pills (`rounded-3xl`, `rounded-full`) for main structural containers.
-3. **Glassmorphic Depth**: Backdrop blur filters (`backdrop-filter: blur(12px)`) combined with gradient overlays.
-4. **Vibrant & Playful Touches**: Signature Rose/Pink accent paired with smooth floating micro-animations.
+1. **Semantic Zinc Neutral Palette**: Crisp light (`#ffffff` / `#f4f4f5`) and deep obsidian dark (`#09090b` / `#0c0c0f`) surfaces separated by 1px hairline borders (`border-border`).
+2. **Shadcn Rose Primary + Semantic Accents**: Primary actions use Shadcn's Rose token (`--primary: #e11d48`, `text-primary-foreground: #ffffff`), paired with disciplined semantic icon/border accents (`rose`, `emerald`, `sky`, `amber`, `violet`) for KPI cards, feature grids, and status badges—without neon rainbow gradients or heavy glows.
+3. **Zero Decorative Bloat (Anti-Slop)**:
+   - NO blurred pastel blobs (`blur-[120px]`), NO low-poly triangle mesh overlays, NO floating tilted squares, NO bouncing/floating decorative animations (`animate-bounce`, `animate-ping` on static badges, `float-updown-*`).
+   - NO skeuomorphic 3D inset bevels, NO `text-shadow` on buttons, NO cliché gradient text headlines (`bg-clip-text text-transparent`).
+   - NO macOS red/yellow/green traffic-light dots on code blocks—use real HTTP method & status headers (`GET /api/... · 200 OK`).
+4. **Consistent Radius & Elevation**:
+   - Base radius token `--radius: 0.5rem` (`rounded-lg` for cards/dialogs, `rounded-md` for buttons/inputs/badges).
+   - Elevation relies on crisp 1px borders (`border-border`) and whisper-subtle shadows (`shadow-xs` / `shadow-sm`).
 
 ---
 
 ## 2. Typography & Fonts
 
-- **Primary Font**: `Plus Jakarta Sans`
-  - Applied globally to body, headings (`h1`-`h6`), brand text, stats counters, and buttons.
-- **Secondary / Accent Fonts**: `Fredoka`, `Outfit` (used in button typography base).
-- **Global Theme Rule in CSS**:
-  ```css
-  @theme {
-      --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
-  }
-  body, h1, h2, h3, h4, h5, h6, .brand-text, .stats-number, .btn-cute {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-  }
-  ```
+- **Primary Sans**: `Geist` (fallback: `Inter`, `ui-sans-serif`, `system-ui`)
+- **Monospace**: `Geist Mono` (fallback: `JetBrains Mono`, `ui-monospace`)
+  - Use `font-mono tabular-nums` for API stats, prices, IP addresses, quotas, timestamps, and HTTP endpoints.
+- **Hierarchy**:
+  - Headings use `font-semibold tracking-tight text-foreground` (avoid `font-black` or `font-cute`).
+  - Secondary copy uses `text-muted-foreground`.
 
 ---
 
-## 3. Color Palette & Dark Mode System
+## 3. Semantic Color Tokens (`resources/css/app.css`)
 
-### Primary Accent Colors (Signature Theme)
-- **Primary Rose/Pink Gradient**:
-  - Light: `linear-gradient(180deg, #fb7185 0%, #f43f5e 40%, #e11d48 75%, #be123c 100%)`
-  - Tailwind Classes: `from-pink-500 to-rose-600`, `bg-pink-500`, `bg-pink-600`
+All components MUST use semantic Tailwind v4 tokens mapped via `@theme inline`:
 
-### Background Gradients & Surfaces
-- **Light Mode Surface**:
-  - Gradient: `linear-gradient(180deg, #ffffff 0%, #f8fafc 50%, #f1f5f9 100%)`
-  - Border: `rgba(203, 213, 225, 0.9)` (`border-slate-300`)
-- **Dark Mode Surface**:
-  - Dark variant class trigger: `html.dark` or `.dark`
-  - Gradient: `linear-gradient(180deg, #1e2436 0%, #161a27 50%, #0f111a 100%)`
-  - Border: `rgba(255, 255, 255, 0.12)`
-
-### Semantic Status Colors
-- **Success / Green**: `emerald-500` / `#10b981` (`linear-gradient(180deg, #34d399 0%, #10b981 40%, #059669 75%, #047857 100%)`)
-- **Warning / Amber**: `amber-500` / `#f59e0b` (`linear-gradient(180deg, #fbbf24 0%, #f59e0b 40%, #d97706 75%, #b45309 100%)`)
-- **Danger / Red**: `rose-500` / `red-500` (`linear-gradient(180deg, #f87171 0%, #ef4444 40%, #dc2626 75%, #991b1b 100%)`)
-- **Info / Violet**: `violet-600` / `#8b5cf6` (`linear-gradient(180deg, #a78bfa 0%, #8b5cf6 40%, #7c3aed 75%, #6d28d9 100%)`)
+| Token Utility | Light Value | Dark Value | Usage |
+| :--- | :--- | :--- | :--- |
+| `bg-background` / `text-foreground` | `#ffffff` / `#09090b` | `#09090b` / `#fafafa` | Page canvas & primary text |
+| `bg-card` / `text-card-foreground` | `#ffffff` / `#09090b` | `#0c0c0f` / `#fafafa` | Cards, panels, tables, dialogs |
+| `bg-popover` / `text-popover-foreground` | `#ffffff` / `#09090b` | `#0c0c0f` / `#fafafa` | Dropdowns, tooltips, toasts |
+| `bg-primary` / `text-primary-foreground` | `#18181b` / `#fafafa` | `#fafafa` / `#18181b` | Primary buttons & active highlights |
+| `bg-secondary` / `bg-muted` | `#f4f4f5` | `#27272a` / `#18181b` | Subtle fills, icon wells, table headers |
+| `text-muted-foreground` | `#71717a` | `#a1a1aa` | Descriptions, labels, metadata |
+| `bg-accent` / `text-accent-foreground` | `#f4f4f5` / `#18181b` | `#27272a` / `#fafafa` | Hover & active nav states |
+| `bg-destructive` / `text-destructive` | `#dc2626` | `#ef4444` | Errors, bans, delete actions |
+| `border-border` / `border-input` | `#e4e4e7` | `#27272a` | All structural 1px borders & inputs |
 
 ---
 
-## 4. Component Design Patterns & Classes
+## 4. Shadcn Component Primitives
 
-### 1. Skeuomorphic Cards & Containers
-Always use predefined CSS classes for cards and panels:
-- `.skeuo-card` & `.glass-card`: Interactive hoverable cards with subtle lighting updates on hover.
-- `.glass-card-static` & `.skeuo-card-static`: Static background containers with zero hover movement.
-- **Corner Standard**: `border-radius: 0.5rem !important` (8px).
+Use semantic Tailwind classes or the predefined utility classes in `resources/css/app.css`:
 
-### 2. Buttons & Tactile Controls
-All buttons (`<button>`, `.btn`, `.btn-cute`, `input[type="submit"]`) inherit baseline 3D skeuomorphic styling:
-- **Default 3D Elevation**:
-  ```css
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.45),
-              inset 0 -2.5px 0 0 rgba(0, 0, 0, 0.25),
-              0 4px 8px -1px rgba(0, 0, 0, 0.18);
-  ```
-- **Hover State**: Increased top specular brightness, no disruptive Y-axis jump (`transform: none !important`).
-- **Active Press State**: Physical tactile click-down feedback:
-  ```css
-  transform: translateY(1.5px) scale(0.985) !important;
-  ```
-- **Special Button Classes**:
-  - `.btn-primary` / `.btn-skeuo-primary`: Signature pink/rose 3D button.
-  - `.btn-secondary` / `.btn-skeuo-secondary`: Light slate / dark slate 3D button.
-  - `.btn-icon` / `#themeToken` / `#sidebar-toggle`: Circular/Boxy tactile icon toggle buttons.
-  - `.btn-pass-toggle`: Flat clean reset for password eye toggles inside input fields.
-
-### 3. Modals & SweetAlert2 (SWAL) Integrations
-- Swal alerts (`.swal2-popup`) must strictly inherit the 3D skeuomorphic theme:
-  - Background: Matching surface gradient (light slate / dark navy).
-  - Confirm Button: `.swal2-confirm` (Signature Pink 3D).
-  - Cancel Button: `.swal2-cancel` (Dark Slate 3D).
-- Custom Modals (`#tryModal`): Flex aligned, responsive bottom sheet on mobile, centered modal on desktop (`md:align-items-center`).
-
-### 4. Inputs & Form Controls
-- Text inputs (`input`, `select`, `textarea`) inherit `border-radius: 0.625rem !important`.
-- Styled with clean border strokes, inset focus shadows, and dark mode adaptation.
-
-### 5. Tables & Data Tables
-- Always wrap `<table>` inside `.overflow-x-auto`.
-- Minimum table width: `min-width: 660px` to guarantee zero mobile text squishing.
-- Cell Padding: `0.875rem 1rem` (`py-3.5 px-4`) for roomy, comfortable scanning.
-- Action Buttons in tables: Boxy icon buttons with `border-radius: 0.5rem`.
+- **Cards**: `rounded-lg border border-border bg-card text-card-foreground` (or `.ui-card`).
+- **Primary Button**: `h-9 px-4 rounded-md bg-primary text-primary-foreground hover:opacity-90 text-sm font-medium` (or `.ui-btn-primary`).
+- **Outline / Secondary Button**: `h-9 px-4 rounded-md border border-border bg-background hover:bg-accent text-foreground text-sm font-medium` (or `.ui-btn-outline`).
+- **Inputs**: `.ui-input` (`h-10 rounded-md border border-input bg-background px-3 text-sm`).
+- **Badges**: `px-2 py-0.5 rounded-md border border-border bg-muted text-muted-foreground text-[11px] font-medium` (or `.ui-badge`).
+- **Tables**: Wrap `<table>` in `.overflow-x-auto` inside a bordered `bg-card rounded-lg overflow-hidden` container with `bg-muted/40` header rows and `divide-y divide-border` body rows.
+- **Modals & SweetAlert2**: SweetAlert2 popups and toasts automatically inherit Shadcn tokens (`--card`, `--border`, `--primary`).
 
 ---
 
-## 5. Micro-Animations & Dynamic FX
-
-Integrate micro-animations to keep the interface engaging:
-
-| Class / Keyframes | Purpose & Effect |
-| :--- | :--- |
-| `.kawaii-breathing` | Breathing scale & shadow glow effect for mascots |
-| `.animate-float-slow` / `.animate-float-slower` | Gentle floating movement for decorative elements |
-| `.float-updown-1` / `2` / `3` | Staggered vertical float for hero floating cards |
-| `.animate-bubble-bounce` | Gentle bounce for speech bubbles |
-| `.marquee-wrapper` & `.marquee-content` | Infinite horizontal scrolling marquee for tech stacks |
-| `.page-transition` | Smooth page slide-up (`pageSlideUp` 0.4s cubic-bezier) |
-
----
-
-## 6. Layout & Responsive Best Practices
-
-1. **Mobile First Padding**: Ensure main scroll container `#main-content-scroll` has appropriate padding (`padding: 0.75rem` on mobile, scaled on desktop).
-2. **Desktop Font Scaling**: Screen resolutions `1024px` & up auto-scale tiny arbitrary font classes (`text-[8px]` -> 10px, `text-[10px]` -> 12px) to preserve legibility.
-3. **Custom Scrollbars**:
-   - Sidebar (`#sidebar-nav`) and code blocks feature translucent pink/rose scrollbar thumbs (`rgba(236, 72, 153, 0.2)` -> hover `0.5`).
-4. **JSON Syntax Highlighting**:
-   - String: `#a5d6ff`, Number: `#d2a8ff`, Boolean: `#ff7b72`, Null: `#79c0ff`, Key: `#7ee787`.
-
----
-
-## 7. Blade Component & Asset Guidelines
-
-- **Style Entry Point**: `resources/css/app.css` (Tailwind v4 `@import 'tailwindcss'`).
-- **Layout Architecture**:
-  - `resources/views/layouts/app.blade.php`: Main public layout.
-  - `resources/views/layouts/dashboard.blade.php`: User dashboard layout.
-- **Partials & Components**:
-  - Headers, Footers, Greetings, Theme Initializer located in `resources/views/partials/`.
-  - Reusable component blocks located in `resources/views/components/`.
-
----
-
-## 8. Best Practices Checklist for AI Agents
+## 5. Best Practices Checklist for AI Agents
 
 When building or modifying views:
-- [ ] **Check Corner Radii**: Do NOT introduce arbitrary large pill radiuses (`rounded-3xl` or `rounded-full`) for main card panels or container boxes. Keep them boxy (`0.5rem` / 8px).
-- [ ] **Check Button Classes**: Ensure buttons use `.btn`, `.btn-cute`, or `.btn-primary` so skeuomorphic 3D elevation and active press states apply.
-- [ ] **Dark Mode Compatibility**: Test both light and dark mode classes (`dark:...` and `html.dark`).
+- [ ] **Use Semantic Tokens**: Prefer `bg-background`, `bg-card`, `text-foreground`, `text-muted-foreground`, `border-border` over hardcoded `slate-*` or `pink-*` hex colors.
+- [ ] **No Visual Slop**: Do NOT add gradient text, neon glows, blurred blobs, 3D skeuomorphic shadows, or gratuitous floating animations.
+- [ ] **Tabular Monospace Data**: Apply `font-mono tabular-nums` to numeric counters, prices, rate limits, and IP addresses.
+- [ ] **Dark Mode Compatibility**: Verify both light (`:root`) and dark (`html.dark`) appearances.
 - [ ] **Table Responsiveness**: Always enclose tables in `.overflow-x-auto` with `min-width: 660px`.
-- [ ] **Alert Styling**: Use SweetAlert2 with project-standard skeuomorphic classes or custom Blade modals.
-- [ ] **Keep CSS Consolidated**: Prefer using existing utility classes in `resources/css/app.css` instead of introducing raw inline styles or conflicting Tailwind overrides.
+- [ ] **Clean CSS**: Keep shared tokens and primitives in `resources/css/app.css` without `!important` brute-force overrides.

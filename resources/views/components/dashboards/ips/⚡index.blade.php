@@ -246,23 +246,23 @@ new class extends Component {
 
     <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
-            <h2 class="text-xl font-extrabold text-slate-800 dark:text-white font-cute">{{ __('IP Whitelist Manager') }}</h2>
+            <h2 class="text-xl font-extrabold text-slate-800 dark:text-white ">{{ __('IP Whitelist Manager') }}</h2>
             <p class="text-xs text-slate-400 mt-1">{{ __('Manage your authorized client IP addresses for API access.') }}</p>
         </div>
 
         <!-- IP Limits Indicator Card -->
         <div
-            class="px-5 py-3 rounded-2xl bg-pink-500/5 dark:bg-[#181a27] border border-pink-500/10 dark:border-[#202230] flex items-center gap-4">
+            class="px-5 py-3 rounded-lg bg-rose-600/5 dark:bg-card border border-rose-500/10 dark:border-border flex items-center gap-4">
             <div>
                 <span
                     class="text-[9px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest block">{{ __('MAX WHITELIST IP') }}</span>
-                <span class="text-lg font-black text-slate-800 dark:text-white font-cute">
+                <span class="text-lg font-black text-slate-800 dark:text-white ">
                     {{ $currentCount }} <span class="text-xs text-slate-400 font-medium">/ {{ $maxLimit }} IP(s)</span>
                 </span>
             </div>
             <!-- Progress Bar -->
-            <div class="w-16 h-2 rounded-full bg-slate-100 dark:bg-slate-800/50 overflow-hidden">
-                <div class="h-full bg-pink-500 rounded-full transition-all duration-300"
+            <div class="w-16 h-2 rounded-full bg-slate-100 dark:bg-muted/50 overflow-hidden">
+                <div class="h-full bg-rose-600 rounded-full transition-all duration-300"
                     style="width: {{ $maxLimit > 0 ? min(($currentCount / $maxLimit) * 100, 100) : 0 }}%"></div>
             </div>
         </div>
@@ -281,13 +281,13 @@ new class extends Component {
         <!-- Left Column: Form & FAQ -->
         <div class="space-y-6">
             <!-- Whitelist Form -->
-            <div class="bg-white dark:bg-[#181a24] border border-slate-200 dark:border-[#202230] p-6 rounded-3xl shadow-sm space-y-4">
-                <h3 class="text-sm font-bold text-slate-700 dark:text-white uppercase tracking-wider mb-2 font-cute">
+            <div class="bg-white dark:bg-card border border-slate-200 dark:border-border p-6 rounded-lg shadow-sm space-y-4">
+                <h3 class="text-sm font-bold text-slate-700 dark:text-white uppercase tracking-wider mb-2 ">
                     {{ __('Add IP Address') }}</h3>
 
                 @if ($currentCount >= $maxLimit)
                     <div
-                        class="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/15 border border-amber-200 dark:border-amber-900/30 text-amber-700 dark:text-amber-400 text-xs leading-relaxed">
+                        class="p-4 rounded-lg bg-amber-50 dark:bg-amber-950/15 border border-amber-200 dark:border-amber-900/30 text-amber-700 dark:text-amber-400 text-xs leading-relaxed">
                         <i class="fas fa-info-circle mr-1"></i> {{ __('IP Whitelist limit reached. You can only whitelist up to') }} {{ $maxLimit }} {{ __('IP address(es) on your current plan.') }}
                     </div>
                 @else
@@ -297,7 +297,7 @@ new class extends Component {
                                 class="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest block">{{ __('IP ADDRESS') }}</label>
                             <div class="relative">
                                 <input type="text" wire:model.defer="newIpAddress"
-                                    class="w-full px-3 py-2.5 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold"
+                                    class="w-full px-3 py-2.5 rounded-xl bg-slate-50/50 dark:bg-muted/40 border border-slate-200 dark:border-border text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-rose-500 transition-all font-semibold"
                                     placeholder="e.g. 192.168.1.1">
                             </div>
                             @error('newIpAddress') <span
@@ -308,7 +308,7 @@ new class extends Component {
                             <label
                                 class="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest block">{{ __('LABEL') }}</label>
                             <input type="text" wire:model.defer="newIpLabel"
-                                class="w-full px-3 py-2.5 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold"
+                                class="w-full px-3 py-2.5 rounded-xl bg-slate-50/50 dark:bg-muted/40 border border-slate-200 dark:border-border text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-rose-500 transition-all font-semibold"
                                 placeholder="e.g. Production VPS, Home Network">
                             @error('newIpLabel') <span
                             class="text-rose-500 text-[9px] font-semibold block mt-0.5">{{ $message }}</span> @enderror
@@ -316,7 +316,7 @@ new class extends Component {
 
                         <!-- Client Current IP helper block -->
                         <div
-                            class="p-3 bg-slate-50 dark:bg-slate-800/10 rounded-2xl flex justify-between items-center text-xs gap-3">
+                            class="p-3 bg-slate-50 dark:bg-muted/10 rounded-lg flex justify-between items-center text-xs gap-3">
                             <div class="space-y-0.5">
                                 <span
                                     class="text-[9px] text-slate-400 dark:text-slate-500 uppercase font-bold tracking-wider block">{{ __('IP ADDRESS') }}</span>
@@ -324,7 +324,7 @@ new class extends Component {
                             </div>
                             @if ($clientIp && $clientIp !== '127.0.0.1' && $clientIp !== '::1')
                                 <button type="button" wire:click="useCurrentIp"
-                                    class="px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-[10px] font-bold text-slate-600 dark:text-slate-300 transition-all cursor-pointer">
+                                    class="px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-border hover:bg-slate-100 dark:hover:bg-accent text-[10px] font-bold text-slate-600 dark:text-slate-300 transition-all cursor-pointer">
                                     {{ __('Detect My IP') }}
                                 </button>
                             @endif
@@ -333,7 +333,7 @@ new class extends Component {
                         <button type="submit"
                             wire:loading.attr="disabled"
                             wire:target="addIp"
-                            class="w-full py-2.5 rounded-xl bg-pink-500 hover:bg-pink-600 text-white font-bold text-xs shadow-md shadow-pink-500/10 transition-all cursor-pointer flex items-center justify-center gap-2">
+                            class="w-full py-2.5 rounded-xl bg-primary hover:bg-rose-700 dark:hover:bg-rose-500 text-white font-bold text-xs shadow-md shadow-pink-500/10 transition-all cursor-pointer flex items-center justify-center gap-2">
                             <span wire:loading.remove wire:target="addIp"><i class="fas fa-plus mr-1"></i> {{ __('Add IP Address') }}</span>
                             <span wire:loading wire:target="addIp"><i class="fas fa-spinner fa-spin mr-1"></i> {{ __('Processing...') }}</span>
                         </button>
@@ -343,9 +343,9 @@ new class extends Component {
 
             <!-- ASN Blocking FAQ -->
             <div
-                class="bg-white dark:bg-[#181a24] p-6 rounded-3xl shadow-sm space-y-4 border border-slate-200 dark:border-[#202230]">
+                class="bg-white dark:bg-card p-6 rounded-lg shadow-sm space-y-4 border border-slate-200 dark:border-border">
                 <h3
-                    class="text-xs font-bold text-rose-500 dark:text-rose-400 uppercase tracking-wider flex items-center gap-2 font-cute">
+                    class="text-xs font-bold text-rose-500 dark:text-rose-400 uppercase tracking-wider flex items-center gap-2 ">
                     <i class="fas fa-info-circle text-xs"></i> {{ __('ASN Blocking & Cooldown FAQ') }}
                 </h3>
                 <div class="space-y-3.5 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
@@ -366,9 +366,9 @@ new class extends Component {
         </div>
 
         <!-- IP Whitelist List Table -->
-        <div class="lg:col-span-2 bg-white dark:bg-[#181a24] border border-slate-200 dark:border-[#202230] p-6 rounded-3xl shadow-sm">
-            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6 pb-4 border-b border-slate-100 dark:border-[#202230]">
-                <h3 class="text-sm font-bold text-slate-700 dark:text-white uppercase tracking-wider font-cute">
+        <div class="lg:col-span-2 bg-white dark:bg-card border border-slate-200 dark:border-border p-6 rounded-lg shadow-sm">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6 pb-4 border-b border-slate-100 dark:border-border">
+                <h3 class="text-sm font-bold text-slate-700 dark:text-white uppercase tracking-wider ">
                     {{ __('Whitelisted IP Addresses') }}</h3>
                 
                 <!-- Search Input -->
@@ -377,14 +377,14 @@ new class extends Component {
                         <i class="fas fa-search text-xs"></i>
                     </span>
                     <input type="text" wire:model.live="searchQuery"
-                        class="w-full pl-9 pr-4 py-1.5 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold"
+                        class="w-full pl-9 pr-4 py-1.5 rounded-xl bg-slate-50/50 dark:bg-muted/40 border border-slate-200 dark:border-border text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-rose-500 transition-all font-semibold"
                         placeholder="{{ __('Search') }} IP, label...">
                 </div>
             </div>
 
-            <div class="overflow-x-auto border border-slate-100 dark:border-[#202230]/50 rounded-2xl">
+            <div class="overflow-x-auto border border-slate-100 dark:border-border/60 rounded-lg">
                 <table class="w-full text-left border-collapse">
-                    <thead class="bg-slate-50 dark:bg-[#11131e] text-slate-500 dark:text-slate-400 border-b border-slate-100 dark:border-[#202230]/50">
+                    <thead class="bg-slate-50 dark:bg-muted/50 text-slate-500 dark:text-slate-400 border-b border-slate-100 dark:border-border/60">
                         <tr class="text-[9px] font-bold uppercase tracking-widest">
                             <th class="py-3.5 px-4">{{ __('IP ADDRESS') }}</th>
                             <th class="py-3.5 px-4">{{ __('LABEL') }}</th>
@@ -393,22 +393,22 @@ new class extends Component {
                             <th class="py-3.5 px-4 text-right">{{ __('ACTIONS') }}</th>
                         </tr>
                     </thead>
-                    <tbody wire:key="ips-tbody-page-{{ $this->getPage('page') }}" class="divide-y divide-slate-100 dark:divide-[#202230] text-xs page-transition">
+                    <tbody wire:key="ips-tbody-page-{{ $this->getPage('page') }}" class="divide-y divide-slate-100 dark:divide-border text-xs page-transition">
                         @forelse ($ipsList as $ip)
                             @php
                                 $isBlacklisted = BlacklistedIp::where('ip_address', $ip->ip_address)->exists();
                                 $onCooldown = $ip->isOnCooldown();
                                 $remainingCooldown = $ip->getRemainingCooldownForHumans();
                             @endphp
-                            <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/10 transition-colors">
+                            <tr class="hover:bg-slate-50/50 dark:hover:bg-muted/40 transition-colors">
                                 <td class="py-3.5 px-3">
                                     <code
-                                        class="font-mono font-bold text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-slate-800/20 px-2 py-1 rounded-lg">
+                                        class="font-mono font-bold text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-muted/20 px-2 py-1 rounded-lg">
                                             {{ $ip->ip_address }}
                                         </code>
                                     @if ($ip->ip_address === $clientIp)
                                         <span
-                                            class="ml-1.5 px-2 py-0.5 rounded text-[8px] font-bold bg-pink-100 dark:bg-pink-500/10 text-pink-600 dark:text-pink-400 border border-pink-200 dark:border-pink-500/30 uppercase">{{ __('Current Device') }}</span>
+                                            class="ml-1.5 px-2 py-0.5 rounded text-[8px] font-bold bg-rose-500/10 dark:bg-rose-600/10 text-rose-600 dark:text-rose-400 border border-rose-500/25 dark:border-rose-500/30 uppercase">{{ __('Current Device') }}</span>
                                     @endif
                                     @if ($isBlacklisted)
                                         <span
@@ -440,7 +440,7 @@ new class extends Component {
                                         <button type="button"
                                             onclick="window.showCooldownInfoModal()"
                                             data-tippy-content="<div class='text-left text-xs'><strong>{{ __('IP Slot Cooldown (48h)') }}</strong><br><span class='text-slate-300 text-[10px]'>{{ __('Click for detailed info & rules') }}</span></div>"
-                                            class="w-4 h-4 rounded-full bg-slate-100 hover:bg-pink-50 dark:bg-slate-800 dark:hover:bg-pink-500/10 text-slate-400 hover:text-pink-500 dark:hover:text-pink-400 border border-slate-200 dark:border-[#202230] inline-flex items-center justify-center text-[8px] transition-all cursor-pointer shadow-xs">
+                                            class="w-4 h-4 rounded-full bg-slate-100 hover:bg-rose-500/10 dark:bg-muted dark:hover:bg-rose-600/10 text-slate-400 hover:text-rose-500 dark:hover:text-rose-400 border border-slate-200 dark:border-border inline-flex items-center justify-center text-[8px] transition-all cursor-pointer shadow-xs">
                                             <i class="fas fa-info"></i>
                                         </button>
                                     </div>
@@ -458,13 +458,13 @@ new class extends Component {
                                             @if (!$isAdmin && $onCooldown)
                                                 <button type="button" disabled
                                                     title="{{ __('Cooldown active: :remaining remaining until this slot can be edited.', ['remaining' => $remainingCooldown]) }}"
-                                                    class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-[#11131e] text-slate-400 dark:text-slate-600 border border-slate-200 dark:border-[#202230] cursor-not-allowed inline-flex items-center justify-center opacity-60">
+                                                    class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-muted/50 text-slate-400 dark:text-slate-600 border border-slate-200 dark:border-border cursor-not-allowed inline-flex items-center justify-center opacity-60">
                                                     <i class="fas fa-pen text-xs"></i>
                                                 </button>
                                             @else
                                                 <button wire:click="startEdit({{ $ip->id }})"
                                                     title="{{ __('Edit IP Address & Label') }}"
-                                                    class="w-8 h-8 rounded-lg bg-pink-500/10 hover:bg-pink-500 text-pink-500 hover:text-white border border-pink-500/30 transition-all cursor-pointer inline-flex items-center justify-center">
+                                                    class="w-8 h-8 rounded-lg bg-rose-600/10 hover:bg-rose-600 text-rose-500 hover:text-white border border-rose-500/30 transition-all cursor-pointer inline-flex items-center justify-center">
                                                     <i class="fas fa-pen text-xs"></i>
                                                 </button>
                                             @endif
@@ -473,7 +473,7 @@ new class extends Component {
                                             @if (!$isAdmin && $onCooldown)
                                                 <button type="button" disabled
                                                     title="{{ __('Cooldown active: :remaining remaining until this slot can be deleted.', ['remaining' => $remainingCooldown]) }}"
-                                                    class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-[#11131e] text-slate-400 dark:text-slate-600 border border-slate-200 dark:border-[#202230] cursor-not-allowed inline-flex items-center justify-center opacity-60">
+                                                    class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-muted/50 text-slate-400 dark:text-slate-600 border border-slate-200 dark:border-border cursor-not-allowed inline-flex items-center justify-center opacity-60">
                                                     <i class="fas fa-trash text-xs"></i>
                                                 </button>
                                             @else
@@ -516,7 +516,7 @@ new class extends Component {
             </div>
 
             <!-- Pagination -->
-            <div class="pt-4 border-t border-slate-100 dark:border-[#202230] mt-4">
+            <div class="pt-4 border-t border-slate-100 dark:border-border mt-4">
                 {{ $ipsList->links() }}
             </div>
         </div>
@@ -532,13 +532,13 @@ new class extends Component {
                 <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
 
                 <!-- Modal Dialog -->
-                <div class="relative inline-block align-bottom bg-white dark:bg-[#181a24] rounded-3xl text-left overflow-hidden shadow-2xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full border border-slate-200 dark:border-[#202230] p-6 space-y-5">
-                    <div class="flex items-center justify-between border-b border-slate-100 dark:border-[#202230] pb-4">
+                <div class="relative inline-block align-bottom bg-white dark:bg-card rounded-lg text-left overflow-hidden shadow-2xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full border border-slate-200 dark:border-border p-6 space-y-5">
+                    <div class="flex items-center justify-between border-b border-slate-100 dark:border-border pb-4">
                         <div class="flex items-center gap-2.5">
-                            <div class="w-8 h-8 rounded-xl bg-pink-500/10 text-pink-500 flex items-center justify-center text-sm font-bold">
+                            <div class="w-8 h-8 rounded-xl bg-rose-600/10 text-rose-500 flex items-center justify-center text-sm font-bold">
                                 <i class="fas fa-pen"></i>
                             </div>
-                            <h3 class="text-base font-extrabold text-slate-800 dark:text-white font-cute" id="modal-title">
+                            <h3 class="text-base font-extrabold text-slate-800 dark:text-white " id="modal-title">
                                 {{ __('Edit Whitelisted IP') }}
                             </h3>
                         </div>
@@ -555,21 +555,21 @@ new class extends Component {
                             </label>
                             <div class="relative">
                                 <input type="text" wire:model.defer="editingIpAddress"
-                                    class="w-full px-3 py-2.5 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold"
+                                    class="w-full px-3 py-2.5 rounded-xl bg-slate-50/50 dark:bg-muted/40 border border-slate-200 dark:border-border text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-rose-500 transition-all font-semibold"
                                     placeholder="e.g. 192.168.1.1">
                             </div>
                             @error('editingIpAddress') <span class="text-rose-500 text-[9px] font-semibold block mt-0.5">{{ $message }}</span> @enderror
                         </div>
 
                         <!-- Current Device Detect Helper inside Modal -->
-                        <div class="p-3 bg-slate-50 dark:bg-slate-800/10 rounded-2xl flex justify-between items-center text-xs gap-3">
+                        <div class="p-3 bg-slate-50 dark:bg-muted/10 rounded-lg flex justify-between items-center text-xs gap-3">
                             <div class="space-y-0.5">
                                 <span class="text-[9px] text-slate-400 dark:text-slate-500 uppercase font-bold tracking-wider block">{{ __('CURRENT DEVICE IP') }}</span>
                                 <code class="font-mono font-bold text-slate-700 dark:text-slate-300">{{ $clientIp }}</code>
                             </div>
                             @if ($clientIp && $clientIp !== '127.0.0.1' && $clientIp !== '::1')
                                 <button type="button" wire:click="useCurrentIpForEdit"
-                                    class="px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-[10px] font-bold text-slate-600 dark:text-slate-300 transition-all cursor-pointer">
+                                    class="px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-border hover:bg-slate-100 dark:hover:bg-accent text-[10px] font-bold text-slate-600 dark:text-slate-300 transition-all cursor-pointer">
                                     {{ __('Use Current IP') }}
                                 </button>
                             @endif
@@ -581,13 +581,13 @@ new class extends Component {
                                 {{ __('LABEL') }}
                             </label>
                             <input type="text" wire:model.defer="editingLabel"
-                                class="w-full px-3 py-2.5 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold"
+                                class="w-full px-3 py-2.5 rounded-xl bg-slate-50/50 dark:bg-muted/40 border border-slate-200 dark:border-border text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-rose-500 transition-all font-semibold"
                                 placeholder="e.g. Production VPS, Home Network">
                             @error('editingLabel') <span class="text-rose-500 text-[9px] font-semibold block mt-0.5">{{ $message }}</span> @enderror
                         </div>
 
                         <!-- Cooldown Notice Box -->
-                        <div class="p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900/30 text-amber-700 dark:text-amber-400 text-xs flex items-start gap-2.5">
+                        <div class="p-3.5 rounded-lg bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900/30 text-amber-700 dark:text-amber-400 text-xs flex items-start gap-2.5">
                             <i class="fas fa-clock text-sm mt-0.5 flex-shrink-0 text-amber-500"></i>
                             <div class="space-y-0.5 text-[11px] leading-relaxed">
                                 <strong class="font-bold text-amber-800 dark:text-amber-300">{{ __('48-Hour Cooldown Notice') }}:</strong>
@@ -598,13 +598,13 @@ new class extends Component {
                         <!-- Modal Buttons -->
                         <div class="flex items-center justify-end gap-2.5 pt-2">
                             <button type="button" wire:click="cancelEdit"
-                                class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-[#202230] text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/50 text-xs font-bold transition-all cursor-pointer">
+                                class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-border text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-accent/50 text-xs font-bold transition-all cursor-pointer">
                                 {{ __('Cancel') }}
                             </button>
                             <button type="submit"
                                 wire:loading.attr="disabled"
                                 wire:target="saveEdit"
-                                class="px-5 py-2.5 rounded-xl bg-pink-500 hover:bg-pink-600 text-white text-xs font-bold shadow-md shadow-pink-500/10 transition-all cursor-pointer flex items-center gap-1.5">
+                                class="px-5 py-2.5 rounded-xl bg-primary hover:bg-rose-700 dark:hover:bg-rose-500 text-white text-xs font-bold shadow-md shadow-pink-500/10 transition-all cursor-pointer flex items-center gap-1.5">
                                 <span wire:loading.remove wire:target="saveEdit"><i class="fas fa-save mr-1"></i> {{ __('Save Changes') }}</span>
                                 <span wire:loading wire:target="saveEdit"><i class="fas fa-spinner fa-spin mr-1"></i> {{ __('Saving...') }}</span>
                             </button>

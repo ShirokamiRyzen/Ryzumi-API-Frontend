@@ -5,367 +5,533 @@
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 
-@theme {
-    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+/* ==========================================================================
+   SHADCN MODERN UI — ROSE THEME SEMANTIC TOKENS (Zinc Neutral + Rose Primary)
+   ========================================================================== */
+
+:root {
+    --background: #ffffff;
+    --foreground: #09090b;
+    --card: #ffffff;
+    --card-foreground: #09090b;
+    --popover: #ffffff;
+    --popover-foreground: #09090b;
+    --primary: #e11d48;
+    --primary-foreground: #ffffff;
+    --secondary: #f4f4f5;
+    --secondary-foreground: #18181b;
+    --muted: #f4f4f5;
+    --muted-foreground: #71717a;
+    --accent: #f4f4f5;
+    --accent-foreground: #18181b;
+    --destructive: #dc2626;
+    --destructive-foreground: #ffffff;
+    --border: #e4e4e7;
+    --input: #e4e4e7;
+    --ring: #e11d48;
+    --brand: #e11d48;
+    --radius: 0.5rem;
 }
 
-/* Consolidating Custom Layout & Component Styles */
-
-body {
-    font-family: 'Plus Jakarta Sans', sans-serif;
+.dark {
+    --background: #09090b;
+    --foreground: #fafafa;
+    --card: #0e0e11;
+    --card-foreground: #fafafa;
+    --popover: #0e0e11;
+    --popover-foreground: #fafafa;
+    --primary: #e11d48;
+    --primary-foreground: #ffffff;
+    --secondary: #27272a;
+    --secondary-foreground: #fafafa;
+    --muted: #18181b;
+    --muted-foreground: #a1a1aa;
+    --accent: #1f1f23;
+    --accent-foreground: #fafafa;
+    --destructive: #ef4444;
+    --destructive-foreground: #ffffff;
+    --border: #27272a;
+    --input: #27272a;
+    --ring: #f43f5e;
+    --brand: #fb7185;
 }
 
-.font-cute {
-    font-family: 'Plus Jakarta Sans', sans-serif;
-}
+@theme inline {
+    --font-sans: 'Geist', 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: 'Geist Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6,
-.brand-text,
-.stats-number,
-.btn-cute {
-    font-family: 'Plus Jakarta Sans', sans-serif;
-}
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+    --color-brand: var(--brand);
 
-.kawaii-breathing {
-    animation: kawaii-breathing 4s ease-in-out infinite alternate;
-}
-
-@keyframes kawaii-breathing {
-    0% {
-        transform: scale(1) translateY(0);
-        filter: drop-shadow(0 10px 15px rgba(244, 63, 94, 0.15));
-    }
-
-    100% {
-        transform: scale(1.03) translateY(-10px);
-        filter: drop-shadow(0 25px 25px rgba(139, 92, 246, 0.25));
-    }
+    --radius-sm: calc(var(--radius) - 4px);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) + 4px);
 }
 
 /* ==========================================================================
-   SKEUOMORPHIC CARD & CONTAINER SYSTEM (Sharp "Tegas" Boxy 3D Aesthetics)
+   BASE TYPOGRAPHY & RESET
    ========================================================================== */
 
+@layer base {
+    * {
+        border-color: var(--border);
+    }
+
+    html {
+        color-scheme: light;
+    }
+
+    html.dark {
+        color-scheme: dark;
+    }
+
+    body {
+        background-color: var(--background);
+        color: var(--foreground);
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+}
+
+.font-cute {
+    font-family: var(--font-sans);
+}
+
+/* ==========================================================================
+   SHADCN COMPONENT PRIMITIVES & LEGACY CLASS COMPATIBILITY
+   ========================================================================== */
+
+/* Cards */
+.ui-card,
 .glass-card,
 .glass-card-static,
 .solid-card,
 .skeuo-card,
 .skeuo-card-static {
-    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 50%, #f1f5f9 100%);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(203, 213, 225, 0.9) !important;
-    border-radius: 0.5rem !important;
-    /* Sharp / Tegas boxy corners (8px) */
-    box-shadow:
-        inset 0 1.5px 0 0 #ffffff,
-        inset 0 -2.5px 0 0 rgba(203, 213, 225, 0.7),
-        0 6px 16px -2px rgba(0, 0, 0, 0.08),
-        0 2px 4px -1px rgba(0, 0, 0, 0.04) !important;
-    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+    background-color: var(--card);
+    color: var(--card-foreground);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.04);
+    transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
 }
 
-html.dark .glass-card,
-html.dark .glass-card-static,
-html.dark .solid-card,
-html.dark .skeuo-card,
-html.dark .skeuo-card-static {
-    background: linear-gradient(180deg, #1e2436 0%, #161a27 50%, #0f111a 100%) !important;
-    border: 1px solid rgba(255, 255, 255, 0.12) !important;
-    border-radius: 0.5rem !important;
-    box-shadow:
-        inset 0 1.5px 0 0 rgba(255, 255, 255, 0.18),
-        inset 0 -3px 0 0 rgba(0, 0, 0, 0.6),
-        0 8px 24px -2px rgba(0, 0, 0, 0.45),
-        0 3px 8px -1px rgba(0, 0, 0, 0.3) !important;
+.ui-card-interactive:hover,
+.skeuo-card:hover,
+.glass-card:hover {
+    border-color: #d4d4d8;
+    box-shadow: 0 2px 8px -2px rgb(0 0 0 / 0.06);
 }
 
-.skeuo-card:hover {
-    transform: none !important;
-    border-color: rgba(244, 63, 94, 0.4) !important;
-    box-shadow:
-        inset 0 2px 0 0 #ffffff,
-        inset 0 -2.5px 0 0 rgba(203, 213, 225, 0.8),
-        0 6px 16px -2px rgba(0, 0, 0, 0.12) !important;
+html.dark .ui-card-interactive:hover,
+html.dark .skeuo-card:hover,
+html.dark .glass-card:hover {
+    border-color: #3f3f46;
+    box-shadow: 0 2px 8px -2px rgb(0 0 0 / 0.35);
 }
 
-html.dark .glass-card:hover,
-html.dark .skeuo-card:hover {
-    transform: none !important;
-    border-color: rgba(244, 63, 94, 0.45) !important;
-    box-shadow:
-        inset 0 2px 0 0 rgba(255, 255, 255, 0.28),
-        inset 0 -3px 0 0 rgba(0, 0, 0, 0.7),
-        0 8px 20px -2px rgba(0, 0, 0, 0.45) !important;
+/* Shadcn Buttons */
+.ui-btn,
+.btn,
+.btn-cute {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    white-space: nowrap;
+    border-radius: calc(var(--radius) - 2px);
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.25rem;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+    cursor: pointer;
+    user-select: none;
 }
 
-/* Floating decoration animations */
-@keyframes float-slow {
-
-    0%,
-    100% {
-        transform: translateY(0) rotate(0deg) scale(1);
-    }
-
-    50% {
-        transform: translateY(-15px) rotate(8deg) scale(1.1);
-    }
+.ui-btn:focus-visible,
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
 }
 
-@keyframes float-slower {
-
-    0%,
-    100% {
-        transform: translateY(0) rotate(0deg) scale(1);
-    }
-
-    50% {
-        transform: translateY(-25px) rotate(-12deg) scale(0.9);
-    }
+.ui-btn:disabled,
+button:disabled {
+    pointer-events: none;
+    opacity: 0.5;
 }
 
-.animate-float-slow {
-    animation: float-slow 5s ease-in-out infinite;
+/* Primary Button (Shadcn Rose Primary) */
+.ui-btn-primary,
+.btn-primary,
+.btn-skeuo-primary {
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+    border: 1px solid transparent;
+    box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.08);
+    transition: background-color 0.15s ease, opacity 0.15s ease;
 }
 
-.animate-float-slower {
-    animation: float-slower 7s ease-in-out infinite;
+.ui-btn-primary:hover:not(:disabled),
+.btn-primary:hover:not(:disabled),
+.btn-skeuo-primary:hover:not(:disabled) {
+    background-color: #be123c;
 }
 
-/* Speech bubble bounce */
-@keyframes bubble-bounce {
-
-    0%,
-    100% {
-        transform: translateY(0) scale(1);
-    }
-
-    50% {
-        transform: translateY(-6px) scale(1.02);
-    }
+html.dark .ui-btn-primary:hover:not(:disabled),
+html.dark .btn-primary:hover:not(:disabled),
+html.dark .btn-skeuo-primary:hover:not(:disabled) {
+    background-color: #f43f5e;
 }
 
-/* Dedicated Hero Mascot Floating Cards & Animations */
-.hero-float-card {
-    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 50%, #f1f5f9 100%);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(203, 213, 225, 0.9) !important;
-    border-radius: 0.5rem !important;
-    box-shadow: inset 0 1.5px 0 0 #ffffff, inset 0 -2.5px 0 0 rgba(203, 213, 225, 0.7), 0 6px 16px -2px rgba(0, 0, 0, 0.08) !important;
+/* Secondary / Outline Button */
+.ui-btn-secondary,
+.ui-btn-outline,
+.btn-secondary,
+.btn-skeuo-secondary {
+    background-color: var(--background);
+    color: var(--foreground);
+    border: 1px solid var(--border);
+    box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.03);
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
-html.dark .hero-float-card {
-    background: linear-gradient(180deg, #1e2436 0%, #161a27 50%, #0f111a 100%) !important;
-    border: 1px solid rgba(255, 255, 255, 0.12) !important;
-    border-radius: 0.5rem !important;
-    box-shadow: inset 0 1.5px 0 0 rgba(255, 255, 255, 0.18), inset 0 -3px 0 0 rgba(0, 0, 0, 0.6), 0 8px 24px -2px rgba(0, 0, 0, 0.45) !important;
+.ui-btn-secondary:hover:not(:disabled),
+.ui-btn-outline:hover:not(:disabled),
+.btn-secondary:hover:not(:disabled),
+.btn-skeuo-secondary:hover:not(:disabled) {
+    background-color: var(--accent);
+    color: var(--accent-foreground);
 }
 
-@keyframes floatY-1 {
-    0% {
-        transform: translateY(0px);
-    }
-
-    50% {
-        transform: translateY(-10px);
-    }
-
-    100% {
-        transform: translateY(0px);
-    }
+/* Ghost Button */
+.ui-btn-ghost {
+    background-color: transparent;
+    color: var(--foreground);
+    border: 1px solid transparent;
+    transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-@keyframes floatY-2 {
-    0% {
-        transform: translateY(0px);
-    }
-
-    50% {
-        transform: translateY(-12px);
-    }
-
-    100% {
-        transform: translateY(0px);
-    }
+.ui-btn-ghost:hover:not(:disabled) {
+    background-color: var(--accent);
+    color: var(--accent-foreground);
 }
 
-@keyframes floatY-3 {
-    0% {
-        transform: translateY(0px);
-    }
-
-    50% {
-        transform: translateY(-10px);
-    }
-
-    100% {
-        transform: translateY(0px);
-    }
+/* Semantic Action Buttons */
+.ui-btn-destructive,
+.btn-danger,
+.btn-skeuo-danger {
+    background-color: var(--destructive);
+    color: var(--destructive-foreground);
+    border: 1px solid transparent;
 }
 
-.float-updown-1 {
-    animation: floatY-1 3.5s ease-in-out infinite !important;
+.ui-btn-destructive:hover:not(:disabled),
+.btn-danger:hover:not(:disabled),
+.btn-skeuo-danger:hover:not(:disabled) {
+    opacity: 0.9;
 }
 
-.float-updown-2 {
-    animation: floatY-2 4.2s ease-in-out 0.8s infinite !important;
+.btn-success,
+.btn-skeuo-success {
+    background-color: #059669;
+    color: #ffffff;
+    border: 1px solid transparent;
 }
 
-.float-updown-3 {
-    animation: floatY-3 3.8s ease-in-out 1.6s infinite !important;
+.btn-success:hover:not(:disabled),
+.btn-skeuo-success:hover:not(:disabled) {
+    background-color: #047857;
 }
 
-/* Static Cards - Strictly Zero Hover Movement */
-.skeuo-card-static:hover,
-.glass-card-static:hover {
-    transform: none !important;
+.btn-warning,
+.btn-skeuo-warning {
+    background-color: #d97706;
+    color: #ffffff;
+    border: 1px solid transparent;
+}
+
+.btn-warning:hover:not(:disabled),
+.btn-skeuo-warning:hover:not(:disabled) {
+    background-color: #b45309;
+}
+
+.btn-info,
+.btn-skeuo-blue {
+    background-color: #2563eb;
+    color: #ffffff;
+    border: 1px solid transparent;
+}
+
+/* Icon Buttons */
+.ui-icon-btn,
+.btn-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--background);
+    color: var(--foreground);
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius) - 2px);
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.ui-icon-btn:hover,
+.btn-icon:hover {
+    background-color: var(--accent);
+    color: var(--accent-foreground);
+}
+
+/* Password Eye Toggle Reset */
+.btn-pass-toggle {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    outline: none;
+}
+
+/* Shadcn Inputs */
+.ui-input {
+    display: flex;
+    width: 100%;
+    height: 2.5rem;
+    border-radius: calc(var(--radius) - 2px);
+    border: 1px solid var(--input);
+    background-color: var(--background);
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+    color: var(--foreground);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ui-input::placeholder {
+    color: var(--muted-foreground);
+}
+
+.ui-input:focus {
+    outline: none;
+    border-color: var(--ring);
+    box-shadow: 0 0 0 1px var(--ring);
+}
+
+/* Shadcn Badge */
+.ui-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    border-radius: 9999px;
+    border: 1px solid var(--border);
+    background-color: var(--secondary);
+    color: var(--secondary-foreground);
+    padding: 0.125rem 0.625rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.25rem;
 }
 
 /* ==========================================================================
-   SWEETALERT2 (SWAL) 3D SKEUOMORPHIC STYLING SYSTEM
+   SWEETALERT2 — SHADCN DIALOG & TOAST STYLING
    ========================================================================== */
 
-/* 1. Swal Popup Container */
 .swal2-popup {
-    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 50%, #f1f5f9 100%) !important;
-    border: 1px solid rgba(203, 213, 225, 0.9) !important;
-    border-radius: 0.5rem !important;
-    /* Sharp / Tegas boxy corners (8px) */
-    box-shadow:
-        inset 0 1.5px 0 0 #ffffff,
-        inset 0 -2.5px 0 0 rgba(203, 213, 225, 0.7),
-        0 10px 30px -4px rgba(0, 0, 0, 0.25) !important;
-    font-family: 'Plus Jakarta Sans', sans-serif !important;
-    padding: 1.75rem !important;
+    background: var(--card) !important;
+    color: var(--card-foreground) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius) !important;
+    box-shadow: 0 10px 30px -10px rgb(0 0 0 / 0.15) !important;
+    font-family: var(--font-sans) !important;
+    padding: 1.5rem !important;
 }
 
 html.dark .swal2-popup {
-    background: linear-gradient(180deg, #1e2436 0%, #161a27 50%, #0f111a 100%) !important;
-    border: 1px solid rgba(255, 255, 255, 0.12) !important;
-    border-radius: 0.5rem !important;
-    box-shadow:
-        inset 0 1.5px 0 0 rgba(255, 255, 255, 0.18),
-        inset 0 -3px 0 0 rgba(0, 0, 0, 0.6),
-        0 16px 40px -4px rgba(0, 0, 0, 0.6) !important;
-    color: #f8fafc !important;
+    box-shadow: 0 16px 40px -12px rgb(0 0 0 / 0.65) !important;
 }
 
-/* 2. Swal Toast Popup */
 .swal2-popup.swal2-toast {
-    background: linear-gradient(180deg, #1e2436 0%, #161a27 50%, #0f111a 100%) !important;
-    border: 1px solid rgba(255, 255, 255, 0.15) !important;
-    border-radius: 0.5rem !important;
-    box-shadow:
-        inset 0 1.5px 0 0 rgba(255, 255, 255, 0.2),
-        inset 0 -2px 0 0 rgba(0, 0, 0, 0.5),
-        0 8px 24px -2px rgba(0, 0, 0, 0.5) !important;
-    padding: 0.85rem 1.25rem !important;
+    background: var(--popover) !important;
+    color: var(--popover-foreground) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius) !important;
+    box-shadow: 0 8px 24px -6px rgb(0 0 0 / 0.15) !important;
+    padding: 0.75rem 1rem !important;
 }
 
-/* 3. Swal Typography */
 .swal2-title {
-    font-family: 'Plus Jakarta Sans', sans-serif !important;
-    font-weight: 700 !important;
-    color: #0f172a !important;
-    font-size: 1.35rem !important;
-}
-
-html.dark .swal2-title {
-    color: #ffffff !important;
+    font-family: var(--font-sans) !important;
+    font-weight: 600 !important;
+    color: var(--foreground) !important;
+    font-size: 1.125rem !important;
+    letter-spacing: -0.015em !important;
 }
 
 .swal2-html-container {
-    font-family: 'Plus Jakarta Sans', sans-serif !important;
-    font-weight: 500 !important;
-    color: #475569 !important;
-    font-size: 0.925rem !important;
+    font-family: var(--font-sans) !important;
+    font-weight: 400 !important;
+    color: var(--muted-foreground) !important;
+    font-size: 0.875rem !important;
     line-height: 1.5 !important;
 }
 
-html.dark .swal2-html-container {
-    color: #cbd5e1 !important;
-}
-
-/* 4. Swal Buttons (3D Skeuomorphic Buttons) */
 .swal2-styled {
-    border-radius: 0.5rem !important;
-    /* Sharp 8px */
-    font-family: 'Plus Jakarta Sans', sans-serif !important;
-    font-weight: 700 !important;
+    border-radius: calc(var(--radius) - 2px) !important;
+    font-family: var(--font-sans) !important;
+    font-weight: 500 !important;
     font-size: 0.875rem !important;
-    letter-spacing: 0.025em !important;
-    padding: 0.625rem 1.35rem !important;
-    transition: transform 0.15s ease, box-shadow 0.15s ease !important;
+    padding: 0.5rem 1rem !important;
+    box-shadow: none !important;
+    transition: opacity 0.15s ease, background-color 0.15s ease !important;
 }
 
-/* Primary Confirm Button (Red / Pink Skeuomorphic 3D) */
 .swal2-styled.swal2-confirm {
-    background: linear-gradient(180deg, #f43f5e 0%, #e11d48 50%, #be123c 100%) !important;
-    border: 1px solid #fda4af !important;
-    box-shadow:
-        inset 0 1.5px 0 0 rgba(255, 255, 255, 0.4),
-        inset 0 -2.5px 0 0 rgba(159, 18, 57, 0.8),
-        0 4px 12px -1px rgba(225, 29, 72, 0.35) !important;
-    color: #ffffff !important;
+    background: var(--primary) !important;
+    color: var(--primary-foreground) !important;
+    border: 1px solid transparent !important;
 }
 
 .swal2-styled.swal2-confirm:hover {
-    transform: translateY(-2px) !important;
-    box-shadow:
-        inset 0 2px 0 0 rgba(255, 255, 255, 0.5),
-        inset 0 -2.5px 0 0 rgba(159, 18, 57, 0.9),
-        0 8px 20px -2px rgba(225, 29, 72, 0.5) !important;
+    opacity: 0.9 !important;
 }
 
-.swal2-styled.swal2-confirm:active {
-    transform: translateY(1px) !important;
-    box-shadow:
-        inset 0 1px 0 0 rgba(0, 0, 0, 0.3),
-        0 2px 4px 0 rgba(225, 29, 72, 0.2) !important;
-}
-
-/* Secondary Cancel Button (Dark Skeuomorphic 3D) */
 .swal2-styled.swal2-cancel {
-    background: linear-gradient(180deg, #334155 0%, #1e293b 50%, #0f172a 100%) !important;
-    border: 1px solid rgba(255, 255, 255, 0.15) !important;
-    box-shadow:
-        inset 0 1.5px 0 0 rgba(255, 255, 255, 0.2),
-        inset 0 -2.5px 0 0 rgba(0, 0, 0, 0.7),
-        0 4px 12px -1px rgba(0, 0, 0, 0.3) !important;
-    color: #f1f5f9 !important;
+    background: var(--background) !important;
+    color: var(--foreground) !important;
+    border: 1px solid var(--border) !important;
 }
 
 .swal2-styled.swal2-cancel:hover {
-    transform: translateY(-2px) !important;
-    box-shadow:
-        inset 0 2px 0 0 rgba(255, 255, 255, 0.3),
-        inset 0 -2.5px 0 0 rgba(0, 0, 0, 0.8),
-        0 8px 20px -2px rgba(0, 0, 0, 0.5) !important;
+    background: var(--accent) !important;
 }
 
-.swal2-styled.swal2-cancel:active {
-    transform: translateY(1px) !important;
-}
-
-/* 5. Swal Icons */
 .swal2-icon {
-    border-width: 3px !important;
-    margin-top: 0.5rem !important;
-    margin-bottom: 1.25rem !important;
+    border-width: 2px !important;
+    margin-top: 0.25rem !important;
+    margin-bottom: 1rem !important;
 }
 
-.animate-bubble-bounce {
-    animation: bubble-bounce 3s infinite ease-in-out;
+/* ==========================================================================
+   TABLES — CLEAN SHADCN DATA TABLE DEFAULTS
+   ========================================================================== */
+
+.overflow-x-auto {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
 }
 
-/* Tech Stack Marquee */
+.overflow-x-auto > table {
+    min-width: 660px;
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.overflow-x-auto th {
+    white-space: nowrap;
+    padding: 0.75rem 1rem;
+    font-weight: 500;
+}
+
+.overflow-x-auto td {
+    padding: 0.75rem 1rem;
+    vertical-align: middle;
+}
+
+/* ==========================================================================
+   CODE, JSON SYNTAX HIGHLIGHTING & SCROLLBARS
+   ========================================================================== */
+
+.string {
+    color: #93c5fd;
+}
+
+.number {
+    color: #c4b5fd;
+}
+
+.boolean {
+    color: #fca5a5;
+}
+
+.null {
+    color: #94a3b8;
+}
+
+.key {
+    color: #6ee7b7;
+}
+
+.custom-scrollbar,
+.table-container,
+#sidebar-nav {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(113, 113, 122, 0.25) transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar,
+.table-container::-webkit-scrollbar,
+#sidebar-nav::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track,
+.table-container::-webkit-scrollbar-track,
+#sidebar-nav::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb,
+.table-container::-webkit-scrollbar-thumb,
+#sidebar-nav::-webkit-scrollbar-thumb {
+    background: rgba(113, 113, 122, 0.25);
+    border-radius: 9999px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover,
+.table-container::-webkit-scrollbar-thumb:hover,
+#sidebar-nav::-webkit-scrollbar-thumb:hover {
+    background: rgba(113, 113, 122, 0.45);
+}
+
+/* ==========================================================================
+   SUBTLE PURPOSEFUL MOTION & UTILITIES
+   ========================================================================== */
+
+@keyframes pageFadeIn {
+    0% {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.page-transition {
+    animation: pageFadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
 @keyframes scroll {
     0% {
         transform: translateX(0);
@@ -384,91 +550,12 @@ html.dark .swal2-html-container {
 .marquee-content {
     display: flex;
     width: max-content;
-    animation: scroll 80s linear infinite;
+    animation: scroll 70s linear infinite;
     will-change: transform;
 }
 
 .marquee-content:hover {
     animation-play-state: paused;
-}
-
-/* Greeting Popup Animations */
-@keyframes bounce-slow {
-
-    0%,
-    100% {
-        transform: translateY(-5%);
-    }
-
-    50% {
-        transform: translateY(5%);
-    }
-}
-
-.animate-bounce-slow {
-    animation: bounce-slow 3s infinite ease-in-out;
-}
-
-/* Service Table Scrollbar & JSON Syntax Highlighting */
-.table-container::-webkit-scrollbar {
-    height: 8px;
-}
-
-.table-container::-webkit-scrollbar-track {
-    background: transparent;
-}
-
-.table-container::-webkit-scrollbar-thumb {
-    background-color: rgba(236, 72, 153, 0.5);
-    border-radius: 4px;
-}
-
-.table-container::-webkit-scrollbar-thumb:hover {
-    background-color: rgba(219, 39, 119, 0.7);
-}
-
-/* JSON Syntax Highlighting */
-.string {
-    color: #a5d6ff;
-}
-
-.number {
-    color: #d2a8ff;
-}
-
-.boolean {
-    color: #ff7b72;
-}
-
-.null {
-    color: #79c0ff;
-}
-
-.key {
-    color: #7ee787;
-}
-
-.custom-scrollbar {
-    scrollbar-width: thin;
-    scrollbar-color: rgba(236, 72, 153, 0.4) transparent;
-}
-
-.custom-scrollbar::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
-}
-
-.custom-scrollbar::-webkit-scrollbar-track {
-    background: transparent;
-}
-
-.custom-scrollbar::-webkit-scrollbar-thumb {
-    background: rgba(236, 72, 153, 0.4);
-    border-radius: 9999px;
-}
-
-.custom-scrollbar::-webkit-scrollbar-thumb:hover {
-    background: rgba(236, 72, 153, 0.7);
 }
 
 #tryModal:not(.hidden) {
@@ -477,501 +564,19 @@ html.dark .swal2-html-container {
     justify-content: center;
 }
 
-/* Responsive font-size scaling for desktop resolutions (1024px & up) */
-@media (min-width: 1024px) {
-
-    /* Scale arbitrary pixel font classes that normally remain static on desktop */
-    .text-\[8px\] {
-        font-size: 10px !important;
-    }
-
-    .text-\[9px\] {
-        font-size: 11px !important;
-    }
-
-    .text-\[10px\] {
-        font-size: 12px !important;
-    }
-
-    .text-\[11px\] {
-        font-size: 13px !important;
-    }
-}
-
-/* Page Transition Animation */
-@keyframes pageSlideUp {
-    0% {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-
-    100% {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.page-transition {
-    animation: pageSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
-    will-change: transform, opacity;
-}
-
-/* Sidebar Custom Scrollbar */
-#sidebar-nav {
-    scrollbar-width: thin;
-    scrollbar-color: rgba(236, 72, 153, 0.2) transparent;
-}
-
-#sidebar-nav::-webkit-scrollbar {
-    width: 5px;
-}
-
-#sidebar-nav::-webkit-scrollbar-track {
-    background: transparent;
-}
-
-#sidebar-nav::-webkit-scrollbar-thumb {
-    background: rgba(236, 72, 153, 0.2);
-    border-radius: 9999px;
-}
-
-#sidebar-nav::-webkit-scrollbar-thumb:hover {
-    background: rgba(236, 72, 153, 0.5);
-}
-
-/* ==========================================================================
-   SKEUOMORPHIC BUTTON DESIGN SYSTEM (3D Tactile & Glossy Aesthetics)
-   ========================================================================== */
-
-/* Universal Base Styles for all <button>, input buttons, .btn, .btn-cute & [role="button"] */
-button,
-input[type="submit"],
-input[type="button"],
-input[type="reset"],
-.btn,
-.btn-cute,
-[role="button"] {
-    position: relative;
-    font-family: 'Fredoka', 'Outfit', sans-serif;
-    letter-spacing: 0.01em;
-    border-radius: 0.625rem !important;
-    transition: transform 0.12s ease-out, box-shadow 0.12s ease-out, filter 0.12s ease-out, background 0.15s ease-in-out;
-    box-sizing: border-box;
-    cursor: pointer;
-    user-select: none;
-    -webkit-user-select: none;
-
-    /* 3D Skeuomorphic Elevation & Dual Inset Highlights */
-    box-shadow:
-        inset 0 1px 0 0 rgba(255, 255, 255, 0.45),
-        inset 0 -2.5px 0 0 rgba(0, 0, 0, 0.25),
-        0 4px 8px -1px rgba(0, 0, 0, 0.18),
-        0 2px 4px -1px rgba(0, 0, 0, 0.12);
-    border: 1px solid rgba(0, 0, 0, 0.18);
-    text-shadow: 0 1px 1.5px rgba(0, 0, 0, 0.35);
-}
-
-/* Sleek Boxy Inputs & Controls */
-input[type="text"],
-input[type="email"],
-input[type="password"],
-input[type="number"],
-input[type="search"],
-select,
-textarea {
-    border-radius: 0.625rem !important;
-}
-
-/* Base Hover Effect: Clean Specular Shimmer (Zero Y-axis Slide, No Neon Flare) */
-button:hover:not(:disabled),
-input[type="submit"]:hover:not(:disabled),
-input[type="button"]:hover:not(:disabled),
-.btn:hover:not(:disabled),
-.btn-cute:hover:not(:disabled) {
-    filter: brightness(1.1) contrast(1.02);
-    transform: none !important;
-    box-shadow:
-        inset 0 2px 0 0 rgba(255, 255, 255, 0.65),
-        inset 0 -2.5px 0 0 rgba(0, 0, 0, 0.3),
-        0 6px 14px -1px rgba(0, 0, 0, 0.2) !important;
-}
-
-/* Base Active / Clicked Effect: Physical 3D Mechanical Press Down */
-button:active:not(:disabled),
-input[type="submit"]:active:not(:disabled),
-input[type="button"]:active:not(:disabled),
-.btn:active:not(:disabled),
-.btn-cute:active:not(:disabled) {
-    transform: translateY(1.5px) scale(0.985) !important;
-    filter: brightness(0.92);
-    box-shadow:
-        inset 0 3.5px 6px 0 rgba(0, 0, 0, 0.45),
-        inset 0 1px 2px 0 rgba(0, 0, 0, 0.4),
-        0 1px 2px 0 rgba(0, 0, 0, 0.1) !important;
-}
-
-/* Disabled State */
-button:disabled,
-input[type="submit"]:disabled,
-input[type="button"]:disabled,
-.btn:disabled,
-.btn-cute:disabled {
-    opacity: 0.6;
-    cursor: not-allowed !important;
-    transform: none !important;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 1px 2px rgba(0, 0, 0, 0.05) !important;
-}
-
-/* --------------------------------------------------------------------------
-   PRIMARY SKEUOMORPHIC BUTTONS (Pink / Rose Signature Theme)
-   -------------------------------------------------------------------------- */
-button.bg-gradient-to-r.from-pink-500,
-a.bg-gradient-to-r.from-pink-500,
-button.bg-pink-600,
-a.bg-pink-600,
-button.bg-pink-500,
-a.bg-pink-500,
-.btn-primary,
-.btn-skeuo-primary {
-    background: linear-gradient(180deg, #fb7185 0%, #f43f5e 40%, #e11d48 75%, #be123c 100%) !important;
-    border-color: #9f1239 !important;
-    color: #ffffff !important;
-    text-shadow: 0 1.5px 2px rgba(0, 0, 0, 0.45) !important;
-    box-shadow:
-        inset 0 1.5px 0 0 rgba(255, 255, 255, 0.55),
-        inset 0 -3px 0 0 rgba(136, 19, 55, 0.65),
-        0 4px 10px -1px rgba(225, 29, 72, 0.3),
-        0 2px 4px -1px rgba(0, 0, 0, 0.2) !important;
-}
-
-button.bg-gradient-to-r.from-pink-500:hover:not(:disabled),
-a.bg-gradient-to-r.from-pink-500:hover:not(:disabled),
-button.bg-pink-600:hover:not(:disabled),
-a.bg-pink-600:hover:not(:disabled),
-button.bg-pink-500:hover:not(:disabled),
-a.bg-pink-500:hover:not(:disabled),
-.btn-primary:hover:not(:disabled),
-.btn-skeuo-primary:hover:not(:disabled) {
-    background: linear-gradient(180deg, #ff859b 0%, #ff4d6d 35%, #f43f5e 70%, #e11d48 100%) !important;
-    border-color: #fda4af !important;
-    transform: none !important;
-    box-shadow:
-        inset 0 2px 0 0 rgba(255, 255, 255, 0.75),
-        inset 0 -3px 0 0 rgba(136, 19, 55, 0.85),
-        0 6px 14px -1px rgba(225, 29, 72, 0.35),
-        0 3px 6px -1px rgba(0, 0, 0, 0.25) !important;
-}
-
-/* --------------------------------------------------------------------------
-   SECONDARY / LIGHT / SLATE SKEUOMORPHIC BUTTONS
-   -------------------------------------------------------------------------- */
-button.bg-white,
-a.bg-white,
-button.bg-slate-100,
-button.bg-slate-200,
-button.bg-slate-500,
-a.bg-slate-500,
-.btn-secondary,
-.btn-skeuo-secondary {
-    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 45%, #e2e8f0 85%, #cbd5e1 100%) !important;
-    border-color: #94a3b8 !important;
-    color: #1e293b !important;
-    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) !important;
-    box-shadow:
-        inset 0 1.5px 0 0 #ffffff,
-        inset 0 -2.5px 0 0 #94a3b8,
-        0 4px 8px -1px rgba(0, 0, 0, 0.12),
-        0 2px 4px -1px rgba(0, 0, 0, 0.08) !important;
-}
-
-button.bg-white:hover:not(:disabled),
-a.bg-white:hover:not(:disabled),
-button.bg-slate-100:hover:not(:disabled),
-button.bg-slate-200:hover:not(:disabled),
-button.bg-slate-500:hover:not(:disabled),
-a.bg-slate-500:hover:not(:disabled),
-.btn-secondary:hover:not(:disabled),
-.btn-skeuo-secondary:hover:not(:disabled) {
-    background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 45%, #cbd5e1 85%, #94a3b8 100%) !important;
-    border-color: #cbd5e1 !important;
-    transform: none !important;
-    box-shadow:
-        inset 0 2px 0 0 #ffffff,
-        inset 0 -2.5px 0 0 #64748b,
-        0 6px 12px -1px rgba(0, 0, 0, 0.12) !important;
-}
-
-html.dark button.bg-white,
-html.dark a.bg-white,
-html.dark button.bg-slate-100,
-html.dark button.bg-slate-200,
-html.dark button.bg-slate-800,
-html.dark a.bg-slate-800,
-html.dark button.bg-slate-700,
-html.dark a.bg-slate-700,
-html.dark .btn-secondary,
-html.dark .btn-skeuo-secondary {
-    background: linear-gradient(180deg, #334155 0%, #1e293b 45%, #0f172a 85%, #0b0f19 100%) !important;
-    border-color: #475569 !important;
-    color: #f8fafc !important;
-    text-shadow: 0 1.5px 2px rgba(0, 0, 0, 0.7) !important;
-    box-shadow:
-        inset 0 1.5px 0 0 rgba(255, 255, 255, 0.2),
-        inset 0 -3px 0 0 rgba(0, 0, 0, 0.8),
-        0 5px 10px -1px rgba(0, 0, 0, 0.45) !important;
-}
-
-html.dark button.bg-white:hover:not(:disabled),
-html.dark a.bg-white:hover:not(:disabled),
-html.dark button.bg-slate-100:hover:not(:disabled),
-html.dark button.bg-slate-200:hover:not(:disabled),
-html.dark button.bg-slate-800:hover:not(:disabled),
-html.dark a.bg-slate-800:hover:not(:disabled),
-html.dark button.bg-slate-700:hover:not(:disabled),
-html.dark a.bg-slate-700:hover:not(:disabled),
-html.dark .btn-secondary:hover:not(:disabled),
-html.dark .btn-skeuo-secondary:hover:not(:disabled) {
-    background: linear-gradient(180deg, #475569 0%, #334155 45%, #1e293b 85%, #0f172a 100%) !important;
-    border-color: #64748b !important;
-    color: #ffffff !important;
-    transform: none !important;
-    box-shadow:
-        inset 0 2px 0 0 rgba(255, 255, 255, 0.35),
-        inset 0 -3px 0 0 rgba(0, 0, 0, 0.9),
-        0 6px 14px -1px rgba(0, 0, 0, 0.5) !important;
-}
-
-/* --------------------------------------------------------------------------
-   DANGER / RED / ROSE SKEUOMORPHIC BUTTONS
-   -------------------------------------------------------------------------- */
-button.bg-red-50,
-button.bg-red-500,
-button.bg-rose-500,
-button.bg-red-600,
-a.bg-red-500,
-.btn-danger,
-.btn-skeuo-danger {
-    background: linear-gradient(180deg, #f87171 0%, #ef4444 40%, #dc2626 75%, #991b1b 100%) !important;
-    border-color: #7f1d1d !important;
-    color: #ffffff !important;
-    text-shadow: 0 1.5px 2px rgba(0, 0, 0, 0.5) !important;
-    box-shadow:
-        inset 0 1.5px 0 0 rgba(255, 255, 255, 0.5),
-        inset 0 -3px 0 0 rgba(127, 29, 29, 0.7),
-        0 5px 12px -1px rgba(220, 38, 38, 0.4) !important;
-}
-
-/* --------------------------------------------------------------------------
-   AMBER / WARNING / GOLD SKEUOMORPHIC BUTTONS
-   -------------------------------------------------------------------------- */
-button.bg-amber-500,
-button.bg-yellow-500,
-button.bg-amber-600,
-.btn-warning,
-.btn-skeuo-warning {
-    background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 40%, #d97706 75%, #b45309 100%) !important;
-    border-color: #78350f !important;
-    color: #ffffff !important;
-    text-shadow: 0 1.5px 2px rgba(0, 0, 0, 0.4) !important;
-    box-shadow:
-        inset 0 1.5px 0 0 rgba(255, 255, 255, 0.55),
-        inset 0 -3px 0 0 rgba(120, 53, 15, 0.7),
-        0 5px 12px -1px rgba(217, 119, 6, 0.4) !important;
-}
-
-/* --------------------------------------------------------------------------
-   SUCCESS / EMERALD / GREEN SKEUOMORPHIC BUTTONS
-   -------------------------------------------------------------------------- */
-button.bg-emerald-500,
-button.bg-emerald-600,
-button.bg-green-500,
-button.bg-emerald-500\/10,
-.btn-success,
-.btn-skeuo-success {
-    background: linear-gradient(180deg, #34d399 0%, #10b981 40%, #059669 75%, #047857 100%) !important;
-    border-color: #064e3b !important;
-    color: #ffffff !important;
-    text-shadow: 0 1.5px 2px rgba(0, 0, 0, 0.4) !important;
-    box-shadow:
-        inset 0 1.5px 0 0 rgba(255, 255, 255, 0.5),
-        inset 0 -3px 0 0 rgba(6, 78, 59, 0.7),
-        0 5px 12px -1px rgba(5, 150, 105, 0.4) !important;
-}
-
-/* --------------------------------------------------------------------------
-   BLUE / VIOLET / INDIGO SKEUOMORPHIC BUTTONS
-   -------------------------------------------------------------------------- */
-button.bg-blue-600,
-button.bg-indigo-600,
-button.bg-violet-600,
-a.bg-violet-600,
-.btn-info,
-.btn-skeuo-blue {
-    background: linear-gradient(180deg, #a78bfa 0%, #8b5cf6 40%, #7c3aed 75%, #6d28d9 100%) !important;
-    border-color: #4c1d95 !important;
-    color: #ffffff !important;
-    text-shadow: 0 1.5px 2px rgba(0, 0, 0, 0.4) !important;
-    box-shadow:
-        inset 0 1.5px 0 0 rgba(255, 255, 255, 0.5),
-        inset 0 -3px 0 0 rgba(76, 29, 149, 0.7),
-        0 5px 12px -1px rgba(124, 58, 237, 0.4) !important;
-}
-
-/* --------------------------------------------------------------------------
-   CIRCULAR / ICON TOGGLE BUTTONS (Theme Toggle, Sidebar Toggle, Hamburger)
-   -------------------------------------------------------------------------- */
-#themeToken,
-#mobileMenuBtn,
-#sidebar-toggle,
-.btn-icon {
-    background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 50%, #cbd5e1 100%) !important;
-    border: 1px solid #94a3b8 !important;
-    box-shadow:
-        inset 0 1.5px 0 0 rgba(255, 255, 255, 0.9),
-        inset 0 -2.5px 0 0 rgba(148, 163, 184, 0.8),
-        0 4px 8px -1px rgba(0, 0, 0, 0.15) !important;
-}
-
-html.dark #themeToken,
-html.dark #mobileMenuBtn,
-html.dark #sidebar-toggle,
-html.dark .btn-icon {
-    background: linear-gradient(180deg, #334155 0%, #1e293b 50%, #0f172a 100%) !important;
-    border: 1px solid #475569 !important;
-    box-shadow:
-        inset 0 1.5px 0 0 rgba(255, 255, 255, 0.3),
-        inset 0 -2.5px 0 0 rgba(15, 23, 42, 0.9),
-        0 5px 10px -1px rgba(0, 0, 0, 0.4) !important;
-}
-
-/* --------------------------------------------------------------------------
-   STAT CARDS & DASHBOARD PANELS (Skeuomorphic 3D Depth + Sharp Tegas Corners)
-   -------------------------------------------------------------------------- */
-
-/* Standardize card radiuses to sharp boxy 0.5rem (8px) across all card containers */
-.rounded-3xl,
-.rounded-2xl,
-.rounded-\[2\.5rem\],
-.rounded-\[3\.5rem\],
-.rounded-\[2rem\] {
-    border-radius: 0.5rem !important;
-}
-
-/* Stat Cards (Client Time, Daily Requests, Total Requests, Total Users, My Plan Card) */
-.bg-gradient-to-br.from-\[\#ff758c\],
-.bg-gradient-to-br.from-\[\#11998e\],
-.bg-gradient-to-br.from-\[\#fc4a1a\],
-.bg-gradient-to-br.from-\[\#a18cd1\] {
-    border-radius: 0.5rem !important;
-    border: 1px solid rgba(255, 255, 255, 0.25) !important;
-    box-shadow:
-        inset 0 1.5px 0 0 rgba(255, 255, 255, 0.55),
-        inset 0 -3px 0 0 rgba(0, 0, 0, 0.35),
-        0 8px 20px -2px rgba(0, 0, 0, 0.3),
-        0 3px 6px -1px rgba(0, 0, 0, 0.15) !important;
-}
-
-/* Admin Infrastructure Blocks & Quick Action Cards & Inner Panels */
-.bg-white.dark\:bg-\[\#181a24\],
-.bg-white\/80.dark\:bg-slate-800\/80,
-.glass-card-static {
-    border-radius: 0.5rem !important;
-    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 50%, #f1f5f9 100%) !important;
-    border: 1px solid rgba(203, 213, 225, 0.9) !important;
-    box-shadow:
-        inset 0 1.5px 0 0 #ffffff,
-        inset 0 -2.5px 0 0 rgba(203, 213, 225, 0.7),
-        0 6px 16px -2px rgba(0, 0, 0, 0.08),
-        0 2px 4px -1px rgba(0, 0, 0, 0.04) !important;
-}
-
-html.dark .bg-white.dark\:bg-\[\#181a24\],
-html.dark .bg-white\/80.dark\:bg-slate-800\/80,
-html.dark .glass-card-static {
-    background: linear-gradient(180deg, #1e2436 0%, #161a27 50%, #0f111a 100%) !important;
-    border: 1px solid rgba(255, 255, 255, 0.12) !important;
-    box-shadow:
-        inset 0 1.5px 0 0 rgba(255, 255, 255, 0.18),
-        inset 0 -3px 0 0 rgba(0, 0, 0, 0.6),
-        0 8px 24px -2px rgba(0, 0, 0, 0.45),
-        0 3px 8px -1px rgba(0, 0, 0, 0.3) !important;
-}
-
-/* Quick Action Item Cards inside Dashboard */
-a.bg-slate-100\/50,
-div.bg-slate-100\/50,
-.dark\:bg-\[\#11131e\]\/50 {
-    border-radius: 0.5rem !important;
-    border: 1px solid rgba(255, 255, 255, 0.1) !important;
-    box-shadow:
-        inset 0 1px 0 0 rgba(255, 255, 255, 0.12),
-        inset 0 -2px 0 0 rgba(0, 0, 0, 0.4),
-        0 4px 10px rgba(0, 0, 0, 0.2) !important;
-}
-
-/* ==========================================================================
-   ROOMY & RESPONSIVE SKEUOMORPHIC TABLES SYSTEM
-   ========================================================================== */
-
-/* Universal table container horizontal scroll */
-.overflow-x-auto {
-    overflow-x: auto !important;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: thin;
-}
-
-/* Ensure table container has clean border, boxy corners and padding */
-.overflow-x-auto>table {
-    min-width: 660px;
-    width: 100%;
-    border-collapse: collapse;
-}
-
-.overflow-x-auto th {
-    white-space: nowrap;
-    padding-top: 0.875rem;
-    padding-bottom: 0.875rem;
-    padding-left: 1rem;
-    padding-right: 1rem;
-}
-
-.overflow-x-auto td {
-    padding-top: 0.875rem;
-    padding-bottom: 0.875rem;
-    padding-left: 1rem;
-    padding-right: 1rem;
-    vertical-align: middle;
-}
-
-/* Fix mobile padding for page content containers */
+/* Mobile padding for dashboard content */
 @media (max-width: 640px) {
     #main-content-scroll {
-        padding: 0.75rem !important;
+        padding: 1rem !important;
     }
 }
 
-/* Sidebar Toggle Button Fix */
-#sidebar-toggle {
-    width: 2.5rem !important;
-    height: 2.5rem !important;
-    min-width: 2.5rem !important;
-    border-radius: 0.5rem !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
+/* Subtle dot pattern utility for editorial hero sections */
+.bg-grid-subtle {
+    background-image: radial-gradient(rgba(113, 113, 122, 0.16) 1px, transparent 1px);
+    background-size: 24px 24px;
 }
 
-/* Boxy Icon-Only Table Action Buttons */
-table button,
-table a {
-    border-radius: 0.5rem !important;
-}
-
-/* Password Toggle Eye Button Reset - Zero Skeuomorphism */
-.btn-pass-toggle {
-    background: transparent !important;
-    background-image: none !important;
-    border: none !important;
-    box-shadow: none !important;
-    outline: none !important;
+html.dark .bg-grid-subtle {
+    background-image: radial-gradient(rgba(161, 161, 170, 0.12) 1px, transparent 1px);
 }

@@ -93,12 +93,12 @@ new class extends Component
 <div class="space-y-6">
     <div class="mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-            <h2 class="text-xl font-extrabold text-slate-800 dark:text-white font-cute">{{ __('Route Manager') }}</h2>
+            <h2 class="text-xl font-extrabold text-slate-800 dark:text-white ">{{ __('Route Manager') }}</h2>
             <p class="text-xs text-slate-400 mt-1">{{ __('Set which API subscription plans can access specific categories of endpoints.') }}</p>
         </div>
         <button wire:click="refreshRouteCache"
             wire:loading.attr="disabled"
-            class="px-4 py-2 text-xs font-bold rounded-xl bg-pink-500 hover:bg-pink-600 text-white transition-all shadow-md shadow-pink-500/10 inline-flex items-center gap-2 cursor-pointer self-start sm:self-auto disabled:opacity-50">
+            class="px-4 py-2 text-xs font-bold rounded-xl bg-primary hover:bg-rose-700 dark:hover:bg-rose-500 text-white transition-all shadow-md shadow-pink-500/10 inline-flex items-center gap-2 cursor-pointer self-start sm:self-auto disabled:opacity-50">
             <i class="fas fa-sync-alt" wire:loading.class="fa-spin"></i>
             <span>{{ __('Refresh Route Cache') }}</span>
         </button>
@@ -121,15 +121,15 @@ new class extends Component
 
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
         <!-- Left Panel: Permissions Editor -->
-        <div class="bg-white dark:bg-[#181a24] border border-slate-200 dark:border-[#202230] p-6 rounded-3xl shadow-sm space-y-4">
-            <h3 class="text-sm font-bold text-slate-700 dark:text-white uppercase tracking-wider mb-2 font-cute">
+        <div class="bg-white dark:bg-card border border-slate-200 dark:border-border p-6 rounded-lg shadow-sm space-y-4">
+            <h3 class="text-sm font-bold text-slate-700 dark:text-white uppercase tracking-wider mb-2 ">
                 {{ __('ACCESS PERMISSIONS EDITOR') }}
             </h3>
 
             @if ($editingCategory)
-                <div class="p-3 bg-pink-50/50 dark:bg-pink-950/5 border border-pink-100 dark:border-pink-900/20 rounded-2xl text-xs space-y-1">
+                <div class="p-3 bg-rose-500/10/50 dark:bg-pink-950/5 border border-pink-100 dark:border-pink-900/20 rounded-lg text-xs space-y-1">
                     <div class="font-bold text-slate-700 dark:text-slate-300">Category / Tag</div>
-                    <div class="text-pink-500 font-extrabold text-sm">{{ $editingCategory }}</div>
+                    <div class="text-rose-500 font-extrabold text-sm">{{ $editingCategory }}</div>
                 </div>
 
                 <form wire:submit.prevent="savePermissions" class="space-y-4">
@@ -137,7 +137,7 @@ new class extends Component
                     <div class="space-y-1">
                         <label class="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">{{ __('Access Rule') }}</label>
                         <select wire:model.live="allPlansAccess"
-                            class="w-full px-3 py-2.5 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold cursor-pointer">
+                            class="w-full px-3 py-2.5 rounded-xl bg-slate-50/50 dark:bg-muted/40 border border-slate-200 dark:border-border text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-rose-500 transition-all font-semibold cursor-pointer">
                             <option value="1">{{ __('Public (All Plans)') }}</option>
                             <option value="0">{{ __('Specific Plans (Restricted)') }}</option>
                         </select>
@@ -145,14 +145,14 @@ new class extends Component
 
                     <!-- Plans Selection List -->
                     @if (!$allPlansAccess)
-                        <div class="space-y-2 pt-2 border-t border-slate-100 dark:border-[#202230]">
+                        <div class="space-y-2 pt-2 border-t border-slate-100 dark:border-border">
                             <label class="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest block">{{ __('Select Permitted Plans') }}</label>
                             
                             <div class="space-y-2 max-h-48 overflow-y-auto pr-2">
                                 @foreach($plansList as $p)
-                                    <label class="flex items-center gap-3 p-2 hover:bg-slate-50 dark:hover:bg-slate-800/20 rounded-xl cursor-pointer select-none">
+                                    <label class="flex items-center gap-3 p-2 hover:bg-slate-50 dark:hover:bg-muted/40 rounded-xl cursor-pointer select-none">
                                         <input type="checkbox" value="{{ $p->id }}" wire:model="selectedPlans"
-                                            class="w-4 h-4 rounded text-pink-500 focus:ring-pink-500/20 border-slate-300 dark:border-slate-800 bg-slate-50 dark:bg-[#11131e]">
+                                            class="w-4 h-4 rounded text-rose-500 focus:ring-rose-500/20 border-slate-300 dark:border-border bg-slate-50 dark:bg-muted/50">
                                         <span class="text-xs text-slate-700 dark:text-slate-300 font-semibold">{{ $p->name }}</span>
                                     </label>
                                 @endforeach
@@ -166,7 +166,7 @@ new class extends Component
                         <button type="submit"
                             wire:loading.attr="disabled"
                             wire:target="savePermissions"
-                            class="flex-1 py-2.5 rounded-xl bg-pink-500 hover:bg-pink-600 text-white font-bold text-xs shadow-md shadow-pink-500/10 transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed inline-flex justify-center items-center gap-1.5">
+                            class="flex-1 py-2.5 rounded-xl bg-primary hover:bg-rose-700 dark:hover:bg-rose-500 text-white font-bold text-xs shadow-md shadow-pink-500/10 transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed inline-flex justify-center items-center gap-1.5">
                             <span wire:loading.remove wire:target="savePermissions">{{ __('Save Permissions') }}</span>
                             <span wire:loading wire:target="savePermissions" class="inline-flex items-center gap-1.5">
                                 <i class="fas fa-spinner fa-spin"></i> {{ __('Saving...') }}
@@ -175,13 +175,13 @@ new class extends Component
                         <button type="button" wire:click="cancelEdit"
                             wire:loading.attr="disabled"
                             wire:target="cancelEdit, savePermissions"
-                            class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 font-bold text-xs transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
+                            class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-border text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-accent font-bold text-xs transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
                             {{ __('Cancel') }}
                         </button>
                     </div>
                 </form>
             @else
-                <div class="p-6 text-center text-slate-400 dark:text-slate-600 bg-slate-50/50 dark:bg-slate-900/10 rounded-2xl italic text-xs">
+                <div class="p-6 text-center text-slate-400 dark:text-slate-600 bg-slate-50/50 dark:bg-background/10 rounded-lg italic text-xs">
                     <i class="fas fa-mouse-pointer block text-xl text-slate-300 dark:text-slate-700 mb-2"></i>
                     {{ __('Select a category from the table on the right to edit subscription access permissions.') }}
                 </div>
@@ -189,30 +189,30 @@ new class extends Component
         </div>
 
         <!-- Right Panel: Categories Table -->
-        <div class="lg:col-span-2 bg-white dark:bg-[#181a24] border border-slate-200 dark:border-[#202230] p-6 rounded-3xl shadow-sm overflow-hidden">
-            <h3 class="text-sm font-bold text-slate-700 dark:text-white uppercase tracking-wider mb-6 font-cute">{{ __('ENDPOINT CATEGORIES') }}</h3>
+        <div class="lg:col-span-2 bg-white dark:bg-card border border-slate-200 dark:border-border p-6 rounded-lg shadow-sm overflow-hidden">
+            <h3 class="text-sm font-bold text-slate-700 dark:text-white uppercase tracking-wider mb-6 ">{{ __('ENDPOINT CATEGORIES') }}</h3>
 
             @if(!$activeNode)
                 <div class="p-6 text-center text-slate-400 dark:text-slate-600 italic">
                     <i class="fas fa-exclamation-triangle mr-1 text-amber-500"></i> No active backend node configured. Please activate a node in Backend Config first.
                 </div>
             @else
-                <div class="overflow-x-auto border border-slate-100 dark:border-[#202230]/50 rounded-2xl">
+                <div class="overflow-x-auto border border-slate-100 dark:border-border/60 rounded-lg">
                     <table class="w-full text-left border-collapse">
-                        <thead class="bg-slate-50 dark:bg-[#11131e] text-slate-500 dark:text-slate-400 border-b border-slate-100 dark:border-[#202230]/50">
+                        <thead class="bg-slate-50 dark:bg-muted/50 text-slate-500 dark:text-slate-400 border-b border-slate-100 dark:border-border/60">
                             <tr class="text-[9px] font-bold uppercase tracking-widest">
                                 <th class="py-3.5 px-4">{{ __('CATEGORY NAME') }}</th>
                                 <th class="py-3.5 px-4">{{ __('ACCESS RESTRICTIONS') }}</th>
                                 <th class="py-3.5 px-4 text-right">{{ __('ACTION') }}</th>
                             </tr>
                         </thead>
-                        <tbody class="divide-y divide-slate-100 dark:divide-[#202230] text-xs">
+                        <tbody class="divide-y divide-slate-100 dark:divide-border text-xs">
                             @forelse ($tagsList as $tag)
                                 @php
                                     // Fetch current plan names for this category
                                     $allowedPlans = CategoryPlan::where('category', $tag)->with('plan')->get();
                                 @endphp
-                                <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/10 transition-colors {{ $editingCategory === $tag ? 'bg-pink-50/20 dark:bg-pink-500/5' : '' }}">
+                                <tr class="hover:bg-slate-50/50 dark:hover:bg-muted/40 transition-colors {{ $editingCategory === $tag ? 'bg-rose-500/10/20 dark:bg-rose-600/5' : '' }}">
                                     <td class="py-3.5 px-3">
                                         <span class="font-bold text-slate-700 dark:text-slate-200 block text-sm">{{ $tag }}</span>
                                     </td>
@@ -226,7 +226,7 @@ new class extends Component
                                                 <span class="text-[9px] font-bold text-slate-400 uppercase mr-1">{{ __('RESTRICTED TO:') }}</span>
                                                 @foreach($allowedPlans as $cp)
                                                     @if ($cp->plan)
-                                                        <span class="px-2 py-0.5 rounded-lg text-[9px] font-semibold bg-pink-100 dark:bg-pink-500/10 text-pink-600 dark:text-pink-400 border border-pink-200 dark:border-pink-500/30">
+                                                        <span class="px-2 py-0.5 rounded-lg text-[9px] font-semibold bg-rose-500/10 dark:bg-rose-600/10 text-rose-600 dark:text-rose-400 border border-rose-500/25 dark:border-rose-500/30">
                                                             {{ $cp->plan->name }}
                                                         </span>
                                                     @endif
@@ -240,7 +240,7 @@ new class extends Component
                                             wire:loading.attr="disabled"
                                             wire:target="selectCategory('{{ $tag }}')"
                                             title="Edit Access"
-                                            class="w-8 h-8 rounded-lg border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-pink-500 hover:text-white dark:hover:bg-pink-500 hover:border-pink-500 transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center justify-center">
+                                            class="w-8 h-8 rounded-lg border border-slate-200 dark:border-border text-slate-600 dark:text-slate-300 hover:bg-rose-600 hover:text-white dark:hover:bg-rose-600 hover:border-rose-500 transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center justify-center">
                                             <i wire:loading.remove wire:target="selectCategory('{{ $tag }}')" class="fas fa-edit text-xs"></i>
                                             <i wire:loading wire:target="selectCategory('{{ $tag }}')" class="fas fa-spinner fa-spin text-xs"></i>
                                         </button>

@@ -16,28 +16,33 @@
     <link rel="icon" href="/favicon.ico">
 
     <!-- Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <!-- Swagger UI CSS -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/swagger-ui/5.18.2/swagger-ui.css">
 
     <!-- Custom Swagger Search styling -->
-    <link rel="stylesheet" href="/assets/css/swagger-search.css">
+    <link rel="stylesheet" href="/assets/css/swagger-search.css?v=2">
 
     <style>
         .swagger-ui .topbar { display: none !important; }
         .swagger-ui .response-col_links { display: none; }
 
-        /* Swagger UI font tweaks */
         .swagger-ui {
-            font-family: 'Outfit', sans-serif !important;
+            font-family: 'Geist', system-ui, -apple-system, sans-serif !important;
         }
         .swagger-ui .info .title {
-            font-family: 'Fredoka', 'Outfit', sans-serif !important;
+            font-family: 'Geist', system-ui, -apple-system, sans-serif !important;
+            letter-spacing: -0.025em;
+        }
+        .swagger-ui code, .swagger-ui pre {
+            font-family: 'Geist Mono', ui-monospace, monospace !important;
         }
 
-        /* Custom topbar nav layout */
+        /* Clean Shadcn Topbar */
         .custom-topbar .topbar-inner {
             display: flex;
             align-items: center;
@@ -46,28 +51,32 @@
             max-width: 1280px;
             margin: 0 auto;
             gap: 16px;
-            padding: 0 8px;
+            padding: 0 12px;
         }
         .topbar-brand {
             display: flex;
             align-items: center;
             gap: 8px;
-            font-family: 'Outfit', sans-serif;
-            font-weight: 700;
-            font-size: 18px;
-            color: #ec4899;
+            font-family: 'Geist', system-ui, sans-serif;
+            font-weight: 600;
+            font-size: 15px;
+            letter-spacing: -0.02em;
+            color: #09090b;
             text-decoration: none;
             white-space: nowrap;
-            transition: color 0.2s;
+            transition: opacity 0.15s;
         }
-        .topbar-brand:hover { color: #db2777; }
+        .dark-mode .topbar-brand {
+            color: #fafafa;
+        }
+        .topbar-brand:hover { opacity: 0.8; }
         .topbar-brand .brand-label { display: none; }
         @media (min-width: 640px) {
             .topbar-brand .brand-label { display: inline; }
         }
         .topbar-search {
             flex: 1;
-            max-width: 640px;
+            max-width: 560px;
             display: flex;
             justify-content: center;
         }
@@ -76,18 +85,24 @@
             display: flex;
             align-items: center;
             gap: 6px;
-            font-family: 'Outfit', sans-serif;
-            font-weight: 600;
-            font-size: 14px;
-            background: rgba(236, 72, 153, 0.1);
-            color: #ec4899;
-            padding: 6px 14px;
-            border-radius: 9999px;
+            font-family: 'Geist', system-ui, sans-serif;
+            font-weight: 500;
+            font-size: 13px;
+            background: #18181b;
+            color: #fafafa;
+            border: 1px solid #18181b;
+            padding: 7px 14px;
+            border-radius: 6px;
             text-decoration: none;
             white-space: nowrap;
-            transition: background 0.2s;
+            transition: opacity 0.15s, background-color 0.15s;
         }
-        .topbar-dashboard:hover { background: rgba(236, 72, 153, 0.2); }
+        .dark-mode .topbar-dashboard {
+            background: #fafafa;
+            color: #09090b;
+            border-color: #fafafa;
+        }
+        .topbar-dashboard:hover { opacity: 0.9; }
         .topbar-dashboard .dash-label { display: none; }
         @media (min-width: 768px) {
             .topbar-dashboard .dash-label { display: inline; }

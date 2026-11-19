@@ -251,16 +251,16 @@ new class extends Component
     <!-- Header -->
     <div class="mb-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-            <h2 class="text-xl font-extrabold text-slate-800 dark:text-white font-cute">{{ __('Plan Manager') }}</h2>
+            <h2 class="text-xl font-extrabold text-slate-800 dark:text-white ">{{ __('Plan Manager') }}</h2>
             <p class="text-xs text-slate-400 mt-1">{{ __('Configure global plan templates and override custom limits for specific API users.') }}</p>
         </div>
         
         <!-- Tab Switchers -->
-        <div class="flex gap-2 bg-slate-100 dark:bg-[#11131e] p-1 rounded-2xl border border-slate-200 dark:border-[#202230] self-start">
+        <div class="flex gap-2 bg-slate-100 dark:bg-muted/50 p-1 rounded-lg border border-slate-200 dark:border-border self-start">
             <button wire:click="setTab('templates')"
                 wire:loading.attr="disabled"
                 wire:target="setTab"
-                class="px-4 py-2 text-xs font-bold rounded-xl transition-all cursor-pointer {{ $activeTab === 'templates' ? 'bg-pink-500 text-white shadow-md shadow-pink-500/10' : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200' }} disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center">
+                class="px-4 py-2 text-xs font-bold rounded-xl transition-all cursor-pointer {{ $activeTab === 'templates' ? 'bg-rose-600 text-white shadow-md shadow-pink-500/10' : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200' }} disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center">
                 <span wire:loading.remove wire:target="setTab('templates')"><i class="fas fa-gem mr-1.5"></i> {{ __('Plan Templates') }}</span>
                 <span wire:loading wire:target="setTab('templates')" class="inline-flex items-center gap-1.5">
                     <i class="fas fa-spinner fa-spin"></i> {{ __('Loading...') }}
@@ -269,7 +269,7 @@ new class extends Component
             <button wire:click="setTab('users')"
                 wire:loading.attr="disabled"
                 wire:target="setTab"
-                class="px-4 py-2 text-xs font-bold rounded-xl transition-all cursor-pointer {{ $activeTab === 'users' ? 'bg-pink-500 text-white shadow-md shadow-pink-500/10' : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200' }} disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center">
+                class="px-4 py-2 text-xs font-bold rounded-xl transition-all cursor-pointer {{ $activeTab === 'users' ? 'bg-rose-600 text-white shadow-md shadow-pink-500/10' : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200' }} disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center">
                 <span wire:loading.remove wire:target="setTab('users')"><i class="fas fa-users mr-1.5"></i> {{ __('User Plans') }}</span>
                 <span wire:loading wire:target="setTab('users')" class="inline-flex items-center gap-1.5">
                     <i class="fas fa-spinner fa-spin"></i> {{ __('Loading...') }}
@@ -290,8 +290,8 @@ new class extends Component
         <!-- ================= TAB 1: PLAN TEMPLATES ================= -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
             <!-- Form Card -->
-            <div class="bg-white dark:bg-[#181a24] border border-slate-200 dark:border-[#202230] p-6 rounded-3xl shadow-sm space-y-4">
-                <h3 class="text-sm font-bold text-slate-700 dark:text-white uppercase tracking-wider mb-2 font-cute">
+            <div class="bg-white dark:bg-card border border-slate-200 dark:border-border p-6 rounded-lg shadow-sm space-y-4">
+                <h3 class="text-sm font-bold text-slate-700 dark:text-white uppercase tracking-wider mb-2 ">
                     {{ $editingPlanId ? __('Edit Plan Template') : __('CREATE PLAN TEMPLATE') }}
                 </h3>
 
@@ -300,7 +300,7 @@ new class extends Component
                     <div class="space-y-1">
                         <label class="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">{{ __('PLAN NAME') }}</label>
                         <input type="text" wire:model.defer="planName"
-                            class="w-full px-4 py-2.5 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold"
+                            class="w-full px-4 py-2.5 rounded-xl bg-slate-50/50 dark:bg-muted/40 border border-slate-200 dark:border-border text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-rose-500 transition-all font-semibold"
                             placeholder="e.g. Starter Plan, VIP Plan">
                         @error('planName') <span class="text-rose-500 text-[9px] font-semibold block mt-0.5">{{ $message }}</span> @enderror
                     </div>
@@ -311,7 +311,7 @@ new class extends Component
                         <div class="relative">
                             <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-xs text-slate-400 font-bold">Rp</span>
                             <input type="number" wire:model.defer="planPrice"
-                                class="w-full pl-9 pr-4 py-2.5 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold"
+                                class="w-full pl-9 pr-4 py-2.5 rounded-xl bg-slate-50/50 dark:bg-muted/40 border border-slate-200 dark:border-border text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-rose-500 transition-all font-semibold"
                                 placeholder="e.g. 50000">
                         </div>
                         @error('planPrice') <span class="text-rose-500 text-[9px] font-semibold block mt-0.5">{{ $message }}</span> @enderror
@@ -322,7 +322,7 @@ new class extends Component
                         <div class="space-y-1">
                             <label class="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">{{ __('DURATION TYPE') }}</label>
                             <select wire:model.live="planDurationType"
-                                class="w-full px-3 py-2.5 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold cursor-pointer">
+                                class="w-full px-3 py-2.5 rounded-xl bg-slate-50/50 dark:bg-muted/40 border border-slate-200 dark:border-border text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-rose-500 transition-all font-semibold cursor-pointer">
                                 <option value="lifetime">{{ __('Lifetime Access') }}</option>
                                 <option value="days">{{ __('Limit Days') }}</option>
                             </select>
@@ -332,7 +332,7 @@ new class extends Component
                         <div class="space-y-1">
                             <label class="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">{{ __('DURATION (DAYS)') }}</label>
                             <input type="number" wire:model.defer="planDurationValue"
-                                class="w-full px-4 py-2.5 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold {{ $planDurationType === 'lifetime' ? 'opacity-50 bg-slate-200 dark:bg-[#202230] cursor-not-allowed' : '' }}"
+                                class="w-full px-4 py-2.5 rounded-xl bg-slate-50/50 dark:bg-muted/40 border border-slate-200 dark:border-border text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-rose-500 transition-all font-semibold {{ $planDurationType === 'lifetime' ? 'opacity-50 bg-slate-200 dark:bg-muted cursor-not-allowed' : '' }}"
                                 placeholder="e.g. 30"
                                 {{ $planDurationType === 'lifetime' ? 'disabled' : '' }}>
                             @error('planDurationValue') <span class="text-rose-500 text-[9px] font-semibold block mt-0.5">{{ $message }}</span> @enderror
@@ -343,7 +343,7 @@ new class extends Component
                     <div class="space-y-1">
                         <label class="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">{{ __('MAX WHITELIST IP') }}</label>
                         <input type="number" wire:model.defer="planMaxWhitelistIps"
-                            class="w-full px-4 py-2.5 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold"
+                            class="w-full px-4 py-2.5 rounded-xl bg-slate-50/50 dark:bg-muted/40 border border-slate-200 dark:border-border text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-rose-500 transition-all font-semibold"
                             placeholder="e.g. 3">
                         @error('planMaxWhitelistIps') <span class="text-rose-500 text-[9px] font-semibold block mt-0.5">{{ $message }}</span> @enderror
                     </div>
@@ -353,7 +353,7 @@ new class extends Component
                         <div class="space-y-1">
                             <label class="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">{{ __('REQ / MINUTE') }}</label>
                             <input type="number" wire:model.defer="planLimitPerMinute"
-                                class="w-full px-4 py-2.5 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold"
+                                class="w-full px-4 py-2.5 rounded-xl bg-slate-50/50 dark:bg-muted/40 border border-slate-200 dark:border-border text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-rose-500 transition-all font-semibold"
                                 placeholder="e.g. 200">
                             @error('planLimitPerMinute') <span class="text-rose-500 text-[9px] font-semibold block mt-0.5">{{ $message }}</span> @enderror
                         </div>
@@ -361,7 +361,7 @@ new class extends Component
                         <div class="space-y-1">
                             <label class="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">{{ __('REQ / DAY') }}</label>
                             <input type="number" wire:model.defer="planLimitPerDay"
-                                class="w-full px-4 py-2.5 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold"
+                                class="w-full px-4 py-2.5 rounded-xl bg-slate-50/50 dark:bg-muted/40 border border-slate-200 dark:border-border text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-rose-500 transition-all font-semibold"
                                 placeholder="e.g. 10000">
                             @error('planLimitPerDay') <span class="text-rose-500 text-[9px] font-semibold block mt-0.5">{{ $message }}</span> @enderror
                         </div>
@@ -370,7 +370,7 @@ new class extends Component
                     <!-- Set as default checkbox -->
                     <div class="flex items-center gap-3 pt-2">
                         <input type="checkbox" id="planIsDefault" wire:model="planIsDefault"
-                            class="w-4 h-4 rounded text-pink-500 focus:ring-pink-500/20 border-slate-300 dark:border-slate-800 bg-slate-50 dark:bg-[#11131e]">
+                            class="w-4 h-4 rounded text-rose-500 focus:ring-rose-500/20 border-slate-300 dark:border-border bg-slate-50 dark:bg-muted/50">
                         <label for="planIsDefault" class="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider select-none cursor-pointer">{{ __('SET AS DEFAULT PLAN') }}</label>
                     </div>
 
@@ -379,7 +379,7 @@ new class extends Component
                         <button type="submit"
                             wire:loading.attr="disabled"
                             wire:target="savePlan"
-                            class="flex-1 py-2.5 rounded-xl bg-pink-500 hover:bg-pink-600 text-white font-bold text-xs shadow-md shadow-pink-500/10 transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed inline-flex justify-center items-center gap-1.5">
+                            class="flex-1 py-2.5 rounded-xl bg-primary hover:bg-rose-700 dark:hover:bg-rose-500 text-white font-bold text-xs shadow-md shadow-pink-500/10 transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed inline-flex justify-center items-center gap-1.5">
                             <span wire:loading.remove wire:target="savePlan">{{ $editingPlanId ? __('Update Template') : __('Create Template') }}</span>
                             <span wire:loading wire:target="savePlan" class="inline-flex items-center gap-1.5">
                                 <i class="fas fa-spinner fa-spin"></i> {{ __('Saving...') }}
@@ -389,7 +389,7 @@ new class extends Component
                             <button type="button" wire:click="resetPlanFields"
                                 wire:loading.attr="disabled"
                                 wire:target="resetPlanFields, savePlan"
-                                class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 font-bold text-xs transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
+                                class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-border text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-accent font-bold text-xs transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
                                 {{ __('Cancel') }}
                             </button>
                         @endif
@@ -398,12 +398,12 @@ new class extends Component
             </div>
 
             <!-- List Card -->
-            <div class="lg:col-span-2 bg-white dark:bg-[#181a24] border border-slate-200 dark:border-[#202230] p-6 rounded-3xl shadow-sm overflow-hidden">
-                <h3 class="text-sm font-bold text-slate-700 dark:text-white uppercase tracking-wider mb-6 font-cute">{{ __('CONFIGURED PLANS') }}</h3>
+            <div class="lg:col-span-2 bg-white dark:bg-card border border-slate-200 dark:border-border p-6 rounded-lg shadow-sm overflow-hidden">
+                <h3 class="text-sm font-bold text-slate-700 dark:text-white uppercase tracking-wider mb-6 ">{{ __('CONFIGURED PLANS') }}</h3>
 
-                <div class="overflow-x-auto border border-slate-200 dark:border-[#202230] rounded-lg custom-scrollbar">
+                <div class="overflow-x-auto border border-slate-200 dark:border-border rounded-lg custom-scrollbar">
                     <table class="w-full text-left border-collapse min-w-[650px]">
-                        <thead class="bg-slate-100/80 dark:bg-[#11131e] text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-[#202230]">
+                        <thead class="bg-slate-100/80 dark:bg-muted/50 text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-border">
                             <tr class="text-[9px] font-bold uppercase tracking-widest whitespace-nowrap">
                                 <th class="py-3.5 px-4">{{ __('PLAN DETAILS') }}</th>
                                 <th class="py-3.5 px-4">{{ __('DURATION') }}</th>
@@ -412,12 +412,12 @@ new class extends Component
                                 <th class="py-3.5 px-4 text-right">{{ __('ACTIONS') }}</th>
                             </tr>
                         </thead>
-                        <tbody wire:key="plans-tbody-page-{{ $this->getPage('plans_page') }}" class="divide-y divide-slate-100 dark:divide-[#202230] text-xs page-transition">
+                        <tbody wire:key="plans-tbody-page-{{ $this->getPage('plans_page') }}" class="divide-y divide-slate-100 dark:divide-border text-xs page-transition">
                             @php
                                 $plans = Plan::paginate($this->perPage, ['*'], 'plans_page', $this->getPage('plans_page'));
                             @endphp
                             @forelse ($plans as $plan)
-                                <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/10 transition-colors">
+                                <tr class="hover:bg-slate-50/50 dark:hover:bg-muted/40 transition-colors">
                                     <td class="py-3.5 px-3">
                                         <span class="font-bold text-slate-700 dark:text-slate-200 block">{{ $plan->name }}</span>
                                         <span class="text-[10px] text-slate-400 block mt-0.5">Rp {{ number_format($plan->price, 0, ',', '.') }}</span>
@@ -436,7 +436,7 @@ new class extends Component
                                     </td>
                                     <td class="py-3.5 px-3">
                                         @if ($plan->is_default)
-                                            <span class="px-2 py-0.5 rounded-md text-[8px] font-bold bg-pink-100 dark:bg-pink-500/10 text-pink-600 dark:text-pink-400 border border-pink-200 dark:border-pink-500/30">DEFAULT</span>
+                                            <span class="px-2 py-0.5 rounded-md text-[8px] font-bold bg-rose-500/10 dark:bg-rose-600/10 text-rose-600 dark:text-rose-400 border border-rose-500/25 dark:border-rose-500/30">DEFAULT</span>
                                         @else
                                             <button wire:loading.attr="disabled"
                                                 wire:target="setAsDefaultPlan({{ $plan->id }})"
@@ -456,7 +456,7 @@ new class extends Component
                                                     }
                                                 })"
                                                 title="Set Default Plan"
-                                                class="w-8 h-8 rounded-lg bg-pink-500/10 hover:bg-pink-500 text-pink-500 hover:text-white border border-pink-500/30 transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center justify-center">
+                                                class="w-8 h-8 rounded-lg bg-rose-600/10 hover:bg-rose-600 text-rose-500 hover:text-white border border-rose-500/30 transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center justify-center">
                                                 <i wire:loading.remove wire:target="setAsDefaultPlan({{ $plan->id }})" class="fas fa-star text-xs"></i>
                                                 <i wire:loading wire:target="setAsDefaultPlan({{ $plan->id }})" class="fas fa-spinner fa-spin text-xs"></i>
                                             </button>
@@ -468,7 +468,7 @@ new class extends Component
                                                 onclick="document.getElementById('main-content-scroll')?.scrollTo({ top: 0, behavior: 'smooth' })"
                                                 wire:loading.attr="disabled"
                                                 wire:target="editPlan({{ $plan->id }})"
-                                                class="w-8 h-8 rounded-lg border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center justify-center">
+                                                class="w-8 h-8 rounded-lg border border-slate-200 dark:border-border text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-accent transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center justify-center">
                                                 <i wire:loading.remove wire:target="editPlan({{ $plan->id }})" class="fas fa-edit text-xs"></i>
                                                 <i wire:loading wire:target="editPlan({{ $plan->id }})" class="fas fa-spinner fa-spin text-xs"></i>
                                             </button>
@@ -507,10 +507,10 @@ new class extends Component
                 </div>
 
                 <!-- Pagination Controls -->
-                <div class="flex flex-col sm:flex-row justify-between items-center gap-4 mt-6 pt-4 border-t border-slate-100 dark:border-[#202230]">
+                <div class="flex flex-col sm:flex-row justify-between items-center gap-4 mt-6 pt-4 border-t border-slate-100 dark:border-border">
                     <div class="flex items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
                         <span>Show</span>
-                        <select wire:model.live="perPage" class="px-2 py-1.5 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 outline-none focus:border-pink-500 transition-all font-semibold cursor-pointer">
+                        <select wire:model.live="perPage" class="px-2 py-1.5 rounded-xl bg-slate-50/50 dark:bg-muted/40 border border-slate-200 dark:border-border text-slate-700 dark:text-slate-200 outline-none focus:border-rose-500 transition-all font-semibold cursor-pointer">
                             <option value="10">10</option>
                             <option value="50">50</option>
                             <option value="100">100</option>
@@ -533,8 +533,8 @@ new class extends Component
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
             <!-- Left Panel: User Specific Overrides Form -->
-            <div class="bg-white dark:bg-[#181a24] border border-slate-200 dark:border-[#202230] p-6 rounded-3xl shadow-sm space-y-4">
-                <h3 class="text-sm font-bold text-slate-700 dark:text-white uppercase tracking-wider mb-2 font-cute">
+            <div class="bg-white dark:bg-card border border-slate-200 dark:border-border p-6 rounded-lg shadow-sm space-y-4">
+                <h3 class="text-sm font-bold text-slate-700 dark:text-white uppercase tracking-wider mb-2 ">
                     Modify User Plan Limits
                 </h3>
 
@@ -543,14 +543,14 @@ new class extends Component
                         $selectedUser = User::find($editingUserId);
                     @endphp
                     @if ($selectedUser)
-                        <div class="p-3 bg-pink-50/50 dark:bg-pink-950/5 border border-pink-100 dark:border-pink-900/20 rounded-2xl text-xs space-y-1">
+                        <div class="p-3 bg-rose-500/10/50 dark:bg-pink-950/5 border border-pink-100 dark:border-pink-900/20 rounded-lg text-xs space-y-1">
                             <div class="flex items-center justify-between">
                                 <div class="font-bold text-slate-700 dark:text-slate-300">Target User Details</div>
                                 @if ($selectedUser->is_suspended)
                                     <span class="px-1.5 py-0.5 rounded text-[8px] font-bold bg-rose-100 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-500/30 uppercase tracking-wider">{{ __('SUSPENDED') }}</span>
                                 @endif
                             </div>
-                            <div class="text-slate-500">Username: <strong class="text-pink-500">{{ $selectedUser->username }}</strong></div>
+                            <div class="text-slate-500">Username: <strong class="text-rose-500">{{ $selectedUser->username }}</strong></div>
                             <div class="text-slate-500">Email: <strong class="text-slate-600 dark:text-slate-400">{{ $selectedUser->email }}</strong></div>
                             @if ($selectedUser->is_suspended && $selectedUser->suspended_note)
                                 <div class="text-[10px] text-rose-500 font-normal italic mt-1" title="{{ $selectedUser->suspended_note }}">
@@ -565,7 +565,7 @@ new class extends Component
                         <div class="space-y-1">
                             <label class="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">Base Plan Template</label>
                             <select wire:model="userPlanId"
-                                class="w-full px-3 py-2.5 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold cursor-pointer">
+                                class="w-full px-3 py-2.5 rounded-xl bg-slate-50/50 dark:bg-muted/40 border border-slate-200 dark:border-border text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-rose-500 transition-all font-semibold cursor-pointer">
                                 <option value="">Select a template...</option>
                                 @foreach(Plan::all() as $p)
                                     <option value="{{ $p->id }}">{{ $p->name }}</option>
@@ -579,7 +579,7 @@ new class extends Component
                             <div class="space-y-1">
                                 <label class="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">Duration Type</label>
                                 <select wire:model.live="userDurationType"
-                                    class="w-full px-3 py-2.5 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold cursor-pointer">
+                                    class="w-full px-3 py-2.5 rounded-xl bg-slate-50/50 dark:bg-muted/40 border border-slate-200 dark:border-border text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-rose-500 transition-all font-semibold cursor-pointer">
                                     <option value="lifetime">Lifetime</option>
                                     <option value="days">Limit Days</option>
                                 </select>
@@ -588,7 +588,7 @@ new class extends Component
                             <div class="space-y-1">
                                 <label class="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">Days Remaining</label>
                                 <input type="number" wire:model.defer="userDurationValue"
-                                    class="w-full px-4 py-2.5 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold {{ $userDurationType === 'lifetime' ? 'opacity-50 bg-slate-200 dark:bg-[#202230] cursor-not-allowed' : '' }}"
+                                    class="w-full px-4 py-2.5 rounded-xl bg-slate-50/50 dark:bg-muted/40 border border-slate-200 dark:border-border text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-rose-500 transition-all font-semibold {{ $userDurationType === 'lifetime' ? 'opacity-50 bg-slate-200 dark:bg-muted cursor-not-allowed' : '' }}"
                                     placeholder="e.g. 30"
                                     {{ $userDurationType === 'lifetime' ? 'disabled' : '' }}>
                                 @error('userDurationValue') <span class="text-rose-500 text-[9px] font-semibold block mt-0.5">{{ $message }}</span> @enderror
@@ -596,7 +596,7 @@ new class extends Component
                         </div>
 
                         <!-- Limit Overrides -->
-                        <div class="pt-2 border-t border-slate-100 dark:border-[#202230]">
+                        <div class="pt-2 border-t border-slate-100 dark:border-border">
                             <span class="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest block mb-2">Custom Override Limits (Optional)</span>
                             <p class="text-[9px] text-slate-400 mb-3">Leave inputs empty to inherit default values from base Plan template.</p>
                         </div>
@@ -606,7 +606,7 @@ new class extends Component
                             <div class="space-y-1">
                                 <label class="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">Override Max Whitelist IP</label>
                                 <input type="number" wire:model.defer="userMaxWhitelistIps"
-                                    class="w-full px-4 py-2.5 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold"
+                                    class="w-full px-4 py-2.5 rounded-xl bg-slate-50/50 dark:bg-muted/40 border border-slate-200 dark:border-border text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-rose-500 transition-all font-semibold"
                                     placeholder="e.g. Inherit template value">
                                 @error('userMaxWhitelistIps') <span class="text-rose-500 text-[9px] font-semibold block mt-0.5">{{ $message }}</span> @enderror
                             </div>
@@ -616,7 +616,7 @@ new class extends Component
                                 <div class="space-y-1">
                                     <label class="text-[9px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">Override Req/Min</label>
                                     <input type="number" wire:model.defer="userLimitPerMinute"
-                                        class="w-full px-4 py-2.5 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold"
+                                        class="w-full px-4 py-2.5 rounded-xl bg-slate-50/50 dark:bg-muted/40 border border-slate-200 dark:border-border text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-rose-500 transition-all font-semibold"
                                         placeholder="Inherit">
                                     @error('userLimitPerMinute') <span class="text-rose-500 text-[9px] font-semibold block mt-0.5">{{ $message }}</span> @enderror
                                 </div>
@@ -624,7 +624,7 @@ new class extends Component
                                 <div class="space-y-1">
                                     <label class="text-[9px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">Override Req/Day</label>
                                     <input type="number" wire:model.defer="userLimitPerDay"
-                                        class="w-full px-4 py-2.5 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold"
+                                        class="w-full px-4 py-2.5 rounded-xl bg-slate-50/50 dark:bg-muted/40 border border-slate-200 dark:border-border text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-rose-500 transition-all font-semibold"
                                         placeholder="Inherit">
                                     @error('userLimitPerDay') <span class="text-rose-500 text-[9px] font-semibold block mt-0.5">{{ $message }}</span> @enderror
                                 </div>
@@ -636,7 +636,7 @@ new class extends Component
                             <button type="submit"
                                 wire:loading.attr="disabled"
                                 wire:target="saveUserPlan"
-                                class="flex-1 py-2.5 rounded-xl bg-pink-500 hover:bg-pink-600 text-white font-bold text-xs shadow-md shadow-pink-500/10 transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed inline-flex justify-center items-center gap-1.5">
+                                class="flex-1 py-2.5 rounded-xl bg-primary hover:bg-rose-700 dark:hover:bg-rose-500 text-white font-bold text-xs shadow-md shadow-pink-500/10 transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed inline-flex justify-center items-center gap-1.5">
                                 <span wire:loading.remove wire:target="saveUserPlan">Save Assignments</span>
                                 <span wire:loading wire:target="saveUserPlan" class="inline-flex items-center gap-1.5">
                                     <i class="fas fa-spinner fa-spin"></i> Saving...
@@ -645,13 +645,13 @@ new class extends Component
                             <button type="button" wire:click="resetUserFields"
                                 wire:loading.attr="disabled"
                                 wire:target="resetUserFields, saveUserPlan"
-                                class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 font-bold text-xs transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
+                                class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-border text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-accent font-bold text-xs transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
                                 Cancel
                             </button>
                         </div>
                     </form>
                 @else
-                    <div class="p-6 text-center text-slate-400 dark:text-slate-600 bg-slate-50/50 dark:bg-slate-900/10 rounded-2xl italic text-xs">
+                    <div class="p-6 text-center text-slate-400 dark:text-slate-600 bg-slate-50/50 dark:bg-background/10 rounded-lg italic text-xs">
                         <i class="fas fa-mouse-pointer block text-xl text-slate-300 dark:text-slate-700 mb-2"></i>
                         Select a user from the table on the right to edit their active plan and limit overrides.
                     </div>
@@ -659,22 +659,22 @@ new class extends Component
             </div>
 
             <!-- Right Panel: Users Table with search -->
-            <div class="lg:col-span-2 bg-white dark:bg-[#181a24] border border-slate-200 dark:border-[#202230] p-6 rounded-3xl shadow-sm overflow-hidden space-y-4">
+            <div class="lg:col-span-2 bg-white dark:bg-card border border-slate-200 dark:border-border p-6 rounded-lg shadow-sm overflow-hidden space-y-4">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <h3 class="text-sm font-bold text-slate-700 dark:text-white uppercase tracking-wider font-cute">User Account Plans</h3>
+                    <h3 class="text-sm font-bold text-slate-700 dark:text-white uppercase tracking-wider ">User Account Plans</h3>
                     
                     <!-- Search Input -->
                     <div class="relative w-full sm:w-64">
                         <i class="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-[10px] text-slate-400"></i>
                         <input type="text" wire:model.live="searchUser"
-                            class="w-full pl-9 pr-4 py-2 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-pink-500 transition-all font-semibold"
+                            class="w-full pl-9 pr-4 py-2 rounded-xl bg-slate-50/50 dark:bg-muted/40 border border-slate-200 dark:border-border text-slate-700 dark:text-slate-200 text-xs outline-none focus:border-rose-500 transition-all font-semibold"
                             placeholder="Search by username/email...">
                     </div>
                 </div>
 
-                <div class="overflow-x-auto border border-slate-200 dark:border-[#202230] rounded-lg custom-scrollbar">
+                <div class="overflow-x-auto border border-slate-200 dark:border-border rounded-lg custom-scrollbar">
                     <table class="w-full text-left border-collapse min-w-[700px]">
-                        <thead class="bg-slate-100/80 dark:bg-[#11131e] text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-[#202230]">
+                        <thead class="bg-slate-100/80 dark:bg-muted/50 text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-border">
                             <tr class="text-[9px] font-bold uppercase tracking-widest whitespace-nowrap">
                                 <th class="py-3.5 px-4">User Details</th>
                                 <th class="py-3.5 px-4">Active Plan</th>
@@ -683,7 +683,7 @@ new class extends Component
                                 <th class="py-3.5 px-4 text-right">Action</th>
                             </tr>
                         </thead>
-                        <tbody wire:key="userslist-tbody-page-{{ $this->getPage('users_page') }}" class="divide-y divide-slate-100 dark:divide-[#202230] text-xs page-transition">
+                        <tbody wire:key="userslist-tbody-page-{{ $this->getPage('users_page') }}" class="divide-y divide-slate-100 dark:divide-border text-xs page-transition">
                             @php
                                 $usersQuery = User::query();
                                 if ($searchUser) {
@@ -696,7 +696,7 @@ new class extends Component
                             @endphp
 
                             @forelse ($usersList as $user)
-                                <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/10 transition-colors {{ $editingUserId === $user->id ? 'bg-pink-50/20 dark:bg-pink-500/5' : '' }} {{ $user->is_suspended ? 'bg-rose-500/5' : '' }}">
+                                <tr class="hover:bg-slate-50/50 dark:hover:bg-muted/40 transition-colors {{ $editingUserId === $user->id ? 'bg-rose-500/10/20 dark:bg-rose-600/5' : '' }} {{ $user->is_suspended ? 'bg-rose-500/5' : '' }}">
                                     <td class="py-3.5 px-3">
                                         <div class="flex items-center gap-1.5 flex-wrap">
                                             <span class="font-bold text-slate-700 dark:text-slate-200">{{ $user->username }}</span>
@@ -766,7 +766,7 @@ new class extends Component
                                             wire:loading.attr="disabled"
                                             wire:target="selectUserForPlan({{ $user->id }})"
                                             title="Modify Plan"
-                                            class="w-8 h-8 rounded-lg border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-pink-500 hover:text-white dark:hover:bg-pink-500 hover:border-pink-500 transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center justify-center">
+                                            class="w-8 h-8 rounded-lg border border-slate-200 dark:border-border text-slate-600 dark:text-slate-300 hover:bg-rose-600 hover:text-white dark:hover:bg-rose-600 hover:border-rose-500 transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center justify-center">
                                             <i wire:loading.remove wire:target="selectUserForPlan({{ $user->id }})" class="fas fa-pen-to-square text-xs"></i>
                                             <i wire:loading wire:target="selectUserForPlan({{ $user->id }})" class="fas fa-spinner fa-spin text-xs"></i>
                                         </button>
@@ -782,10 +782,10 @@ new class extends Component
                 </div>
 
                 <!-- Pagination Controls -->
-                <div class="flex flex-col sm:flex-row justify-between items-center gap-4 mt-6 pt-4 border-t border-slate-100 dark:border-[#202230]">
+                <div class="flex flex-col sm:flex-row justify-between items-center gap-4 mt-6 pt-4 border-t border-slate-100 dark:border-border">
                     <div class="flex items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
                         <span>Show</span>
-                        <select wire:model.live="perPage" class="px-2 py-1.5 rounded-xl bg-slate-50/50 dark:bg-[#11131e]/50 border border-slate-200 dark:border-[#202230] text-slate-700 dark:text-slate-200 outline-none focus:border-pink-500 transition-all font-semibold cursor-pointer">
+                        <select wire:model.live="perPage" class="px-2 py-1.5 rounded-xl bg-slate-50/50 dark:bg-muted/40 border border-slate-200 dark:border-border text-slate-700 dark:text-slate-200 outline-none focus:border-rose-500 transition-all font-semibold cursor-pointer">
                             <option value="10">10</option>
                             <option value="50">50</option>
                             <option value="100">100</option>
