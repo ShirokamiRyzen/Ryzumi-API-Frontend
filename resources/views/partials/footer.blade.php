@@ -17,7 +17,7 @@
                         class="w-8 h-8 rounded-md border border-border bg-background text-muted-foreground hover:text-foreground hover:bg-accent flex items-center justify-center transition-colors">
                         <i class="fab fa-telegram text-sm"></i>
                     </a>
-                    <a href="https://chat.whatsapp.com/GP0MGWd8HRD8WkCuqlnEB6" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"
+                    <a href="https://chat.whatsapp.com/IYPZqMepMZu7OOnfP14lwm" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"
                         class="w-8 h-8 rounded-md border border-border bg-background text-muted-foreground hover:text-foreground hover:bg-accent flex items-center justify-center transition-colors">
                         <i class="fab fa-whatsapp text-sm"></i>
                     </a>
@@ -54,7 +54,7 @@
                         </a>
                     </li>
                     <li>
-                        <a href="https://chat.whatsapp.com/GP0MGWd8HRD8WkCuqlnEB6" target="_blank" rel="noopener noreferrer" class="text-muted-foreground hover:text-foreground transition-colors">
+                        <a href="https://chat.whatsapp.com/IYPZqMepMZu7OOnfP14lwm" target="_blank" rel="noopener noreferrer" class="text-muted-foreground hover:text-foreground transition-colors">
                             {{ __('WhatsApp Group') }}
                         </a>
                     </li>

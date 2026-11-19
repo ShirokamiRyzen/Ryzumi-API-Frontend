@@ -33,7 +33,7 @@
                     class="px-3 py-1.5 rounded-md text-sm font-medium transition-colors {{ request()->is('whitelist-ip-checker*') ? 'text-foreground bg-accent' : 'text-muted-foreground hover:text-foreground hover:bg-accent/60' }}">
                     {{ __('IP Check') }}
                 </a>
-                <a href="https://chat.whatsapp.com/GP0MGWd8HRD8WkCuqlnEB6" target="_blank" rel="noopener noreferrer"
+                <a href="https://chat.whatsapp.com/IYPZqMepMZu7OOnfP14lwm" target="_blank" rel="noopener noreferrer"
                     class="px-3 py-1.5 rounded-md text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-accent/60 transition-colors inline-flex items-center gap-1.5">
                     <span>{{ __('Join') }}</span>
                     <i class="fas fa-arrow-up-right-from-square text-[10px] opacity-60"></i>
@@ -99,7 +99,7 @@
                 <span>{{ __('IP Check') }}</span>
                 <i class="fas fa-chevron-right text-[10px] opacity-50"></i>
             </a>
-            <a href="https://chat.whatsapp.com/GP0MGWd8HRD8WkCuqlnEB6" target="_blank" rel="noopener noreferrer"
+            <a href="https://chat.whatsapp.com/IYPZqMepMZu7OOnfP14lwm" target="_blank" rel="noopener noreferrer"
                 class="flex items-center justify-between px-3 py-2.5 rounded-md text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-accent transition-colors">
                 <span>{{ __('Join') }}</span>
                 <i class="fas fa-arrow-up-right-from-square text-[10px] opacity-50"></i>
