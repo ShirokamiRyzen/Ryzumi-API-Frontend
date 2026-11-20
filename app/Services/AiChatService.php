@@ -11,7 +11,7 @@ use Throwable;
 
 class AiChatService
 {
-    private const MAX_TOOL_ROUNDS = 3;
+    private const MAX_TOOL_ROUNDS = 2;
 
     private readonly AiWebToolService $webToolService;
 
@@ -140,26 +140,7 @@ class AiChatService
                     $toolCalls = $this->extractJsonToolCalls($json);
 
                     if (!empty($toolCalls) && $round < self::MAX_TOOL_ROUNDS) {
-                        $workingMessages[] = [
-                            'role' => 'assistant',
-                            'content' => $this->extractReplyContent($json) ?? '',
-                            'tool_calls' => $toolCalls,
-                        ];
-
-                        foreach ($toolCalls as $tc) {
-                            $fnName = (string) ($tc['function']['name'] ?? '');
-                            $rawArgs = (string) ($tc['function']['arguments'] ?? '{}');
-                            $args = json_decode($rawArgs, true);
-                            $toolOutput = $this->webToolService->execute($fnName, is_array($args) ? $args : []);
-
-                            $workingMessages[] = [
-                                'role' => 'tool',
-                                'tool_call_id' => (string) ($tc['id'] ?? ('call_' . uniqid())),
-                                'name' => $fnName,
-                                'content' => $toolOutput,
-                            ];
-                        }
-
+                        $this->appendExecutedToolCalls($workingMessages, $toolCalls, $this->extractReplyContent($json) ?? '', null);
                         continue;
                     }
 
@@ -319,9 +300,9 @@ class AiChatService
                     $streamedToolCalls = [];
 
                     while (!$body->eof()) {
-                        $chunk = $body->read(1024);
+                        $chunk = $body->read(4096);
                         if ($chunk === '') {
-                            usleep(10000);
+                            usleep(2000);
                             continue;
                         }
 
@@ -446,29 +427,42 @@ class AiChatService
             'tool_calls' => $toolCalls,
         ];
 
-        foreach ($toolCalls as $tc) {
+        $batch = [];
+        $statusLabels = [];
+
+        foreach ($toolCalls as $idx => $tc) {
             $fnName = (string) ($tc['function']['name'] ?? '');
             $rawArgs = (string) ($tc['function']['arguments'] ?? '{}');
             $args = json_decode($rawArgs, true);
             $argsArray = is_array($args) ? $args : [];
 
-            if ($onStatus !== null) {
-                if ($fnName === 'web_search') {
-                    $q = mb_substr(trim((string) ($argsArray['query'] ?? '')), 0, 60);
-                    $onStatus($q !== '' ? __('Searching the web') . ": {$q}..." : __('Searching the web...'));
-                } elseif ($fnName === 'web_fetch') {
-                    $host = parse_url((string) ($argsArray['url'] ?? ''), PHP_URL_HOST) ?: '';
-                    $onStatus($host !== '' ? __('Reading webpage') . ": {$host}..." : __('Reading webpage...'));
-                }
+            $batch[$idx] = [
+                'name' => $fnName,
+                'arguments' => $argsArray,
+            ];
+
+            if ($fnName === 'web_search') {
+                $q = mb_substr(trim((string) ($argsArray['query'] ?? '')), 0, 50);
+                $statusLabels[] = $q !== '' ? __('Searching the web') . ": {$q}..." : __('Searching the web...');
+            } elseif ($fnName === 'web_fetch') {
+                $host = parse_url((string) ($argsArray['url'] ?? ''), PHP_URL_HOST) ?: '';
+                $statusLabels[] = $host !== '' ? __('Reading webpage') . ": {$host}..." : __('Reading webpage...');
             }
+        }
 
-            $toolOutput = $this->webToolService->execute($fnName, $argsArray);
+        if ($onStatus !== null && !empty($statusLabels)) {
+            $onStatus($statusLabels[0]);
+        }
 
+        // Execute all tool calls in this round concurrently via Http::pool()
+        $outputs = $this->webToolService->executeBatch($batch);
+
+        foreach ($toolCalls as $idx => $tc) {
             $workingMessages[] = [
                 'role' => 'tool',
                 'tool_call_id' => (string) ($tc['id'] ?? ('call_' . uniqid())),
-                'name' => $fnName,
-                'content' => $toolOutput,
+                'name' => (string) ($tc['function']['name'] ?? ''),
+                'content' => $outputs[$idx] ?? '{"error":"No tool output"}',
             ];
         }
     }

@@ -68,7 +68,7 @@ markedInstance.use({
                 .join('');
 
             return (
-                `<div class="ai-table-wrap my-2 overflow-x-auto rounded-md border border-border bg-card">` +
+                `<div class="ai-table-wrap my-2 rounded-md border border-border bg-card">` +
                     `<table class="w-full border-collapse text-[11px] leading-snug">` +
                         `<thead class="bg-muted/60 border-b border-border"><tr>${headerCells}</tr></thead>` +
                         `<tbody class="divide-y divide-border">${bodyRows}</tbody>` +
@@ -412,7 +412,7 @@ export function initAiChatWidget() {
             const bubble = document.createElement('div');
             bubble.className = isUser
                 ? 'max-w-[85%] rounded-lg rounded-br-xs bg-primary text-primary-foreground px-3 py-2 text-xs leading-relaxed break-words'
-                : 'max-w-[90%] rounded-lg rounded-bl-xs bg-muted/80 text-foreground border border-border px-3 py-2 text-xs leading-relaxed break-words ai-markdown';
+                : 'max-w-[92%] min-w-0 rounded-lg rounded-bl-xs bg-muted/80 text-foreground border border-border px-3 py-2 text-xs leading-relaxed break-words ai-markdown';
 
             if (msg.image) {
                 const imgEl = document.createElement('img');
@@ -503,7 +503,7 @@ export function initAiChatWidget() {
 
         const bubble = document.createElement('div');
         bubble.className =
-            'max-w-[90%] rounded-lg rounded-bl-xs bg-muted/80 text-foreground border border-border px-3 py-2 text-xs leading-relaxed break-words ai-markdown';
+            'max-w-[92%] min-w-0 rounded-lg rounded-bl-xs bg-muted/80 text-foreground border border-border px-3 py-2 text-xs leading-relaxed break-words ai-markdown';
 
         const contentEl = document.createElement('div');
         bubble.appendChild(contentEl);

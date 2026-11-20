@@ -64,6 +64,11 @@ class AiChatController extends Controller
 
         // Stream via Server-Sent Events when client requests event-stream
         if (str_contains(strtolower((string) $request->header('Accept', '')), 'text/event-stream')) {
+            // Release PHP session lock immediately so concurrent dashboard requests are not blocked
+            if ($request->hasSession()) {
+                $request->session()->save();
+            }
+
             return response()->stream(function () use ($user, $message, $image, $history): void {
                 if (function_exists('set_time_limit')) {
                     @set_time_limit(0);

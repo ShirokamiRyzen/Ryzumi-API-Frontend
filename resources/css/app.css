@@ -697,3 +697,67 @@ html.dark .dot-cursor-spotlight {
 .ai-markdown .ai-math-display .katex-display {
     margin: 0.25rem 0;
 }
+
+/* AI Chat Markdown Tables — fit naturally & keep persistent horizontal scrollbar on PC */
+.ai-markdown .ai-table-wrap {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+    .ai-markdown .ai-table-wrap {
+        scrollbar-width: thin;
+        scrollbar-color: rgba(113, 113, 122, 0.55) rgba(113, 113, 122, 0.14);
+    }
+}
+
+.ai-markdown .ai-table-wrap::-webkit-scrollbar {
+    height: 8px;
+    -webkit-appearance: none;
+}
+
+.ai-markdown .ai-table-wrap::-webkit-scrollbar-track {
+    background: var(--muted);
+    border-top: 1px solid var(--border);
+    border-radius: 0 0 0.375rem 0.375rem;
+}
+
+.ai-markdown .ai-table-wrap::-webkit-scrollbar-thumb {
+    background: rgba(113, 113, 122, 0.55);
+    border: 1px solid transparent;
+    background-clip: content-box;
+    border-radius: 9999px;
+}
+
+.ai-markdown .ai-table-wrap::-webkit-scrollbar-thumb:hover {
+    background: rgba(113, 113, 122, 0.8);
+    border: 1px solid transparent;
+    background-clip: content-box;
+}
+
+html.dark .ai-markdown .ai-table-wrap::-webkit-scrollbar-thumb {
+    background: rgba(161, 161, 170, 0.5);
+    border: 1px solid transparent;
+    background-clip: content-box;
+}
+
+html.dark .ai-markdown .ai-table-wrap::-webkit-scrollbar-thumb:hover {
+    background: rgba(161, 161, 170, 0.8);
+    border: 1px solid transparent;
+    background-clip: content-box;
+}
+
+.ai-markdown .ai-table-wrap > table {
+    min-width: 0;
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.ai-markdown .ai-table-wrap th,
+.ai-markdown .ai-table-wrap td {
+    padding: 0.4rem 0.6rem;
+    vertical-align: top;
+}
