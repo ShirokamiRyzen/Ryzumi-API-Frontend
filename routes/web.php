@@ -1,12 +1,13 @@
 <?php
 
+use App\Http\Controllers\Api\AiChatController;
+use App\Http\Controllers\Api\PaymentController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LanguageController;
-use Illuminate\Support\Facades\Route;
-use Illuminate\Support\Facades\Auth;
-use App\Http\Controllers\Api\PaymentController;
 use App\Models\User;
 use Illuminate\Foundation\Auth\EmailVerificationRequest;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Route;
 
 Route::get('/lang/{locale}', [LanguageController::class, 'switch'])->name('lang.switch');
 
@@ -155,6 +156,10 @@ Route::middleware('auth')->group(function () {
     Route::get('/dashboard/profile', function () {
         return view('dashboards.profile');
     })->name('dashboard.profile');
+
+    Route::post('/dashboard/ai-chat', [AiChatController::class, 'send'])
+        ->middleware('throttle:30,1')
+        ->name('dashboard.ai-chat.send');
 
     Route::get('/email/verify/{id}/{hash}', function (EmailVerificationRequest $request) {
         $request->fulfill();

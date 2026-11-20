@@ -51,5 +51,12 @@ return [
         'path' => env('NEXTCLOUD_PATH', 'Automated_MariaDB_Backup/Ryzumi-API-Frontend/'),
     ],
 
+    'ai' => [
+        'endpoint' => env('OPENAI_API_ENDPOINT', 'https://router.ryzumi.net/v1'),
+        'models' => env('OPENAI_MODELS', "['deepseek-v4-flash-vision-exp','deepseek-v4.1-flash','kimi-k2.8']"),
+        'api_key' => env('OPENAI_API_KEY'),
+        'timeout' => (int) env('OPENAI_TIMEOUT', 60),
+    ],
+
 ];
 

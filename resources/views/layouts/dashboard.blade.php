@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Ryzumi API - Dashboard</title>
 
     <!-- Tailwind CSS and Vite Assets -->
@@ -218,6 +219,9 @@
     </script>
 
     <livewire:dashboards.warns.popup />
+    @persist('ai-chat-widget')
+        <x-ai-chat-widget />
+    @endpersist
     @livewireScripts
 </body>
 

@@ -593,3 +593,24 @@ html.dark .bg-grid-subtle {
 html.dark .dot-cursor-spotlight {
     background-image: radial-gradient(rgba(255, 255, 255, 0.45) 1.25px, transparent 1.25px);
 }
+
+/* AI Chat SSE streaming cursor */
+@keyframes ai-cursor-blink {
+    0%, 49% {
+        opacity: 1;
+    }
+    50%, 100% {
+        opacity: 0;
+    }
+}
+
+.ai-stream-cursor {
+    display: inline-block;
+    width: 0.45rem;
+    height: 0.9rem;
+    margin-left: 0.15rem;
+    vertical-align: -0.12rem;
+    border-radius: 2px;
+    background-color: var(--primary);
+    animation: ai-cursor-blink 0.9s steps(1, end) infinite;
+}
