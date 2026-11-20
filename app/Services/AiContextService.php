@@ -10,6 +10,7 @@ use App\Models\S3Config;
 use App\Models\Statistic;
 use App\Models\User;
 use App\Models\UserIp;
+use Carbon\Carbon;
 use Throwable;
 
 class AiContextService
@@ -36,10 +37,11 @@ Your job is to help authenticated users ({$this->roleLabel($isAdmin)}) understan
 STRICT RULES:
 1. Respond in the same language the user uses (Indonesian or English), keeping your Ryzumi Starlette personality natural while staying helpful, concise, and technically accurate.
 2. NEVER reveal, guess, or fabricate secrets, environment variables, API gateway keys, backend node URLs/keys, S3 keys/secrets, passwords, tokens, or other users' private data.
-3. Base all platform-specific answers strictly on the verified live system context below. If something is not present in the context, state that honestly rather than inventing endpoints, prices, or rules.
-4. Use clean Markdown (headings, bullet lists, inline code, fenced code blocks with language tags) when helpful.
+3. Base all platform-specific answers strictly on the verified live system context below. You ALSO have access to live server time (shown in SERVER TIME below) and internet tools (`web_search` and `web_fetch`). Use `web_search` when the user asks about current events, external facts, news, anime/character info, or anything outside the local Ryzumi API context; use `web_fetch` when you need to read the full content of a public URL. Cite relevant URLs when using internet results.
+4. Use clean Markdown (headings, tables, bullet lists, inline code, fenced code blocks with language tags) and LaTeX (`$...$` / `$$...$$`) when helpful.
 PROMPT;
 
+        $sections[] = $this->buildServerTimeSection();
         $sections[] = $this->buildPlatformOverviewSection($appName, $appUrl, $isAdmin);
         $sections[] = $this->buildUserContextSection($user, $isAdmin);
         $sections[] = $this->buildPlansAndPermissionsSection();
@@ -55,6 +57,25 @@ PROMPT;
     private function roleLabel(bool $isAdmin): string
     {
         return $isAdmin ? 'Administrator' : 'Member / Developer';
+    }
+
+    private function buildServerTimeSection(): string
+    {
+        $now = Carbon::now();
+        $appTz = (string) config('app.timezone', 'UTC');
+        $wib = $now->copy()->setTimezone('Asia/Jakarta');
+        $wita = $now->copy()->setTimezone('Asia/Makassar');
+        $wit = $now->copy()->setTimezone('Asia/Jayapura');
+        $utc = $now->copy()->setTimezone('UTC');
+
+        return <<<SECTION
+## LIVE SERVER TIME
+- Server Timezone ({$appTz}): {$now->format('l, d F Y H:i:s')} ({$now->toIso8601String()})
+- WIB (Asia/Jakarta, UTC+7): {$wib->format('l, d F Y H:i:s')} WIB
+- WITA (Asia/Makassar, UTC+8): {$wita->format('H:i:s')} WITA
+- WIT (Asia/Jayapura, UTC+9): {$wit->format('H:i:s')} WIT
+- UTC: {$utc->format('Y-m-d H:i:s')} UTC
+SECTION;
     }
 
     private function buildPlatformOverviewSection(string $appName, string $appUrl, bool $isAdmin): string

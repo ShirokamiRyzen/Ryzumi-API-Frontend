@@ -2,8 +2,14 @@
  * Ryzumi API - AI Chat Widget (Client Controller)
  * - Supports text + base64 images compressed to 70% JPEG quality via HTML5 Canvas
  * - Persists chat history & images in user-scoped localStorage
- * - Communicates exclusively with the authenticated Laravel server-side endpoint
+ * - Full GFM Markdown (including tables) + KaTeX LaTeX rendering with DOMPurify sanitization
+ * - Communicates exclusively with the authenticated Laravel server-side endpoint (SSE streaming)
  */
+
+import { Marked } from 'marked';
+import DOMPurify from 'dompurify';
+import katex from 'katex';
+import 'katex/dist/katex.min.css';
 
 const IMAGE_QUALITY = 0.7;
 const MAX_IMAGE_DIMENSION = 1600;
@@ -19,121 +25,142 @@ function escapeHtml(str) {
         .replace(/'/g, '&#39;');
 }
 
+const markedInstance = new Marked({
+    gfm: true,
+    breaks: true,
+});
+
+markedInstance.use({
+    renderer: {
+        code(token) {
+            const rawCode = typeof token === 'object' ? (token.text || '') : String(token || '');
+            const rawLang = typeof token === 'object' ? (token.lang || '') : '';
+            const safeLang = escapeHtml((rawLang || 'text').trim());
+            const safeCode = escapeHtml(rawCode.replace(/\n$/, ''));
+            return (
+                `<div class="ai-code-block my-2 rounded-md border border-border bg-background overflow-hidden">` +
+                    `<div class="flex items-center justify-between px-2.5 py-1 border-b border-border bg-muted/60 text-[11px] font-mono text-muted-foreground">` +
+                        `<span>${safeLang}</span>` +
+                        `<button type="button" data-ai-copy-code class="hover:text-foreground transition-colors cursor-pointer">Copy</button>` +
+                    `</div>` +
+                    `<pre class="p-2.5 overflow-x-auto text-xs font-mono leading-relaxed text-foreground"><code>${safeCode}</code></pre>` +
+                `</div>`
+            );
+        },
+        table(token) {
+            const headerCells = (token.header || [])
+                .map((cell) => {
+                    const alignClass = cell.align === 'right' ? 'text-right' : cell.align === 'center' ? 'text-center' : 'text-left';
+                    return `<th class="px-2.5 py-1.5 font-semibold text-foreground ${alignClass} whitespace-nowrap">${this.parser.parseInline(cell.tokens)}</th>`;
+                })
+                .join('');
+
+            const bodyRows = (token.rows || [])
+                .map((row) => {
+                    const cells = row
+                        .map((cell) => {
+                            const alignClass = cell.align === 'right' ? 'text-right' : cell.align === 'center' ? 'text-center' : 'text-left';
+                            return `<td class="px-2.5 py-1.5 text-foreground/90 ${alignClass} align-top">${this.parser.parseInline(cell.tokens)}</td>`;
+                        })
+                        .join('');
+                    return `<tr class="hover:bg-muted/40 transition-colors">${cells}</tr>`;
+                })
+                .join('');
+
+            return (
+                `<div class="ai-table-wrap my-2 overflow-x-auto rounded-md border border-border bg-card">` +
+                    `<table class="w-full border-collapse text-[11px] leading-snug">` +
+                        `<thead class="bg-muted/60 border-b border-border"><tr>${headerCells}</tr></thead>` +
+                        `<tbody class="divide-y divide-border">${bodyRows}</tbody>` +
+                    `</table>` +
+                `</div>`
+            );
+        },
+        link(token) {
+            const href = token.href || '#';
+            const titleAttr = token.title ? ` title="${escapeHtml(token.title)}"` : '';
+            const label = this.parser.parseInline(token.tokens);
+            const isSafe = /^(https?:\/\/|\/|mailto:)/i.test(href);
+            const safeHref = isSafe ? escapeHtml(href) : '#';
+            const isExternal = /^https?:\/\//i.test(href);
+            const targetAttr = isExternal ? ' target="_blank" rel="noopener noreferrer"' : '';
+            return `<a href="${safeHref}"${titleAttr}${targetAttr} class="text-primary underline underline-offset-2 hover:opacity-80">${label}</a>`;
+        },
+    },
+});
+
+function renderLatex(expr, displayMode) {
+    try {
+        const html = katex.renderToString(expr.trim(), {
+            displayMode,
+            throwOnError: false,
+            strict: false,
+        });
+        return displayMode
+            ? `<div class="ai-math-display overflow-x-auto my-2 py-0.5">${html}</div>`
+            : `<span class="ai-math-inline">${html}</span>`;
+    } catch {
+        return escapeHtml(expr);
+    }
+}
+
 function renderSafeMarkdown(rawText) {
     if (!rawText) return '';
 
-    const codeBlocks = [];
     let text = String(rawText).replace(/\r\n/g, '\n');
 
-    // Extract fenced code blocks before inline formatting
-    text = text.replace(/```([a-zA-Z0-9_+-]*)\n([\s\S]*?)```/g, (_, lang, code) => {
-        const index = codeBlocks.length;
-        const safeLang = escapeHtml((lang || 'text').trim());
-        const safeCode = escapeHtml(code.replace(/\n$/, ''));
-        codeBlocks.push(
-            `<div class="ai-code-block my-2 rounded-md border border-border bg-background overflow-hidden">` +
-                `<div class="flex items-center justify-between px-2.5 py-1 border-b border-border bg-muted/60 text-[11px] font-mono text-muted-foreground">` +
-                    `<span>${safeLang}</span>` +
-                    `<button type="button" data-ai-copy-code class="hover:text-foreground transition-colors cursor-pointer">Copy</button>` +
-                `</div>` +
-                `<pre class="p-2.5 overflow-x-auto text-xs font-mono leading-relaxed text-foreground"><code>${safeCode}</code></pre>` +
-            `</div>`
-        );
-        return `@@CODEBLOCK_${index}@@`;
+    // 1. Temporarily protect fenced & inline code so LaTeX parser doesn't touch code variables
+    const codeStash = [];
+    text = text.replace(/```[\s\S]*?```/g, (match) => {
+        const idx = codeStash.length;
+        codeStash.push(match);
+        return `@@CODESTASH_${idx}@@`;
+    });
+    text = text.replace(/`[^`\n]+`/g, (match) => {
+        const idx = codeStash.length;
+        codeStash.push(match);
+        return `@@CODESTASH_${idx}@@`;
     });
 
-    text = escapeHtml(text);
-
-    // Inline code
-    text = text.replace(/`([^`\n]+)`/g, '<code class="px-1 py-0.5 rounded bg-background/80 border border-border font-mono text-[11px]">$1</code>');
-
-    // Bold & Italic
-    text = text.replace(/\*\*([^*\n]+)\*\*/g, '<strong class="font-semibold text-foreground">$1</strong>');
-    text = text.replace(/(^|[^*])\*([^*\n]+)\*/g, '$1<em>$2</em>');
-
-    // Safe links: [label](url) for http(s) or relative dashboard/docs paths
-    text = text.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+|\/[^\s)]+)\)/g, (_, label, url) => {
-        const isExternal = url.startsWith('http');
-        const target = isExternal ? ' target="_blank" rel="noopener noreferrer"' : '';
-        return `<a href="${url}"${target} class="text-primary underline underline-offset-2 hover:opacity-80">${label}</a>`;
-    });
-
-    // Headings & Lists line-by-line
-    const lines = text.split('\n');
-    const htmlParts = [];
-    let inUl = false;
-    let inOl = false;
-
-    const closeLists = () => {
-        if (inUl) {
-            htmlParts.push('</ul>');
-            inUl = false;
-        }
-        if (inOl) {
-            htmlParts.push('</ol>');
-            inOl = false;
-        }
+    // 2. Render LaTeX blocks & inline math into placeholders before Markdown parsing
+    const mathStash = [];
+    const stashMath = (expr, displayMode) => {
+        const idx = mathStash.length;
+        mathStash.push(renderLatex(expr, displayMode));
+        return `@@MATHSTASH_${idx}@@`;
     };
 
-    for (const line of lines) {
-        const trimmed = line.trim();
+    // Display math: $$...$$ and \[...\]
+    text = text.replace(/\$\$([\s\S]+?)\$\$/g, (_, expr) => stashMath(expr, true));
+    text = text.replace(/\\\[([\s\S]+?)\\\]/g, (_, expr) => stashMath(expr, true));
 
-        if (/^@@CODEBLOCK_\d+@@$/.test(trimmed)) {
-            closeLists();
-            htmlParts.push(trimmed);
-            continue;
+    // Inline math: \(...\) and $...$ (avoid matching plain currency like "$100")
+    text = text.replace(/\\\((.+?)\\\)/g, (_, expr) => stashMath(expr, false));
+    text = text.replace(/(^|[^\\$])\$([^\s$](?:[^$\n]*?[^\s$])?)\$(?!\d)/g, (match, prefix, expr) => {
+        if (/^\d+(?:[.,]\d+)?$/.test(expr.trim())) {
+            return match;
         }
-
-        const headingMatch = trimmed.match(/^(#{1,3})\s+(.+)$/);
-        if (headingMatch) {
-            closeLists();
-            htmlParts.push(`<div class="font-semibold text-foreground mt-2 mb-1">${headingMatch[2]}</div>`);
-            continue;
-        }
-
-        const ulMatch = trimmed.match(/^[-*]\s+(.+)$/);
-        if (ulMatch) {
-            if (inOl) {
-                htmlParts.push('</ol>');
-                inOl = false;
-            }
-            if (!inUl) {
-                htmlParts.push('<ul class="list-disc pl-4 my-1 space-y-0.5">');
-                inUl = true;
-            }
-            htmlParts.push(`<li>${ulMatch[1]}</li>`);
-            continue;
-        }
-
-        const olMatch = trimmed.match(/^\d+\.\s+(.+)$/);
-        if (olMatch) {
-            if (inUl) {
-                htmlParts.push('</ul>');
-                inUl = false;
-            }
-            if (!inOl) {
-                htmlParts.push('<ol class="list-decimal pl-4 my-1 space-y-0.5">');
-                inOl = true;
-            }
-            htmlParts.push(`<li>${olMatch[1]}</li>`);
-            continue;
-        }
-
-        closeLists();
-        if (trimmed === '') {
-            htmlParts.push('<div class="h-1.5"></div>');
-        } else {
-            htmlParts.push(`<p class="leading-relaxed">${line}</p>`);
-        }
-    }
-    closeLists();
-
-    let rendered = htmlParts.join('');
-    codeBlocks.forEach((block, idx) => {
-        rendered = rendered.replace(`@@CODEBLOCK_${idx}@@`, block);
+        return `${prefix}${stashMath(expr, false)}`;
     });
 
-    return rendered;
+    // 3. Restore code blocks & inline code before Markdown parsing
+    codeStash.forEach((code, idx) => {
+        text = text.replace(`@@CODESTASH_${idx}@@`, () => code);
+    });
+
+    // 4. Parse full GFM Markdown (tables, lists, headings, blockquotes, links, code)
+    let html = markedInstance.parse(text);
+
+    // 5. Restore rendered KaTeX math HTML
+    mathStash.forEach((mathHtml, idx) => {
+        html = html.replace(`@@MATHSTASH_${idx}@@`, () => mathHtml);
+    });
+
+    // 6. Sanitize final HTML safely (preserving KaTeX HTML/MathML & Copy button attributes)
+    return DOMPurify.sanitize(html, {
+        USE_PROFILES: { html: true, mathMl: true, svg: true },
+        ADD_ATTR: ['target', 'rel', 'data-ai-copy-code', 'aria-hidden'],
+    });
 }
 
 /**
@@ -639,7 +666,15 @@ export function initAiChatWidget() {
                     return;
                 }
 
-                if (eventName === 'meta') {
+                if (eventName === 'status') {
+                    const statusText = typeof payload.text === 'string' ? payload.text : '';
+                    if (statusText !== '') {
+                        const typingSpan = messagesEl.querySelector('[data-ai-typing] span');
+                        if (typingSpan) {
+                            typingSpan.textContent = statusText;
+                        }
+                    }
+                } else if (eventName === 'meta') {
                     if (payload.model) {
                         streamModel = payload.model;
                         if (streamNodes) {

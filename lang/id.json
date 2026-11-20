@@ -609,5 +609,9 @@
     "AI service is not properly configured on the server.": "Layanan AI belum dikonfigurasi dengan benar di server.",
     "All AI models are currently unavailable. Please try again shortly.": "Semua model AI sedang tidak tersedia. Silakan coba beberapa saat lagi.",
     "Failed to process AI request. Please try again later.": "Gagal memproses permintaan AI. Silakan coba lagi nanti.",
-    "Powered with": "Powered with"
+    "Powered with": "Powered with",
+    "Searching the web": "Mencari di internet",
+    "Searching the web...": "Mencari di internet...",
+    "Reading webpage": "Membaca halaman web",
+    "Reading webpage...": "Membaca halaman web..."
 }

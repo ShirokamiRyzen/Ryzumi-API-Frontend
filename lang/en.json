@@ -608,5 +608,9 @@
     "AI service is not properly configured on the server.": "AI service is not properly configured on the server.",
     "All AI models are currently unavailable. Please try again shortly.": "All AI models are currently unavailable. Please try again shortly.",
     "Failed to process AI request. Please try again later.": "Failed to process AI request. Please try again later.",
-    "Powered with": "Powered with"
+    "Powered with": "Powered with",
+    "Searching the web": "Searching the web",
+    "Searching the web...": "Searching the web...",
+    "Reading webpage": "Reading webpage",
+    "Reading webpage...": "Reading webpage..."
 }

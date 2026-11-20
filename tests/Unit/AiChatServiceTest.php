@@ -197,3 +197,87 @@ test('streams SSE deltas and falls back sequentially when first model fails', fu
         ->and($result['reply'])->toBe('Halo Ryzumi!')
         ->and($result['fallback_used'])->toBeTrue();
 });
+
+test('executes web_search tool via router.ryzumi.net during SSE streaming', function () {
+    Config::set('services.ai.endpoint', 'https://router.example.test/v1');
+    Config::set('services.ai.models', "['tool-model']");
+    Config::set('services.ai.api_key', 'sk-test-secret');
+
+    $chatCallCount = 0;
+    $searchCalledWith = null;
+
+    Http::fake(function ($request) use (&$chatCallCount, &$searchCalledWith) {
+        if (str_ends_with($request->url(), '/tools/search')) {
+            $searchCalledWith = $request->data();
+
+            return Http::response([
+                'results' => [
+                    [
+                        'title' => 'Inugami Korone - Hololive',
+                        'url' => 'https://hololive.hololivepro.com/en/talents/inugami-korone/',
+                        'snippet' => 'Dog-eared VTuber from Hololive Gamers.',
+                    ],
+                ],
+            ], 200);
+        }
+
+        $chatCallCount++;
+
+        if ($chatCallCount === 1) {
+            $toolStream = implode("\n", [
+                'data: {"choices":[{"delta":{"tool_calls":[{"index":0,"id":"call_1","type":"function","function":{"name":"web_search","arguments":"{\"query\":\"dog ear anime"}}]}}]}',
+                'data: {"choices":[{"delta":{"tool_calls":[{"index":0,"function":{"arguments":" bone clip vtuber\",\"maxResults\":3}"}}]}}]}',
+                'data: [DONE]',
+                '',
+            ]);
+
+            return Http::response($toolStream, 200, ['Content-Type' => 'text/event-stream']);
+        }
+
+        $finalStream = implode("\n", [
+            'data: {"choices":[{"delta":{"content":"Itu Inugami Korone, Kak!"}}]}',
+            'data: [DONE]',
+            '',
+        ]);
+
+        return Http::response($finalStream, 200, ['Content-Type' => 'text/event-stream']);
+    });
+
+    $contextMock = Mockery::mock(AiContextService::class);
+    $contextMock->shouldReceive('buildSystemPrompt')->once()->andReturn('System context');
+
+    $service = new AiChatService($contextMock);
+    $user = new User(['username' => 'ryzumi', 'role' => 0]);
+
+    $statuses = [];
+    $result = $service->streamChat(
+        user: $user,
+        message: 'Siapa karakter ini?',
+        imageBase64: null,
+        history: [],
+        onDelta: static function (string $delta): void {},
+        onStatus: function (string $status) use (&$statuses): void {
+            $statuses[] = $status;
+        },
+    );
+
+    expect($chatCallCount)->toBe(2)
+        ->and($searchCalledWith)->toBe([
+            'query' => 'dog ear anime bone clip vtuber',
+            'maxResults' => 3,
+        ])
+        ->and($statuses)->not->toBeEmpty()
+        ->and($result['reply'])->toBe('Itu Inugami Korone, Kak!');
+});
+
+test('system prompt includes live server time', function () {
+    $service = app(AiContextService::class);
+    $user = new User(['username' => 'ryzumi', 'role' => 0]);
+
+    $prompt = $service->buildSystemPrompt($user, 'jam berapa sekarang?');
+
+    expect($prompt)
+        ->toContain('## LIVE SERVER TIME')
+        ->toContain('WIB (Asia/Jakarta, UTC+7):')
+        ->toContain('UTC:');
+});

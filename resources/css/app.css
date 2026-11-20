@@ -614,3 +614,86 @@ html.dark .dot-cursor-spotlight {
     background-color: var(--primary);
     animation: ai-cursor-blink 0.9s steps(1, end) infinite;
 }
+
+/* AI Chat Markdown & LaTeX typography */
+.ai-markdown > :first-child {
+    margin-top: 0;
+}
+
+.ai-markdown > :last-child {
+    margin-bottom: 0;
+}
+
+.ai-markdown p {
+    margin: 0.35rem 0;
+    line-height: 1.55;
+}
+
+.ai-markdown h1,
+.ai-markdown h2,
+.ai-markdown h3,
+.ai-markdown h4 {
+    font-weight: 600;
+    color: var(--foreground);
+    margin: 0.65rem 0 0.3rem;
+    line-height: 1.35;
+}
+
+.ai-markdown h1 {
+    font-size: 0.9rem;
+}
+
+.ai-markdown h2 {
+    font-size: 0.84rem;
+}
+
+.ai-markdown h3,
+.ai-markdown h4 {
+    font-size: 0.78rem;
+}
+
+.ai-markdown ul {
+    list-style-type: disc;
+    padding-left: 1.15rem;
+    margin: 0.35rem 0;
+}
+
+.ai-markdown ol {
+    list-style-type: decimal;
+    padding-left: 1.15rem;
+    margin: 0.35rem 0;
+}
+
+.ai-markdown li {
+    margin: 0.15rem 0;
+}
+
+.ai-markdown blockquote {
+    border-left: 2px solid var(--primary);
+    padding-left: 0.65rem;
+    margin: 0.45rem 0;
+    color: var(--muted-foreground);
+}
+
+.ai-markdown hr {
+    border: 0;
+    border-top: 1px solid var(--border);
+    margin: 0.6rem 0;
+}
+
+.ai-markdown :not(pre) > code {
+    padding: 0.1rem 0.3rem;
+    border-radius: 0.25rem;
+    border: 1px solid var(--border);
+    background-color: var(--background);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+}
+
+.ai-markdown .katex {
+    font-size: 0.95em;
+}
+
+.ai-markdown .ai-math-display .katex-display {
+    margin: 0.25rem 0;
+}

@@ -93,6 +93,9 @@ class AiChatController extends Controller
                                 'fallback_used' => $fallbackUsed,
                             ]);
                         },
+                        onStatus: static function (string $statusText) use ($sendEvent): void {
+                            $sendEvent('status', ['text' => $statusText]);
+                        },
                     );
 
                     $sendEvent('done', [
