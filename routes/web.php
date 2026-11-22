@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\AiChatController;
 use App\Http\Controllers\Api\PaymentController;
+use App\Http\Controllers\GoogleAuthController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LanguageController;
 use App\Models\User;
@@ -29,7 +30,11 @@ Route::middleware('guest')->group(function () {
     Route::get('/reset-password/{token}', function ($token) {
         return view('auth.reset-password', ['token' => $token, 'email' => request()->email]);
     })->name('password.reset');
+
+    Route::get('/auth/google/redirect', [GoogleAuthController::class, 'redirect'])->name('auth.google.redirect');
 });
+
+Route::get('/auth/google/callback', [GoogleAuthController::class, 'callback'])->name('auth.google.callback');
 
 Route::get('/terms', function () {
     return view('pages.terms');
@@ -156,6 +161,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/dashboard/profile', function () {
         return view('dashboards.profile');
     })->name('dashboard.profile');
+
+    Route::get('/dashboard/profile/google/bind', [GoogleAuthController::class, 'redirectForBind'])->name('auth.google.bind');
 
     Route::post('/dashboard/ai-chat', [AiChatController::class, 'send'])
         ->middleware('throttle:30,1')

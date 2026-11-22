@@ -1,6 +1,7 @@
 <?php
 
 use Livewire\Component;
+use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Validation\ValidationException;
@@ -56,6 +57,14 @@ new class extends Component {
             $fieldType = 'phone';
         }
 
+        $candidate = User::where($fieldType, $this->login)->first();
+        if ($candidate && !$candidate->hasPassword()) {
+            $this->addError('login', __('This account does not have a password set. Please log in with Google.'));
+            $this->turnstileResponse = '';
+            $this->dispatch('reset-turnstile');
+            return;
+        }
+
         if (Auth::attempt([$fieldType => $this->login, 'password' => $this->password], $this->remember)) {
             $user = Auth::user();
             if ($user->is_suspended) {
@@ -103,6 +112,13 @@ new class extends Component {
                 </div>
             @endif
         @enderror
+
+        @if (session()->has('google_error'))
+            <div class="mb-4 p-3.5 rounded-md border border-destructive/40 bg-destructive/10 text-destructive text-xs flex gap-3 items-start">
+                <i class="fas fa-circle-exclamation mt-0.5 shrink-0"></i>
+                <p class="leading-relaxed">{{ session('google_error') }}</p>
+            </div>
+        @endif
 
         <!-- Shadcn Auth Card -->
         <div class="rounded-lg border border-border bg-card text-card-foreground shadow-xs p-6 sm:p-8">
@@ -240,6 +256,28 @@ new class extends Component {
                     </span>
                 </button>
             </form>
+
+            <!-- Divider -->
+            <div class="relative my-5">
+                <div class="absolute inset-0 flex items-center">
+                    <span class="w-full border-t border-border"></span>
+                </div>
+                <div class="relative flex justify-center text-xs uppercase">
+                    <span class="bg-card px-2.5 text-muted-foreground">{{ __('Or') }}</span>
+                </div>
+            </div>
+
+            <!-- Google Login Button -->
+            <a href="{{ route('auth.google.redirect', ['intent' => 'login']) }}"
+                class="w-full h-10 px-4 rounded-md border border-border bg-background hover:bg-accent text-foreground font-medium text-sm transition-colors inline-flex items-center justify-center gap-2.5">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+                    <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
+                    <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
+                    <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
+                </svg>
+                <span>{{ __('Continue with Google') }}</span>
+            </a>
 
             <!-- Bottom Link -->
             <div class="mt-6 text-center border-t border-border pt-5">

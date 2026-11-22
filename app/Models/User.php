@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-#[Fillable(['username', 'email', 'phone', 'password', 'role', 'plan_id', 'plan_expired_at', 'max_whitelist_ips', 'limit_per_minute', 'limit_per_day', 'is_suspended', 'suspended_note'])]
+#[Fillable(['username', 'email', 'google_id', 'google_email', 'phone', 'password', 'role', 'plan_id', 'plan_expired_at', 'max_whitelist_ips', 'limit_per_minute', 'limit_per_day', 'is_suspended', 'suspended_note'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable implements MustVerifyEmail
 {
@@ -133,6 +133,22 @@ class User extends Authenticatable implements MustVerifyEmail
             return false;
         }
         return now()->gt($this->plan_expired_at);
+    }
+
+    /**
+     * Check if the user has a password set.
+     */
+    public function hasPassword(): bool
+    {
+        return !empty($this->password);
+    }
+
+    /**
+     * Check if the user has a Google account linked.
+     */
+    public function hasGoogleLinked(): bool
+    {
+        return !empty($this->google_id);
     }
 
     /**
