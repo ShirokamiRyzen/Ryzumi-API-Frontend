@@ -38,6 +38,11 @@ jobs:
               --no-dev \
               --optimize-autoloader \
               --no-interaction \
+              --no-scripts \
+            || composer update \
+              --no-dev \
+              --optimize-autoloader \
+              --no-interaction \
               --no-scripts
 
             echo "Cleaning stale bootstrap cache manifests..."
