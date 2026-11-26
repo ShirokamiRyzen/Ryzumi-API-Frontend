@@ -51,7 +51,7 @@ new class extends Component {
 <div class="w-full">
 
     <!-- Hero Section (Full viewport, Dot Matrix + Cursor Spotlight scoped here only) -->
-    <section class="relative min-h-screen flex items-center border-b border-border overflow-hidden"
+    <section class="relative min-h-screen flex items-center border-b border-border bg-muted overflow-hidden"
         x-data="{
             spotVisible: false,
             spotX: -999,
