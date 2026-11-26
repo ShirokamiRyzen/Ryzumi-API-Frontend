@@ -221,7 +221,7 @@ new class extends Component {
     </section>
 
     <!-- Developer Experience / Code Demo -->
-    <section class="border-y border-border bg-muted/20">
+    <section class="border-y border-border bg-muted">
         <div class="w-full max-w-7xl mx-auto px-4 md:px-6 py-20 lg:py-24">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
 
@@ -399,7 +399,7 @@ new class extends Component {
     </section>
 
     <!-- Infrastructure Tech Stack Strip -->
-    <section class="border-t border-border bg-muted/20">
+    <section class="border-t border-border bg-muted">
         <div class="w-full max-w-7xl mx-auto px-4 md:px-6 py-10">
             <div class="w-full overflow-hidden marquee-wrapper select-none">
                 <div class="marquee-content flex items-center">
