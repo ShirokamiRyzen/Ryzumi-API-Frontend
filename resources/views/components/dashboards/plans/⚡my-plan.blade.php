@@ -19,24 +19,20 @@ new class extends Component {
         @endphp
 
         @if ($isPremium)
-            <div x-data x-init="Swal.fire({
-                        title: '{{ __('Payment Successful!') }}',
-                        text: '{{ __('Thank you! Your subscription plan has been successfully upgraded to :plan.', ['plan' => $tempUser->plan->name]) }}',
+            <div class="hidden" wire:key="flash-my-plan-success-{{ \Illuminate\Support\Str::uuid() }}" x-data x-init="window.showSwal({
+                        title: @js(__('Payment Successful!')),
+                        text: @js(__('Thank you! Your subscription plan has been successfully upgraded to :plan.', ['plan' => $tempUser->plan->name])),
                         icon: 'success',
-                        background: document.documentElement.classList.contains('dark') ? '#1e293b' : '#ffffff',
-                        color: document.documentElement.classList.contains('dark') ? '#f8fafc' : '#0f172a',
                         confirmButtonColor: '#10b981',
-                        confirmButtonText: '{{ __('Awesome!') }}'
+                        confirmButtonText: @js(__('Awesome!'))
                     })"></div>
         @else
-            <div x-data x-init="Swal.fire({
-                        title: '{{ __('Payment Processing...') }}',
-                        text: '{{ __('Your transaction is currently being processed by the gateway. If your plan does not upgrade in a few seconds, please try refreshing this page.') }}',
+            <div class="hidden" wire:key="flash-my-plan-processing-{{ \Illuminate\Support\Str::uuid() }}" x-data x-init="window.showSwal({
+                        title: @js(__('Payment Processing...')),
+                        text: @js(__('Your transaction is currently being processed by the gateway. If your plan does not upgrade in a few seconds, please try refreshing this page.')),
                         icon: 'info',
-                        background: document.documentElement.classList.contains('dark') ? '#1e293b' : '#ffffff',
-                        color: document.documentElement.classList.contains('dark') ? '#f8fafc' : '#0f172a',
                         confirmButtonColor: '#ec4899',
-                        confirmButtonText: '{{ __('OK') }}'
+                        confirmButtonText: @js(__('OK'))
                     })"></div>
         @endif
     @endif

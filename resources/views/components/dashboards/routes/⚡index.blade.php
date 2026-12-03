@@ -106,7 +106,7 @@ new class extends Component
 
     <!-- Alert Notifications -->
     @if (session()->has('success'))
-        <div x-data x-init="showToast('Success!', '{{ session('success') }}', 'success')"></div>
+        <div class="hidden" wire:key="flash-routes-success-{{ \Illuminate\Support\Str::uuid() }}" x-data x-init="window.showToast(@js(__('Success!')), @js(session('success')), 'success')"></div>
     @endif
 
     @php
@@ -212,7 +212,7 @@ new class extends Component
                                     // Fetch current plan names for this category
                                     $allowedPlans = CategoryPlan::where('category', $tag)->with('plan')->get();
                                 @endphp
-                                <tr class="hover:bg-slate-50/50 dark:hover:bg-muted/40 transition-colors {{ $editingCategory === $tag ? 'bg-rose-500/10/20 dark:bg-rose-600/5' : '' }}">
+                                <tr wire:key="route-tag-{{ md5($tag) }}" class="hover:bg-slate-50/50 dark:hover:bg-muted/40 transition-colors {{ $editingCategory === $tag ? 'bg-rose-500/10/20 dark:bg-rose-600/5' : '' }}">
                                     <td class="py-3.5 px-3">
                                         <span class="font-bold text-slate-700 dark:text-slate-200 block text-sm">{{ $tag }}</span>
                                     </td>

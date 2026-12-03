@@ -270,11 +270,11 @@ new class extends Component {
 
     <!-- Alert Notifications -->
     @if (session()->has('success'))
-        <div x-data x-init="showToast('Success!', '{{ session('success') }}', 'success')"></div>
+        <div class="hidden" wire:key="flash-ips-success-{{ \Illuminate\Support\Str::uuid() }}" x-data x-init="window.showToast(@js(__('Success!')), @js(session('success')), 'success')"></div>
     @endif
 
     @if (session()->has('error'))
-        <div x-data x-init="showToast('Error!', '{{ session('error') }}', 'error')"></div>
+        <div class="hidden" wire:key="flash-ips-error-{{ \Illuminate\Support\Str::uuid() }}" x-data x-init="window.showToast(@js(__('Error!')), @js(session('error')), 'error')"></div>
     @endif
 
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
@@ -400,7 +400,7 @@ new class extends Component {
                                 $onCooldown = $ip->isOnCooldown();
                                 $remainingCooldown = $ip->getRemainingCooldownForHumans();
                             @endphp
-                            <tr class="hover:bg-slate-50/50 dark:hover:bg-muted/40 transition-colors">
+                            <tr wire:key="user-ip-row-{{ $ip->id }}" class="hover:bg-slate-50/50 dark:hover:bg-muted/40 transition-colors">
                                 <td class="py-3.5 px-3">
                                     <code
                                         class="font-mono font-bold text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-muted/20 px-2 py-1 rounded-lg">

@@ -130,6 +130,13 @@ new class extends Component
 ?>
 
 <div class="space-y-6">
+    @if (session()->has('success'))
+        <div class="hidden" wire:key="flash-home-success-{{ \Illuminate\Support\Str::uuid() }}" x-data x-init="window.showToast(@js(__('Success!')), @js(session('success')), 'success')"></div>
+    @endif
+    @if (session()->has('error'))
+        <div class="hidden" wire:key="flash-home-error-{{ \Illuminate\Support\Str::uuid() }}" x-data x-init="window.showToast(@js(__('Error!')), @js(session('error')), 'error')"></div>
+    @endif
+
     @if (!auth()->user()->hasVerifiedEmail())
         <!-- Alert: Email Verification Required -->
         <div class="rounded-lg border border-destructive/40 bg-destructive/5 p-5 flex flex-col md:flex-row items-start md:items-center gap-4">

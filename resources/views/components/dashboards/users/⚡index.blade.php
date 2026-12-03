@@ -207,15 +207,15 @@ new class extends Component {
         </div>
 
         @if (session()->has('user_success'))
-            <div x-data x-init="showToast('Success!', '{{ session('user_success') }}', 'success')"></div>
+            <div class="hidden" wire:key="flash-users-success-{{ \Illuminate\Support\Str::uuid() }}" x-data x-init="window.showToast(@js(__('Success!')), @js(session('user_success')), 'success')"></div>
         @endif
 
         @if (session()->has('warning'))
-            <div x-data x-init="showToast('Warning!', '{{ strip_tags(session('warning')) }}', 'warning')"></div>
+            <div class="hidden" wire:key="flash-users-warning-{{ \Illuminate\Support\Str::uuid() }}" x-data x-init="window.showToast(@js(__('Warning!')), @js(strip_tags(session('warning'))), 'warning')"></div>
         @endif
 
         @if (session()->has('user_error'))
-            <div x-data x-init="showToast('Error!', '{{ session('user_error') }}', 'error')"></div>
+            <div class="hidden" wire:key="flash-users-error-{{ \Illuminate\Support\Str::uuid() }}" x-data x-init="window.showToast(@js(__('Error!')), @js(session('user_error')), 'error')"></div>
         @endif
 
         <!-- Responsive Table -->
@@ -389,7 +389,7 @@ new class extends Component {
 
                         <!-- Suspend Form Row -->
                         @if ($suspendingUserId === $usr->id)
-                            <tr class="bg-amber-500/[0.03] dark:bg-amber-500/[0.02]">
+                            <tr wire:key="user-suspend-row-{{ $usr->id }}" class="bg-amber-500/[0.03] dark:bg-amber-500/[0.02]">
                                 <td colspan="6" class="p-4 border-b border-amber-200/20">
                                     <div
                                         class="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 max-w-4xl mx-auto">

@@ -75,7 +75,7 @@ new class extends Component
 
     <!-- Alert Notifications -->
     @if (session()->has('success'))
-        <div x-data x-init="showToast('Success!', '{{ session('success') }}', 'success')"></div>
+        <div class="hidden" wire:key="flash-logs-success-{{ \Illuminate\Support\Str::uuid() }}" x-data x-init="window.showToast(@js(__('Success!')), @js(session('success')), 'success')"></div>
     @endif
 
     <div class="bg-white dark:bg-card border border-slate-200 dark:border-border p-6 rounded-lg shadow-sm space-y-4">

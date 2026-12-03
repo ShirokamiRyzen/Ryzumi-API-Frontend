@@ -121,48 +121,40 @@ new class extends Component
     @endif
 
     @if (session()->has('profile_success'))
-        <div x-data x-init="Swal.fire({
+        <div class="hidden" wire:key="flash-profile-success-{{ \Illuminate\Support\Str::uuid() }}" x-data x-init="window.showSwal({
             title: @js(__('Profile Updated!')),
             text: @js(session('profile_success')),
             icon: 'success',
-            background: document.documentElement.classList.contains('dark') ? '#0c0c0f' : '#ffffff',
-            color: document.documentElement.classList.contains('dark') ? '#fafafa' : '#09090b',
             confirmButtonColor: '#10b981',
             confirmButtonText: @js(__('Great!'))
         })"></div>
     @endif
 
     @if (session()->has('password_success'))
-        <div x-data x-init="Swal.fire({
+        <div class="hidden" wire:key="flash-password-success-{{ \Illuminate\Support\Str::uuid() }}" x-data x-init="window.showSwal({
             title: @js(__('Password Updated!')),
             text: @js(session('password_success')),
             icon: 'success',
-            background: document.documentElement.classList.contains('dark') ? '#0c0c0f' : '#ffffff',
-            color: document.documentElement.classList.contains('dark') ? '#fafafa' : '#09090b',
             confirmButtonColor: '#10b981',
             confirmButtonText: @js(__('Great!'))
         })"></div>
     @endif
 
     @if (session()->has('google_success'))
-        <div x-data x-init="Swal.fire({
+        <div class="hidden" wire:key="flash-google-success-{{ \Illuminate\Support\Str::uuid() }}" x-data x-init="window.showSwal({
             title: @js(__('Google Account Updated')),
             text: @js(session('google_success')),
             icon: 'success',
-            background: document.documentElement.classList.contains('dark') ? '#0c0c0f' : '#ffffff',
-            color: document.documentElement.classList.contains('dark') ? '#fafafa' : '#09090b',
             confirmButtonColor: '#10b981',
             confirmButtonText: @js(__('Great!'))
         })"></div>
     @endif
 
     @if (session()->has('google_error'))
-        <div x-data x-init="Swal.fire({
+        <div class="hidden" wire:key="flash-google-error-{{ \Illuminate\Support\Str::uuid() }}" x-data x-init="window.showSwal({
             title: @js(__('Action Failed')),
             text: @js(session('google_error')),
             icon: 'error',
-            background: document.documentElement.classList.contains('dark') ? '#0c0c0f' : '#ffffff',
-            color: document.documentElement.classList.contains('dark') ? '#fafafa' : '#09090b',
             confirmButtonColor: '#e11d48',
             confirmButtonText: 'OK'
         })"></div>

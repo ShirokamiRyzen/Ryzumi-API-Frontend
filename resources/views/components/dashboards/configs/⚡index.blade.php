@@ -103,7 +103,7 @@ new class extends Component
 
     <!-- Alert Notifications -->
     @if (session()->has('success'))
-        <div x-data x-init="showToast('Success!', '{{ session('success') }}', 'success')"></div>
+        <div class="hidden" wire:key="flash-config-success-{{ \Illuminate\Support\Str::uuid() }}" x-data x-init="window.showToast(@js(__('Success!')), @js(session('success')), 'success')"></div>
     @endif
 
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
@@ -192,7 +192,7 @@ new class extends Component
                             $nodes = BackendConfig::paginate($this->perPage, ['*'], 'page', $this->getPage('page'));
                         @endphp
                         @forelse ($nodes as $node)
-                            <tr class="hover:bg-slate-50/50 dark:hover:bg-muted/40 transition-colors">
+                            <tr wire:key="node-row-{{ $node->id }}" class="hover:bg-slate-50/50 dark:hover:bg-muted/40 transition-colors">
                                 <td class="py-3.5 px-3">
                                     <span class="font-bold text-slate-700 dark:text-slate-200 block">{{ $node->name }}</span>
                                 </td>

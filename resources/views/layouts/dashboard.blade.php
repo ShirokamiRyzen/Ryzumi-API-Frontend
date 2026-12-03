@@ -20,6 +20,7 @@
     <!-- Chart.js, Tippy.js, and SweetAlert2 -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    @include('partials.swal-init')
     <script src="https://unpkg.com/@popperjs/core@2"></script>
     <script src="https://unpkg.com/tippy.js@6"></script>
     <link rel="stylesheet" href="https://unpkg.com/tippy.js@6/dist/tippy.css" />
@@ -60,28 +61,6 @@
 
     <!-- Scripts for Dashboard -->
     <script data-navigate-once>
-    window.showToast = (title, text, icon) => {
-        const isDark = document.documentElement.classList.contains('dark');
-        Swal.fire({
-            title: title,
-            text: text,
-            icon: icon,
-            toast: true,
-            position: 'top-end',
-            showConfirmButton: false,
-            showCloseButton: true,
-            timer: 3000,
-            timerProgressBar: true,
-            background: isDark ? '#0c0c0f' : '#ffffff',
-            color: isDark ? '#fafafa' : '#09090b',
-            didOpen: (toast) => {
-                toast.onmouseenter = Swal.stopTimer;
-                toast.onmouseleave = Swal.resumeTimer;
-                toast.addEventListener('click', Swal.close);
-            }
-        });
-    };
-
     window.showCooldownInfoModal = () => {
         if (window.tippy && typeof window.tippy.hideAll === 'function') {
             window.tippy.hideAll();

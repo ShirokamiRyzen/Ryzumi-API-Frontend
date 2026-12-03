@@ -68,7 +68,7 @@ new class extends Component {
         </div>
 
         @if (session()->has('warn_success'))
-            <div x-data x-init="showToast('Success!', '{{ session('warn_success') }}', 'success')"></div>
+            <div class="hidden" wire:key="flash-my-warn-success-{{ \Illuminate\Support\Str::uuid() }}" x-data x-init="window.showToast(@js(__('Success!')), @js(session('warn_success')), 'success')"></div>
         @endif
 
         <!-- Search & Filter Controls -->

@@ -119,10 +119,10 @@ new class extends Component
 
     <!-- Alert Notifications -->
     @if (session()->has('success'))
-        <div x-data x-init="showToast('Success!', '{{ session('success') }}', 'success')"></div>
+        <div class="hidden" wire:key="flash-s3-success-{{ \Illuminate\Support\Str::uuid() }}" x-data x-init="window.showToast(@js(__('Success!')), @js(session('success')), 'success')"></div>
     @endif
     @if (session()->has('error'))
-        <div x-data x-init="showToast('Error!', '{{ session('error') }}', 'error')"></div>
+        <div class="hidden" wire:key="flash-s3-error-{{ \Illuminate\Support\Str::uuid() }}" x-data x-init="window.showToast(@js(__('Error!')), @js(session('error')), 'error')"></div>
     @endif
 
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
@@ -239,7 +239,7 @@ new class extends Component
                             $configs = S3Config::paginate($this->perPage, ['*'], 'page', $this->getPage('page'));
                         @endphp
                         @forelse ($configs as $config)
-                            <tr class="hover:bg-slate-50/50 dark:hover:bg-muted/40 transition-colors">
+                            <tr wire:key="s3-row-{{ $config->id }}" class="hover:bg-slate-50/50 dark:hover:bg-muted/40 transition-colors">
                                 <td class="py-3.5 px-3">
                                     <span class="font-bold text-slate-700 dark:text-slate-200 block">{{ $config->name }}</span>
                                     <div class="text-[9px] text-rose-500 dark:text-rose-400 font-mono select-all">/api/uploader/{{ $config->name }}</div>

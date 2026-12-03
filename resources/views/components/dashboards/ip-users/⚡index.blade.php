@@ -242,10 +242,10 @@ new class extends Component {
             </h3>
 
             @if (session()->has('assign_success'))
-                <div x-data x-init="showToast('Success!', '{{ session('assign_success') }}', 'success')"></div>
+                <div class="hidden" wire:key="flash-assign-success-{{ \Illuminate\Support\Str::uuid() }}" x-data x-init="window.showToast(@js(__('Success!')), @js(session('assign_success')), 'success')"></div>
             @endif
             @if (session()->has('assign_error'))
-                <div x-data x-init="showToast('Error!', '{{ session('assign_error') }}', 'error')"></div>
+                <div class="hidden" wire:key="flash-assign-error-{{ \Illuminate\Support\Str::uuid() }}" x-data x-init="window.showToast(@js(__('Error!')), @js(session('assign_error')), 'error')"></div>
             @endif
 
             <form wire:submit.prevent="assignUserIp" class="space-y-3">
@@ -332,10 +332,10 @@ new class extends Component {
             </h3>
 
             @if (session()->has('blacklist_success'))
-                <div x-data x-init="showToast('Success!', '{{ session('blacklist_success') }}', 'success')"></div>
+                <div class="hidden" wire:key="flash-blacklist-success-{{ \Illuminate\Support\Str::uuid() }}" x-data x-init="window.showToast(@js(__('Success!')), @js(session('blacklist_success')), 'success')"></div>
             @endif
             @if (session()->has('blacklist_error'))
-                <div x-data x-init="showToast('Error!', '{{ session('blacklist_error') }}', 'error')"></div>
+                <div class="hidden" wire:key="flash-blacklist-error-{{ \Illuminate\Support\Str::uuid() }}" x-data x-init="window.showToast(@js(__('Error!')), @js(session('blacklist_error')), 'error')"></div>
             @endif
 
             <form wire:submit.prevent="addBlacklist" class="space-y-3">
@@ -371,10 +371,10 @@ new class extends Component {
     <div class="bg-white dark:bg-card border border-slate-200 dark:border-border rounded-lg shadow-sm overflow-hidden p-6 md:p-8 space-y-6">
         <!-- Notification list alert -->
         @if (session()->has('list_success'))
-            <div x-data x-init="showToast('Success!', '{{ session('list_success') }}', 'success')"></div>
+            <div class="hidden" wire:key="flash-list-success-{{ \Illuminate\Support\Str::uuid() }}" x-data x-init="window.showToast(@js(__('Success!')), @js(session('list_success')), 'success')"></div>
         @endif
         @if (session()->has('list_error'))
-            <div x-data x-init="showToast('Error!', '{{ session('list_error') }}', 'error')"></div>
+            <div class="hidden" wire:key="flash-list-error-{{ \Illuminate\Support\Str::uuid() }}" x-data x-init="window.showToast(@js(__('Error!')), @js(session('list_error')), 'error')"></div>
         @endif
 
         <!-- Tab & Search line -->
@@ -440,7 +440,7 @@ new class extends Component {
                                 $onCooldown = $ip->isOnCooldown();
                                 $remainingCooldown = $ip->getRemainingCooldownForHumans();
                             @endphp
-                            <tr class="hover:bg-slate-50/50 dark:hover:bg-muted/40 transition-colors">
+                            <tr wire:key="whitelist-row-{{ $ip->id }}" class="hover:bg-slate-50/50 dark:hover:bg-muted/40 transition-colors">
                                 <td class="py-3.5 px-3">
                                     <code
                                         class="font-mono font-bold text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-muted/20 px-2 py-1 rounded-lg">
@@ -608,7 +608,7 @@ new class extends Component {
                             $blacklists = $query->paginate(10, ['*'], 'blacklistPage', $this->getPage('blacklistPage'));
                         @endphp
                         @forelse ($blacklists as $b)
-                            <tr class="hover:bg-slate-50/50 dark:hover:bg-muted/40 transition-colors">
+                            <tr wire:key="blacklist-row-{{ $b->id }}" class="hover:bg-slate-50/50 dark:hover:bg-muted/40 transition-colors">
                                 <td class="py-3.5 px-3">
                                     <code
                                         class="font-mono font-bold text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-500/10 px-2 py-1 rounded-lg">

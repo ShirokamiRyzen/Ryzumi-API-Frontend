@@ -280,10 +280,10 @@ new class extends Component
 
     <!-- Alert Notifications -->
     @if (session()->has('success'))
-        <div x-data x-init="showToast('Success!', '{{ session('success') }}', 'success')"></div>
+        <div class="hidden" wire:key="flash-plans-success-{{ \Illuminate\Support\Str::uuid() }}" x-data x-init="window.showToast(@js(__('Success!')), @js(session('success')), 'success')"></div>
     @endif
     @if (session()->has('error'))
-        <div x-data x-init="showToast('Error!', '{{ session('error') }}', 'error')"></div>
+        <div class="hidden" wire:key="flash-plans-error-{{ \Illuminate\Support\Str::uuid() }}" x-data x-init="window.showToast(@js(__('Error!')), @js(session('error')), 'error')"></div>
     @endif
 
     @if ($activeTab === 'templates')
@@ -417,7 +417,7 @@ new class extends Component
                                 $plans = Plan::paginate($this->perPage, ['*'], 'plans_page', $this->getPage('plans_page'));
                             @endphp
                             @forelse ($plans as $plan)
-                                <tr class="hover:bg-slate-50/50 dark:hover:bg-muted/40 transition-colors">
+                                <tr wire:key="plan-row-{{ $plan->id }}" class="hover:bg-slate-50/50 dark:hover:bg-muted/40 transition-colors">
                                     <td class="py-3.5 px-3">
                                         <span class="font-bold text-slate-700 dark:text-slate-200 block">{{ $plan->name }}</span>
                                         <span class="text-[10px] text-slate-400 block mt-0.5">Rp {{ number_format($plan->price, 0, ',', '.') }}</span>
@@ -528,7 +528,7 @@ new class extends Component
         <!-- ================= TAB 2: USER PLAN ASSIGNMENTS ================= -->
         <!-- User plan notifications -->
         @if (session()->has('user_success'))
-            <div x-data x-init="showToast('Success!', '{{ session('user_success') }}', 'success')"></div>
+            <div class="hidden" wire:key="flash-plans-user-success-{{ \Illuminate\Support\Str::uuid() }}" x-data x-init="window.showToast(@js(__('Success!')), @js(session('user_success')), 'success')"></div>
         @endif
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
@@ -696,7 +696,7 @@ new class extends Component
                             @endphp
 
                             @forelse ($usersList as $user)
-                                <tr class="hover:bg-slate-50/50 dark:hover:bg-muted/40 transition-colors {{ $editingUserId === $user->id ? 'bg-rose-500/10/20 dark:bg-rose-600/5' : '' }} {{ $user->is_suspended ? 'bg-rose-500/5' : '' }}">
+                                <tr wire:key="plan-user-row-{{ $user->id }}" class="hover:bg-slate-50/50 dark:hover:bg-muted/40 transition-colors {{ $editingUserId === $user->id ? 'bg-rose-500/10/20 dark:bg-rose-600/5' : '' }} {{ $user->is_suspended ? 'bg-rose-500/5' : '' }}">
                                     <td class="py-3.5 px-3">
                                         <div class="flex items-center gap-1.5 flex-wrap">
                                             <span class="font-bold text-slate-700 dark:text-slate-200">{{ $user->username }}</span>
